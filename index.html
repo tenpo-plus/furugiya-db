@@ -209,10 +209,20 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 .faq summary{font-weight:800;color:#101828;cursor:pointer}
 .faq p{margin:8px 0 0;font-size:.86rem;color:#3d4655;line-height:1.85}
 </style>
+<style>
+.menu{position:sticky;top:0;z-index:60;margin:0 0 14px}
+.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:11px 18px;border:1px solid #d8dde5;border-radius:999px;background:#fff;color:#101828;font-weight:800;font-size:.92rem;box-shadow:0 1px 4px rgba(16,24,40,.07)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"\25BE";color:#1f5eff;font-size:1rem}
+.menu[open ] summary::after{content:"\25B4"}
+.menu-panel{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #d8dde5;border-radius:14px;box-shadow:0 14px 34px rgba(16,24,40,.16);padding:6px;z-index:61}
+.menu-panel a{display:block;padding:11px 14px;border-radius:9px;color:#1748b5;font-weight:700;text-decoration:none;font-size:.92rem}
+.menu-panel a:hover{background:#eef3ff}
+</style>
 </head>
 <body>
 <main id="top">
-<nav class="sitenav" aria-label="サイト内メニュー"><a href="#top">トップ</a><a href="#prefectures">都道府県から探す</a><a href="#guide">エリアガイド</a><a href="column.html">コラム</a><a href="#sell">古着を売るなら</a><a href="#faq">よくある質問</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+<details class="menu"><summary>メニュー</summary><div class="menu-panel"><a href="#top">トップ</a><a href="#prefectures">都道府県から探す</a><a href="#guide">エリアガイド</a><a href="column.html">コラム</a><a href="#sell">古着を売るなら</a><a href="#faq">よくある質問</a><a href="about.html">このサイトについて</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></div></details>
 <header class="hero"><p class="eyebrow">THE VINTAGE STORE INDEX</p><h1>古着屋<br>データベース</h1>
 <p class="lead">全国の古着屋を、店名・エリア・ジャンルから探せるヴィンテージショップガイド。</p><span class="hero-mark" aria-hidden="true">V</span></header>
 <section aria-label="店舗検索">
@@ -1105,5 +1115,6 @@ TILES.forEach(function(t){
 function syncMap(){tiles.forEach(function(b){b.classList.toggle("on",b.getAttribute("data-f")===pref.value)})}
 refreshAreas();render();
 </script>
+<script>document.querySelectorAll(".menu-panel a").forEach(function(a){a.addEventListener("click",function(){var d=a.closest("details");if(d){d.removeAttribute("open");}});});</script>
 </body>
 </html>
