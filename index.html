@@ -193,7 +193,7 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 .footnav a{color:var(--accent);font-weight:700;text-decoration:none;margin:0 10px}
 .footnav a:hover{text-decoration:underline}
 
-.sitenav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.sitenav{position:sticky;top:0;z-index:50;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:0 0 14px;background:#f6f7f9;scrollbar-width:none}.sitenav::-webkit-scrollbar{display:none}.sitenav a{flex:0 0 auto;padding:7px 14px;border:1px solid #d8dde5;border-radius:999px;background:#fff;color:#1748b5;font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap}
 .sitenav a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:#1748b5;font-size:.8rem;font-weight:700;text-decoration:none}
 .sitenav a:hover{border-color:var(--accent);background:#e7edfb}
 .prefs-sec{margin:0 0 8px}
@@ -212,7 +212,7 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 </head>
 <body>
 <main id="top">
-<nav class="sitenav" aria-label="サイト内メニュー"><a href="index.html">店舗データベース</a><a href="about.html">このサイトについて</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></nav>
+<nav class="sitenav" aria-label="サイト内メニュー"><a href="#top">トップ</a><a href="#prefectures">都道府県から探す</a><a href="#guide">エリアガイド</a><a href="column.html">コラム</a><a href="#sell">古着を売るなら</a><a href="#faq">よくある質問</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
 <header class="hero"><p class="eyebrow">THE VINTAGE STORE INDEX</p><h1>古着屋<br>データベース</h1>
 <p class="lead">全国の古着屋を、店名・エリア・ジャンルから探せるヴィンテージショップガイド。</p><span class="hero-mark" aria-hidden="true">V</span></header>
 <section aria-label="店舗検索">
@@ -229,7 +229,7 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 </section>
 
 <section aria-label="エリアガイド">
-<div class="section-head"><h2>AREA GUIDE</h2><span>古着の街ガイド</span></div>
+<div class="section-head" id="guide"><h2>AREA GUIDE</h2><span>古着の街ガイド</span></div>
 <div class="guides">
 <article class="guide"><h3>下北沢（東京）</h3><p>駅前から路地まで古着屋が密集する、日本を代表する古着の街。アメカジ、ユーロ、レディース、ブランド古着まで幅広く、1日で何十軒も回れます。初めての古着巡りならまずここがおすすめです。</p></article>
 <article class="guide"><h3>高円寺（東京）</h3><p>商店街沿いに個性派の店が並ぶ、掘り出し物の街。価格帯が比較的手頃な店が多く、古着初心者でも入りやすい雰囲気です。純情商店街と南口のパル商店街が中心です。</p></article>
@@ -266,13 +266,13 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 <article class="guide"><h3><a href="column/beginner.html" style="color:#101828;text-decoration:none">初心者が最初に買うべき5アイテム</a></h3><p>失敗しにくく着回しの効く、最初の古着選びの指針です。</p></article>
 </div>
 <p style="margin:0 0 18px"><a href="column.html" style="color:#1748b5;font-weight:700">コラム一覧を見る（全12本）</a></p>
-<div class="section-head"><h2>SELL</h2><span>古着を売るなら</span></div>
+<div class="section-head" id="sell"><h2>SELL</h2><span>古着を売るなら</span></div>
 <div class="guides">
 <article class="guide"><h3>着なくなったブランド服、宅配買取で現金化</h3><p>クローゼットに眠っているブランド服・バッグ・時計は、宅配買取ならダンボールに詰めて送るだけで査定してもらえます。申込は無料です。次の古着探しの軍資金づくりにどうぞ。</p><a class="maplink" href="https://px.a8.net/svt/ejp?a8mat=4BILSX+44UH3M+56WW+5YJRM" target="_blank" rel="nofollow sponsored noopener">ブランドオフ宅配買取を見てみる</a><p style="margin-top:8px;font-size:.8em;opacity:.75">広告（PR）：A8.net経由の提携リンクです</p></article>
 </div>
 </section>
 <section class="faq" aria-label="よくある質問">
-<div class="section-head"><h2>FAQ</h2><span>よくある質問</span></div>
+<div class="section-head" id="faq"><h2>FAQ</h2><span>よくある質問</span></div>
 <details><summary>掲載している店舗はどうやって選んでいますか？</summary><p>店舗の公式サイト、公式SNS、店舗紹介メディアなどで店名と所在地を確認できた実在の店舗のみを掲載しています。大手リユースチェーンは原則除き、地域の古着専門店を優先しています。</p></details>
 <details><summary>掲載情報が古い場合はどうすればいいですか？</summary><p>閉店・移転などに気づいた場合は、お問い合わせページから店舗名と公式情報を添えてご連絡ください。確認のうえ修正します。訪問前には各店の公式サイトやSNSで最新情報をご確認ください。</p></details>
 <details><summary>自分の店を掲載してほしい場合は？</summary><p>お問い合わせページから、店名・所在地・公式サイトまたは公式SNSをお知らせください。掲載基準に沿って確認のうえ掲載します。</p></details>
@@ -299,7 +299,7 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 <p>ユーザーは、Googleの広告設定からパーソナライズ広告を無効にできます。また、当サイトで取得する情報は、サイトの改善と掲載情報の品質向上の目的の範囲で利用します。</p>
 <p>当サイトからリンクやバナーなどによって他のサイトに移動された場合、移動先サイトで提供される情報やサービス等について、当サイトは責任を負いません。</p>
 </section>
-<nav class="footnav" aria-label="サイト情報"><a href="about.html">このサイトについて</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></nav>
+<nav class="footnav" aria-label="サイト情報"><a href="column.html">コラム</a><a href="about.html">このサイトについて</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></nav>
 <p class="footer-mark">VINTAGE CULTURE • JAPAN</p>
 </main>
 <script>
