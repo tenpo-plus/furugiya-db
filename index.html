@@ -243,6 +243,13 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 .clothesline.small .cl-item svg{width:38px;height:38px}
 @media (max-width:560px){.clothesline{gap:13px}.clothesline .cl-item svg{width:43px;height:43px}}
 @media (prefers-reduced-motion: reduce){.cl-item{animation:none}}
+.geo-row{margin:12px 0 4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#geoBtn{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:11px 20px;font-size:.95rem;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(31,94,255,.35)}
+#geoBtn:hover{filter:brightness(1.07)}
+#geoBtn:disabled{opacity:.6;cursor:wait}
+#geoBtn svg{flex:none}
+#geoMsg{font-size:.9rem;color:#374151}
+
 </style>
 <link rel="icon" href="/furugiya-db/favicon.svg" type="image/svg+xml">
 </head>
@@ -262,6 +269,7 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 </div>
 </section>
 <div class="section-head"><h2>FIND YOUR STORE</h2><span>店舗を検索する</span></div>
+<div class="geo-row"><button id="geoBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="currentColor" opacity=".28"/><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" fill="currentColor"/></svg>現在地から探す</button><span id="geoMsg" role="status"></span></div>
 <div class="controls">
   <input id="q" type="search" placeholder="店名・エリア・ジャンルで検索" aria-label="キーワード検索">
   <select id="pref" aria-label="都道府県"><option value="">すべての都道府県</option></select>
@@ -1399,5 +1407,60 @@ function syncMap(){tiles.forEach(function(b){b.classList.toggle("on",b.getAttrib
 refreshAreas();render();
 </script>
 <script>document.querySelectorAll(".menu-panel a").forEach(function(a){a.addEventListener("click",function(){var d=a.closest("details");if(d){d.removeAttribute("open");}});});</script>
+<script>
+(function(){
+  var btn=document.getElementById("geoBtn"),msg=document.getElementById("geoMsg");
+  function setMsg(t){msg.textContent=t}
+  function applyPlace(prefName,cityStr){
+    var opts=Array.prototype.map.call(pref.options,function(o){return o.value});
+    if(opts.indexOf(prefName)<0){setMsg("現在地は「"+prefName+"」でしたが、このサイトの対象外でした。");return}
+    pref.value=prefName;refreshAreas();
+    var areas=[];DATA.forEach(function(d){if(d[1]===prefName&&areas.indexOf(d[2])<0)areas.push(d[2])});
+    var best="";
+    areas.forEach(function(a){if(cityStr&&cityStr.indexOf(a)>=0&&a.length>best.length)best=a});
+    if(best){area.value=best}
+    render();
+    var n=DATA.filter(function(d){return d[1]===prefName&&(!best||d[2]===best)}).length;
+    setMsg("現在地（"+prefName+(cityStr?" "+cityStr:"")+"）の近くを表示しました："+(best?best+"エリアの":"")+n+"店");
+    document.getElementById("count").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function lookup(lat,lon){
+    fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+lat+"&longitude="+lon+"&localityLanguage=ja")
+      .then(function(r){return r.json()})
+      .then(function(j){
+        var prefName=j.principalSubdivision||"";
+        var cityStr=j.city||j.locality||"";
+        if(prefName){applyPlace(prefName,cityStr)}
+        else{fallback(lat,lon)}
+      })
+      .catch(function(){fallback(lat,lon)});
+  }
+  function fallback(lat,lon){
+    fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+lat+"&lon="+lon+"&zoom=10&accept-language=ja")
+      .then(function(r){return r.json()})
+      .then(function(j){
+        var ad=j.address||{};
+        var prefName=ad.province||ad.state||"";
+        var cityStr=ad.city||ad.town||ad.village||ad.county||"";
+        if(prefName){applyPlace(prefName,cityStr)}
+        else{setMsg("現在地の都道府県を特定できませんでした。都道府県から探してください。")}
+      })
+      .catch(function(){setMsg("現在地の取得に失敗しました。通信環境をご確認ください。")})
+      .finally(function(){btn.disabled=false});
+  }
+  btn.addEventListener("click",function(){
+    if(!navigator.geolocation){setMsg("このブラウザは位置情報に対応していません。");return}
+    btn.disabled=true;setMsg("位置情報を取得中…");
+    navigator.geolocation.getCurrentPosition(function(pos){
+      lookup(pos.coords.latitude,pos.coords.longitude);
+      setTimeout(function(){btn.disabled=false},1500);
+    },function(err){
+      btn.disabled=false;
+      if(err.code===1){setMsg("位置情報の許可が必要です。ブラウザの設定で許可してから、もう一度押してください。")}
+      else{setMsg("位置情報を取得できませんでした。もう一度お試しください。")}
+    },{timeout:10000,maximumAge:300000});
+  });
+})();
+</script>
 </body>
 </html>
