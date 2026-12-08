@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://tenpo-plus.github.io/furugiya-db/sitemap.xml
