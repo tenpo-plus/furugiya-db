@@ -10,7 +10,7 @@
 
 【公開手順】
 1. 4つのHTMLと robots.txt を、同じフォルダ（ドメイン直下など）にアップロードする
-2. （連絡先メール furugiyadb@eay.jp は設定済みです）
+2. （連絡先メール furugiya-muse@muse.ai は設定済みです）
 3. 公開URLで各ページが開くか確認する
 
 【AdSense申請後にやること】
