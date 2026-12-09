@@ -1525,7 +1525,7 @@ var STORECOORDS={"KOMEHYO名古屋本店 エングラム": [35.15858, 136.90186]
     var m=document.createElement("p");m.className="meta";
     var t=document.createElement("span");t.className="tag";t.textContent=d[1];
     m.appendChild(t);m.appendChild(document.createTextNode(d[2]));
-    if(km>=1.5){var ds=document.createElement("span");ds.className="dist";ds.textContent="約"+fmtKm(km)+"km";m.appendChild(ds)}
+    if(km>=1.5){var ds=document.createElement("span");ds.className="dist";ds.textContent="約"+fmtKm(km)+"km以上";m.appendChild(ds)}
     var g=document.createElement("p");g.className="genre";g.textContent=d[3];
     li.appendChild(n);li.appendChild(m);li.appendChild(g);
     if(d[4]){var ad=document.createElement("p");ad.className="addr";ad.textContent=d[4];li.appendChild(ad)}
@@ -1546,7 +1546,7 @@ var STORECOORDS={"KOMEHYO名古屋本店 エングラム": [35.15858, 136.90186]
     if(!sel.length){count.textContent="現在地から20km以内に店舗がありません";setMsg("現在地から20km以内に掲載店舗がありませんでした。都道府県やエリアから探してみてください。");btn.disabled=false;return}
     count.textContent="現在地から近い順："+sel.length+"件の店舗";
     var first=sel[0];
-    setMsg("現在地"+(cityLabel?"（"+cityLabel+"）":"")+"から近い順に"+sel.length+"店を表示しました。"+(first?"一番近いのは「"+first.d[0]+"」（"+first.d[1]+"・"+first.d[2]+(first.km>=1.5?"、約"+fmtKm(first.km)+"km":"")+"）です。":"")+"距離はエリア中心からの目安です。");
+    setMsg("現在地"+(cityLabel?"（"+cityLabel+"）":"")+"から近い順に"+sel.length+"店を表示しました。"+(first?"一番近いのは「"+first.d[0]+"」（"+first.d[1]+"・"+first.d[2]+(first.km>=1.5?"、約"+fmtKm(first.km)+"km以上":"")+"）です。":"")+"距離はエリア中心からの目安です。");
     document.getElementById("count").scrollIntoView({behavior:"smooth",block:"start"});
   }
   btn.addEventListener("click",function(){
