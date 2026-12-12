@@ -68,7 +68,7 @@ jobs:
           t,n=re.subn(r'(\["Suntrap"[^\x0a]*\x0a)',lambda m:m.group(1)+entries,texts["index.html"],count=1)
           assert n==1,"index insert"
           texts["index.html"]=t
-          assert texts["index.html"].count('","高円寺","東京都","')==38,texts["index.html"].count('","高円寺","東京都","')
+          assert texts["index.html"].count('", "高円寺", "東京都", "')==38,texts["index.html"].count('", "高円寺", "東京都", "')
           for p in [k,"tokyo.html"]:
               assert texts[p].count('<span class="area">高円寺</span>')==38,(p,texts[p].count('<span class="area">高円寺</span>'))
           for p in paths:
