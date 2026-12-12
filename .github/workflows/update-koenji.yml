@@ -35,7 +35,7 @@ jobs:
           ]
           assert len(stores)==18
           cards=chr(10).join('<article class="card"><h3>{}</h3><span class="area">高円寺</span><p>{}</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query={}" target="_blank" rel="noopener">Googleマップで開く</a></article>'.format(n,d,quote(n+" 高円寺")) for n,d in stores)
-          entries="".join(json.dumps([n,"高円寺","東京都",d],ensure_ascii=False)+","+chr(10) for n,d in stores)
+          entries="".join(json.dumps([n,"東京都","高円寺",d,""],ensure_ascii=False)+","+chr(10) for n,d in stores)
           paths=sorted(glob.glob("**/*.html",recursive=True))
           texts={p:open(p,encoding="utf-8").read() for p in paths}
           assert "LeeLoo" not in texts["index.html"], "already added"
@@ -68,7 +68,7 @@ jobs:
           t,n=re.subn(r'(\["Suntrap"[^\x0a]*\x0a)',lambda m:m.group(1)+entries,texts["index.html"],count=1)
           assert n==1,"index insert"
           texts["index.html"]=t
-          assert texts["index.html"].count('", "高円寺", "東京都", "')==38,texts["index.html"].count('", "高円寺", "東京都", "')
+          assert texts["index.html"].count('", "東京都", "高円寺", "')==38,texts["index.html"].count('", "東京都", "高円寺", "')
           for p in [k,"tokyo.html"]:
               assert texts[p].count('<span class="area">高円寺</span>')==38,(p,texts[p].count('<span class="area">高円寺</span>'))
           for p in paths:
