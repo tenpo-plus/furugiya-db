@@ -1,0 +1,31 @@
+name: fix-tokyo-count
+"on": workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          changed=[]
+          for p in sorted(pathlib.Path('.').rglob('*.html')):
+              t=p.read_text(encoding='utf-8'); o=t
+              t=t.replace('東京都（148）','東京都（170）').replace('東京都(148)','東京都(170)')
+              t=t.replace('下北沢（22店）','下北沢（44店）').replace('下北沢(22店)','下北沢(44店)')
+              if t!=o:
+                  p.write_text(t,encoding='utf-8'); changed.append(str(p))
+          print('changed',len(changed),changed)
+          for p in sorted(pathlib.Path('.').rglob('*.html')):
+              t=p.read_text(encoding='utf-8')
+              for bad in ('東京都（148）','東京都(148)','下北沢（22店）','下北沢(22店)','148店','1105','1,105'):
+                  assert bad not in t,(p,bad)
+          print('OK no residual counts')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git diff --cached --stat
+          git commit -m "フッター等の東京都店舗数を170に修正"
+          git push
