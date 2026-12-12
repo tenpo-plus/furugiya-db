@@ -73,7 +73,7 @@ jobs:
           for data,pref in [(K,'熊本県'),(O,'大分県')]:
               for n,a,d in data:
                   entries+=json.dumps([n,pref,a,d,''],ensure_ascii=False,separators=(',',':'))+',\n'
-          anchor='["ミルクホール",'
+          anchor='["ichie",'
           assert anchor in s
           s=s.replace(anchor,entries+anchor,1)
           open('index.html','w',encoding='utf-8').write(s)
