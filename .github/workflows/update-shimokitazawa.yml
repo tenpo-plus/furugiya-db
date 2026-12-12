@@ -81,7 +81,7 @@ jobs:
                   assert cnt == 1
               if p == index_p:
                   data = "\n".join('[%s, "東京都", "下北沢", %s, ""],' % (json.dumps(n, ensure_ascii=False), json.dumps(f, ensure_ascii=False)) for n, f in shops)
-                  pat = re.compile(r'([^\n]*"FLAMINGO下北沢店", "東京都", "下北沢"[^\n]*\n)')
+                  pat = re.compile(r'([^\n]*"SMOG", "東京都", "下北沢"[^\n]*\n)')
                   t, cnt = pat.subn(lambda m: m.group(1) + data + "\n", t, count=1)
                   assert cnt == 1, "index DATA anchor not found"
               if t != orig:
