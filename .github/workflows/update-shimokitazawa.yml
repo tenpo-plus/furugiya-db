@@ -74,7 +74,7 @@ jobs:
                   t = t.replace('"numberOfItems": 22', '"numberOfItems": 44')
                   t = t.replace("22店", "44店")
               if p == tokyo_p:
-                  pat = re.compile(r'(<h2 id="shimokitazawa">.*?</h2>\s*<div class="cards">)')
+                  pat = re.compile(r'(<h2>下北沢の古着屋（44店）</h2>\s*<div class="(?:cards|grid)">)')
                   t, cnt = pat.subn(lambda m: m.group(1) + "\n" + cards, t, count=1)
                   assert cnt == 1, "tokyo shimokitazawa section not found"
                   t, cnt = re.subn(r"\]\}</script>", lambda m: "," + items(149) + "]}</script>", t, count=1)
