@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>古着屋データベース｜全国1171店舗をエリア・ジャンルで検索</title>
-<meta name="description" content="全国47都道府県の実在する古着屋1171店舗を、店名・エリア・ジャンルから検索できるデータベース。下北沢・高円寺・中崎町など古着の街を中心に、地元の専門店を掲載しています。">
+<title>古着屋データベース｜全国1119店舗をエリア・ジャンルで検索</title>
+<meta name="description" content="全国47都道府県の実在する古着屋1119店舗を、店名・エリア・ジャンルから検索できるデータベース。下北沢・高円寺・中崎町など古着の街を中心に、地元の専門店を掲載しています。">
 <meta property="og:title" content="古着屋データベース">
-<meta property="og:description" content="全国47都道府県・1171店舗の古着屋をエリアやジャンルで探せる検索データベース。">
+<meta property="og:description" content="全国47都道府県・1119店舗の古着屋をエリアやジャンルで探せる検索データベース。">
 <meta property="og:type" content="website">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"古着屋データベース","inLanguage":"ja","description":"全国47都道府県の実在する古着屋1171店舗を、店名・エリア・ジャンルから検索できるデータベース。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"古着屋データベース","inLanguage":"ja","description":"全国47都道府県の実在する古着屋1119店舗を、店名・エリア・ジャンルから検索できるデータベース。"}</script>
 <meta name="claude:search" content="全国の古着屋を店名・エリア・ジャンルで検索できる店舗データベース。東京・千葉・大阪・愛知などの実在店舗を、調査時点で情報源のあったものだけ掲載。古着屋検索サイトのような一覧ページ。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -90,7 +90,7 @@ h1::after{
   line-height:1;letter-spacing:-.08em;pointer-events:none;
   -webkit-text-stroke:2px rgba(31,94,255,.14);
 }
-.mecca-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 6px}.mecca-card{appearance:none;text-align:left;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font:inherit;color:var(--ink);transition:border-color .15s,background .15s}.mecca-card:hover{border-color:var(--accent)}.mecca-card[aria-pressed="true"]{background:var(--chip);border-color:var(--accent)}.mecca-card .mecca-pref{display:block;font-size:.78rem;color:var(--muted);letter-spacing:.08em}.mecca-card .mecca-name{display:block;font-size:1.15rem;font-weight:700;margin:2px 0}.mecca-card .mecca-note{display:block;font-size:.82rem;color:var(--muted)}.mecca-results{margin:16px 0 8px}.mecca-results-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}.mecca-results-head h3{margin:0;font-size:1.1rem}.mecca-guide-link{color:var(--accent);font-weight:700;text-decoration:none}.mecca-shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:12px;max-height:520px;overflow-y:auto;padding-right:4px}@media(min-width:534px){.mecca-shop-grid{max-height:560px}}@media(min-width:784px){.mecca-shop-grid{max-height:630px}}@media(min-width:1034px){.mecca-shop-grid{max-height:480px}}.mecca-shop{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}.mecca-shop h4{margin:0 0 4px;font-size:1rem}.mecca-shop .mecca-area{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 10px;font-size:.78rem;margin-bottom:6px}.mecca-shop p{margin:0 0 8px;color:var(--muted);font-size:.9rem}.mecca-shop a{color:var(--accent);font-weight:700;text-decoration:none;font-size:.9rem}#list{max-height:480px;overflow:auto;padding-right:4px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 12px}
 .section-head h2{margin:0;font-family:Futura,"Century Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN",sans-serif;font-size:.98rem;font-weight:900;letter-spacing:.18em;color:#101828}
 .section-head span{color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.14em}
 .mapcap{margin:0 0 10px;color:var(--muted);font-size:.82rem}
@@ -264,7 +264,12 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 <section aria-label="店舗検索">
 <div class="section-head"><h2>AREA SEARCH</h2><span>都道府県から探す</span></div><p class="mapcap">色のついた県をタップすると、その県の店舗だけを表示します。数字は店舗数です。</p>
 <div class="map" id="map" role="group" aria-label="都道府県で絞り込み"></div>
-
+<section aria-label="古着を売るなら">
+<div class="section-head" id="sell"><h2>SELL</h2><span>古着を売るなら</span></div>
+<div class="guides">
+<article class="guide"><h3>着なくなったブランド服、宅配買取で現金化</h3><p>クローゼットに眠っているブランド服・バッグ・時計は、宅配買取ならダンボールに詰めて送るだけで査定してもらえます。申込は無料です。次の古着探しの軍資金づくりにどうぞ。</p><a class="maplink" href="https://px.a8.net/svt/ejp?a8mat=4BILSX+44UH3M+56WW+5YJRM" target="_blank" rel="nofollow sponsored noopener">ブランドオフ宅配買取を見てみる</a><p style="margin-top:8px;font-size:.8em;opacity:.75">広告（PR）：A8.net経由の提携リンクです</p></article>
+</div>
+</section>
 <div class="section-head"><h2>FIND YOUR STORE</h2><span>店舗を検索する</span></div>
 <div class="geo-row"><button id="geoBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="currentColor" opacity=".28"/><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" fill="currentColor"/></svg>現在地から探す</button><span id="geoMsg" role="status"></span></div>
 <div class="controls">
@@ -274,11 +279,6 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 </div>
 <p class="count" id="count" aria-live="polite"></p>
 <ul id="list"></ul>
-<div class="section-head"><h2>MAIN AREAS</h2><span>古着の主要エリア｜カードをタップで店舗一覧を表示</span></div><div class="mecca-grid" id="meccaGrid"><button type="button" class="mecca-card" data-pref="東京都" data-areas="下北沢" data-label="下北沢" data-guide="area/tokyo-shimokitazawa.html" aria-pressed="true"><span class="mecca-pref">東京都</span><span class="mecca-name">下北沢</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-pref="東京都" data-areas="高円寺" data-label="高円寺" data-guide="area/tokyo-koenji.html" aria-pressed="false"><span class="mecca-pref">東京都</span><span class="mecca-name">高円寺</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-pref="東京都" data-areas="中野" data-label="中野" data-guide="area/tokyo-nakano.html" aria-pressed="false"><span class="mecca-pref">東京都</span><span class="mecca-name">中野</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-pref="大阪府" data-areas="中崎町" data-label="中崎町" data-guide="area/osaka-nakazakicho.html" aria-pressed="false"><span class="mecca-pref">大阪府</span><span class="mecca-name">中崎町</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-pref="大阪府" data-areas="アメリカ村" data-label="アメリカ村" data-guide="area/osaka-americamura.html" aria-pressed="false"><span class="mecca-pref">大阪府</span><span class="mecca-name">アメリカ村</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-pref="愛知県" data-areas="大須" data-label="大須" data-guide="area/aichi-osu.html" aria-pressed="false"><span class="mecca-pref">愛知県</span><span class="mecca-name">大須</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-pref="福岡県" data-areas="大名,福岡市中央区大名" data-label="大名" data-guide="area/fukuoka-daimyo.html" aria-pressed="false"><span class="mecca-pref">福岡県</span><span class="mecca-name">大名</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-pref="京都府" data-areas="御幸町,河原町,河原町・先斗町" data-label="御幸町・河原町" data-guide="area/kyoto-gokomachi.html" aria-pressed="false"><span class="mecca-pref">京都府</span><span class="mecca-name">御幸町・河原町</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-pref="神奈川県" data-areas="元町" data-label="元町" data-guide="area/kanagawa-motomachi.html" aria-pressed="false"><span class="mecca-pref">神奈川県</span><span class="mecca-name">元町</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-pref="宮城県" data-areas="一番町" data-label="一番町" data-guide="area/miyagi-ichibancho.html" aria-pressed="false"><span class="mecca-pref">宮城県</span><span class="mecca-name">一番町</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-pref="北海道" data-areas="狸小路,札幌市中央区" data-label="狸小路" data-guide="area/hokkaido-tanukikoji.html" aria-pressed="false"><span class="mecca-pref">北海道</span><span class="mecca-name">狸小路</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-pref="沖縄県" data-areas="国際通り,那覇・松尾,那覇" data-label="国際通り（那覇）" data-guide="area/okinawa-naha.html" aria-pressed="false"><span class="mecca-pref">沖縄県</span><span class="mecca-name">国際通り</span><span class="mecca-note">店舗一覧を表示</span></button></div><div class="mecca-results" id="meccaResults" aria-live="polite"></div><section aria-label="古着を売るなら"><div class="section-head" id="sell"><h2>SELL</h2><span>古着を売るなら</span></div>
-<div class="guides">
-<article class="guide"><h3>着なくなったブランド服、宅配買取で現金化</h3><p>クローゼットに眠っているブランド服・バッグ・時計は、宅配買取ならダンボールに詰めて送るだけで査定してもらえます。申込は無料です。次の古着探しの軍資金づくりにどうぞ。</p><a class="maplink" href="https://px.a8.net/svt/ejp?a8mat=4BILSX+44UH3M+56WW+5YJRM" target="_blank" rel="nofollow sponsored noopener">ブランドオフ宅配買取を見てみる</a><p style="margin-top:8px;font-size:.8em;opacity:.75">広告（PR）：A8.net経由の提携リンクです</p></article>
-</div>
-</section>
 </section>
 
 
@@ -301,16 +301,16 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 <article class="guide"><h3>国際通り（那覇）</h3><p>国際通りと周辺の路地に古着屋が点在。米軍放出品など沖縄らしい品揃えに出会えます。那覇から足を延ばしてコザの名店巡りもおすすめです。</p></article>
 </div>
 </section>
-
+<section aria-label="古着を売るなら">
 <div class="section-head" id="prefectures"><h2>PREFECTURES</h2><span>都道府県から探す</span></div>
 <div class="prefs-sec">
 <div class="prefregion"><h3>北海道・東北</h3><p><a href="hokkaido.html">北海道（32）</a> ・ <a href="aomori.html">青森県（17）</a> ・ <a href="iwate.html">岩手県（17）</a> ・ <a href="miyagi.html">宮城県（24）</a> ・ <a href="akita.html">秋田県（17）</a> ・ <a href="yamagata.html">山形県（17）</a> ・ <a href="fukushima.html">福島県（17）</a></p></div>
-<div class="prefregion"><h3>関東</h3><p><a href="ibaraki.html">茨城県（17）</a> ・ <a href="tochigi.html">栃木県（17）</a> ・ <a href="gunma.html">群馬県（17）</a> ・ <a href="saitama.html">埼玉県（36）</a> ・ <a href="chiba.html">千葉県（29）</a> ・ <a href="tokyo.html">東京都（188）</a> ・ <a href="kanagawa.html">神奈川県（124）</a></p></div>
+<div class="prefregion"><h3>関東</h3><p><a href="ibaraki.html">茨城県（17）</a> ・ <a href="tochigi.html">栃木県（17）</a> ・ <a href="gunma.html">群馬県（17）</a> ・ <a href="saitama.html">埼玉県（36）</a> ・ <a href="chiba.html">千葉県（29）</a> ・ <a href="tokyo.html">東京都（148）</a> ・ <a href="kanagawa.html">神奈川県（124）</a></p></div>
 <div class="prefregion"><h3>中部</h3><p><a href="niigata.html">新潟県（27）</a> ・ <a href="toyama.html">富山県（15）</a> ・ <a href="ishikawa.html">石川県（8）</a> ・ <a href="fukui.html">福井県（13）</a> ・ <a href="yamanashi.html">山梨県（17）</a> ・ <a href="nagano.html">長野県（17）</a> ・ <a href="gifu.html">岐阜県（17）</a> ・ <a href="shizuoka.html">静岡県（10）</a> ・ <a href="aichi.html">愛知県（41）</a></p></div>
-<div class="prefregion"><h3>近畿</h3><p><a href="mie.html">三重県（18）</a> ・ <a href="shiga.html">滋賀県（15）</a> ・ <a href="kyoto.html">京都府（27）</a> ・ <a href="osaka.html">大阪府（55）</a> ・ <a href="hyogo.html">兵庫県（30）</a> ・ <a href="nara.html">奈良県（16）</a> ・ <a href="wakayama.html">和歌山県（12）</a></p></div>
+<div class="prefregion"><h3>近畿</h3><p><a href="mie.html">三重県（18）</a> ・ <a href="shiga.html">滋賀県（15）</a> ・ <a href="kyoto.html">京都府（27）</a> ・ <a href="osaka.html">大阪府（69）</a> ・ <a href="hyogo.html">兵庫県（30）</a> ・ <a href="nara.html">奈良県（16）</a> ・ <a href="wakayama.html">和歌山県（12）</a></p></div>
 <div class="prefregion"><h3>中国</h3><p><a href="tottori.html">鳥取県（9）</a> ・ <a href="shimane.html">島根県（10）</a> ・ <a href="okayama.html">岡山県（19）</a> ・ <a href="hiroshima.html">広島県（22）</a> ・ <a href="yamaguchi.html">山口県（13）</a></p></div>
 <div class="prefregion"><h3>四国</h3><p><a href="tokushima.html">徳島県（16）</a> ・ <a href="kagawa.html">香川県（17）</a> ・ <a href="ehime.html">愛媛県（17）</a> ・ <a href="kochi.html">高知県（17）</a></p></div>
-<div class="prefregion"><h3>九州・沖縄</h3><p><a href="fukuoka.html">福岡県（33）</a> ・ <a href="saga.html">佐賀県（8）</a> ・ <a href="nagasaki.html">長崎県（9）</a> ・ <a href="kumamoto.html">熊本県（26）</a> ・ <a href="oita.html">大分県（14）</a> ・ <a href="miyazaki.html">宮崎県（7）</a> ・ <a href="kagoshima.html">鹿児島県（8）</a> ・ <a href="okinawa.html">沖縄県（18）</a></p></div>
+<div class="prefregion"><h3>九州・沖縄</h3><p><a href="fukuoka.html">福岡県（33）</a> ・ <a href="saga.html">佐賀県（8）</a> ・ <a href="nagasaki.html">長崎県（9）</a> ・ <a href="kumamoto.html">熊本県（7）</a> ・ <a href="oita.html">大分県（7）</a> ・ <a href="miyazaki.html">宮崎県（7）</a> ・ <a href="kagoshima.html">鹿児島県（8）</a> ・ <a href="okinawa.html">沖縄県（18）</a></p></div>
 </div>
 <div class="section-head" id="column"><h2>COLUMN</h2><span>古着の豆知識</span></div>
 <div class="guides">
@@ -328,7 +328,7 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 <details><summary>掲載情報が古い場合はどうすればいいですか？</summary><p>閉店・移転などに気づいた場合は、お問い合わせページから店舗名と公式情報を添えてご連絡ください。確認のうえ修正します。訪問前には各店の公式サイトやSNSで最新情報をご確認ください。</p></details>
 <details><summary>自分の店を掲載してほしい場合は？</summary><p>お問い合わせページから、店名・所在地・公式サイトまたは公式SNSをお知らせください。掲載基準に沿って確認のうえ掲載します。</p></details>
 </section>
-<p class="note">2026年12月8日時点で、店舗公式サイトや店舗紹介ページなどで実在を確認できた店舗を掲載しています。閉店・移転や営業時間は変わることがあるため、訪問前に各店の公式サイトやSNSでご確認ください。現在の収録は全国47都道府県・1171店舗です。</p>
+<p class="note">2026年12月8日時点で、店舗公式サイトや店舗紹介ページなどで実在を確認できた店舗を掲載しています。閉店・移転や営業時間は変わることがあるため、訪問前に各店の公式サイトやSNSでご確認ください。現在の収録は全国47都道府県・1119店舗です。</p>
 
 <section class="info" id="about">
 <h2>このサイトについて</h2>
@@ -361,29 +361,7 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
 // [店名, 都道府県, エリア, ジャンル, 住所(情報源に記載があるもののみ)]
 var DATA=[["東洋百貨店 別館", "東京都", "下北沢", "複合型の古着店(ミカン下北内)", ""],
 ["SMOG", "東京都", "下北沢", "サッカーユニフォーム(東洋百貨店 別館内)", ""],
-["原宿シカゴ下北沢店", "東京都", "下北沢", "アメリカ古着中心の古着屋", ""],
-["MUMU下北沢店", "東京都", "下北沢", "リメイクアイテム等を扱う古着屋", ""],
-["Ayne Tokyo", "東京都", "下北沢", "ヴィンテージ・セレクト・リメイクの古着屋", ""],
-["HONEYWOOD", "東京都", "下北沢", "アメリカ古着・90sアイテムの古着屋", ""],
-["Caka act3", "東京都", "下北沢", "スペシャルヴィンテージとセレクトの古着屋", ""],
-["Huskies", "東京都", "下北沢", "アメリカ古着・ヴィンテージの古着屋", ""],
-["シスコmini下北沢", "東京都", "下北沢", "グリズリー系列の古着屋", ""],
-["AULD LANG SUN", "東京都", "下北沢", "デザイン古着中心の古着屋", ""],
-["SPiCe", "東京都", "下北沢", "ヴィンテージ＆グッドレギュラーの古着屋", ""],
-["Re:Re:", "東京都", "下北沢", "リメイクアイテム中心の古着屋", ""],
-["thrift tokyo下北沢南口店", "東京都", "下北沢", "アメカジ・ヴィンテージの古着屋", ""],
-["thrift tokyo下北沢北口店", "東京都", "下北沢", "アメカジ・ヴィンテージの古着屋", ""],
-["西海岸ANCHOR下北沢店", "東京都", "下北沢", "下北沢エリアの古着屋", ""],
-["古着屋JAM下北沢店", "東京都", "下北沢", "インポート古着専門店", ""],
-["古着屋JAM下北沢南口店", "東京都", "下北沢", "インポート古着専門店", ""],
-["LOWECO by JAM下北沢店", "東京都", "下北沢", "JAM系列の古着屋", ""],
-["Elulu by JAM下北沢店", "東京都", "下北沢", "JAM系列の古着屋", ""],
-["BIG TIME下北沢店", "東京都", "下北沢", "アメリカ古着中心の古着屋", ""],
-["FLAMINGO下北沢店2nd", "東京都", "下北沢", "アメリカ古着・ヨーロッパ古着の古着屋", ""],
-["FLAMINGO下北沢店3rd", "東京都", "下北沢", "アメリカ古着・ヨーロッパ古着の古着屋", ""],
-["スティックアウト下北沢店", "東京都", "下北沢", "均一価格の激安古着屋", ""],
-["KINJI下北沢店", "東京都", "下北沢", "ヴィンテージ・アンティーク中心のセレクト古着屋", ""],
-["NEW YORK JOE EXCHANGE 下北沢店", "東京都", "下北沢", "元銭湯を改装した店内、全品1万円以下で交換システムも使える大型古着店", ""],
+["3びきの子ねこ", "東京都", "下北沢", "レトロポップな一点もの", ""],
 ["NOTIME 下北沢店", "東京都", "下北沢", "有人と無人を組み合わせた24時間営業の古着店", ""],
 ["CIRCULABLE SUPPLY 下北沢店", "東京都", "下北沢", "リユースショップ(ベイクルーズ運営)", ""],
 ["SMITH&YOU", "東京都", "下北沢", "古着", ""],
@@ -585,32 +563,6 @@ var DATA=[["東洋百貨店 別館", "東京都", "下北沢", "複合型の古�
 ["古着屋 CLOTHROAD佐賀", "佐賀県", "佐賀市南部バイパス", "誰もが気軽に入れる古着屋", ""],
 ["ジャムルゥ", "長崎県", "長崎市平野町", "古着や雑貨・家具まで扱う店", ""],
 ["五鉄", "長崎県", "長崎市", "パリの古着屋のような店", ""],
-["BATIK","熊本県","熊本市中央区","並木坂のヴィンテージ・インポート衣料店（メンズ・レディース）",""],
-["INDIAN SUMMER","熊本県","熊本市中央区","上通りのヴィンテージ古着店",""],
-["emuy","熊本県","熊本市中央区","ヨーロッパヴィンテージを中心としたレディース古着店",""],
-["SAHAR","熊本県","熊本市中央区","レディース中心のヨーロッパヴィンテージ古着店",""],
-["古着屋yutori 熊本店","熊本県","熊本市中央区","古着やアクセサリーを扱う古着屋チェーンの熊本店",""],
-["BIG TIME 熊本","熊本県","熊本市中央区","ヴィンテージ古着を扱う古着屋チェーンの熊本店",""],
-["古着屋JAM 熊本店","熊本県","熊本市中央区","ヴィンテージ・セレクト古着を扱う大型古着店",""],
-["PENNEY'S","熊本県","熊本市中央区","1988年創業、ヴィンテージ古着を扱う店",""],
-["古着屋 FRESHMAN","熊本県","熊本市中央区","ヴィンテージ古着・アンティーク雑貨を扱う店",""],
-["coug","熊本県","熊本市中央区","レディース古着・アクセサリーを扱う店",""],
-["Mood Shine York","熊本県","熊本市中央区","古着・雑貨を扱うセレクトショップ",""],
-["BAE STORE","熊本県","熊本市中央区","ヴィンテージ古着を扱う店",""],
-["TWOFACE 熊本店","熊本県","熊本市東区","ヴィンテージ古着を扱う古着屋チェーンの熊本店",""],
-["PERK","熊本県","熊本市東区","ヴィンテージ・セレクト古着を扱う店",""],
-["SUPER DUPER","熊本県","熊本市中央区","ヴィンテージ古着を扱う店",""],
-["PICK AND ROLL STORE","熊本県","熊本市中央区","ヴィンテージ古着を扱う店",""],
-["INNAMORATA","熊本県","熊本市中央区","レディースのヨーロッパヴィンテージ古着店",""],
-["GOODFELLAS","熊本県","熊本市南区","ヴィンテージ・ユーズド衣料を扱う店",""],
-["古着屋 西海岸 熊本店","熊本県","熊本市東区","アメリカ古着を扱う大型古着店",""],
-["OHANA","大分県","大分市","古着・雑貨を扱う店",""],
-["gogo clothing store","大分県","大分市","アメリカ直輸入の新品・デッドストック衣料を扱う店",""],
-["古着屋yutori 大分店","大分県","大分市","古着やアクセサリーを扱う古着屋チェーンの大分店",""],
-["無人古着屋 あうる","大分県","大分市","24時間営業の無人古着屋",""],
-["古着屋 ee","大分県","大分市","アメリカ・ヨーロッパのヴィンテージ古着を扱う店",""],
-["古着屋 西海岸 大分店","大分県","大分市","アメリカ古着を扱う大型古着店",""],
-["古着屋 西海岸 別府店","大分県","別府市","アメリカ古着を扱う大型古着店",""],
 ["ichie", "熊本県", "熊本市中央区草葉町", "上質レギュラーとヴィンテージ", ""],
 ["GASLIGHT", "熊本県", "熊本市", "熊本の古着屋マップ掲載店", ""],
 ["UNION EXCHANGE", "熊本県", "熊本市", "熊本の人気古着ショップ", ""],
@@ -1175,24 +1127,6 @@ var DATA=[["東洋百貨店 別館", "東京都", "下北沢", "複合型の古�
 ["BIG TIME", "東京都", "高円寺", "パル商店街の大型店、USヴィンテージとオリジナルを展開", ""],
 ["古着商大虎", "東京都", "高円寺", "駅南口すぐ、柄物や和の古着も混ざる手頃な店", ""],
 ["Suntrap", "東京都", "高円寺", "1930〜60年代アメリカ古着の老舗、1998年開業", ""],
-["STEP AHEAD 高円寺店", "東京都", "高円寺", "高円寺にある古着店", ""],
-["STEP AHEAD 高円寺2号店", "東京都", "高円寺", "高円寺にある古着店の2号店", ""],
-["STEP AHEAD 高円寺3号店", "東京都", "高円寺", "高円寺にある古着店の3号店", ""],
-["Small Change 高円寺店", "東京都", "高円寺", "メンズ・レディースのヴィンテージ古着店", ""],
-["ruruLi 高円寺店", "東京都", "高円寺", "高円寺パル商店街にある古着店", ""],
-["sober", "東京都", "高円寺", "ruruLiの姉妹店。高円寺北口の古着店", ""],
-["The words", "東京都", "高円寺", "ヴィンテージとセレクトアイテムを扱う高円寺の店", ""],
-["OTSU", "東京都", "高円寺", "高円寺北口にある古着店", ""],
-["Albatross", "東京都", "高円寺", "ヴィンテージアイテムを扱う高円寺の古着店", ""],
-["Albatross 2nd", "東京都", "高円寺", "高円寺の古着店Albatrossの2号店", ""],
-["黒BENZ", "東京都", "高円寺", "レザージャケットなどを扱う高円寺の古着店", ""],
-["Comyu", "東京都", "高円寺", "高円寺南口の古着屋", ""],
-["Jacob's Ladder", "東京都", "高円寺", "高円寺にある古着店", ""],
-["Fizz", "東京都", "高円寺", "レディースヴィンテージ専門店", ""],
-["Fizz Look", "東京都", "高円寺", "レディースヴィンテージ専門店Fizzの2号店", ""],
-["CUBA", "東京都", "高円寺", "高円寺にある古着店", ""],
-["LeeLoo", "東京都", "高円寺", "高円寺のヴィンテージ古着店", ""],
-["MAD SECTION", "東京都", "高円寺", "古着や新作アイテムを扱う高円寺の服屋", ""],
 ["piiiiece furumachi", "新潟県", "古町", "アメリカ古着と小物、古町で早い11時開店の店", ""],
 ["Coalmind", "新潟県", "古町", "2025年開店、デニム中心の上古町の新店", ""],
 ["SHRAPNEL", "新潟県", "古町", "ミリタリー軸にアメカジと欧州古着、3番町の店", ""],
@@ -1529,7 +1463,21 @@ var DATA=[["東洋百貨店 別館", "東京都", "下北沢", "複合型の古�
 ["古着屋カジェ", "和歌山県", "新宮市", "レディースヴィンテージ中心の古着店", "新宮市三輪崎1-15-9"],
 ["ONE WAY OUT", "和歌山県", "岩出市", "アメリカ古着中心の古着店", "岩出市中島634-2"],
 ["古着屋w/", "和歌山県", "海南市", "70〜90年代ヴィンテージ中心の古着店", "海南市黒江654-1 code 2階"],
-["ストスト", "和歌山県", "和歌山市", "ブランド古着の買取・販売店", "和歌山市紀三井寺544"]];
+["ストスト", "和歌山県", "和歌山市", "ブランド古着の買取・販売店", "和歌山市紀三井寺544"],
+["古着屋 有色 本店", "大阪府", "中崎町", "自社工場のリメイク一点物とユーロヴィンテージ（中崎西1-6-36 サクラビル306）", ""],
+["TAU", "大阪府", "中崎町", "デザイナーズからヴィンテージまで扱うモード寄りのユーズドセレクト（中崎西2-5-18）", ""],
+["green pepe", "大阪府", "中崎町", "1960〜70年代中心の昭和レトロ専門、国産古着と雑貨（中崎3-1-12）", ""],
+["McCANDRESS", "大阪府", "中崎町", "メンズ中心のヨーロッパ＆デザイナーズ古着、古民家店舗（中崎3-3-6）", ""],
+["AURA 本店", "大阪府", "中崎町", "ブランドヴィンテージ中心のセレクトショップ（中崎西2-6-3）", ""],
+["Pigsty 梅田店", "大阪府", "中崎町", "60〜90年代中心のアメカジ・ヴィンテージ古着（中崎西3-3-10）", ""],
+["Barr vintage select store 大阪店", "大阪府", "中崎町", "ユーロヴィンテージ・ミリタリー・ワークのセレクト店（中崎西3-3-4）", ""],
+["RiceBowl 中崎町本店", "大阪府", "中崎町", "イタリア古着を含むヨーロッパ古着とアメリカ古着（中崎西1-6-36 サクラビル307）", ""],
+["古着屋KROOL", "大阪府", "中崎町", "メンズのアメカジと80〜90年代古着（中崎西1-9-12）", ""],
+["古着屋 金永 中崎町店", "大阪府", "中崎町", "ヨーロッパブランド中心のメンズ・ユニセックスヴィンテージ（中崎2-2-5）", ""],
+["PARAMEXICO", "大阪府", "中崎町", "アメリカ東海岸買い付けの70〜80年代古着と雑貨（中崎3-2-28）", ""],
+["YAMASTORE", "大阪府", "中崎町", "アメリカ古着と雑貨・ローカルブランドの個性派セレクト（中崎2-2-2）", ""],
+["container", "大阪府", "中崎町", "アメリカ西海岸買い付けのヴィンテージとジャンク雑貨（中崎西1-4-22）", ""],
+["SHOP band サクラビル店", "大阪府", "中崎町", "新旧デザイナーズ・ハイブランド古着のセレクト（中崎西1-6-36 サクラビル218）", ""]];
 var q=document.getElementById("q"),pref=document.getElementById("pref"),area=document.getElementById("area"),
     list=document.getElementById("list"),count=document.getElementById("count");
 function uniq(i){var s=[];DATA.forEach(function(d){if(s.indexOf(d[i])<0)s.push(d[i])});return s}
@@ -1645,5 +1593,5 @@ var STORECOORDS={"KOMEHYO名古屋本店 エングラム": [35.15858, 136.90186]
   });
 })();
 </script>
-<script>(function(){var grid=document.getElementById('meccaGrid');var box=document.getElementById('meccaResults');if(!grid||!box||typeof DATA==='undefined')return;function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}function show(card){var pref=card.getAttribute('data-pref');var areas=(card.getAttribute('data-areas')||'').split(',');var label=card.getAttribute('data-label')||areas[0];var guide=card.getAttribute('data-guide');var shops=DATA.filter(function(d){return d[1]===pref&&areas.indexOf(d[2])!==-1;});var cards=grid.querySelectorAll('.mecca-card');for(var i=0;i<cards.length;i++){cards[i].setAttribute('aria-pressed',cards[i]===card?'true':'false');}var html='<div class="mecca-results-head"><h3>'+esc(pref)+'・'+esc(label)+'の店舗（'+shops.length+'店）</h3>';if(guide){html+='<a class="mecca-guide-link" href="'+esc(guide)+'">エリアガイドを見る →</a>';}html+='</div>';if(!shops.length){html+='<p>このエリアの店舗はまだ掲載されていません。</p>';}else{html+='<div class="mecca-shop-grid">'+shops.map(function(d){var map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+' '+d[1]+' '+d[2]);return '<article class="mecca-shop"><h4>'+esc(d[0])+'</h4><span class="mecca-area">'+esc(d[1])+'・'+esc(d[2])+'</span><p>'+esc(d[3])+'</p><a href="'+map+'" target="_blank" rel="noopener">Googleマップで開く</a></article>';}).join('')+'</div>';}box.innerHTML=html;}grid.addEventListener('click',function(e){var card=e.target.closest?e.target.closest('.mecca-card'):null;if(card){show(card);}});var first=grid.querySelector('.mecca-card');if(first){show(first);}})();</script></body>
+</body>
 </html>
