@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://tenpo-plus.github.io/furugiya-db/</loc><lastmod>2026-12-13</lastmod><priority>1.0</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/hokkaido.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/hokkaido.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/aomori.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/iwate.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/miyagi.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
@@ -190,4 +190,6 @@
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/hyogo-kobe-motomachi.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/miyagi-chuo.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/miyagi-sendai-ekimae.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/area/hokkaido-susukino.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/area/hokkaido-odori.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
 </urlset>
