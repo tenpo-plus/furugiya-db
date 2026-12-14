@@ -6,6 +6,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  if (/googlesyndication|doubleclick|googleads|adsbygoogle/.test(e.request.url)) return;
   e.respondWith(
     fetch(e.request).then(res => {
       const copy = res.clone();
