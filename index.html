@@ -284,10 +284,6 @@ li.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)
   });
 })();
 </script>
-<details id="newShops" style="margin:14px auto;max-width:720px;background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:12px 16px">
-<summary style="font-weight:700;cursor:pointer">🆕 新着店舗（直近5店）を見る</summary>
-<div id="newShopsList" style="margin-top:10px"></div>
-</details>
 <div class="section-head"><h2>AREA SEARCH</h2><span>都道府県から探す</span></div><p class="mapcap">色のついた県をタップすると、その県の店舗だけを表示します。数字は店舗数です。</p>
 <div class="map" id="map" role="group" aria-label="都道府県で絞り込み"></div>
 
@@ -1851,21 +1847,5 @@ var STORECOORDS={"KOMEHYO名古屋本店 エングラム": [35.15858, 136.90186]
   });
 })();
 </script>
-<script>(function(){var grid=document.getElementById('meccaGrid');var box=document.getElementById('meccaResults');if(!grid||!box||typeof DATA==='undefined')return;function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}function show(card){var pref=card.getAttribute('data-pref');var areas=(card.getAttribute('data-areas')||'').split(',');var label=card.getAttribute('data-label')||areas[0];var guide=card.getAttribute('data-guide');var shops=DATA.filter(function(d){return d[1]===pref&&areas.indexOf(d[2])!==-1;});var cards=grid.querySelectorAll('.mecca-card');for(var i=0;i<cards.length;i++){cards[i].setAttribute('aria-pressed',cards[i]===card?'true':'false');}var html='<div class="mecca-results-head"><h3>'+esc(pref)+'・'+esc(label)+'の店舗（'+shops.length+'店）</h3>';if(guide){html+='<a class="mecca-guide-link" href="'+esc(guide)+'">エリアガイドを見る →</a>';}html+='</div>';if(!shops.length){html+='<p>このエリアの店舗はまだ掲載されていません。</p>';}else{html+='<div class="mecca-shop-grid">'+shops.map(function(d){var map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+' '+d[1]+' '+d[2]);return '<article class="mecca-shop"><h4>'+esc(d[0])+'</h4><span class="mecca-area">'+esc(d[1])+'・'+esc(d[2])+'</span><p>'+esc(d[3])+'</p><a href="'+map+'" target="_blank" rel="noopener">Googleマップで開く</a></article>';}).join('')+'</div>';}box.innerHTML=html;}grid.addEventListener('click',function(e){var card=e.target.closest?e.target.closest('.mecca-card'):null;if(card){show(card);}});var first=grid.querySelector('.mecca-card');if(first){show(first);}})();</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/furugiya-db/sw.js');}</script><script>
-(function(){
-  var list=document.getElementById('newShopsList');
-  if(!list||typeof DATA==='undefined')return;
-  DATA.slice(-5).reverse().forEach(function(r){
-    var d=document.createElement('div');
-    d.style.cssText='padding:8px 0;border-top:1px solid #eef1f6';
-    var q=encodeURIComponent(r[0]+' '+r[1]+' '+r[2]);
-    d.innerHTML='<strong></strong> <span style="color:#666;font-size:.85em"></span><br><span style="font-size:.9em"></span> <a target="_blank" rel="noopener" style="font-size:.85em" href="https://www.google.com/maps/search/?api=1&query='+q+'">Googleマップで開く</a>';
-    d.querySelector('strong').textContent=r[0];
-    d.querySelectorAll('span')[0].textContent=r[1]+'・'+r[2];
-    d.querySelectorAll('span')[1].textContent=r[3];
-    list.appendChild(d);
-  });
-})();
-</script>
-</body>
+<script>(function(){var grid=document.getElementById('meccaGrid');var box=document.getElementById('meccaResults');if(!grid||!box||typeof DATA==='undefined')return;function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}function show(card){var pref=card.getAttribute('data-pref');var areas=(card.getAttribute('data-areas')||'').split(',');var label=card.getAttribute('data-label')||areas[0];var guide=card.getAttribute('data-guide');var shops=DATA.filter(function(d){return d[1]===pref&&areas.indexOf(d[2])!==-1;});var cards=grid.querySelectorAll('.mecca-card');for(var i=0;i<cards.length;i++){cards[i].setAttribute('aria-pressed',cards[i]===card?'true':'false');}var html='<div class="mecca-results-head"><h3>'+esc(pref)+'・'+esc(label)+'の店舗（'+shops.length+'店）</h3>';if(guide){html+='<a class="mecca-guide-link" href="'+esc(guide)+'">エリアガイドを見る →</a>';}html+='</div>';if(!shops.length){html+='<p>このエリアの店舗はまだ掲載されていません。</p>';}else{html+='<div class="mecca-shop-grid">'+shops.map(function(d){var map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+' '+d[1]+' '+d[2]);return '<article class="mecca-shop"><h4>'+esc(d[0])+'</h4><span class="mecca-area">'+esc(d[1])+'・'+esc(d[2])+'</span><p>'+esc(d[3])+'</p><a href="'+map+'" target="_blank" rel="noopener">Googleマップで開く</a></article>';}).join('')+'</div>';}box.innerHTML=html;}grid.addEventListener('click',function(e){var card=e.target.closest?e.target.closest('.mecca-card'):null;if(card){show(card);}});var first=grid.querySelector('.mecca-card');if(first){show(first);}})();</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/furugiya-db/sw.js');}</script></body>
 </html>
