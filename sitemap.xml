@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://tenpo-plus.github.io/furugiya-db/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/hokkaido.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/aomori.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/iwate.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
@@ -13,8 +13,8 @@
 <url><loc>https://tenpo-plus.github.io/furugiya-db/gunma.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/saitama.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/chiba.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/tokyo.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/kanagawa.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/tokyo.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/kanagawa.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/niigata.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/toyama.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/ishikawa.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
@@ -242,4 +242,4 @@
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/oita-beppu.html</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/toyama-takaoka.html</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/shiga-ritto.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
-</urlset>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/column/tshirt-print.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url></urlset>
