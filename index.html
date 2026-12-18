@@ -1960,7 +1960,7 @@ function render(){syncMap();
   if(!rows.length){var e=document.createElement("li");e.className="empty";e.textContent="該当する店舗がありません。条件を変えて探してください。";list.appendChild(e);return}
   rows.forEach(function(d){
     var li=document.createElement("li");li.setAttribute("data-pref",d[1]);
-    var n=document.createElement("p");n.className="name";n.textContent=d[0];
+    var SHOP_PAGES={"AULD LANG SUN|下北沢":"shop/auld-lang-sun.html","東洋百貨店 別館|下北沢":"shop/toyo-hyakkaten-bekkan.html","SMOG|下北沢":"shop/smog-shimokitazawa.html","原宿シカゴ下北沢店|下北沢":"shop/harajuku-chicago-shimokitazawa.html"};var n=document.createElement("p");n.className="name";if(SHOP_PAGES[d[0]+"|"+d[2]]){var sa=document.createElement("a");sa.href=SHOP_PAGES[d[0]+"|"+d[2]];sa.textContent=d[0];n.appendChild(sa)}else{n.textContent=d[0]}
     var m=document.createElement("p");m.className="meta";
     var t=document.createElement("span");t.className="tag";t.textContent=d[1];
     m.appendChild(t);m.appendChild(document.createTextNode(d[2]));
@@ -2004,7 +2004,7 @@ var STORECOORDS={"KOMEHYO名古屋本店 エングラム": [35.15858, 136.90186]
   function fmtKm(km){return km<10?km.toFixed(1):String(Math.round(km))}
   function card(d,km){
     var li=document.createElement("li");li.setAttribute("data-pref",d[1]);
-    var n=document.createElement("p");n.className="name";n.textContent=d[0];
+    var SHOP_PAGES={"AULD LANG SUN|下北沢":"shop/auld-lang-sun.html","東洋百貨店 別館|下北沢":"shop/toyo-hyakkaten-bekkan.html","SMOG|下北沢":"shop/smog-shimokitazawa.html","原宿シカゴ下北沢店|下北沢":"shop/harajuku-chicago-shimokitazawa.html"};var n=document.createElement("p");n.className="name";if(SHOP_PAGES[d[0]+"|"+d[2]]){var sa=document.createElement("a");sa.href=SHOP_PAGES[d[0]+"|"+d[2]];sa.textContent=d[0];n.appendChild(sa)}else{n.textContent=d[0]}
     var m=document.createElement("p");m.className="meta";
     var t=document.createElement("span");t.className="tag";t.textContent=d[1];
     m.appendChild(t);m.appendChild(document.createTextNode(d[2]));
