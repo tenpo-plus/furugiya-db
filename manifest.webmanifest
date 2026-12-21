@@ -2,15 +2,15 @@
   "name": "古着屋データベース",
   "short_name": "古着屋DB",
   "description": "全国の古着屋をエリア・ジャンルで検索できるデータベース",
-  "start_url": "/furugiya-db/",
-  "scope": "/furugiya-db/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#3A7BD5",
   "lang": "ja",
   "icons": [
-    {"src": "/furugiya-db/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "/furugiya-db/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "/furugiya-db/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ]
 }
