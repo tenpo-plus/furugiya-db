@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://tenpo-plus.github.io/furugiya-db/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/hokkaido.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/hokkaido.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/aomori.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/iwate.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/miyagi.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/miyagi.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/akita.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/yamagata.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/fukushima.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
@@ -12,7 +12,7 @@
 <url><loc>https://tenpo-plus.github.io/furugiya-db/tochigi.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/gunma.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/saitama.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/chiba.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/chiba.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/tokyo.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/kanagawa.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/niigata.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -52,10 +52,10 @@
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/aichi-sakae.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/aichi-tsurumai.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/aichi-yabacho.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/area/chiba-funabashi.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/area/chiba-kashiwa.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/area/chiba-funabashi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/area/chiba-kashiwa.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/chiba-kisarazu.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/area/chiba-matsudo.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/area/chiba-matsudo.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/fukuoka-daimyo.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/hiroshima-fukuromachi.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/hiroshima-onomichi.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
@@ -78,7 +78,7 @@
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/miyagi-ichibancho.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/niigata-furumachi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/niigata-bandai.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/area/niigata-nagaoka.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/area/niigata-nagaoka.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/okayama-omotecho.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/okayama-tsuyama.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/okinawa-naha.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
@@ -189,9 +189,9 @@
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/hyogo-tor-west.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/hyogo-kobe-motomachi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/miyagi-chuo.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/area/miyagi-sendai-ekimae.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/area/hokkaido-susukino.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
-<url><loc>https://tenpo-plus.github.io/furugiya-db/area/hokkaido-odori.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/area/miyagi-sendai-ekimae.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/area/hokkaido-susukino.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/area/hokkaido-odori.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/miyazaki-miyazaki.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/miyazaki-nobeoka.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/area/miyazaki-miyakonojo.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
@@ -681,4 +681,27 @@
 <url><loc>https://tenpo-plus.github.io/furugiya-db/shop/shigeki-imaizumi.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/shop/bout-asakusa.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
 <url><loc>https://tenpo-plus.github.io/furugiya-db/column/online-shopping.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/pollen-vintage-tsurumai.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/the-second-vintage-store-tsurumai.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/clover-tsurumai.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/the-2nd-closet-tsurumai.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/viking-sakae.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/siglar-point-sakae.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/vintage-shop-sleep-funabashi.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/tesco-funabashi.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/aeugo-kashiwa.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/gimmick-kashiwa.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/wasteville-kashiwa.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/top-of-the-hill-sapporo-parco-odori.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/grenier-odori.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/ms-haberdashry-odori.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/furugiya-jam-sendai-ekimae.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/top-of-the-hill-sendai-parco-sendai-ekimae.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/us-junk-market-sendai-ekimae.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/3biki-no-koneko-sendai-ekimae.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/navy-nagaoka.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/rock-a-hula-nagaoka.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/vamp-nagaoka.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/shop/leave-me-alone-nagaoka.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://tenpo-plus.github.io/furugiya-db/column/shopping-outfit.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
 </urlset>
