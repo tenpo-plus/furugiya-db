@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://furugiya-db.com/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority></url>
+<url><loc>https://furugiya-db.com/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
 <url><loc>https://furugiya-db.com/hokkaido.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://furugiya-db.com/aomori.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://furugiya-db.com/iwate.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -14,7 +14,7 @@
 <url><loc>https://furugiya-db.com/saitama.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://furugiya-db.com/chiba.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://furugiya-db.com/tokyo.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-<url><loc>https://furugiya-db.com/kanagawa.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://furugiya-db.com/kanagawa.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://furugiya-db.com/niigata.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://furugiya-db.com/toyama.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://furugiya-db.com/ishikawa.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -63,14 +63,14 @@
 <url><loc>https://furugiya-db.com/area/hokkaido-hakodate.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/hokkaido-tanukikoji.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/ishikawa-tatemachi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-fujisawa.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-ishikawacho.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-kamakura.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-kawasaki.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-motomachi.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-motosumiyoshi.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-odawara.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-yokosuka.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-fujisawa.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-ishikawacho.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-kamakura.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-kawasaki.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-motomachi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-motosumiyoshi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-odawara.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-yokosuka.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/kyoto-gokomachi.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/kyoto-kawaramachi.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/miyagi-furukawa.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
@@ -165,12 +165,12 @@
 <url><loc>https://furugiya-db.com/area/ehime-niihama.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/kochi-kochi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/coordinate.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-hiratsuka.html</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-tsurumi.html</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-hakuraku.html</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-honatsugi.html</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-zushi.html</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/kanagawa-kamakura-hase.html</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-hiratsuka.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-tsurumi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-hakuraku.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-honatsugi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-zushi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/kanagawa-kamakura-hase.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/mie-yokkaichi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/mie-tsu.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/mie-suzuka.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
