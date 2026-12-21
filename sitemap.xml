@@ -126,7 +126,7 @@
 <url><loc>https://furugiya-db.com/column/levis-tags.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
 <url><loc>https://furugiya-db.com/column/champion-tags.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
 <url><loc>https://furugiya-db.com/column/leather.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
-<url><loc>https://furugiya-db.com/column/sukajan.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/column/sukajan.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
 <url><loc>https://furugiya-db.com/column/denim-jacket.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
 <url><loc>https://furugiya-db.com/column/winter.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url><url><loc>https://furugiya-db.com/column/down-jacket.html</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
 <url><loc>https://furugiya-db.com/column/price.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
@@ -193,8 +193,8 @@
 <url><loc>https://furugiya-db.com/area/hokkaido-susukino.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/hokkaido-odori.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/miyazaki-miyazaki.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/miyazaki-nobeoka.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/miyazaki-miyakonojo.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/miyazaki-nobeoka.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/miyazaki-miyakonojo.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/tokyo-yutenji.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/column/route-harajuku.html</loc></url>
 
@@ -217,9 +217,9 @@
 <url><loc>https://furugiya-db.com/area/ishikawa-satomimachi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/column/route-koenji.html</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://furugiya-db.com/area/saga-saga.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/saga-karatsu.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/saga-takeo.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/saga-tosu.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/saga-karatsu.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/saga-takeo.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/saga-tosu.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/shimane-izumo.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/shimane-matsue.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/nagasaki-sasebo.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
@@ -235,7 +235,7 @@
 <url><loc>https://furugiya-db.com/column/route-nakameguro.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/yamaguchi-shimonoseki.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/yamaguchi-shunan.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-<url><loc>https://furugiya-db.com/area/yamaguchi-ube.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+<url><loc>https://furugiya-db.com/area/yamaguchi-ube.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/yamaguchi-yamaguchi.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/yamaguchi-iwakuni.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
 <url><loc>https://furugiya-db.com/area/oita-oita.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
@@ -1179,4 +1179,24 @@
 <url><loc>https://furugiya-db.com/shop/sonomi-tsuruoka.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
 <url><loc>https://furugiya-db.com/shop/post-junk-atelier-kofu.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
 <url><loc>https://furugiya-db.com/column/chino-pants.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/furugiya-heart-nobeoka.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/bis-nobeoka.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/jicca-nobeoka.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/wink-miyakonojo.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/south-king-miyakonojo.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/chanvre-miyakonojo.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/gogo-miyakonojo.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/blond-smile-tosu.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/shalect-tosu.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/riku-tosu.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/smife-vintage-karatsu.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/jinjin-karatsu.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/hot-dawg-karatsu.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/smile-takeo.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/suke69-takeo.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/oreclo-ube.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/romu-ube.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/youthful-ube.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/shop/mimic-ube.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://furugiya-db.com/column/aloha-shirt.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
 </urlset>
