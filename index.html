@@ -920,6 +920,15 @@ var btnRestart=sec.querySelector('.ag-restart');
 var likedList=sec.querySelector('.ag-liked-list');
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var index=0,history=[],liked=[],animating=false,suppressClick=false;
+function shuffleCards(){
+  for(var i=cards.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var tmp=cards[i];cards[i]=cards[j];cards[j]=tmp;
+  }
+  cards.forEach(function(c){stack.appendChild(c);});
+  stack.appendChild(end);
+}
+shuffleCards();
 cards.forEach(function(c){
   var like=document.createElement('span');like.className='ag-stamp ag-stamp-like';like.textContent='行きたい ♥';like.setAttribute('aria-hidden','true');c.appendChild(like);
   var skip=document.createElement('span');skip.className='ag-stamp ag-stamp-skip';skip.textContent='次へ ×';skip.setAttribute('aria-hidden','true');c.appendChild(skip);
@@ -1004,7 +1013,7 @@ function undo(){
 btnSkip.addEventListener('click',function(){fly(-1);});
 btnLike.addEventListener('click',function(){fly(1);});
 btnUndo.addEventListener('click',undo);
-btnRestart.addEventListener('click',function(){index=0;history=[];liked=[];layout();});
+btnRestart.addEventListener('click',function(){index=0;history=[];liked=[];shuffleCards();layout();});
 stack.addEventListener('keydown',function(e){
   if(e.key==='ArrowLeft'){e.preventDefault();fly(-1);}
   else if(e.key==='ArrowRight'){e.preventDefault();fly(1);}
