@@ -395,33 +395,6 @@ input::placeholder{color:#767676}
 }
 @media(prefers-reduced-motion:reduce){.filter-fields{transition:none}}
 </style>
-<style>
-/* ===== 店舗カード3D回転 2026-12-23 ===== */
-.flip-hint{color:var(--muted);font-size:.82rem}
-.flip-btn,.flip-back-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border:1px solid transparent;border-radius:999px;background:var(--chip);color:var(--accent);font:inherit;font-size:.88rem;font-weight:800;cursor:pointer;box-sizing:border-box}
-.flip-btn:hover,.flip-back-btn:hover{border-color:var(--accent)}
-.flip-btn:focus-visible,.flip-back-btn:focus-visible{outline:3px solid rgba(45,79,62,.45);outline-offset:2px}
-.card-actions .flip-btn{flex:1 1 auto}
-.mecca-shop .flip-btn{margin-top:8px;align-self:stretch}
-#list>li,.mecca-shop{transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
-#list>li.flip-ready,.mecca-shop.flip-ready{padding:0;background:transparent;border:0;box-shadow:none;perspective:1200px}
-#list>li.flip-ready::before{display:none}
-.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
-.is-flipped .flip-inner{transform:rotateY(180deg)}
-.flip-face{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.flip-front::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--accent);opacity:.8}
-.flip-back{transform:rotateY(180deg);background:#FBFAF7}
-.flip-ready:hover .flip-face{border-color:rgba(45,79,62,.5)}
-.flip-back-name{margin:0;font-size:17px;font-weight:800;line-height:1.45;color:var(--ink)}
-.flip-back-meta{margin:8px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px}
-.flip-back-addr{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.6}
-.flip-back-desc{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
-.flip-back-desc p{margin:0;color:#3F3F3F;font-size:14px;line-height:1.7}
-.flip-back-actions{margin-top:auto;padding-top:12px}
-.flip-back-actions .detail-link,.flip-back-actions .maplink,.flip-back-actions .flip-back-btn{flex:1 1 auto}
-@media(max-width:700px){#list>li .flip-face{padding:17px 16px}}
-@media(prefers-reduced-motion:reduce){.flip-inner,#list>li,.mecca-shop{transition:none}}
-</style>
 </head>
 <body>
 <main id="top">
@@ -470,7 +443,7 @@ input::placeholder{color:#767676}
 <div id="sheetBackdrop" hidden></div>
 <div class="section-head"><h2>AREA SEARCH</h2><span>都道府県から探す</span></div><p class="mapcap">色のついた県をタップすると、その県の店舗だけを表示します。数字は店舗数です。</p>
 <div class="map" id="map" role="group" aria-label="都道府県で絞り込み"></div>
-<div class="result-bar" id="resultBar"><p class="count" id="count" aria-live="polite"></p><div class="active-chips" id="activeChips" aria-label="適用中の絞り込み条件"></div><button id="clearFilters" class="clear-filters" type="button" hidden>すべてクリア</button><span class="flip-hint">カードの「↻ 裏を見る」で3D回転して住所・紹介文全文が見られます</span></div>
+<div class="result-bar" id="resultBar"><p class="count" id="count" aria-live="polite"></p><div class="active-chips" id="activeChips" aria-label="適用中の絞り込み条件"></div><button id="clearFilters" class="clear-filters" type="button" hidden>すべてクリア</button></div>
 <ul id="list"></ul>
 <div class="section-head"><h2>MAIN AREAS</h2><span>古着の主要エリア｜カードをタップで店舗一覧を表示</span></div><div class="mecca-grid" id="meccaGrid"><button type="button" class="mecca-card" data-bg="img/shimokitazawa.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="東京都" data-areas="下北沢" data-label="下北沢" data-guide="area/tokyo-shimokitazawa.html" aria-pressed="true" aria-label="下北沢の古着屋66店を表示"><span class="mecca-pref">東京都</span><span class="mecca-name">下北沢</span><span class="mecca-note">古着屋66店・店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/koenji.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="東京都" data-areas="高円寺" data-label="高円寺" data-guide="area/tokyo-koenji.html" aria-pressed="false" aria-label="高円寺の古着屋73店を表示"><span class="mecca-pref">東京都</span><span class="mecca-name">高円寺</span><span class="mecca-note">古着屋73店・店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/nakano.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="東京都" data-areas="中野" data-label="中野" data-guide="area/tokyo-nakano.html" aria-pressed="false"><span class="mecca-pref">東京都</span><span class="mecca-name">中野</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/harajuku.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="東京都" data-areas="原宿" data-label="原宿" data-guide="area/tokyo-harajuku.html" aria-pressed="false"><span class="mecca-pref">東京都</span><span class="mecca-name">原宿</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/nakameguro.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="東京都" data-areas="中目黒" data-label="中目黒" data-guide="area/tokyo-nakameguro.html" aria-pressed="false"><span class="mecca-pref">東京都</span><span class="mecca-name">中目黒</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/yutenji.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="東京都" data-areas="祐天寺" data-label="祐天寺" data-guide="area/tokyo-yutenji.html" aria-pressed="false"><span class="mecca-pref">東京都</span><span class="mecca-name">祐天寺</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/nakazakicho.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="大阪府" data-areas="中崎町" data-label="中崎町" data-guide="area/osaka-nakazakicho.html" aria-pressed="false"><span class="mecca-pref">大阪府</span><span class="mecca-name">中崎町</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/americamura.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="大阪府" data-areas="アメリカ村" data-label="アメリカ村" data-guide="area/osaka-americamura.html" aria-pressed="false"><span class="mecca-pref">大阪府</span><span class="mecca-name">アメリカ村</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/osu.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="愛知県" data-areas="大須" data-label="大須" data-guide="area/aichi-osu.html" aria-pressed="false"><span class="mecca-pref">愛知県</span><span class="mecca-name">大須</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/daimyo.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="福岡県" data-areas="大名,福岡市中央区大名" data-label="大名" data-guide="area/fukuoka-daimyo.html" aria-pressed="false"><span class="mecca-pref">福岡県</span><span class="mecca-name">大名</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/kyoto.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="京都府" data-areas="御幸町,河原町,河原町・先斗町" data-label="御幸町・河原町" data-guide="area/kyoto-gokomachi.html" aria-pressed="false"><span class="mecca-pref">京都府</span><span class="mecca-name">御幸町・河原町</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/motomachi-kobe.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="兵庫県" data-areas="元町" data-label="元町" data-guide="area/hyogo-kobe-motomachi.html" aria-pressed="false"><span class="mecca-pref">兵庫県</span><span class="mecca-name">元町</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/ichibancho.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="宮城県" data-areas="一番町" data-label="一番町" data-guide="area/miyagi-ichibancho.html" aria-pressed="false"><span class="mecca-pref">宮城県</span><span class="mecca-name">一番町</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/tanukikoji.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="北海道" data-areas="狸小路,札幌市中央区" data-label="狸小路" data-guide="area/hokkaido-tanukikoji.html" aria-pressed="false"><span class="mecca-pref">北海道</span><span class="mecca-name">狸小路</span><span class="mecca-note">店舗一覧を表示</span></button><button type="button" class="mecca-card" data-bg="img/kokusaidori.jpg" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));background-size:cover;background-position:center;color:#fff;min-height:120px" data-pref="沖縄県" data-areas="国際通り,那覇・松尾,那覇" data-label="国際通り（那覇）" data-guide="area/okinawa-naha.html" aria-pressed="false"><span class="mecca-pref">沖縄県</span><span class="mecca-name">国際通り</span><span class="mecca-note">店舗一覧を表示</span></button></div><div class="mecca-results" id="meccaResults" aria-live="polite"></div></section>
 
@@ -602,7 +575,7 @@ function render(){syncMap();
     if(d[4]){var ad=document.createElement("p");ad.className="addr";ad.textContent=d[4];li.appendChild(ad)}
     var actions=document.createElement("div");actions.className="card-actions";
     var sp=SHOP_PAGES[d[0]+"|"+d[2]];if(sp){var dl=document.createElement("a");dl.className="detail-link";dl.href=sp;dl.textContent="店舗詳細";actions.appendChild(dl)}
-    var lk=document.createElement("a");lk.className="maplink";lk.target="_blank";lk.rel="noopener";lk.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d[0]+" "+d[1]+" "+d[2]);lk.textContent="Googleマップで開く";actions.appendChild(lk);var fb=document.createElement("button");fb.type="button";fb.className="flip-btn";fb.textContent="↻ 裏を見る";fb.setAttribute("aria-expanded","false");fb.setAttribute("aria-label",d[0]+"のカードを裏返して住所と紹介文全文を見る");actions.appendChild(fb);li.appendChild(actions);
+    var lk=document.createElement("a");lk.className="maplink";lk.target="_blank";lk.rel="noopener";lk.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d[0]+" "+d[1]+" "+d[2]);lk.textContent="Googleマップで開く";actions.appendChild(lk);li.appendChild(actions);
     list.appendChild(li);
   });
 }
@@ -673,7 +646,7 @@ var STORECOORDS={"STRAY SHEEP 千駄ヶ谷": [35.67449, 139.70602], "KOMEHYO名�
     if(d[4]){var ad=document.createElement("p");ad.className="addr";ad.textContent=d[4];li.appendChild(ad)}
     var actions=document.createElement("div");actions.className="card-actions";
     if(sp2){var dl=document.createElement("a");dl.className="detail-link";dl.href=sp2;dl.textContent="店舗詳細";actions.appendChild(dl)}
-    var lk=document.createElement("a");lk.className="maplink";lk.target="_blank";lk.rel="noopener";lk.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d[0]+" "+d[1]+" "+d[2]);lk.textContent="Googleマップで開く";actions.appendChild(lk);var fb=document.createElement("button");fb.type="button";fb.className="flip-btn";fb.textContent="↻ 裏を見る";fb.setAttribute("aria-expanded","false");fb.setAttribute("aria-label",d[0]+"のカードを裏返して住所と紹介文全文を見る");actions.appendChild(fb);li.appendChild(actions);
+    var lk=document.createElement("a");lk.className="maplink";lk.target="_blank";lk.rel="noopener";lk.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d[0]+" "+d[1]+" "+d[2]);lk.textContent="Googleマップで開く";actions.appendChild(lk);li.appendChild(actions);
     return li;
   }
   function showNearby(lat,lon,cityLabel){
@@ -712,111 +685,5 @@ var STORECOORDS={"STRAY SHEEP 千駄ヶ谷": [35.67449, 139.70602], "KOMEHYO名�
   });
 })();
 </script>
-<script>(function(){var grid=document.getElementById('meccaGrid');var box=document.getElementById('meccaResults');if(!grid||!box||typeof DATA==='undefined')return;function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}function show(card){var pref=card.getAttribute('data-pref');var areas=(card.getAttribute('data-areas')||'').split(',');var label=card.getAttribute('data-label')||areas[0];var guide=card.getAttribute('data-guide');var shops=DATA.filter(function(d){return d[1]===pref&&areas.indexOf(d[2])!==-1;});var cards=grid.querySelectorAll('.mecca-card');for(var i=0;i<cards.length;i++){cards[i].setAttribute('aria-pressed',cards[i]===card?'true':'false');}var html='<div class="mecca-results-head"><h3>'+esc(pref)+'・'+esc(label)+'の店舗（'+shops.length+'店）</h3>';if(guide){html+='<a class="mecca-guide-link" href="'+esc(guide)+'">エリアガイドを見る →</a>';}html+='</div>';if(!shops.length){html+='<p>このエリアの店舗はまだ掲載されていません。</p>';}else{html+='<div class="mecca-shop-grid">'+shops.map(function(d){var sp=(window.FULL_SHOP_PAGES||window.SHOP_PAGES||{})[d[0]+'|'+d[2]];var map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+' '+d[1]+' '+d[2]);return '<article class="mecca-shop" data-addr="'+esc(d[4]||'')+'"><h4>'+(sp?'<a href="'+sp+'">'+esc(d[0])+'</a>':esc(d[0]))+'</h4><span class="mecca-area">'+esc(d[1])+'・'+esc(d[2])+'</span><div class="genre-tags">'+(window.genreTags?window.genreTags(d):[]).map(function(x){return '<span class="genre-tag">'+esc(x)+'</span>'}).join('')+'</div><p>'+esc(d[3])+'</p><a href="'+map+'" target="_blank" rel="noopener">Googleマップで開く</a><button type="button" class="flip-btn" aria-expanded="false" aria-label="'+esc(d[0])+'のカードを裏返して住所と紹介文全文を見る">↻ 裏を見る</button></article>';}).join('')+'</div>';}box.innerHTML=html;}grid.addEventListener('click',function(e){var card=e.target.closest?e.target.closest('.mecca-card'):null;if(card){show(card);}});var first=grid.querySelector('.mecca-card');if(first){show(first);}})();</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script><script>(function(){var cards=document.querySelectorAll(".mecca-card[data-bg]");function load(c){if(c.dataset.bg){c.style.backgroundImage="linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url("+c.dataset.bg+")";delete c.dataset.bg;}}if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:"400px"});cards.forEach(function(c){io.observe(c);});}else{cards.forEach(load);}})();</script><script>
-/* 店舗カード3D回転: 裏面は初回回転時に生成（初期DOMを重くしない） */
-(function(){
-"use strict";
-var reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
-function make(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function textOf(el,sel){var n=el.querySelector(sel);return n?n.textContent.trim():""}
-function buildBack(card,front){
-  var back=make("div","flip-face flip-back");
-  var name=textOf(front,".name")||textOf(front,"h4");
-  var meta=textOf(front,".meta")||textOf(front,".mecca-area");
-  var desc=textOf(front,".genre");
-  if(!desc){var ps=front.querySelectorAll("p");for(var i=0;i<ps.length;i++){if(!ps[i].className){desc=ps[i].textContent.trim();break}}}
-  var addr=textOf(front,".addr")||card.getAttribute("data-addr")||"";
-  back.appendChild(make("p","flip-back-name",name));
-  if(meta)back.appendChild(make("p","flip-back-meta",meta.indexOf("📍")===0?meta:"📍 "+meta));
-  back.appendChild(make("p","flip-back-addr",addr?("住所："+addr):"住所は店舗詳細またはGoogleマップでご確認ください。"));
-  var box=make("div","flip-back-desc");box.appendChild(make("p",null,desc));back.appendChild(box);
-  var actions=make("div","card-actions flip-back-actions");
-  var links=front.querySelectorAll(".detail-link,.maplink");
-  if(links.length){
-    links.forEach(function(a){actions.appendChild(a.cloneNode(true))});
-  }else{
-    var nameLink=front.querySelector("h4 a");
-    if(nameLink){var dl=make("a","detail-link","店舗詳細");dl.href=nameLink.href;actions.appendChild(dl)}
-    var mapLink=front.querySelector("a[href*='google.com/maps']");
-    if(mapLink){var ml=make("a","maplink","Googleマップで開く");ml.href=mapLink.href;ml.target="_blank";ml.rel="noopener";actions.appendChild(ml)}
-  }
-  var btn=make("button","flip-back-btn","↩ 表面に戻る");btn.type="button";
-  btn.setAttribute("aria-label",name+"のカードを表面に戻す");
-  actions.appendChild(btn);back.appendChild(actions);
-  return back;
-}
-function setFaceState(card,flipped){
-  var front=card.querySelector(".flip-front"),back=card.querySelector(".flip-back");
-  if(!front||!back)return;
-  front.setAttribute("aria-hidden",flipped?"true":"false");
-  back.setAttribute("aria-hidden",flipped?"false":"true");
-  if("inert" in front){front.inert=flipped;back.inert=!flipped}
-  var fb=front.querySelector(".flip-btn");
-  if(fb)fb.setAttribute("aria-expanded",flipped?"true":"false");
-}
-function prepare(card){
-  if(card.classList.contains("flip-ready"))return;
-  card.style.height=card.offsetHeight+"px";
-  var inner=make("div","flip-inner"),front=make("div","flip-face flip-front");
-  while(card.firstChild)front.appendChild(card.firstChild);
-  inner.appendChild(front);
-  inner.appendChild(buildBack(card,front));
-  card.appendChild(inner);
-  card.classList.add("flip-ready");
-  setFaceState(card,false);
-}
-function flip(card,toBack){
-  prepare(card);
-  var inner=card.querySelector(".flip-inner");
-  void inner.offsetWidth; /* 初期状態を確定させてから回転アニメーション */
-  card.classList.toggle("is-flipped",toBack);
-  setFaceState(card,toBack);
-  var target=card.querySelector(toBack?".flip-back-btn":".flip-btn");
-  if(target)target.focus({preventScroll:true});
-}
-document.addEventListener("click",function(e){
-  var btn=e.target.closest?e.target.closest(".flip-btn,.flip-back-btn"):null;
-  if(!btn)return;
-  var card=btn.closest("#list>li,.mecca-shop");
-  if(card)flip(card,btn.classList.contains("flip-btn"));
-});
-/* PC: ホバーで軽く傾く（tilt）。委譲＋rAFで1枚だけ更新 */
-var fine=window.matchMedia("(hover:hover) and (pointer:fine)");
-var tiltCard=null,raf=0,lastEvent=null;
-function clearTilt(){if(tiltCard){tiltCard.style.transform="";tiltCard=null}}
-document.addEventListener("mousemove",function(e){
-  if(!fine.matches||reduce.matches)return;
-  lastEvent=e;
-  if(raf)return;
-  raf=requestAnimationFrame(function(){
-    raf=0;var ev=lastEvent;if(!ev)return;
-    var card=ev.target.closest?ev.target.closest("#list>li,.mecca-shop"):null;
-    if(tiltCard&&tiltCard!==card)clearTilt();
-    if(!card)return;
-    var r=card.getBoundingClientRect();
-    if(!r.width||!r.height)return;
-    var x=(ev.clientX-r.left)/r.width-0.5,y=(ev.clientY-r.top)/r.height-0.5;
-    tiltCard=card;
-    card.style.transform="perspective(900px) rotateX("+(-y*5).toFixed(2)+"deg) rotateY("+(x*6).toFixed(2)+"deg) translateY(-2px)";
-  });
-},{passive:true});
-document.addEventListener("mouseout",function(e){
-  if(!tiltCard)return;
-  if(e.relatedTarget&&tiltCard.contains(e.relatedTarget))return;
-  if(e.target===tiltCard||tiltCard.contains(e.target))clearTilt();
-});
-/* リサイズ時、回転済みカードの高さを表面コンテンツに合わせ直す */
-var resizeTimer=null;
-window.addEventListener("resize",function(){
-  clearTimeout(resizeTimer);
-  resizeTimer=setTimeout(function(){
-    document.querySelectorAll(".flip-ready").forEach(function(card){
-      var front=card.querySelector(".flip-front");
-      if(front)card.style.height=Math.max(front.scrollHeight,240)+"px";
-    });
-  },150);
-});
-})();
-</script>
-</body>
+<script>(function(){var grid=document.getElementById('meccaGrid');var box=document.getElementById('meccaResults');if(!grid||!box||typeof DATA==='undefined')return;function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}function show(card){var pref=card.getAttribute('data-pref');var areas=(card.getAttribute('data-areas')||'').split(',');var label=card.getAttribute('data-label')||areas[0];var guide=card.getAttribute('data-guide');var shops=DATA.filter(function(d){return d[1]===pref&&areas.indexOf(d[2])!==-1;});var cards=grid.querySelectorAll('.mecca-card');for(var i=0;i<cards.length;i++){cards[i].setAttribute('aria-pressed',cards[i]===card?'true':'false');}var html='<div class="mecca-results-head"><h3>'+esc(pref)+'・'+esc(label)+'の店舗（'+shops.length+'店）</h3>';if(guide){html+='<a class="mecca-guide-link" href="'+esc(guide)+'">エリアガイドを見る →</a>';}html+='</div>';if(!shops.length){html+='<p>このエリアの店舗はまだ掲載されていません。</p>';}else{html+='<div class="mecca-shop-grid">'+shops.map(function(d){var sp=(window.FULL_SHOP_PAGES||window.SHOP_PAGES||{})[d[0]+'|'+d[2]];var map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+' '+d[1]+' '+d[2]);return '<article class="mecca-shop"><h4>'+(sp?'<a href="'+sp+'">'+esc(d[0])+'</a>':esc(d[0]))+'</h4><span class="mecca-area">'+esc(d[1])+'・'+esc(d[2])+'</span><div class="genre-tags">'+(window.genreTags?window.genreTags(d):[]).map(function(x){return '<span class="genre-tag">'+esc(x)+'</span>'}).join('')+'</div><p>'+esc(d[3])+'</p><a href="'+map+'" target="_blank" rel="noopener">Googleマップで開く</a></article>';}).join('')+'</div>';}box.innerHTML=html;}grid.addEventListener('click',function(e){var card=e.target.closest?e.target.closest('.mecca-card'):null;if(card){show(card);}});var first=grid.querySelector('.mecca-card');if(first){show(first);}})();</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script><script>(function(){var cards=document.querySelectorAll(".mecca-card[data-bg]");function load(c){if(c.dataset.bg){c.style.backgroundImage="linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url("+c.dataset.bg+")";delete c.dataset.bg;}}if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:"400px"});cards.forEach(function(c){io.observe(c);});}else{cards.forEach(load);}})();</script></body>
 </html>
