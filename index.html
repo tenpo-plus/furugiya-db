@@ -922,6 +922,60 @@ transition:transform .35s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s ease}
 </svg><span class="tee-print"><span class="tee-city">NAHA · 沖縄県</span><span class="tee-name">国際通り</span><span class="tee-romaji">KOKUSAI DORI</span><span class="tee-count">9 SHOPS</span></span></span><span class="rack-tag">9店</span></span></button></div><div class="rack-floor" aria-hidden="true"></div></div></div><p class="rack-hint" aria-hidden="true">← SWIPE THE RACK →　Tシャツをタップで店舗一覧</p></div><div class="mecca-results" id="meccaResults" aria-live="polite"></div></section>
 
 
+
+<style>
+/* ===== 今日のお宝ガチャ ===== */
+.gacha-sec{position:relative;margin:6px 0 8px;padding:28px 22px 24px;border-radius:24px;overflow:hidden;color:#F3E9D2;background:radial-gradient(90% 70% at 50% -10%,rgba(242,193,78,.25),transparent 55%),linear-gradient(180deg,#21392B,#1E3A2D);box-shadow:0 14px 34px rgba(30,58,45,.28)}
+.gacha-sec::before{content:"";position:absolute;inset:10px;border:2px dashed rgba(242,193,78,.55);border-radius:18px;pointer-events:none}
+.gacha-head{position:relative;text-align:center}
+.gacha-kicker{display:inline-block;padding:4px 14px;border-radius:999px;background:#F2C14E;color:#1E3A2D;font-size:.72rem;font-weight:900;letter-spacing:.28em;transform:rotate(-1.5deg)}
+.gacha-head h2{margin:12px 0 4px;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;letter-spacing:.08em;color:#FAF3DF}
+.gacha-lead{margin:0;font-size:.9rem;color:#D8C9A3}
+.gacha-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:20px}
+.gacha-capsule{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;color:#1E3A2D;background:radial-gradient(circle at 32% 28%,#FFF6DC,#F2C14E 58%,#D99A26);border:3px dashed rgba(30,58,45,.5);box-shadow:0 12px 24px rgba(0,0,0,.35),inset 0 -10px 18px rgba(30,58,45,.18)}
+.gacha-capsule.spinning{animation:gachaShake .12s linear infinite}
+@keyframes gachaShake{0%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(3px,-3px) rotate(3deg)}50%{transform:translate(-3px,2px) rotate(-3deg)}75%{transform:translate(2px,3px) rotate(4deg)}100%{transform:translate(0,0) rotate(-4deg)}}
+.gacha-slot{min-height:1.6em;font-size:1.05rem;font-weight:800;letter-spacing:.06em;color:#F2C14E;text-align:center}
+.gacha-btn{appearance:none;border:none;cursor:pointer;min-height:54px;padding:14px 38px;border-radius:999px;background:#C8552E;color:#FFF6DC;font-size:1.05rem;font-weight:900;letter-spacing:.12em;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .15s ease,filter .15s ease}
+.gacha-btn:hover,.gacha-btn:focus-visible{transform:translateY(-2px) rotate(-.5deg);filter:brightness(1.08)}
+.gacha-btn:disabled{opacity:.55;cursor:wait;transform:none}
+.gacha-result{position:relative;width:min(560px,100%)}
+.gacha-card{position:relative;background:#FAF6EA;color:#1F1F1F;border-radius:16px;padding:26px 24px 22px;transform:rotate(-.6deg);box-shadow:0 16px 32px rgba(0,0,0,.35)}
+.gacha-card::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(45,79,62,.4);border-radius:11px;pointer-events:none}
+.gacha-card.pop{animation:gachaPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gachaPop{0%{transform:scale(.7) rotate(3deg);opacity:0}100%{transform:scale(1) rotate(-.6deg);opacity:1}}
+.gacha-ring{position:absolute;top:14px;left:16px;width:16px;height:16px;border:3px solid #B9A86B;border-radius:50%;background:#21392B}
+.gacha-rarity{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px 26px}
+.gacha-stars{color:#D99A26;font-size:1.15rem;letter-spacing:.14em}
+.gacha-rarity-label{padding:2px 10px;border-radius:999px;background:#2D4F3E;color:#F2C14E;font-size:.72rem;font-weight:900;letter-spacing:.14em}
+.gacha-name{margin:0 0 4px;font-size:clamp(1.3rem,5vw,1.7rem);font-weight:900;line-height:1.35;color:#1E3A2D}
+.gacha-area{margin:0 0 10px;font-size:.88rem;font-weight:800;color:#C8552E;letter-spacing:.06em}
+.gacha-desc{margin:0;font-size:.92rem;line-height:1.8;color:#333}
+.gacha-addr{margin:10px 0 0;font-size:.85rem;color:#595959}
+.gacha-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
+.gacha-actions a,.gacha-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;font-size:.92rem;font-weight:900;text-decoration:none;cursor:pointer}
+.gacha-link-main{background:#2D4F3E;color:#FAF3DF;border:2px solid #2D4F3E}
+.gacha-link-map{background:transparent;color:#2D4F3E;border:2px solid #2D4F3E}
+.gacha-again{background:#F2C14E;color:#1E3A2D;border:2px solid #F2C14E}
+.gacha-note{position:relative;margin:16px 0 0;text-align:center;font-size:.78rem;color:#B9A86B}
+@media(max-width:560px){.gacha-sec{padding:24px 16px 20px}.gacha-card{padding:22px 18px 18px}.gacha-actions a,.gacha-actions button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.gacha-capsule.spinning,.gacha-card.pop{animation:none}.gacha-btn{transition:none}}
+</style>
+<section class="gacha-sec" id="gacha" aria-label="今日のお宝ガチャ">
+  <div class="gacha-head">
+    <span class="gacha-kicker">✦ TREASURE GACHA</span>
+    <h2>今日のお宝ガチャ</h2>
+    <p class="gacha-lead">全国1,570店舗から、今日の一軒をランダムに引き当てよう。</p>
+  </div>
+  <div class="gacha-stage">
+    <div class="gacha-capsule" id="gachaCapsule" aria-hidden="true">★</div>
+    <p class="gacha-slot" id="gachaSlot" aria-hidden="true">カプセルの中には、どこかの古着屋が…</p>
+    <button type="button" class="gacha-btn" id="gachaBtn">ガチャを回す</button>
+    <div class="gacha-result" id="gachaResult" aria-live="polite"></div>
+  </div>
+  <p class="gacha-note">レア度はエリアの掲載店舗数が少ないほど上がります。営業時間などは公式情報でご確認ください。</p>
+</section>
+
 <section class="features" aria-label="このサイトの独自機能"><div class="features-head"><div><span class="features-kicker">✦ ORIGINAL FEATURES</span><h2>古着屋データベースの独自機能</h2></div><div class="features-stat" aria-hidden="true"><b>1,570</b><span>SHOPS · 47 PREFECTURES</span></div></div><p class="features-lead">全国1,570店舗の実在する古着屋を、店名・エリア・ジャンルから横断検索できます。地元の専門店を中心に、一部大手リユース店舗も含め、運営者が調査して掲載しています。</p><div class="features-grid"><article class="feature-card"><span class="feature-tag">TAG CHECK</span><span class="feature-no">No.01</span><span class="feature-icon" aria-hidden="true">🏷️</span><h3>タグで年代を判別</h3><p><a href="column/champion-tags.html">チャンピオンのタグ年代判別</a>や<a href="column/single-stitch.html">シングルステッチの見分け方</a>など、店頭でそのまま使える判別コラムを用意しています。</p></article><article class="feature-card"><span class="feature-tag">ROUTE</span><span class="feature-no">No.02</span><span class="feature-icon" aria-hidden="true">🧭</span><h3>エリア別モデルコース</h3><p><a href="column/route-shimokitazawa.html">下北沢66店の回り方</a>、<a href="column/route-koenji.html">高円寺</a>、<a href="column/route-harajuku.html">原宿</a>など、街ごとの回る順番と価格帯の目安をまとめています。</p></article><article class="feature-card"><span class="feature-tag">GENRE / PRICE</span><span class="feature-no">No.03</span><span class="feature-icon" aria-hidden="true">🔎</span><h3>ジャンル・価格帯で探す</h3><p>上の検索で「ミリタリー」「バンドT」「レザー」などのジャンル語でも店舗を絞り込めます。<a href="column/price.html">価格相場の目安</a>と合わせてご利用ください。</p></article></div></section><section class="area-guide-sec" aria-label="エリアガイド">
 <div class="section-head ag-head" id="guide"><h2>AREA GUIDE</h2><span>古着の街ガイド</span></div>
 <p class="ag-lead">カードを左右にスワイプして古着の街を探そう。右で「行きたい♥」、左で「次へ」。♥した街は下に集まります。</p>
@@ -1376,5 +1430,89 @@ var STORECOORDS={"STRAY SHEEP 千駄ヶ谷": [35.67449, 139.70602], "KOMEHYO名�
   });
 })();
 </script>
-<script>(function(){var grid=document.getElementById('meccaGrid');var box=document.getElementById('meccaResults');if(!grid||!box||typeof DATA==='undefined')return;function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}function show(card){var pref=card.getAttribute('data-pref');var areas=(card.getAttribute('data-areas')||'').split(',');var label=card.getAttribute('data-label')||areas[0];var guide=card.getAttribute('data-guide');var shops=DATA.filter(function(d){return d[1]===pref&&areas.indexOf(d[2])!==-1;});var cards=grid.querySelectorAll('.mecca-card');for(var i=0;i<cards.length;i++){cards[i].setAttribute('aria-pressed',cards[i]===card?'true':'false');}var html='<div class="mecca-results-head"><h3>'+esc(pref)+'・'+esc(label)+'の店舗（'+shops.length+'店）</h3>';if(guide){html+='<a class="mecca-guide-link" href="'+esc(guide)+'">エリアガイドを見る →</a>';}html+='</div>';if(!shops.length){html+='<p>このエリアの店舗はまだ掲載されていません。</p>';}else{html+='<div class="mecca-shop-grid">'+shops.map(function(d){var sp=(window.FULL_SHOP_PAGES||window.SHOP_PAGES||{})[d[0]+'|'+d[2]];var map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+' '+d[1]+' '+d[2]);return '<article class="mecca-shop"><h4>'+(sp?'<a href="'+sp+'">'+esc(d[0])+'</a>':esc(d[0]))+'</h4><span class="mecca-area">'+esc(d[1])+'・'+esc(d[2])+'</span><div class="genre-tags">'+(window.genreTags?window.genreTags(d):[]).map(function(x){return '<span class="genre-tag">'+esc(x)+'</span>'}).join('')+'</div><p>'+esc(d[3])+'</p><a href="'+map+'" target="_blank" rel="noopener">Googleマップで開く</a></article>';}).join('')+'</div>';}box.innerHTML=html;}grid.addEventListener('click',function(e){var card=e.target.closest?e.target.closest('.mecca-card'):null;if(card){show(card);}});var first=grid.querySelector('.mecca-card');if(first){show(first);}})();</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script><script>(function(){var cards=document.querySelectorAll(".mecca-card[data-bg]");function load(c){if(c.dataset.bg){c.style.backgroundImage="linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url("+c.dataset.bg+")";delete c.dataset.bg;}}if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:"400px"});cards.forEach(function(c){io.observe(c);});}else{cards.forEach(load);}})();</script></body>
+<script>(function(){var grid=document.getElementById('meccaGrid');var box=document.getElementById('meccaResults');if(!grid||!box||typeof DATA==='undefined')return;function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}function show(card){var pref=card.getAttribute('data-pref');var areas=(card.getAttribute('data-areas')||'').split(',');var label=card.getAttribute('data-label')||areas[0];var guide=card.getAttribute('data-guide');var shops=DATA.filter(function(d){return d[1]===pref&&areas.indexOf(d[2])!==-1;});var cards=grid.querySelectorAll('.mecca-card');for(var i=0;i<cards.length;i++){cards[i].setAttribute('aria-pressed',cards[i]===card?'true':'false');}var html='<div class="mecca-results-head"><h3>'+esc(pref)+'・'+esc(label)+'の店舗（'+shops.length+'店）</h3>';if(guide){html+='<a class="mecca-guide-link" href="'+esc(guide)+'">エリアガイドを見る →</a>';}html+='</div>';if(!shops.length){html+='<p>このエリアの店舗はまだ掲載されていません。</p>';}else{html+='<div class="mecca-shop-grid">'+shops.map(function(d){var sp=(window.FULL_SHOP_PAGES||window.SHOP_PAGES||{})[d[0]+'|'+d[2]];var map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+' '+d[1]+' '+d[2]);return '<article class="mecca-shop"><h4>'+(sp?'<a href="'+sp+'">'+esc(d[0])+'</a>':esc(d[0]))+'</h4><span class="mecca-area">'+esc(d[1])+'・'+esc(d[2])+'</span><div class="genre-tags">'+(window.genreTags?window.genreTags(d):[]).map(function(x){return '<span class="genre-tag">'+esc(x)+'</span>'}).join('')+'</div><p>'+esc(d[3])+'</p><a href="'+map+'" target="_blank" rel="noopener">Googleマップで開く</a></article>';}).join('')+'</div>';}box.innerHTML=html;}grid.addEventListener('click',function(e){var card=e.target.closest?e.target.closest('.mecca-card'):null;if(card){show(card);}});var first=grid.querySelector('.mecca-card');if(first){show(first);}})();</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script><script>(function(){var cards=document.querySelectorAll(".mecca-card[data-bg]");function load(c){if(c.dataset.bg){c.style.backgroundImage="linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url("+c.dataset.bg+")";delete c.dataset.bg;}}if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:"400px"});cards.forEach(function(c){io.observe(c);});}else{cards.forEach(load);}})();</script>
+<script>
+/* ===== 今日のお宝ガチャ ===== */
+(function(){
+  function init(){
+    var btn=document.getElementById("gachaBtn");
+    var capsule=document.getElementById("gachaCapsule");
+    var slot=document.getElementById("gachaSlot");
+    var result=document.getElementById("gachaResult");
+    if(!btn||!result||typeof DATA==="undefined"||!DATA.length){return;}
+    var areaCounts={};
+    DATA.forEach(function(d){var k=d[1]+"|"+d[2];areaCounts[k]=(areaCounts[k]||0)+1;});
+    var lastIdx=-1, spinning=false;
+    var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function rarity(count){
+      if(count<=1){return{stars:5,label:"幻のお宝"};}
+      if(count<=4){return{stars:4,label:"激レア"};}
+      if(count<=12){return{stars:3,label:"レア"};}
+      if(count<=29){return{stars:2,label:"掘り出し物"};}
+      return{stars:1,label:"定番エリア"};
+    }
+    function pick(){
+      var i;
+      do{i=Math.floor(Math.random()*DATA.length);}while(DATA.length>1&&i===lastIdx);
+      lastIdx=i;return DATA[i];
+    }
+    function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
+    function show(d){
+      var count=areaCounts[d[1]+"|"+d[2]]||1;
+      var r=rarity(count);
+      var card=el("div","gacha-card pop");
+      card.appendChild(el("span","gacha-ring"));
+      var rar=el("p","gacha-rarity");
+      var stars="";for(var i=0;i<5;i++){stars+=(i<r.stars?"★":"☆");}
+      rar.appendChild(el("span","gacha-stars",stars));
+      rar.appendChild(el("span","gacha-rarity-label",r.label+" · "+d[2]+"エリア "+count+"店"));
+      card.appendChild(rar);
+      card.appendChild(el("h3","gacha-name",d[0]));
+      card.appendChild(el("p","gacha-area",d[1]+" · "+d[2]));
+      if(d[3]){card.appendChild(el("p","gacha-desc",d[3]));}
+      if(d[4]){card.appendChild(el("p","gacha-addr","住所："+d[4]));}
+      var actions=el("div","gacha-actions");
+      var sp=(typeof SHOP_PAGES!=="undefined"&&SHOP_PAGES[d[0]+"|"+d[2]])||
+             (window.SHOP_PAGES&&window.SHOP_PAGES[d[0]+"|"+d[2]]);
+      if(sp){
+        var a=el("a","gacha-link-main","店舗ページを見る");a.href=sp;actions.appendChild(a);
+      }
+      var map=el("a","gacha-link-map","Googleマップで開く");
+      map.target="_blank";map.rel="noopener";
+      map.href="https://www.google.com/maps/search/?api=1&query="+
+        encodeURIComponent(d[0]+" "+d[1]+" "+d[2]+(d[4]?" "+d[4]:""));
+      actions.appendChild(map);
+      var again=el("button","gacha-again","もう一回引く");again.type="button";
+      again.addEventListener("click",spin);
+      actions.appendChild(again);
+      card.appendChild(actions);
+      result.innerHTML="";
+      result.appendChild(card);
+      slot.textContent="お宝発見！";
+    }
+    function spin(){
+      if(spinning){return;}
+      var target=pick();
+      if(reduced){show(target);return;}
+      spinning=true;btn.disabled=true;
+      capsule.classList.add("spinning");
+      var ticks=0,total=16;
+      (function tick(){
+        ticks++;
+        if(ticks>=total){
+          capsule.classList.remove("spinning");
+          btn.disabled=false;spinning=false;
+          show(target);return;
+        }
+        slot.textContent=DATA[Math.floor(Math.random()*DATA.length)][0]+" …";
+        setTimeout(tick,40+ticks*ticks*1.6);
+      })();
+    }
+    btn.addEventListener("click",spin);
+  }
+  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}
+  else{init();}
+})();
+</script>
+</body>
 </html>
