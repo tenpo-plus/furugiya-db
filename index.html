@@ -448,6 +448,78 @@ input::placeholder{color:#767676}
 }
 @media(prefers-reduced-motion:reduce){.filter-fields{transition:none}}
 </style>
+
+<style>
+/* ===== AREA SEARCH: vintage paper Japan map ===== */
+.mapcap{letter-spacing:.04em}
+.map-panel{position:relative;margin:0 0 30px;padding:24px 24px 16px;border-radius:22px;overflow:hidden;
+  background:
+    radial-gradient(90% 70% at 82% 0%,rgba(242,193,78,.20),transparent 55%),
+    radial-gradient(70% 60% at 8% 100%,rgba(45,79,62,.10),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(45,79,62,.05) 0 1px,transparent 1px 28px),
+    repeating-linear-gradient(90deg,rgba(45,79,62,.05) 0 1px,transparent 1px 28px),
+    linear-gradient(160deg,#FCF8EE 0%,#F4EDDA 55%,#EDE2C9 100%);
+  border:1px solid #D9CDB2;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -18px 34px rgba(122,90,52,.10),0 18px 38px rgba(45,79,62,.13)}
+.map-panel::before{content:"";position:absolute;inset:11px;border:1.5px dashed rgba(122,90,52,.45);border-radius:16px;pointer-events:none}
+.map-head,.map-scroll,.map-foot{position:relative;z-index:1}
+.map-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:2px 6px 4px}
+.map-title{font-family:Futura,"Century Gothic","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900;letter-spacing:.30em;font-size:.95rem;color:#21392B}
+.map-title::before{content:"✦ ";color:#C08A2D;letter-spacing:0}
+.map-sub{font-size:.68rem;font-weight:800;letter-spacing:.18em;color:#8A7A55}
+.map-legend{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:.68rem;font-weight:800;color:#6B5B38}
+.map-legend i{display:block;width:118px;height:10px;border-radius:99px;border:1px solid rgba(122,90,52,.45);
+  background:linear-gradient(90deg,#EADFC2 0%,#C3D4AC 28%,#6E9370 55%,#33543F 80%,#16281E 100%);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+.map-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#B49B62 transparent;padding:14px 4px 12px}
+.map-scroll::-webkit-scrollbar{height:6px}
+.map-scroll::-webkit-scrollbar-thumb{background:#B49B62;border-radius:99px}
+.map{margin:0 auto;max-width:790px;padding:4px;background:none;border:0;gap:6px}
+.map button{position:relative;aspect-ratio:1/.94;border-radius:11px;
+  font-size:clamp(.58rem,1.55vw,.78rem);font-weight:800;letter-spacing:.03em;
+  box-shadow:0 3px 0 rgba(90,70,40,.28),0 8px 14px rgba(45,79,62,.15),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
+.map button::after{content:"";position:absolute;inset:3px;border:1px dashed currentColor;border-radius:8px;opacity:.32;pointer-events:none}
+.map button small{margin-top:3px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.55);
+  font-size:.62rem;font-weight:800;line-height:1.55;opacity:1}
+.map button.heat-1{background:linear-gradient(150deg,#F7EFD9,#EADFC2);color:#5C4B2A;border-color:#D8C69C}
+.map button.heat-2{background:linear-gradient(150deg,#DFE8CC,#C3D4AC);color:#38512F;border-color:#A9BE8C}
+.map button.heat-3{background:linear-gradient(150deg,#8FAE8B,#6E9370);color:#FFFFFF;border-color:#5C7F60}
+.map button.heat-4{background:linear-gradient(150deg,#4A7257,#33543F);color:#FFFFFF;border-color:#2A4634}
+.map button.heat-5{background:linear-gradient(150deg,#274434,#16281E);color:#F2C14E;border-color:#101D15}
+.map button.heat-3 small,.map button.heat-4 small,.map button.heat-5 small{background:rgba(0,0,0,.24)}
+.map button.has:hover,.map button.has:focus-visible{transform:translateY(-4px) rotate(-1.2deg) scale(1.07);z-index:2;
+  box-shadow:0 6px 0 rgba(90,70,40,.25),0 16px 24px rgba(45,79,62,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+.map button.has:focus-visible{outline:3px solid #E3A72F;outline-offset:2px}
+.map button.has:active{transform:translateY(-1px) scale(.97)}
+.map button.on{background:linear-gradient(150deg,#EFC25E,#D99A2B);color:#2A1F08;border-color:#B57F1F;outline:none;
+  transform:translateY(-3px) scale(1.08);z-index:2;
+  box-shadow:0 6px 0 rgba(146,102,20,.45),0 16px 26px rgba(217,154,43,.42),inset 0 1px 0 rgba(255,255,255,.65)}
+.map button.on small{background:rgba(0,0,0,.16)}
+.map button:disabled{opacity:.45;box-shadow:none}
+.map-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:2px 6px 4px}
+#mapStatus{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 14px;border-radius:999px;
+  background:#21392B;color:#F3E9D2;font-size:.8rem;font-weight:800;letter-spacing:.03em;
+  box-shadow:0 6px 14px rgba(33,57,43,.28)}
+#mapStatus::before{content:"";width:8px;height:8px;border-radius:50%;background:#F2C14E;box-shadow:0 0 0 3px rgba(242,193,78,.28)}
+.map-swipe{display:none;margin-left:auto;font-size:.72rem;font-weight:800;letter-spacing:.14em;color:#8A7A55}
+@media(max-width:700px){
+  .map-panel{padding:18px 10px 12px;border-radius:18px}
+  .map-panel::before{inset:7px;border-radius:13px}
+  .map-head{padding:0 8px}
+  .map-legend i{width:82px}
+  .map-scroll{padding:12px 2px 10px}
+  .map{min-width:560px;gap:5px}
+  .map button{font-size:.74rem;border-radius:10px}
+  .map button small{font-size:.64rem}
+  .map-swipe{display:inline}
+  #mapStatus{font-size:.76rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .map button{transition:none}
+  .map button.has:hover,.map button.has:focus-visible,.map button.on{transform:none}
+}
+</style>
 </head>
 <body>
 <main id="top">
@@ -494,8 +566,8 @@ input::placeholder{color:#767676}
 <div class="geo-row"><button id="geoBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="currentColor" opacity=".28"/><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" fill="currentColor"/></svg>現在地から探す</button><span id="geoMsg" role="status"></span></div>
 </div>
 <div id="sheetBackdrop" hidden></div>
-<div class="section-head"><h2>AREA SEARCH</h2><span>都道府県から探す</span></div><p class="mapcap">色のついた県をタップすると、その県の店舗だけを表示します。数字は店舗数です。</p>
-<div class="map" id="map" role="group" aria-label="都道府県で絞り込み"></div>
+<div class="section-head"><h2>AREA SEARCH</h2><span>都道府県から探す</span></div><p class="mapcap">店舗数が多い県ほど濃いグリーン。タップで絞り込み、もう一度タップで解除できます。</p>
+<div class="map-panel"><div class="map-head"><span class="map-title">JAPAN MAP</span><span class="map-sub">47 PREFECTURES · 1,563 SHOPS</span><span class="map-legend" aria-hidden="true"><span>少ない</span><i></i><span>多い</span></span></div><div class="map-scroll" id="mapScroll"><div class="map" id="map" role="group" aria-label="都道府県で絞り込み"></div></div><div class="map-foot"><span id="mapStatus" role="status">県をタップすると、その県の店舗だけを表示します</span><span class="map-swipe" aria-hidden="true">← SWIPE →</span></div></div>
 <div class="result-bar" id="resultBar"><p class="count" id="count" aria-live="polite"></p><div class="active-chips" id="activeChips" aria-label="適用中の絞り込み条件"></div><button id="clearFilters" class="clear-filters" type="button" hidden>すべてクリア</button></div>
 <ul id="list"></ul>
 <div class="section-head"><h2>MAIN AREAS</h2><span>古着の主要エリア｜ラックのTシャツをタップで店舗一覧を表示</span></div><div class="rack-wrap"><div class="rack-scroll" id="rackScroll" aria-label="主要エリアのラック（横にスクロールできます）"><div class="rack-track"><div class="rack-bar" aria-hidden="true"></div><div class="mecca-grid rack-grid" id="meccaGrid"><button type="button" class="mecca-card rack-item" style="--ink:#f3e9d2;--delay:0.00s" data-pref="東京都" data-areas="下北沢" data-label="下北沢" data-guide="area/tokyo-shimokitazawa.html" aria-pressed="true" aria-label="下北沢の古着屋66店を表示"><span class="rack-sway"><svg class="hanger-svg" viewBox="0 0 220 86" aria-hidden="true" focusable="false">
@@ -861,14 +933,14 @@ TILES.forEach(function(t){
   b.type="button";b.style.gridColumn=String(t[1]+1);b.style.gridRow=String(t[2]);
   b.textContent=t[0];b.setAttribute("data-f",f);
   if(n){
-    b.className="has";
+    var tier=n>=100?5:n>=50?4:n>=30?3:n>=20?2:1;b.className="has heat-"+tier;b.setAttribute("data-n",String(n));b.setAttribute("aria-pressed","false");
     var s=document.createElement("small");s.textContent=String(n);b.appendChild(s);
     b.setAttribute("aria-label",f+" "+n+"件");
     b.addEventListener("click",function(){pref.value=pref.value===f?"":f;refreshAreas();render()});
   }else{b.disabled=true;b.setAttribute("aria-label",f+" 掲載なし")}
   mapEl.appendChild(b);tiles.push(b);
 });
-function syncMap(){tiles.forEach(function(b){b.classList.toggle("on",b.getAttribute("data-f")===pref.value)})}
+var _ms=document.getElementById("mapScroll");if(_ms&&_ms.scrollWidth>_ms.clientWidth)_ms.scrollLeft=(_ms.scrollWidth-_ms.clientWidth)/2;function syncMap(){var sel="";tiles.forEach(function(b){var on=b.getAttribute("data-f")===pref.value;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");if(on)sel=b.getAttribute("data-f")+" · "+b.getAttribute("data-n")+"店を表示中（もう一度タップで解除）"});var st=document.getElementById("mapStatus");if(st)st.textContent=sel||"県をタップすると、その県の店舗だけを表示します"}
 var _q=new URLSearchParams(location.search).get("q");if(_q&&typeof q!=="undefined")q.value=_q;refreshAreas();render();window.FULL_SHOP_PAGES=window.SHOP_PAGES;
 </script>
 <script>document.querySelectorAll(".menu-panel a").forEach(function(a){a.addEventListener("click",function(){var d=a.closest("details");if(d){d.removeAttribute("open");}});});</script>
