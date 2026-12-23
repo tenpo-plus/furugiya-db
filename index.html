@@ -932,9 +932,53 @@ transition:transform .35s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s ease}
 .gacha-head h2{margin:12px 0 4px;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;letter-spacing:.08em;color:#FAF3DF}
 .gacha-lead{margin:0;font-size:.9rem;color:#D8C9A3}
 .gacha-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:20px}
-.gacha-capsule{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;color:#1E3A2D;background:radial-gradient(circle at 32% 28%,#FFF6DC,#F2C14E 58%,#D99A26);border:3px dashed rgba(30,58,45,.5);box-shadow:0 12px 24px rgba(0,0,0,.35),inset 0 -10px 18px rgba(30,58,45,.18)}
-.gacha-capsule.spinning{animation:gachaShake .12s linear infinite}
-@keyframes gachaShake{0%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(3px,-3px) rotate(3deg)}50%{transform:translate(-3px,2px) rotate(-3deg)}75%{transform:translate(2px,3px) rotate(4deg)}100%{transform:translate(0,0) rotate(-4deg)}}
+
+/* ガチャマシン本体 */
+.gacha-machine{position:relative;width:min(340px,86vw);margin:4px auto 0;filter:drop-shadow(0 18px 26px rgba(0,0,0,.4))}
+.gacha-dome{position:relative;height:210px;margin:0 14px;border:5px solid #173125;border-bottom:none;border-radius:170px 170px 14px 14px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 38%,rgba(180,220,200,.18) 70%,rgba(255,255,255,.28))}
+.gacha-dome::after{content:"";position:absolute;top:16px;left:34px;width:56px;height:120px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0));transform:rotate(18deg);pointer-events:none}
+.gacha-caps{position:absolute;width:52px;height:52px;border-radius:50%;box-shadow:inset -6px -8px 12px rgba(0,0,0,.22),inset 5px 7px 10px rgba(255,255,255,.55),0 3px 6px rgba(0,0,0,.25)}
+.gacha-caps::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:rgba(0,0,0,.22)}
+.gacha-machine.spinning .gacha-caps{animation:gachaJitter .14s linear infinite}
+.gacha-machine.spinning .gacha-caps:nth-child(even){animation-delay:.07s}
+@keyframes gachaJitter{0%{transform:translate(0,0) rotate(-5deg)}50%{transform:translate(2px,-4px) rotate(5deg)}100%{transform:translate(-2px,1px) rotate(-5deg)}}
+.gacha-collar{height:22px;margin:-2px 6px 0;border-radius:8px;background:linear-gradient(180deg,#E8B33C,#C98F1D);border:3px solid #173125;box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.gacha-body{position:relative;margin:0 6px;padding:16px 18px 14px;border:4px solid #173125;border-top:none;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#35614A,#244636 60%,#1E3A2D);color:#FAF3DF}
+.gacha-body::before{content:"";position:absolute;inset:7px;border:2px dashed rgba(242,193,78,.45);border-radius:12px;pointer-events:none}
+.gacha-plate{position:relative;text-align:center;font-weight:900;letter-spacing:.3em;font-size:.72rem;color:#F2C14E}
+.gacha-panel{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.gacha-coin{text-align:center}
+.gacha-coin-slot{width:44px;height:58px;margin:0 auto;border-radius:9px;background:linear-gradient(180deg,#F7E7BC,#D9BE7E);border:3px solid #173125;display:grid;place-items:center}
+.gacha-coin-slot::before{content:"";width:6px;height:34px;border-radius:3px;background:#173125}
+.gacha-coin span{display:block;margin-top:5px;font-size:.66rem;font-weight:800;letter-spacing:.18em;color:#D8C9A3}
+.gacha-dial{position:relative;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3D0,#F2C14E 55%,#C98F1D);border:5px solid #173125;box-shadow:0 8px 16px rgba(0,0,0,.35),inset 0 -8px 14px rgba(0,0,0,.18)}
+.gacha-dial::before{content:"";position:absolute;left:50%;top:50%;width:78px;height:20px;margin:-10px 0 0 -39px;border-radius:10px;background:linear-gradient(180deg,#D96A3B,#B44A24);border:3px solid #173125;box-sizing:border-box}
+.gacha-dial::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#173125;border:3px solid #FAF3DF;box-sizing:border-box}
+.gacha-machine.spinning .gacha-dial{animation:gachaDial .9s cubic-bezier(.3,.7,.3,1)}
+@keyframes gachaDial{0%{transform:rotate(0)}70%{transform:rotate(330deg)}100%{transform:rotate(360deg)}}
+.gacha-price{text-align:center;font-weight:900;color:#F2C14E}
+.gacha-price b{display:block;font-size:1.25rem;line-height:1.1}
+.gacha-price span{font-size:.66rem;letter-spacing:.18em;color:#D8C9A3}
+.gacha-exit{position:relative;height:86px;margin-top:14px;border-radius:12px;border:3px solid #173125;background:linear-gradient(180deg,#12241B,#1B3528);overflow:hidden}
+.gacha-exit::before{content:"カプセル出口";position:absolute;top:6px;left:0;right:0;text-align:center;font-size:.66rem;font-weight:800;letter-spacing:.34em;color:#8FAE9B}
+.gacha-flap{position:absolute;left:50%;bottom:0;width:118px;height:44px;margin-left:-59px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,rgba(250,243,223,.28),rgba(250,243,223,.1));border:3px solid rgba(250,243,223,.4);border-bottom:none;transform-origin:bottom center}
+.gacha-machine.dropping .gacha-flap{animation:gachaFlap .7s ease}
+@keyframes gachaFlap{0%,100%{transform:rotateX(0)}35%{transform:rotateX(52deg)}}
+.gacha-drop{position:absolute;left:50%;bottom:8px;width:56px;height:56px;margin-left:-28px;opacity:0;pointer-events:none}
+.gacha-drop .half{position:absolute;left:0;width:56px;height:28px;box-shadow:inset -5px -6px 10px rgba(0,0,0,.22),inset 4px 5px 8px rgba(255,255,255,.55)}
+.gacha-drop .half.top{top:0;border-radius:28px 28px 4px 4px;background:#C8552E;transform-origin:bottom left}
+.gacha-drop .half.bot{bottom:0;border-radius:4px 4px 28px 28px;background:#FAF3DF;transform-origin:top right}
+.gacha-drop .star{position:absolute;inset:0;display:grid;place-items:center;color:#F2C14E;font-size:1.3rem;opacity:0}
+.gacha-machine.dropping .gacha-drop{animation:gachaDrop .7s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes gachaDrop{0%{opacity:0;transform:translateY(-74px) rotate(-160deg)}25%{opacity:1}70%{transform:translateY(0) rotate(14deg)}85%{transform:translateY(-9px) rotate(-7deg)}100%{opacity:1;transform:translateY(0) rotate(0)}}
+.gacha-machine.opening .gacha-drop{opacity:1}
+.gacha-machine.opening .gacha-drop .half.top{animation:gachaOpenTop .55s ease forwards}
+.gacha-machine.opening .gacha-drop .half.bot{animation:gachaOpenBot .55s ease forwards}
+.gacha-machine.opening .gacha-drop .star{animation:gachaStar .55s ease forwards}
+@keyframes gachaOpenTop{to{transform:translate(-24px,-26px) rotate(-58deg)}}
+@keyframes gachaOpenBot{to{transform:translate(24px,10px) rotate(42deg)}}
+@keyframes gachaStar{0%{opacity:0;transform:scale(.4)}60%{opacity:1}100%{opacity:1;transform:scale(1.7)}}
+.gacha-base{height:20px;margin:0 -6px;border-radius:6px 6px 14px 14px;background:linear-gradient(180deg,#244636,#142A20);border:3px solid #173125}
 .gacha-slot{min-height:1.6em;font-size:1.05rem;font-weight:800;letter-spacing:.06em;color:#F2C14E;text-align:center}
 .gacha-btn{appearance:none;border:none;cursor:pointer;min-height:54px;padding:14px 38px;border-radius:999px;background:#C8552E;color:#FFF6DC;font-size:1.05rem;font-weight:900;letter-spacing:.12em;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .15s ease,filter .15s ease}
 .gacha-btn:hover,.gacha-btn:focus-visible{transform:translateY(-2px) rotate(-.5deg);filter:brightness(1.08)}
@@ -958,8 +1002,8 @@ transition:transform .35s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s ease}
 .gacha-link-map{background:transparent;color:#2D4F3E;border:2px solid #2D4F3E}
 .gacha-again{background:#F2C14E;color:#1E3A2D;border:2px solid #F2C14E}
 .gacha-note{position:relative;margin:16px 0 0;text-align:center;font-size:.78rem;color:#B9A86B}
-@media(max-width:560px){.gacha-sec{padding:24px 16px 20px}.gacha-card{padding:22px 18px 18px}.gacha-actions a,.gacha-actions button{flex:1 1 auto}}
-@media(prefers-reduced-motion:reduce){.gacha-capsule.spinning,.gacha-card.pop{animation:none}.gacha-btn{transition:none}}
+@media(max-width:560px){.gacha-sec{padding:24px 14px 20px}.gacha-machine{width:min(330px,92vw)}.gacha-dome{height:196px}.gacha-card{padding:22px 18px 18px}.gacha-actions a,.gacha-actions button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.gacha-machine.spinning .gacha-caps,.gacha-machine.spinning .gacha-dial,.gacha-machine.dropping .gacha-drop,.gacha-machine.dropping .gacha-flap,.gacha-machine.opening .gacha-drop .half,.gacha-card.pop{animation:none}.gacha-btn{transition:none}}
 </style>
 <section class="gacha-sec" id="gacha" aria-label="今日のお宝ガチャ">
   <div class="gacha-head">
@@ -968,7 +1012,20 @@ transition:transform .35s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s ease}
     <p class="gacha-lead">全国1,570店舗から、今日の一軒をランダムに引き当てよう。</p>
   </div>
   <div class="gacha-stage">
-    <div class="gacha-capsule" id="gachaCapsule" aria-hidden="true">★</div>
+    <div class="gacha-machine" id="gachaMachine" aria-hidden="true">
+      <div class="gacha-dome"><span class="gacha-caps" style="left:8px;top:120px;background:linear-gradient(180deg,#C8552E 50%,#FAF3DF 50%)"></span><span class="gacha-caps" style="left:52px;top:138px;background:linear-gradient(180deg,#F2C14E 50%,#5B8E7D 50%)"></span><span class="gacha-caps" style="left:100px;top:124px;background:linear-gradient(180deg,#3E7CB1 50%,#D96A3B 50%)"></span><span class="gacha-caps" style="left:148px;top:140px;background:linear-gradient(180deg,#7FB069 50%,#8E6FB8 50%)"></span><span class="gacha-caps" style="left:196px;top:122px;background:linear-gradient(180deg,#E07A9A 50%,#4FA3A5 50%)"></span><span class="gacha-caps" style="left:238px;top:138px;background:linear-gradient(180deg,#FAF3DF 50%,#E8B33C 50%)"></span><span class="gacha-caps" style="left:26px;top:84px;background:linear-gradient(180deg,#5B8E7D 50%,#B44A24 50%)"></span><span class="gacha-caps" style="left:76px;top:92px;background:linear-gradient(180deg,#D96A3B 50%,#6FA8DC 50%)"></span><span class="gacha-caps" style="left:126px;top:80px;background:linear-gradient(180deg,#8E6FB8 50%,#A3C585 50%)"></span><span class="gacha-caps" style="left:176px;top:94px;background:linear-gradient(180deg,#4FA3A5 50%,#C8552E 50%)"></span><span class="gacha-caps" style="left:222px;top:82px;background:linear-gradient(180deg,#E8B33C 50%,#F2C14E 50%)"></span><span class="gacha-caps" style="left:52px;top:44px;background:linear-gradient(180deg,#B44A24 50%,#3E7CB1 50%)"></span><span class="gacha-caps" style="left:112px;top:36px;background:linear-gradient(180deg,#6FA8DC 50%,#7FB069 50%)"></span><span class="gacha-caps" style="left:172px;top:46px;background:linear-gradient(180deg,#A3C585 50%,#E07A9A 50%)"></span><span class="gacha-caps" style="left:96px;top:150px;background:linear-gradient(180deg,#C8552E 50%,#FAF3DF 50%)"></span><span class="gacha-caps" style="left:205px;top:152px;background:linear-gradient(180deg,#F2C14E 50%,#5B8E7D 50%)"></span></div>
+      <div class="gacha-collar"></div>
+      <div class="gacha-body">
+        <div class="gacha-plate">TREASURE GACHA</div>
+        <div class="gacha-panel">
+          <div class="gacha-coin"><div class="gacha-coin-slot"></div><span>コイン</span></div>
+          <div class="gacha-dial"></div>
+          <div class="gacha-price"><b>1回</b><span>無料</span></div>
+        </div>
+        <div class="gacha-exit"><div class="gacha-drop"><span class="half top"></span><span class="half bot"></span><span class="star">★</span></div><div class="gacha-flap"></div></div>
+      </div>
+      <div class="gacha-base"></div>
+    </div>
     <p class="gacha-slot" id="gachaSlot" aria-hidden="true">カプセルの中には、どこかの古着屋が…</p>
     <button type="button" class="gacha-btn" id="gachaBtn">ガチャを回す</button>
     <div class="gacha-result" id="gachaResult" aria-live="polite"></div>
@@ -1436,7 +1493,7 @@ var STORECOORDS={"STRAY SHEEP 千駄ヶ谷": [35.67449, 139.70602], "KOMEHYO名�
 (function(){
   function init(){
     var btn=document.getElementById("gachaBtn");
-    var capsule=document.getElementById("gachaCapsule");
+    var machine=document.getElementById("gachaMachine");
     var slot=document.getElementById("gachaSlot");
     var result=document.getElementById("gachaResult");
     if(!btn||!result||typeof DATA==="undefined"||!DATA.length){return;}
@@ -1493,20 +1550,32 @@ var STORECOORDS={"STRAY SHEEP 千駄ヶ谷": [35.67449, 139.70602], "KOMEHYO名�
     function spin(){
       if(spinning){return;}
       var target=pick();
-      if(reduced){show(target);return;}
+      if(reduced||!machine){show(target);return;}
       spinning=true;btn.disabled=true;
-      capsule.classList.add("spinning");
-      var ticks=0,total=16;
-      (function tick(){
+      machine.classList.remove("dropping","opening");
+      void machine.offsetWidth;
+      machine.classList.add("spinning");
+      slot.textContent="ハンドルを回しています…";
+      var ticks=0;
+      var iv=setInterval(function(){
         ticks++;
-        if(ticks>=total){
-          capsule.classList.remove("spinning");
-          btn.disabled=false;spinning=false;
-          show(target);return;
-        }
         slot.textContent=DATA[Math.floor(Math.random()*DATA.length)][0]+" …";
-        setTimeout(tick,40+ticks*ticks*1.6);
-      })();
+        if(ticks>=7){clearInterval(iv);}
+      },110);
+      setTimeout(function(){
+        machine.classList.remove("spinning");
+        machine.classList.add("dropping");
+        slot.textContent="カプセルが出てきました！";
+      },950);
+      setTimeout(function(){
+        machine.classList.remove("dropping");
+        machine.classList.add("opening");
+        slot.textContent="開けています…";
+      },1700);
+      setTimeout(function(){
+        btn.disabled=false;spinning=false;
+        show(target);
+      },2300);
     }
     btn.addEventListener("click",spin);
   }
