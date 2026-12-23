@@ -587,33 +587,69 @@ transition:transform .35s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s ease}
 @media(max-width:560px){.logo-lockup{gap:12px}.logo-type .lt-sub{letter-spacing:.34em}}
 </style>
 <style>
-/* ===== AREA GUIDE: rack tee + price tag, horizontal swipe ===== */
+/* ===== AREA GUIDE: Tinder-style swipe stack (price-tag cards) ===== */
 .area-guide-sec{position:relative;margin:6px 0 8px;padding:28px 0 22px;border-radius:24px;overflow:hidden;color:#F3E9D2;background:radial-gradient(90% 70% at 50% -10%,rgba(242,193,78,.22),transparent 55%),linear-gradient(180deg,#21392B 0%,#2D4F3E 58%,#1E3529 100%);box-shadow:0 18px 38px rgba(45,79,62,.18)}
 .area-guide-sec::before{content:"";position:absolute;inset:11px;border:1.5px dashed rgba(242,193,78,.55);border-radius:17px;pointer-events:none}
 .ag-head{position:relative;z-index:1;margin:0 26px 6px!important}
 .ag-head h2{color:#F3E9D2!important}
 .ag-head span{color:#E9C46A!important}
-.ag-lead{position:relative;z-index:1;margin:0 26px 18px;color:#E7E0CC;font-size:.9rem;line-height:1.8}
-.ag-scroll{position:relative;z-index:1;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:6px 26px 16px;scrollbar-width:thin;scrollbar-color:#C08A2D rgba(255,255,255,.14)}
-.ag-scroll:focus-visible{outline:3px solid #E9C46A;outline-offset:-3px}
-.ag-track{display:flex;gap:16px;width:max-content;max-width:none}
-.ag-card{position:relative;flex:0 0 min(330px,84vw);scroll-snap-align:start;display:flex;flex-direction:column;padding:18px 18px 16px!important;border:1px solid #D9CDB2!important;border-radius:16px;background:linear-gradient(165deg,#FFFDF6,#F7F0DD)!important;box-shadow:0 14px 28px rgba(0,0,0,.28)}
-.ag-card::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(122,90,52,.45);border-radius:11px;pointer-events:none}
-.ag-top{position:relative;display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #E5DCC4}
-.ag-tee{width:64px;height:60px;flex:0 0 auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.ag-lead{position:relative;z-index:1;margin:0 26px 14px;color:#E7E0CC;font-size:.9rem;line-height:1.8;text-align:center}
+/* progress (JS only) */
+.ag-progress{display:none;position:relative;z-index:1;align-items:center;gap:12px;width:min(380px,90vw);margin:0 auto 14px;font-size:.8rem;font-weight:900;letter-spacing:.14em;color:#E9C46A}
+.area-guide-sec.ag-js .ag-progress{display:flex}
+.ag-progress-bar{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+.ag-progress-bar i{display:block;height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(45deg,#E9C46A 0 8px,#C08A2D 8px 16px);transition:width .35s ease}
+/* stack: no-JS fallback is a plain grid */
+.ag-stack{position:relative;z-index:1;display:grid;gap:16px;padding:6px 26px 10px}
+.area-guide-sec.ag-js .ag-stack{display:block;width:min(380px,90vw);height:448px;margin:0 auto;padding:0}
+.ag-card{position:relative;display:flex;flex-direction:column;padding:20px 20px 18px!important;border:1px solid #D9CDB2!important;border-radius:18px;background:linear-gradient(165deg,#FFFDF6,#F7F0DD)!important;box-shadow:0 14px 28px rgba(0,0,0,.28)}
+.area-guide-sec.ag-js .ag-card{position:absolute;inset:0;height:100%;margin:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .32s ease,opacity .32s ease;will-change:transform}
+.area-guide-sec.ag-js .ag-card.ag-dragging{transition:none;cursor:grabbing}
+.ag-card::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(122,90,52,.45);border-radius:12px;pointer-events:none}
+.ag-top{position:relative;display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #E5DCC4}
+.ag-tee{width:76px;height:71px;flex:0 0 auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25));pointer-events:none}
 .ag-top-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
 .ag-pref{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:#8A7A55}
 .ag-romaji{font-family:Futura,"Century Gothic",sans-serif;font-size:.78rem;font-weight:900;letter-spacing:.16em;color:#2D4F3E;overflow-wrap:anywhere}
 .ag-count{margin-left:auto;flex:0 0 auto;padding:7px 11px;background:#E9C46A;color:#2B2110;font-weight:900;font-size:.9rem;transform:rotate(3deg);box-shadow:0 4px 10px rgba(0,0,0,.18);clip-path:polygon(8% 0,100% 0,100% 100%,8% 100%,0 50%)}
-.ag-card h3{position:relative;margin:0 0 8px!important;font-size:1.18rem!important;color:#1F1F1F!important}
-.ag-card p{position:relative;margin:0!important;font-size:.9rem!important;line-height:1.85!important;color:#3F3F3F!important}
-.ag-link{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:auto;padding:11px 18px;border-radius:999px;background:#2D4F3E;color:#fff!important;font-weight:800;text-decoration:none;align-self:flex-start;transform:translateY(0)}
-.ag-card p{margin-bottom:16px!important}
+.ag-card h3{position:relative;margin:0 0 8px!important;font-size:1.35rem!important;color:#1F1F1F!important}
+.ag-card p{position:relative;margin:0 0 16px!important;font-size:.92rem!important;line-height:1.85!important;color:#3F3F3F!important}
+.ag-link{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:auto;padding:11px 18px;border-radius:999px;background:#2D4F3E;color:#fff!important;font-weight:800;text-decoration:none;align-self:flex-start}
 .ag-link:hover,.ag-link:focus-visible{background:#21392B;text-decoration:underline}
 .ag-no{position:absolute;right:16px;bottom:14px;font-size:.7rem;font-weight:900;letter-spacing:.14em;color:#B09A6A}
-.ag-hint{position:relative;z-index:1;margin:2px 0 0;text-align:center;font-size:.74rem;font-weight:900;letter-spacing:.22em;color:#E9C46A}
-@media(max-width:700px){.area-guide-sec{padding:24px 0 20px;border-radius:20px}.area-guide-sec::before{inset:7px}.ag-head,.ag-lead{margin-left:18px!important;margin-right:18px!important}.ag-scroll{padding-left:18px;padding-right:18px}.ag-card{flex-basis:min(300px,84vw)}}
-@media(prefers-reduced-motion:reduce){.ag-scroll{scroll-behavior:auto}}
+/* LIKE / SKIP stamps (injected by JS) */
+.ag-stamp{position:absolute;top:18px;z-index:3;padding:6px 14px;border:3px solid currentColor;border-radius:10px;font-size:1.05rem;font-weight:900;letter-spacing:.12em;opacity:0;pointer-events:none;background:rgba(255,253,246,.88)}
+.ag-stamp-like{left:16px;color:#2D7A4F;transform:rotate(-12deg)}
+.ag-stamp-skip{right:16px;color:#B5542D;transform:rotate(12deg)}
+/* end panel */
+.ag-end{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center;border:1px solid #D9CDB2;border-radius:18px;background:linear-gradient(165deg,#FFFDF6,#F7F0DD);color:#1F1F1F;box-shadow:0 14px 28px rgba(0,0,0,.28)}
+.ag-end[hidden]{display:none}
+.ag-end::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(122,90,52,.45);border-radius:12px;pointer-events:none}
+.ag-end h3{margin:0;font-size:1.4rem;color:#2D4F3E}
+.ag-end p{margin:0;font-size:.92rem;line-height:1.8;color:#3F3F3F}
+.ag-restart{position:relative;min-height:52px;padding:12px 26px;border:0;border-radius:999px;background:#2D4F3E;color:#fff;font-size:1rem;font-weight:900;cursor:pointer}
+.ag-restart:hover,.ag-restart:focus-visible{background:#21392B}
+/* controls (JS only) */
+.ag-controls{display:none;position:relative;z-index:1;align-items:center;justify-content:center;gap:14px;margin:18px auto 4px;padding:0 18px}
+.area-guide-sec.ag-js .ag-controls{display:flex}
+.ag-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:76px;min-height:64px;padding:8px 14px;border-radius:999px;border:2px solid rgba(243,233,210,.5);background:rgba(255,253,246,.08);color:#F3E9D2;font-weight:900;cursor:pointer}
+.ag-btn b{font-size:1.5rem;line-height:1}
+.ag-btn span{font-size:.68rem;letter-spacing:.14em}
+.ag-btn-skip{border-color:#E08A63;color:#F2B49B}
+.ag-btn-like{min-width:92px;min-height:72px;border-color:#E9C46A;background:#E9C46A;color:#2B2110;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.ag-btn-like b{color:#B5542D}
+.ag-btn:hover:not(:disabled),.ag-btn:focus-visible:not(:disabled){transform:translateY(-2px)}
+.ag-btn:disabled{opacity:.35;cursor:default}
+.ag-btn:focus-visible,.ag-restart:focus-visible{outline:3px solid #E9C46A;outline-offset:2px}
+/* liked chips (JS only) */
+.ag-liked{display:none;position:relative;z-index:1;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:14px 26px 0;font-size:.82rem;color:#E7E0CC}
+.area-guide-sec.ag-js .ag-liked{display:flex}
+.ag-liked-label{font-weight:900;letter-spacing:.1em;color:#E9C46A}
+.ag-liked-chip{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#FFFDF6;color:#2D4F3E!important;font-weight:800;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.ag-liked-chip:hover,.ag-liked-chip:focus-visible{text-decoration:underline}
+.ag-hint{position:relative;z-index:1;margin:12px 0 0;text-align:center;font-size:.74rem;font-weight:900;letter-spacing:.18em;color:#E9C46A}
+@media(max-width:700px){.area-guide-sec{padding:24px 0 20px;border-radius:20px}.area-guide-sec::before{inset:7px}.ag-head,.ag-lead{margin-left:18px!important;margin-right:18px!important}.ag-stack{padding-left:18px;padding-right:18px}.area-guide-sec.ag-js .ag-stack{width:min(360px,90vw);height:462px}.ag-card{padding:18px 18px 16px!important}.ag-tee{width:66px;height:62px}.ag-controls{gap:10px}.ag-btn{min-width:68px}}
+@media(prefers-reduced-motion:reduce){.area-guide-sec.ag-js .ag-card,.ag-progress-bar i{transition:none}.ag-btn:hover:not(:disabled){transform:none}}
 </style>
 </head>
 <body>
@@ -844,8 +880,8 @@ transition:transform .35s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s ease}
 
 <section class="features" aria-label="このサイトの独自機能"><div class="features-head"><div><span class="features-kicker">✦ ORIGINAL FEATURES</span><h2>古着屋データベースの独自機能</h2></div><div class="features-stat" aria-hidden="true"><b>1,563</b><span>SHOPS · 47 PREFECTURES</span></div></div><p class="features-lead">全国1,563店舗の実在する古着屋を、店名・エリア・ジャンルから横断検索できます。地元の専門店を中心に、一部大手リユース店舗も含め、運営者が調査して掲載しています。</p><div class="features-grid"><article class="feature-card"><span class="feature-tag">TAG CHECK</span><span class="feature-no">No.01</span><span class="feature-icon" aria-hidden="true">🏷️</span><h3>タグで年代を判別</h3><p><a href="column/champion-tags.html">チャンピオンのタグ年代判別</a>や<a href="column/single-stitch.html">シングルステッチの見分け方</a>など、店頭でそのまま使える判別コラムを用意しています。</p></article><article class="feature-card"><span class="feature-tag">ROUTE</span><span class="feature-no">No.02</span><span class="feature-icon" aria-hidden="true">🧭</span><h3>エリア別モデルコース</h3><p><a href="column/route-shimokitazawa.html">下北沢66店の回り方</a>、<a href="column/route-koenji.html">高円寺</a>、<a href="column/route-harajuku.html">原宿</a>など、街ごとの回る順番と価格帯の目安をまとめています。</p></article><article class="feature-card"><span class="feature-tag">GENRE / PRICE</span><span class="feature-no">No.03</span><span class="feature-icon" aria-hidden="true">🔎</span><h3>ジャンル・価格帯で探す</h3><p>上の検索で「ミリタリー」「バンドT」「レザー」などのジャンル語でも店舗を絞り込めます。<a href="column/price.html">価格相場の目安</a>と合わせてご利用ください。</p></article></div></section><section class="area-guide-sec" aria-label="エリアガイド">
 <div class="section-head ag-head" id="guide"><h2>AREA GUIDE</h2><span>古着の街ガイド</span></div>
-<p class="ag-lead">全国の古着の街を、ラックのTシャツみたいに横へめくって探せます。気になる街のガイドへどうぞ。</p>
-<div class="ag-scroll" tabindex="0" aria-label="エリアガイド（横にスクロールできます）"><div class="ag-track">
+<p class="ag-lead">カードを左右にスワイプして古着の街を探そう。右で「行きたい♥」、左で「次へ」。♥した街は下に集まります。</p>
+<div class="ag-progress" aria-hidden="true"><span class="ag-progress-text">1 / 14</span><span class="ag-progress-bar"><i></i></span></div><div class="ag-stack" tabindex="0" aria-label="エリアガイド（左右キー、または下のボタンでも操作できます）">
 <article class="guide ag-card" style="--tee:#2D4F3E;--tee-ink:#F3E9D2"><div class="ag-top"><svg class="ag-tee" viewBox="0 0 220 205" aria-hidden="true" focusable="false"><path d="M110 34 V22 Q110 6 124 6 Q138 6 138 18 Q138 28 128 30" fill="none" stroke="#C8CCD2" stroke-width="6" stroke-linecap="round" transform="translate(0,-2)"/><path style="fill:var(--tee)" d="M74 18 L34 34 L12 82 L48 98 L56 84 L56 182 Q56 192 66 192 L154 192 Q164 192 164 182 L164 84 L172 98 L208 82 L186 34 L146 18 Q134 40 110 40 Q86 40 74 18 Z"/><path d="M74 18 Q86 40 110 40 Q134 40 146 18 Q134 30 110 30 Q86 30 74 18Z" fill="#000" opacity=".22"/><path d="M58 178 L162 178 M20 78 L50 92 M200 78 L170 92" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="6 5"/></svg><div class="ag-top-meta"><span class="ag-pref">TOKYO · 東京都</span><span class="ag-romaji">SHIMOKITAZAWA</span></div><span class="ag-count">66店</span></div><h3>下北沢（東京）</h3><p>駅前から路地まで古着屋が密集する、日本を代表する古着の街。アメカジ、ユーロ、レディース、ブランド古着まで幅広く、1日で何十軒も回れます。初めての古着巡りならまずここがおすすめです。</p><a class="ag-link" href="area/tokyo-shimokitazawa.html" aria-label="下北沢のガイドを見る（66店）">ガイドを見る →</a><span class="ag-no">No.01</span></article>
 <article class="guide ag-card" style="--tee:#B5542D;--tee-ink:#FFF0D6"><div class="ag-top"><svg class="ag-tee" viewBox="0 0 220 205" aria-hidden="true" focusable="false"><path d="M110 34 V22 Q110 6 124 6 Q138 6 138 18 Q138 28 128 30" fill="none" stroke="#C8CCD2" stroke-width="6" stroke-linecap="round" transform="translate(0,-2)"/><path style="fill:var(--tee)" d="M74 18 L34 34 L12 82 L48 98 L56 84 L56 182 Q56 192 66 192 L154 192 Q164 192 164 182 L164 84 L172 98 L208 82 L186 34 L146 18 Q134 40 110 40 Q86 40 74 18 Z"/><path d="M74 18 Q86 40 110 40 Q134 40 146 18 Q134 30 110 30 Q86 30 74 18Z" fill="#000" opacity=".22"/><path d="M58 178 L162 178 M20 78 L50 92 M200 78 L170 92" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="6 5"/></svg><div class="ag-top-meta"><span class="ag-pref">TOKYO · 東京都</span><span class="ag-romaji">KOENJI</span></div><span class="ag-count">73店</span></div><h3>高円寺（東京）</h3><p>商店街沿いに個性派の店が並ぶ、掘り出し物の街。価格帯が比較的手頃な店が多く、古着初心者でも入りやすい雰囲気です。純情商店街と南口のパル商店街が中心です。</p><a class="ag-link" href="area/tokyo-koenji.html" aria-label="高円寺のガイドを見る（73店）">ガイドを見る →</a><span class="ag-no">No.02</span></article>
 <article class="guide ag-card" style="--tee:#37505E;--tee-ink:#E6DDC6"><div class="ag-top"><svg class="ag-tee" viewBox="0 0 220 205" aria-hidden="true" focusable="false"><path d="M110 34 V22 Q110 6 124 6 Q138 6 138 18 Q138 28 128 30" fill="none" stroke="#C8CCD2" stroke-width="6" stroke-linecap="round" transform="translate(0,-2)"/><path style="fill:var(--tee)" d="M74 18 L34 34 L12 82 L48 98 L56 84 L56 182 Q56 192 66 192 L154 192 Q164 192 164 182 L164 84 L172 98 L208 82 L186 34 L146 18 Q134 40 110 40 Q86 40 74 18 Z"/><path d="M74 18 Q86 40 110 40 Q134 40 146 18 Q134 30 110 30 Q86 30 74 18Z" fill="#000" opacity=".22"/><path d="M58 178 L162 178 M20 78 L50 92 M200 78 L170 92" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="6 5"/></svg><div class="ag-top-meta"><span class="ag-pref">TOKYO · 東京都</span><span class="ag-romaji">NAKANO</span></div><span class="ag-count">4店</span></div><h3>中野（東京）</h3><p>中野ブロードウェイを中心に、ヴィンテージやアーカイブ系の専門店が集まります。マニアックな一点物を探すなら外せないエリアです。</p><a class="ag-link" href="area/tokyo-nakano.html" aria-label="中野のガイドを見る（4店）">ガイドを見る →</a><span class="ag-no">No.03</span></article>
@@ -860,8 +896,157 @@ transition:transform .35s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s ease}
 <article class="guide ag-card" style="--tee:#6B7F4E;--tee-ink:#F3E9D2"><div class="ag-top"><svg class="ag-tee" viewBox="0 0 220 205" aria-hidden="true" focusable="false"><path d="M110 34 V22 Q110 6 124 6 Q138 6 138 18 Q138 28 128 30" fill="none" stroke="#C8CCD2" stroke-width="6" stroke-linecap="round" transform="translate(0,-2)"/><path style="fill:var(--tee)" d="M74 18 L34 34 L12 82 L48 98 L56 84 L56 182 Q56 192 66 192 L154 192 Q164 192 164 182 L164 84 L172 98 L208 82 L186 34 L146 18 Q134 40 110 40 Q86 40 74 18 Z"/><path d="M74 18 Q86 40 110 40 Q134 40 146 18 Q134 30 110 30 Q86 30 74 18Z" fill="#000" opacity=".22"/><path d="M58 178 L162 178 M20 78 L50 92 M200 78 L170 92" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="6 5"/></svg><div class="ag-top-meta"><span class="ag-pref">KANAZAWA · 石川県</span><span class="ag-romaji">TATEMACHI</span></div><span class="ag-count">10店</span></div><h3>竪町（金沢）</h3><p>竪町ストリートを中心に古着屋が並ぶ、北陸の古着シーンの中心地。観光名所からも近く、旅行のついでに回れます。</p><a class="ag-link" href="area/ishikawa-tatemachi.html" aria-label="竪町のガイドを見る（10店）">ガイドを見る →</a><span class="ag-no">No.12</span></article>
 <article class="guide ag-card" style="--tee:#9C4A2F;--tee-ink:#FFF0D6"><div class="ag-top"><svg class="ag-tee" viewBox="0 0 220 205" aria-hidden="true" focusable="false"><path d="M110 34 V22 Q110 6 124 6 Q138 6 138 18 Q138 28 128 30" fill="none" stroke="#C8CCD2" stroke-width="6" stroke-linecap="round" transform="translate(0,-2)"/><path style="fill:var(--tee)" d="M74 18 L34 34 L12 82 L48 98 L56 84 L56 182 Q56 192 66 192 L154 192 Q164 192 164 182 L164 84 L172 98 L208 82 L186 34 L146 18 Q134 40 110 40 Q86 40 74 18 Z"/><path d="M74 18 Q86 40 110 40 Q134 40 146 18 Q134 30 110 30 Q86 30 74 18Z" fill="#000" opacity=".22"/><path d="M58 178 L162 178 M20 78 L50 92 M200 78 L170 92" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="6 5"/></svg><div class="ag-top-meta"><span class="ag-pref">KUMAMOTO · 熊本県</span><span class="ag-romaji">KAMITORI · SHIMOTORI</span></div><span class="ag-count">15店</span></div><h3>上通・下通（熊本）</h3><p>熊本市中心部のアーケード周辺に店舗が集まります。九州南部の古着拠点で、地元密着の専門店が元気なエリアです。</p><a class="ag-link" href="kumamoto.html" aria-label="上通・下通の熊本の店舗を見る（15店）">熊本の店舗を見る →</a><span class="ag-no">No.13</span></article>
 <article class="guide ag-card" style="--tee:#A85B32;--tee-ink:#FFF0D6"><div class="ag-top"><svg class="ag-tee" viewBox="0 0 220 205" aria-hidden="true" focusable="false"><path d="M110 34 V22 Q110 6 124 6 Q138 6 138 18 Q138 28 128 30" fill="none" stroke="#C8CCD2" stroke-width="6" stroke-linecap="round" transform="translate(0,-2)"/><path style="fill:var(--tee)" d="M74 18 L34 34 L12 82 L48 98 L56 84 L56 182 Q56 192 66 192 L154 192 Q164 192 164 182 L164 84 L172 98 L208 82 L186 34 L146 18 Q134 40 110 40 Q86 40 74 18 Z"/><path d="M74 18 Q86 40 110 40 Q134 40 146 18 Q134 30 110 30 Q86 30 74 18Z" fill="#000" opacity=".22"/><path d="M58 178 L162 178 M20 78 L50 92 M200 78 L170 92" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="6 5"/></svg><div class="ag-top-meta"><span class="ag-pref">NAHA · 沖縄県</span><span class="ag-romaji">KOKUSAI DORI</span></div><span class="ag-count">9店</span></div><h3>国際通り（那覇）</h3><p>国際通りと周辺の路地に古着屋が点在。米軍放出品など沖縄らしい品揃えに出会えます。那覇から足を延ばしてコザの名店巡りもおすすめです。</p><a class="ag-link" href="area/okinawa-naha.html" aria-label="国際通りのガイドを見る（9店）">ガイドを見る →</a><span class="ag-no">No.14</span></article>
-</div></div>
-<p class="ag-hint" aria-hidden="true">← SWIPE →　横にスワイプしてエリアを探す</p>
+<div class="ag-end" hidden><h3>全部見ました！</h3><p class="ag-end-liked"></p><button type="button" class="ag-restart">↩ 最初からやり直す</button></div></div><div class="ag-controls"><button type="button" class="ag-btn ag-btn-undo" aria-label="1枚戻す"><b aria-hidden="true">↩</b><span>戻す</span></button><button type="button" class="ag-btn ag-btn-skip" aria-label="次へ（左スワイプ）"><b aria-hidden="true">×</b><span>次へ</span></button><button type="button" class="ag-btn ag-btn-like" aria-label="行きたい（右スワイプ）"><b aria-hidden="true">♥</b><span>行きたい</span></button></div><div class="ag-liked"><span class="ag-liked-label">行きたい♥</span><span class="ag-liked-list">まだありません</span></div><p class="ag-hint" aria-hidden="true">← 次へ　SWIPE　行きたい →</p>
+<script>
+(function(){
+var sec=document.querySelector('.area-guide-sec');
+if(!sec)return;
+var stack=sec.querySelector('.ag-stack');
+var cards=Array.prototype.slice.call(stack.querySelectorAll('.ag-card'));
+var end=sec.querySelector('.ag-end');
+var endLiked=sec.querySelector('.ag-end-liked');
+var progText=sec.querySelector('.ag-progress-text');
+var progBar=sec.querySelector('.ag-progress-bar i');
+var btnUndo=sec.querySelector('.ag-btn-undo');
+var btnSkip=sec.querySelector('.ag-btn-skip');
+var btnLike=sec.querySelector('.ag-btn-like');
+var btnRestart=sec.querySelector('.ag-restart');
+var likedList=sec.querySelector('.ag-liked-list');
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var index=0,history=[],liked=[],animating=false,suppressClick=false;
+cards.forEach(function(c){
+  var like=document.createElement('span');like.className='ag-stamp ag-stamp-like';like.textContent='行きたい ♥';like.setAttribute('aria-hidden','true');c.appendChild(like);
+  var skip=document.createElement('span');skip.className='ag-stamp ag-stamp-skip';skip.textContent='次へ ×';skip.setAttribute('aria-hidden','true');c.appendChild(skip);
+});
+sec.classList.add('ag-js');
+function stamps(c,dx){
+  var like=c.querySelector('.ag-stamp-like'),skip=c.querySelector('.ag-stamp-skip');
+  if(like)like.style.opacity=dx>0?Math.min(dx/80,1):0;
+  if(skip)skip.style.opacity=dx<0?Math.min(-dx/80,1):0;
+}
+function renderLiked(){
+  likedList.innerHTML='';
+  if(!liked.length){likedList.textContent='まだありません';return;}
+  liked.forEach(function(i){
+    var link=cards[i].querySelector('.ag-link');
+    var name=cards[i].querySelector('h3').textContent.replace(/（.*）$/,'');
+    var a=document.createElement('a');a.className='ag-liked-chip';a.href=link.getAttribute('href');a.textContent='♥ '+name;
+    likedList.appendChild(a);
+  });
+}
+function layout(){
+  cards.forEach(function(c,i){
+    var pos=i-index;
+    var link=c.querySelector('.ag-link');
+    if(pos<0){c.style.display='none';c.setAttribute('aria-hidden','true');if(link)link.tabIndex=-1;return;}
+    c.style.display='flex';
+    c.style.zIndex=String(100-pos);
+    c.style.pointerEvents=pos===0?'auto':'none';
+    if(pos===0){c.style.transform='';c.style.opacity='1';c.removeAttribute('aria-hidden');if(link)link.tabIndex=0;}
+    else if(pos===1){c.style.transform='translateY(14px) scale(.96) rotate(1.6deg)';c.style.opacity='1';c.setAttribute('aria-hidden','true');if(link)link.tabIndex=-1;}
+    else if(pos===2){c.style.transform='translateY(26px) scale(.92) rotate(-1.6deg)';c.style.opacity='1';c.setAttribute('aria-hidden','true');if(link)link.tabIndex=-1;}
+    else{c.style.transform='translateY(26px) scale(.92)';c.style.opacity='0';c.setAttribute('aria-hidden','true');if(link)link.tabIndex=-1;}
+    stamps(c,0);
+  });
+  var done=index>=cards.length;
+  end.hidden=!done;
+  if(done)endLiked.textContent=liked.length?('「行きたい」は'+liked.length+'エリア。下のチップからガイドへどうぞ。'):'気になる街があったら、もう一度めくってみてください。';
+  progText.textContent=Math.min(index+1,cards.length)+' / '+cards.length;
+  progBar.style.width=(index/cards.length*100)+'%';
+  btnUndo.disabled=!history.length||animating;
+  btnSkip.disabled=done||animating;
+  btnLike.disabled=done||animating;
+  renderLiked();
+}
+function fly(dir){
+  if(animating||index>=cards.length)return;
+  animating=true;
+  var card=cards[index],next=cards[index+1];
+  stamps(card,dir*100);
+  card.classList.remove('ag-dragging');
+  card.style.transition=reduce?'none':'transform .38s ease,opacity .38s ease';
+  card.style.transform='translateX('+(dir*Math.max(window.innerWidth,420))+'px) rotate('+(dir*18)+'deg)';
+  card.style.opacity='.85';
+  if(next){next.style.transition=reduce?'none':'transform .38s ease';next.style.transform='';next.style.opacity='1';}
+  setTimeout(function(){
+    history.push({index:index,dir:dir});
+    if(dir>0)liked.push(index);
+    index++;
+    card.style.transition='';card.style.transform='';card.style.opacity='';
+    if(next)next.style.transition='';
+    animating=false;
+    layout();
+  },reduce?0:390);
+}
+function undo(){
+  if(animating||!history.length)return;
+  var entry=history.pop();
+  index=entry.index;
+  var li=liked.indexOf(index);
+  if(entry.dir>0&&li>-1)liked.splice(li,1);
+  var card=cards[index];
+  layout();
+  if(!reduce){
+    card.style.transition='none';
+    card.style.transform='translateX('+(entry.dir*Math.max(window.innerWidth,420))+'px) rotate('+(entry.dir*18)+'deg)';
+    void card.offsetWidth;
+    card.style.transition='transform .38s ease';
+    card.style.transform='';
+    setTimeout(function(){card.style.transition='';},400);
+  }
+}
+btnSkip.addEventListener('click',function(){fly(-1);});
+btnLike.addEventListener('click',function(){fly(1);});
+btnUndo.addEventListener('click',undo);
+btnRestart.addEventListener('click',function(){index=0;history=[];liked=[];layout();});
+stack.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'){e.preventDefault();fly(-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();fly(1);}
+});
+/* drag: horizontal only, vertical scroll stays with the page (touch-action:pan-y) */
+var drag=null;
+stack.addEventListener('pointerdown',function(e){
+  if(animating||index>=cards.length)return;
+  var card=e.target.closest?e.target.closest('.ag-card'):null;
+  if(card!==cards[index])return;
+  drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,dx:0,dy:0,moved:false};
+  card.classList.add('ag-dragging');
+  try{card.setPointerCapture(e.pointerId);}catch(err){}
+});
+stack.addEventListener('pointermove',function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  drag.dx=e.clientX-drag.x0;drag.dy=e.clientY-drag.y0;
+  if(Math.abs(drag.dx)>8)drag.moved=true;
+  if(!drag.moved)return;
+  var card=cards[index];
+  card.style.transform='translate('+drag.dx+'px,'+(drag.dy*0.15)+'px) rotate('+(drag.dx/16)+'deg)';
+  stamps(card,drag.dx);
+  var next=cards[index+1];
+  if(next){var t=Math.min(Math.abs(drag.dx)/120,1);next.style.transform='translateY('+(14-14*t)+'px) scale('+(0.96+0.04*t)+') rotate('+(1.6-1.6*t)+'deg)';}
+});
+function endDrag(e,cancelled){
+  if(!drag||e.pointerId!==drag.id)return;
+  var dx=drag.dx,moved=drag.moved;
+  drag=null;
+  var card=cards[index];
+  if(card)card.classList.remove('ag-dragging');
+  if(moved){suppressClick=true;setTimeout(function(){suppressClick=false;},350);}
+  if(!cancelled&&dx>90){fly(1);return;}
+  if(!cancelled&&dx<-90){fly(-1);return;}
+  if(card){card.style.transition=reduce?'none':'transform .3s ease';card.style.transform='';stamps(card,0);
+    setTimeout(function(){card.style.transition='';},320);}
+  var next=cards[index+1];
+  if(next){next.style.transition=reduce?'none':'transform .3s ease';next.style.transform='translateY(14px) scale(.96) rotate(1.6deg)';
+    setTimeout(function(){next.style.transition='';},320);}
+}
+stack.addEventListener('pointerup',function(e){endDrag(e,false);});
+stack.addEventListener('pointercancel',function(e){endDrag(e,true);});
+stack.addEventListener('click',function(e){
+  if(suppressClick){e.preventDefault();e.stopPropagation();}
+},true);
+layout();
+})();
+</script>
 </section>
 
 <div class="section-head" id="prefectures"><h2>PREFECTURES</h2><span>都道府県から探す</span></div>
