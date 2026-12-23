@@ -343,8 +343,6 @@ main{padding-top:22px}
 .menu summary::after{color:var(--accent)}
 #installBar{background:#EEF3EF!important;border-color:#CBD8CF!important}
 #installBtn{background:var(--accent)!important;min-height:44px}
-section[aria-label="このサイトの独自機能"]{border-color:var(--line)!important}
-section[aria-label="このサイトの独自機能"] article{background:#F4F1EA!important}
 .guide p,.info p,.info li,.faq p{color:#3F3F3F}
 .prefregion a,.footnav a,.mecca-guide-link{color:var(--accent)}
 .sitenav{background:var(--bg)}
@@ -537,6 +535,44 @@ input::placeholder{color:#767676}
 #installBar{margin:36px auto 0!important}
 @media(max-width:480px){.main-areas-btn{padding:12px 16px;gap:11px}.mab-main{font-size:1rem}.mab-sub{font-size:.74rem}.mab-tee svg{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.main-areas-btn{transition:none}.main-areas-btn:hover,.main-areas-btn:active{transform:none}}
+
+/* ===== 独自機能: ヴィンテージタグ/パッチカード ===== */
+.features{position:relative;margin:6px 0 38px;padding:30px 26px 26px;border-radius:24px;overflow:hidden;color:#F3E9D2;
+background:
+ radial-gradient(700px 260px at 18% -10%,rgba(233,196,106,.28),transparent 60%),
+ radial-gradient(600px 300px at 92% 0%,rgba(233,196,106,.14),transparent 55%),
+ repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 26px),
+ linear-gradient(160deg,#22382D 0%,#18271F 55%,#101B15 100%);
+box-shadow:0 24px 55px rgba(24,39,31,.35),inset 0 1px 0 rgba(255,240,214,.18)}
+.features::before{content:"";position:absolute;inset:11px;border:1.5px dashed rgba(233,196,106,.5);border-radius:17px;pointer-events:none}
+.features::after{content:"EST. 2026 · FURUGIYA DB";position:absolute;right:26px;bottom:14px;font-size:10px;font-weight:900;letter-spacing:.3em;color:rgba(216,201,163,.55)}
+.features-head{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 22px;margin:0 4px 6px}
+.features-kicker{display:inline-block;background:#E9C46A;color:#2C2016;font-size:11px;font-weight:900;letter-spacing:.26em;padding:5px 12px 5px 15px;border-radius:3px 12px 12px 3px;transform:rotate(-1.5deg);box-shadow:0 5px 12px rgba(0,0,0,.35)}
+.features h2{margin:8px 0 0;font-size:clamp(1.45rem,4.6vw,2.1rem);line-height:1.25;letter-spacing:.02em;color:#FFF6E0;text-shadow:0 3px 14px rgba(0,0,0,.45)}
+.features-stat{margin-left:auto;text-align:right;line-height:1}
+.features-stat b{display:block;font-size:clamp(2.2rem,7vw,3.4rem);font-weight:900;letter-spacing:.01em;color:#E9C46A;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+.features-stat span{display:block;margin-top:5px;font-size:11px;font-weight:900;letter-spacing:.3em;color:#D8C9A3}
+.features-lead{position:relative;margin:10px 4px 22px;max-width:46em;color:#E7DCC0;font-size:.95rem;line-height:1.85}
+.features-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:0 2px 14px}
+.feature-card{position:relative;padding:22px 20px 20px;border-radius:16px;color:#2A2118;
+background:linear-gradient(165deg,#FBF3DE 0%,#F3E5C3 58%,#EBD9AC 100%);
+box-shadow:0 14px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.8);
+transition:transform .35s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s ease}
+.feature-card::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(122,90,52,.55);border-radius:11px;pointer-events:none}
+.feature-card::after{content:"";position:absolute;left:16px;top:16px;width:11px;height:11px;border-radius:50%;background:#18271F;box-shadow:inset 0 0 0 2.5px #C9B489,0 2px 4px rgba(0,0,0,.35)}
+.feature-card:nth-child(1){transform:rotate(-1.1deg)}
+.feature-card:nth-child(2){transform:rotate(.8deg) translateY(6px)}
+.feature-card:nth-child(3){transform:rotate(-.6deg)}
+.feature-card:hover,.feature-card:focus-within{transform:rotate(0deg) translateY(-8px) scale(1.02);box-shadow:0 26px 44px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.85);z-index:2}
+.feature-no{display:block;margin:2px 0 4px 22px;font-size:12px;font-weight:900;letter-spacing:.34em;color:#8A6D3B}
+.feature-icon{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:8px 0 12px;border-radius:50%;background:#2D4F3E;color:#E9C46A;font-size:27px;box-shadow:0 8px 18px rgba(45,79,62,.45),inset 0 0 0 2px rgba(233,196,106,.65)}
+.feature-card h3{margin:0 0 8px;font-size:1.18rem;line-height:1.4;color:#22382D}
+.feature-card p{margin:0;font-size:.9rem;line-height:1.8;color:#4A3B28}
+.feature-card a{color:#2D4F3E;font-weight:800;text-decoration:underline;text-decoration-color:#C99A2E;text-decoration-thickness:2px;text-underline-offset:3px}
+.feature-card a:hover{color:#8A6D3B}
+.feature-tag{position:absolute;right:14px;top:14px;transform:rotate(6deg);background:#2D4F3E;color:#F3E9D2;font-size:10px;font-weight:900;letter-spacing:.18em;padding:4px 9px;border-radius:3px 9px 9px 3px;box-shadow:0 4px 9px rgba(0,0,0,.3)}
+@media(max-width:700px){.features{padding:24px 16px 34px;border-radius:20px}.features::before{inset:7px}.features-stat{margin-left:0;text-align:left}.feature-card:nth-child(2){transform:rotate(.8deg)}}
+@media(prefers-reduced-motion:reduce){.feature-card{transition:none}.feature-card:hover,.feature-card:focus-within{transform:none}}
 </style>
 </head>
 <body>
@@ -765,7 +801,7 @@ input::placeholder{color:#767676}
 </svg><span class="tee-print"><span class="tee-city">NAHA · 沖縄県</span><span class="tee-name">国際通り</span><span class="tee-romaji">KOKUSAI DORI</span><span class="tee-count">9 SHOPS</span></span></span><span class="rack-tag">9店</span></span></button></div><div class="rack-floor" aria-hidden="true"></div></div></div><p class="rack-hint" aria-hidden="true">← SWIPE THE RACK →　Tシャツをタップで店舗一覧</p></div><div class="mecca-results" id="meccaResults" aria-live="polite"></div></section>
 
 
-<section aria-label="このサイトの独自機能" style="margin:0 0 34px;background:#fff;border:1px solid #d8dde5;border-radius:18px;padding:24px"><h2 style="margin:0 0 8px">古着屋データベースの独自機能</h2><p style="margin:0 0 14px;color:#39414e">全国1,563店舗の実在する古着屋を、店名・エリア・ジャンルから横断検索できます。地元の専門店を中心に、一部大手リユース店舗も含め、運営者が調査して掲載しています。</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><article style="background:#eef3fd;border-radius:12px;padding:16px"><h3 style="margin:0 0 6px;font-size:1rem">タグで年代を判別</h3><p style="margin:0;font-size:.88rem"><a href="column/champion-tags.html">チャンピオンのタグ年代判別</a>や<a href="column/single-stitch.html">シングルステッチの見分け方</a>など、店頭でそのまま使える判別コラムを用意しています。</p></article><article style="background:#eef3fd;border-radius:12px;padding:16px"><h3 style="margin:0 0 6px;font-size:1rem">エリア別モデルコース</h3><p style="margin:0;font-size:.88rem"><a href="column/route-shimokitazawa.html">下北沢66店の回り方</a>、<a href="column/route-koenji.html">高円寺</a>、<a href="column/route-harajuku.html">原宿</a>など、街ごとの回る順番と価格帯の目安をまとめています。</p></article><article style="background:#eef3fd;border-radius:12px;padding:16px"><h3 style="margin:0 0 6px;font-size:1rem">ジャンル・価格帯で探す</h3><p style="margin:0;font-size:.88rem">上の検索で「ミリタリー」「バンドT」「レザー」などのジャンル語でも店舗を絞り込めます。<a href="column/price.html">価格相場の目安</a>と合わせてご利用ください。</p></article></div></section><section aria-label="エリアガイド">
+<section class="features" aria-label="このサイトの独自機能"><div class="features-head"><div><span class="features-kicker">✦ ORIGINAL FEATURES</span><h2>古着屋データベースの独自機能</h2></div><div class="features-stat" aria-hidden="true"><b>1,563</b><span>SHOPS · 47 PREFECTURES</span></div></div><p class="features-lead">全国1,563店舗の実在する古着屋を、店名・エリア・ジャンルから横断検索できます。地元の専門店を中心に、一部大手リユース店舗も含め、運営者が調査して掲載しています。</p><div class="features-grid"><article class="feature-card"><span class="feature-tag">TAG CHECK</span><span class="feature-no">No.01</span><span class="feature-icon" aria-hidden="true">🏷️</span><h3>タグで年代を判別</h3><p><a href="column/champion-tags.html">チャンピオンのタグ年代判別</a>や<a href="column/single-stitch.html">シングルステッチの見分け方</a>など、店頭でそのまま使える判別コラムを用意しています。</p></article><article class="feature-card"><span class="feature-tag">ROUTE</span><span class="feature-no">No.02</span><span class="feature-icon" aria-hidden="true">🧭</span><h3>エリア別モデルコース</h3><p><a href="column/route-shimokitazawa.html">下北沢66店の回り方</a>、<a href="column/route-koenji.html">高円寺</a>、<a href="column/route-harajuku.html">原宿</a>など、街ごとの回る順番と価格帯の目安をまとめています。</p></article><article class="feature-card"><span class="feature-tag">GENRE / PRICE</span><span class="feature-no">No.03</span><span class="feature-icon" aria-hidden="true">🔎</span><h3>ジャンル・価格帯で探す</h3><p>上の検索で「ミリタリー」「バンドT」「レザー」などのジャンル語でも店舗を絞り込めます。<a href="column/price.html">価格相場の目安</a>と合わせてご利用ください。</p></article></div></section><section aria-label="エリアガイド">
 <div class="section-head" id="guide"><h2>AREA GUIDE</h2><span>古着の街ガイド</span></div>
 <div class="guides">
 <article class="guide"><h3>下北沢（東京）</h3><p>駅前から路地まで古着屋が密集する、日本を代表する古着の街。アメカジ、ユーロ、レディース、ブランド古着まで幅広く、1日で何十軒も回れます。初めての古着巡りならまずここがおすすめです。</p></article>
