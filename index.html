@@ -650,6 +650,44 @@ transition:transform .35s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s ease}
 .ag-hint{position:relative;z-index:1;margin:12px 0 0;text-align:center;font-size:.74rem;font-weight:900;letter-spacing:.18em;color:#E9C46A}
 @media(max-width:700px){.area-guide-sec{padding:24px 0 20px;border-radius:20px}.area-guide-sec::before{inset:7px}.ag-head,.ag-lead{margin-left:18px!important;margin-right:18px!important}.ag-stack{padding-left:18px;padding-right:18px}.area-guide-sec.ag-js .ag-stack{width:min(360px,90vw);height:462px}.ag-card{padding:18px 18px 16px!important}.ag-tee{width:66px;height:62px}.ag-controls{gap:10px}.ag-btn{min-width:68px}}
 @media(prefers-reduced-motion:reduce){.area-guide-sec.ag-js .ag-card,.ag-progress-bar i{transition:none}.ag-btn:hover:not(:disabled){transform:none}}
+
+/* COLUMN: random 3 price-tag cards */
+.column3-sec{position:relative;margin:44px 0 8px;padding:26px 26px 22px;border-radius:22px;background:linear-gradient(180deg,#FAF6EC,#F3ECDB);border:1px solid #E3D9BE;box-shadow:0 14px 30px rgba(45,79,62,.10)}
+.column3-sec::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(45,79,62,.35);border-radius:16px;pointer-events:none}
+.column3-head{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin:0 6px 6px}
+.column3-head h2{margin:0;font-family:Futura,"Century Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN",sans-serif;font-size:.98rem;font-weight:900;letter-spacing:.18em;color:#2D4F3E}
+.column3-head span{color:#8A6D2F;font-size:.74rem;font-weight:800;letter-spacing:.14em}
+.column3-lead{position:relative;margin:0 6px 16px;color:#5B5546;font-size:.88rem}
+.column3-kicker{display:inline-block;background:#E9C46A;color:#2D4F3E;font-size:.68rem;font-weight:900;letter-spacing:.16em;padding:4px 12px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 3px 8px rgba(0,0,0,.12);margin-bottom:8px}
+.column3-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.column3-card{position:relative;display:flex;flex-direction:column;background:#FFFDF6;border:1px solid #E5DFC8;border-radius:14px;padding:20px 18px 16px;box-shadow:0 10px 22px rgba(45,79,62,.12);transition:transform .18s,box-shadow .18s}
+.column3-card:nth-child(1){transform:rotate(-1.1deg)}
+.column3-card:nth-child(2){transform:rotate(.7deg)}
+.column3-card:nth-child(3){transform:rotate(-.5deg)}
+.column3-card:hover{transform:rotate(0) translateY(-4px);box-shadow:0 16px 30px rgba(45,79,62,.18)}
+.column3-card::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(201,162,39,.55);border-radius:10px;pointer-events:none}
+.column3-ring{position:absolute;top:10px;left:14px;width:14px;height:14px;border:3px solid #C9A227;border-radius:50%;background:#FAF6EC;box-shadow:inset 0 0 0 2px #FFFDF6}
+.column3-no{position:absolute;top:12px;right:16px;font-size:.7rem;font-weight:900;letter-spacing:.12em;color:#B5542D}
+.column3-thumb{position:relative;margin:16px 0 12px;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#2D4F3E,#3E6B54)}
+.column3-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.column3-thumb-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#FAF6EC;text-align:center;padding:10px}
+.column3-thumb-txt b{font-family:Futura,"Century Gothic",sans-serif;font-size:.95rem;letter-spacing:.14em}
+.column3-thumb-txt i{font-style:normal;color:#E9C46A;font-size:.8rem;letter-spacing:.3em}
+.column3-cat{align-self:flex-start;background:#2D4F3E;color:#FAF6EC;font-size:.68rem;font-weight:800;letter-spacing:.1em;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.column3-card h3{margin:0 0 8px;font-size:1.02rem;line-height:1.45}
+.column3-card h3 a{color:#1F1F1F;text-decoration:none}
+.column3-card h3 a:hover{text-decoration:underline}
+.column3-card p{margin:0 0 14px;color:#5B5546;font-size:.86rem;line-height:1.65;flex:1}
+.column3-read{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#E9C46A;color:#2D4F3E!important;font-weight:900;text-decoration:none;font-size:.88rem}
+.column3-read:hover,.column3-read:focus-visible{text-decoration:underline}
+.column3-actions{position:relative;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:18px 0 2px}
+.column3-shuffle{appearance:none;cursor:pointer;min-height:48px;padding:10px 24px;border-radius:999px;border:2px dashed #C9A227;background:#2D4F3E;color:#FAF6EC;font:inherit;font-weight:900;font-size:.92rem}
+.column3-shuffle:hover{transform:translateY(-2px)}
+.column3-shuffle:focus-visible,.column3-list:focus-visible{outline:3px solid #E9C46A;outline-offset:2px}
+.column3-list{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:999px;background:#FFFDF6;border:1px solid #C9A227;color:#2D4F3E!important;font-weight:900;text-decoration:none;font-size:.92rem}
+.column3-grid .guide{background:#FFFDF6;border:1px solid #E5DFC8;border-radius:14px;padding:18px}
+@media(max-width:760px){.column3-sec{padding:22px 16px 18px}.column3-grid{grid-template-columns:1fr}.column3-card{transform:none!important}.column3-thumb{aspect-ratio:16/7}}
+@media(prefers-reduced-motion:reduce){.column3-card,.column3-shuffle{transition:none}.column3-card:hover,.column3-shuffle:hover{transform:none}}
 /* PREFECTURES: one step smaller type (tap targets kept at 44px) */
 #prefectures h2{font-size:.84rem}
 #prefectures span{font-size:.66rem}
@@ -1064,14 +1102,49 @@ layout();
 </script>
 </section>
 
-<div class="section-head" id="column"><h2>COLUMN</h2><span>古着の豆知識</span></div>
-<div class="guides">
+<section class="column3-sec" aria-label="コラム">
+<div class="column3-head" id="column"><div><span class="column3-kicker">✦ RANDOM PICK UP</span><h2>COLUMN</h2></div><span>古着の豆知識 · 全57本からランダム3記事</span></div>
+<p class="column3-lead">開くたびに違う3本が出てきます。気になるタグをめくってみてください。</p>
+<div class="column3-grid" id="column3Grid">
 <article class="guide"><h3><a href="column/dating.html" style="color:#101828;text-decoration:none">古着の年代の見分け方</a></h3><p>タグ・ステッチ・素材表示など、年代判別の基本のコツを解説します。</p></article>
 <article class="guide"><h3><a href="column/care.html" style="color:#101828;text-decoration:none">古着の洗い方と匂い対策</a></h3><p>買ってきたその日にやりたいケアと、素材別の洗い方の基本です。</p></article>
 <article class="guide"><h3><a href="column/sell-tips.html" style="color:#101828;text-decoration:none">古着を高く売るコツ</a></h3><p>買取前にやるべき準備と、宅配買取の活用法を紹介します。</p></article>
 <article class="guide"><h3><a href="column/beginner.html" style="color:#101828;text-decoration:none">初心者が最初に買うべき5アイテム</a></h3><p>失敗しにくく着回しの効く、最初の古着選びの指針です。</p></article>
 </div>
-<p style="margin:0 0 18px"><a href="column.html" style="color:#1748b5;font-weight:700">コラム一覧を見る（全57本）</a></p>
+<div class="column3-actions"><button type="button" class="column3-shuffle" id="column3Shuffle">↻ 別の3記事を見る</button><a class="column3-list" href="column.html">コラム一覧を見る（全57本）</a></div>
+<script>
+(function(){
+var COLUMNS=[["column/aloha-shirt.html","古着のアロハシャツ（ハワイアンシャツ）の選び方","古着のアロハシャツを素材（レーヨン・コットン・シルク）、柄の種類、ボタンの素材、サイズ感で選ぶ方法を解説。ヴィンテージと復刻の違い、店頭チェッ…","アイテム選び","img/column/aloha-shirt.webp","ALOHA SHIRT"],["column/amekaji.html","アメカジとは？代表的な系統と定番アイテム入門","アメカジ（アメリカンカジュアル）の成り立ちと、ワーク・ミリタリー・アイビーなどの系統、揃えたい定番アイテムを初心者向けに解説します。","入門ガイド","","AMEKAJI"],["column/band-tee.html","バンドTシャツの見分け方","ヴィンテージのバンドTシャツは、タグ・ステッチ・プリントの質感・コピーライト表記の組み合わせで見分けます。当時物とリプリント（復刻）の違いと、…","年代判別","","BAND TEE"],["column/beginner.html","古着初心者が最初に買うべきアイテム5選","初めての古着、何から買えばいい？失敗しにくく、着回しが効いて、古着らしさも楽しめる最初の5アイテムを紹介します。","入門ガイド","","BEGINNER"],["column/boa-jacket.html","古着のボアジャケットの選び方","古着のボアジャケットの選び方を解説。ランチコートとデニムボアの違い、年代の見分け方、サイズ感と状態チェック、着こなしのヒントをまとめました。","アイテム選び","","BOA JACKET"],["column/brands.html","古着で覚えたい定番ブランド入門","古着屋でよく出会う定番ブランドのジャンル別入門。ワーク、スポーツ、カレッジ、ミリタリー周辺など、最初に覚えたい名前と見どころを整理します。","入門ガイド","","BRANDS"],["column/care.html","古着の洗い方と匂い対策","古着特有の匂いの落とし方、素材別の洗い方の基本、保管のコツを解説。お気に入りの一着を長く着るためのケア入門です。","古着の楽しみ方","","CARE"],["column/cargo-pants.html","古着のカーゴパンツの選び方","古着のカーゴパンツの選び方を解説。米軍M-65やユーロミリタリー、民間ブランド物の違い、ポケットと裾の仕様、太さと状態チェック、着こなしのポイ…","アイテム選び","img/column/cargo-pants.webp","CARGO PANTS"],["column/champion-tags.html","チャンピオンのタグの変遷","チャンピオン製品の年代判別で使われるタグの変遷を解説。ランタグ、バータグ、単色タグ、トリコタグ、刺繍タグの見分け方の目安を紹介します。","年代判別","","CHAMPION TAGS"],["column/chino-pants.html","古着のチノパンの選び方","古着のチノパンの選び方を解説。ミリタリーのM-45やワーク系、ラルフローレンなど定番ブランドの違い、年代の見分け方、太さと裾の状態チェックをま…","アイテム選び","","CHINO PANTS"],["column/corduroy-pants.html","古着のコーデュロイパンツの選び方","古着のコーデュロイパンツの選び方を解説。畝の太さの違い、年代の見分け方、サイズ感と状態チェック、着こなしのヒントをまとめました。","アイテム選び","","CORDUROY PANTS"],["column/coverall.html","古着のカバーオールの選び方","古着のカバーオールの選び方を解説。デニムとダック地の違い、ポケットやボタンから見る年代の見分け方、サイズ感と状態チェックのポイントをまとめまし…","アイテム選び","","COVERALL"],["column/dating.html","古着の年代の見分け方","古着の年代判別はタグ、ステッチ、ジッパー、素材表示の組み合わせで見えてきます。初心者でも使える年代の見分け方のコツを解説します。","年代判別","","DATING"],["column/deadstock.html","デッドストックとは？新古品との違いと魅力","古着用語「デッドストック」の正しい意味を解説。当時のまま未使用で残った品の魅力と、購入時に確認したい保管状態のポイントを紹介します。","入門ガイド","","DEADSTOCK"],["column/denim-jacket.html","デニムジャケット（Gジャン）の型と年代判別","Gジャンの1st、2nd、3rdと呼ばれる型の違いと、年代判別のポイントを解説。ポケットやプリーツなどディテールの見方を紹介します。","年代判別","","DENIM JACKET"],["column/denim.html","ヴィンテージデニムの見分け方","リーバイスを中心に、ヴィンテージデニムの年代判別ポイントを解説。革パッチ・紙パッチ、赤耳、ボタンの刻印などディテールの読み方を紹介します。","年代判別","","DENIM"],["column/down-jacket.html","古着のダウンジャケットの選び方","古着のダウンジャケットを買うときのチェックポイントを解説。ふくらみ（ロフト）の確認、フィルパワーとダウン比率の読み方、シェルの傷や羽毛の吹き出…","アイテム選び","","DOWN JACKET"],["column/duffle-coat.html","古着のダッフルコートの選び方","古着のダッフルコートの選び方を解説。英国製と国産の違い、トグルとフードの見分け方、サイズ感と状態チェック、着こなしのヒントをまとめました。","アイテム選び","","DUFFLE COAT"],["column/euro.html","ユーロヴィンテージ入門","フランスやイギリスを中心としたヨーロッパ古着の魅力を解説。フレンチワーク、英国ミリタリーなど、アメカジとは違う佇まいが人気の理由です。","入門ガイド","","EURO"],["column/flannel-shirt.html","古着のネルシャツの選び方","古着のネルシャツ（フランネルシャツ）の選び方を解説。ヘビーネルとライトネルの違い、年代の見分け方、サイズ感と状態チェックのポイントをまとめまし…","アイテム選び","","FLANNEL SHIRT"],["column/flight-jacket.html","フライトジャケットの選び方","古着のフライトジャケット、MA-1とCWU-45/Pの違い、サイズ感、リブやジッパーの状態チェック、価格の目安まで、買う前に知りたいポイントを…","アイテム選び","","FLIGHT JACKET"],["column/furugi-joshi.html","古着女子の古着屋巡り入門","古着女子向けに、レディース古着の選び方を解説。サイズ表記の見方、メンズ古着をかわいく着こなすコツ、試着で確認したい汚れ・匂い・伸びのチェック、…","入門ガイド","","FURUGI JOSHI"],["column/hunting-jacket.html","古着のハンティングジャケットの選び方","古着のハンティングジャケットの選び方を解説。背面のゲームポケットや素材の違い、年代の見分け方、サイズ感と状態チェックのポイントをまとめました。","アイテム選び","","HUNTING JACKET"],["column/knit.html","古着のニットの見分け方","古着のニットは素材表示・編み目・ブランドタグで良し悪しが分かります。アラン／フィッシャーマン、カウチン、モヘアなど定番の見分け方と、毛玉・虫食…","アイテム選び","","KNIT"],["column/leather.html","古着のレザージャケットの選び方","古着のレザージャケット選びで失敗しないための基礎知識。牛革・馬革・羊革の違いと、ひび割れやカビなど状態チェックのポイントを解説します。","アイテム選び","","LEATHER"],["column/levis-tags.html","リーバイスの年代判別入門","リーバイス501を中心に、年代判別の代表的なポイントを入門向けに整理。パッチ、ボタン裏の刻印、ステッチの違いの読み方を解説します。","年代判別","","LEVIS TAGS"],["column/manners.html","古着屋巡りのマナーと楽しみ方","古着屋巡りを何倍も楽しくする基本マナーと、掘り出し物の探し方。試着や写真撮影の注意点、ラックの見方のコツを紹介します。","古着の楽しみ方","","MANNERS"],["column/military.html","軍物（ミリタリー古着）の基礎知識","ミリタリー古着の基礎を解説。アメリカ軍を中心に、代表的なアイテムと年代の見方、国ごとの雰囲気の違いを紹介します。","入門ガイド","","MILITARY"],["column/mods-coat.html","古着のモッズコートの選び方","古着のモッズコートの選び方を解説。米軍M-51とM-65の違い、ライナーの有無、サイズ感と状態チェック、着こなしのヒントをまとめました。","アイテム選び","","MODS COAT"],["column/mountain-parka.html","古着のマウンテンパーカーの選び方","古着のマウンテンパーカーの選び方を解説。60/40クロスの特徴、70〜80年代モデルの見分け方、防水性の考え方、サイズ感と状態チェックをまとめ…","アイテム選び","","MOUNTAIN PARKA"],["column/new-year-shopping.html","年末年始の古着屋巡りガイド","年末年始に古着屋を巡るときのガイド。年末の営業日と初売りの日程確認、セールと福袋の狙い方、混雑を避ける回り方、帰省先での店探しのコツをまとめま…","古着の楽しみ方","","NEW YEAR SHOPPING"],["column/online-shopping.html","古着のオンライン購入で失敗しないコツ","古着を通販やInstagramで買うときに失敗しないためのチェックポイントを、古着屋データベース運営者が解説。写真の見方、実寸の比べ方、状態表…","古着の楽しみ方","","ONLINE SHOPPING"],["column/overall.html","古着のオーバーオールの選び方","古着のオーバーオールの選び方を解説。デニムやヒッコリーなど素材の違い、年代とブランドの見分け方、サイズ感と状態チェック、着こなしのポイントをま…","アイテム選び","","OVERALL"],["column/price.html","古着の価格はどう決まる？相場の仕組みを解説","古着の値段の決まり方を解説。年代、ブランド、状態、サイズ、色落ちなど、価格を左右する要素を知ると買い物が上手くなります。","古着の楽しみ方","","PRICE"],["column/repair.html","古着のリペア入門","お気に入りの古着を長く着るためのリペア入門。ボタンの付け直しやほつれなど自分でできる範囲と、専門店に頼みたい修理の目安を解説します。","古着の楽しみ方","","REPAIR"],["column/route-harajuku.html","原宿・裏原の古着屋巡りモデルコース","原宿の古着屋巡りのモデルコースを紹介。竹下通りの大型店から裏原宿・キャットストリートの専門店まで、半日で効率よく回る順序と時間配分の目安を解説…","モデルコース","","ROUTE HARAJUKU"],["column/route-koenji.html","高円寺・阿佐ヶ谷の古着屋巡りモデルコース","高円寺から阿佐ヶ谷まで、中央線沿線の古着屋巡りモデルコース。商店街と路地裏の名店を半日で巡るルートを紹介します。","モデルコース","","ROUTE KOENJI"],["column/route-nakameguro.html","中目黒・祐天寺の古着屋巡りモデルコース","中目黒25店・祐天寺20店を巡るモデルコース。目黒川沿いの名店から上目黒、祐天寺の商店街まで、東急東横線沿線を半日で回る順序と時間配分を解説し…","モデルコース","","ROUTE NAKAMEGURO"],["column/route-osu.html","大須の古着屋巡りモデルコース","名古屋・大須の古着屋巡りモデルコースを紹介。アーケード商店街の歩き方と、鶴舞・矢場町まで足を延ばす回り方を解説します。","モデルコース","","ROUTE OSU"],["column/route-shimokitazawa.html","下北沢の古着屋巡りモデルコース","下北沢の古着屋巡りモデルコース。東洋百貨店別館・BIG TIME・フラミンゴ・KINJIなど掲載66店から選んだ10店を順路・滞在時間・Goo…","モデルコース","","ROUTE SHIMOKITAZAWA"],["column/sell-tips.html","古着を高く売るコツ","着なくなったブランド服や古着を少しでも高く売るための準備を解説。洗濯・付属品・売るタイミングと、宅配買取の活用法を紹介します。","古着の楽しみ方","","SELL TIPS"],["column/shopping-outfit.html","古着屋巡りの持ち物と服装","古着屋巡りの日に何を着て、何を持っていくか。試着しやすい服装、メジャーやエコバッグなど本当に役立つ持ち物、季節ごとの注意点を、古着屋データベー…","古着の楽しみ方","","SHOPPING OUTFIT"],["column/single-stitch.html","シングルステッチとは？ヴィンテージTシャツの年代判別の基本","ヴィンテージTシャツの代名詞「シングルステッチ」。裾と袖の縫製で分かる年代の目安と、ボディやプリントの見方を初心者向けに解説します。","年代判別","","SINGLE STITCH"],["column/size-notation.html","古着のサイズ表記（US・EU・インチ）の読み方と実寸チェック","アメリカ古着・ヨーロッパ古着のサイズ表記の読み方と、失敗しない実寸チェックの方法を解説します。","古着の楽しみ方","","SIZE NOTATION"],["column/sizing.html","古着のサイズ感ガイド","古着は同じMでも年代や国でサイズ感がバラバラ。USサイズの目安、実寸の測り方、試着で見るべきポイントを解説します。","古着の楽しみ方","","SIZING"],["column/sukajan.html","スカジャンの基礎知識","スカジャン（スカジャンパー）の成り立ちと、虎・龍・鷹などの刺繍モチーフ、サテンと別珍の違いなど、選び方の基礎を解説します。","入門ガイド","","SUKAJAN"],["column/sweat.html","ヴィンテージスウェットの見分け方","ヴィンテージスウェットの年代判別を解説。リバースウィーブのタグの変遷、脇のガゼット、リブの仕様など、見るべきポイントをまとめました。","年代判別","","SWEAT"],["column/track-jacket.html","古着のトラックジャケットの選び方","古着のトラックジャケット（ジャージ）の選び方を解説。アディダスやプーマなど代表ブランド、70〜90年代の仕様の違い、サイズ感と状態チェックのポ…","アイテム選び","","TRACK JACKET"],["column/tshirt-print.html","ヴィンテージTシャツのプリントの種類","ヴィンテージTシャツのプリントの種類を解説。染み込み、ラバープリント、発泡プリント、フロッキープリントの質感の違いと、店頭で確認したいチェック…","年代判別","","TSHIRT PRINT"],["column/varsity-jacket.html","スタジャンの選び方","スタジャン（バーシティジャケット）を古着で買うときの選び方を解説。サイズ感、ワッペンや刺繍、袖の革の状態、年代の見分け方まで、失敗しないチェッ…","アイテム選び","","VARSITY JACKET"],["column/vintage-fukubukuro.html","古着屋の福袋の選び方","年末年始に古着屋で販売される福袋の選び方を解説。価格帯と中身の傾向、サイズ指定の有無、返品・交換の条件など、買う前に確認したいポイントをまとめ…","古着の楽しみ方","","VINTAGE FUKUBUKURO"],["column/vintage-gift.html","古着をプレゼントに選ぶコツ","古着をプレゼントにするときの選び方を、古着屋データベース運営者が解説。サイズで失敗しにくいアイテム、避けたいもの、相手別の考え方、渡す前のひと…","古着の楽しみ方","","VINTAGE GIFT"],["column/vintage-sale-timing.html","古着屋のセール時期はいつ？安く買うタイミングと注意点","古着屋のセールは年末年始と夏の終わりが狙い目。値下げの仕組み、SNSでの告知の追い方、セールで失敗しない買い方を運営者目線で紹介します。","古着の楽しみ方","","VINTAGE SALE TIMING"],["column/vintage-storage.html","古着の保管方法","ヴィンテージ古着を長く楽しむための保管方法を紹介。虫食い対策、湿気と日光の避け方、ニットやレザーの収納、定期的なチェックのポイントをまとめまし…","古着の楽しみ方","","VINTAGE STORAGE"],["column/winter.html","冬物古着の選び方","冬の古着は素材の状態が命。ウールコートやニットを選ぶときの虫食い・毛玉・型崩れのチェックポイントと、試着のコツを解説します。","アイテム選び","","WINTER"],["column/work-jacket.html","古着のワークジャケットの選び方","古着のワークジャケットの選び方を解説。カーハートのデトロイトジャケットやダック地の特徴、年代の見分け方、サイズ感と状態チェックのポイントをまと…","アイテム選び","","WORK JACKET"],["column/work-shirt.html","古着のワークシャツの選び方","古着のワークシャツを生地（シャンブレー・コバート・ツイル）、胸ポケットの形、ボタンやタグで選ぶ方法を解説。ヴィンテージとレギュラーの違い、店頭…","アイテム選び","img/column/work-shirt.webp","WORK SHIRT"]];
+var grid=document.getElementById('column3Grid');
+var btn=document.getElementById('column3Shuffle');
+if(!grid)return;
+var current=[];
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function pick(){
+  var idx=COLUMNS.map(function(_,n){return n;});
+  for(var k=idx.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1));var t=idx[k];idx[k]=idx[r];idx[r]=t;}
+  var next=idx.slice(0,3);
+  if(current.length===3&&next.slice().sort().join(',')===current.slice().sort().join(','))return pick();
+  current=next;return next;
+}
+function render(){
+  var sel=pick();
+  grid.innerHTML=sel.map(function(n,pos){
+    var c=COLUMNS[n];
+    var thumb=c[4]?'<div class="column3-thumb"><img src="'+esc(c[4])+'" alt="" loading="lazy"></div>'
+      :'<div class="column3-thumb" aria-hidden="true"><div class="column3-thumb-txt"><i>✦ ✦ ✦</i><b>'+esc(c[5])+'</b><i>— COLUMN —</i></div></div>';
+    return '<article class="column3-card"><span class="column3-ring" aria-hidden="true"></span><span class="column3-no">No.0'+(pos+1)+'</span>'
+      +thumb
+      +'<span class="column3-cat">'+esc(c[3])+'</span>'
+      +'<h3><a href="'+esc(c[0])+'">'+esc(c[1])+'</a></h3><p>'+esc(c[2])+'</p>'
+      +'<a class="column3-read" href="'+esc(c[0])+'">記事を読む →</a></article>';
+  }).join('');
+}
+render();
+if(btn)btn.addEventListener('click',render);
+})();
+</script>
+</section>
 <div class="section-head" id="prefectures"><h2>PREFECTURES</h2><span>都道府県から探す</span></div>
 <div class="prefs-sec">
 <div class="prefregion"><h3>北海道・東北</h3><p><a href="hokkaido.html">北海道（42）</a><a href="aomori.html">青森県（17）</a><a href="iwate.html">岩手県（17）</a><a href="miyagi.html">宮城県（38）</a><a href="akita.html">秋田県（17）</a><a href="yamagata.html">山形県（17）</a><a href="fukushima.html">福島県（17）</a></p></div>
