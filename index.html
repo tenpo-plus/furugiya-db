@@ -690,6 +690,43 @@ transition:transform .35s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s ease}
 @media(prefers-reduced-motion:reduce){.event-ticker{border-radius:18px}.event-ticker-track{animation:none;flex-wrap:wrap;width:auto}.event-ticker-viewport{-webkit-mask-image:none;mask-image:none}.event-ticker-track a{white-space:normal}.event-ticker-track a[aria-hidden="true"]{display:none}}
 
 </style>
+<style>
+/* tag-stitch-ui 2026-12-28: price-tag shop cards + stitch frames / denim buttons (top page) */
+:root{--denim:#2E4A68;--denim-deep:#223850;--denim-soft:#E4EBF3;--stitch:#D98E3B;--tag-edge:#D9CDB2}
+/* 2) 店舗カード=値札タグ風（紙色・穴・内側ステッチ・わずかな傾き） */
+#list>li,.mecca-shop{position:relative;background:linear-gradient(165deg,#FFFDF6,#F8F0DC);border:1px solid var(--tag-edge);border-radius:8px 18px 18px 8px;padding:24px 20px 18px 26px;box-shadow:0 8px 20px rgba(90,70,35,.10)}
+#list>li:nth-child(odd){transform:rotate(-.35deg)}
+#list>li:nth-child(even){transform:rotate(.35deg)}
+#list>li:hover,.mecca-shop:hover{transform:rotate(0) translateY(-3px);border-color:#C9A86A;box-shadow:0 14px 28px rgba(90,70,35,.16)}
+#list>li::before,.mecca-shop::before{content:"";position:absolute;left:6px;right:6px;top:6px;bottom:6px;width:auto;border:1.5px dashed rgba(185,140,60,.55);border-radius:5px 13px 13px 5px;background:none;opacity:1;pointer-events:none}
+#list>li::after,.mecca-shop::after{content:"";position:absolute;top:11px;left:11px;width:13px;height:13px;border-radius:50%;background:#FAF9F6;border:2px solid #C9A86A;box-shadow:inset 0 1px 3px rgba(0,0,0,.25);pointer-events:none}
+#list>li .meta{border-bottom:1px dashed #D9CDB2}
+.tag,.genre-tag{background:#F3E5C3;color:#5B4322;border:1px dashed #C9A86A;border-radius:3px 999px 999px 3px}
+/* エリア（mecca）カードもタグ寄せ */
+.mecca-card{background:linear-gradient(165deg,#FFFDF6,#F8F0DC);border:1px solid var(--tag-edge);border-radius:8px 16px 16px 8px}
+.mecca-card:hover{border-color:#C9A86A}
+.mecca-card[aria-pressed="true"]{background:var(--denim-soft);border-color:var(--denim)}
+/* 3) ステッチ枠 */
+.search-panel{position:relative}
+.search-panel::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(217,142,59,.55);border-radius:14px;pointer-events:none}
+.popular-chip,.active-chip,.prefregion a{border:1px dashed rgba(46,74,104,.5);background:#FBFAF7}
+.popular-chip:hover,.popular-chip:focus-visible,.prefregion a:hover{border-color:var(--denim);background:var(--denim-soft);color:var(--denim)}
+.active-chip{background:var(--denim-soft);color:var(--denim)}
+/* 3) デニム色ボタン（内側にオレンジステッチ） */
+.detail-link,#searchBtn{position:relative;background:linear-gradient(180deg,#35597D,var(--denim));border:1px solid var(--denim-deep);color:#fff}
+.detail-link::after,#searchBtn::after{content:"";position:absolute;inset:3px;border:1.5px dashed rgba(240,180,90,.9);border-radius:999px;pointer-events:none}
+#searchBtn::after{border-radius:9px}
+.detail-link:hover,#searchBtn:hover{background:linear-gradient(180deg,#3D648C,#2E4A68);filter:none}
+.maplink{border:1.5px dashed rgba(46,74,104,.65);color:var(--denim);background:#FFFDF6}
+.maplink:hover{background:var(--denim);border-color:var(--denim-deep);color:#fff}
+.more-btn{border:1.5px dashed rgba(46,74,104,.65);color:var(--denim);background:#FFFDF6}
+.more-btn:hover{border-color:var(--denim);background:var(--denim-soft)}
+.map button.has{background:var(--denim-soft);color:var(--denim);border:1px dashed rgba(46,74,104,.55)}
+.map button.has:hover,.map button.on{background:var(--denim);border-color:var(--denim-deep);color:#fff}
+.map button.on{outline-color:var(--stitch)}
+@media(max-width:700px){#list>li:nth-child(odd),#list>li:nth-child(even){transform:none}#list>li:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){#list>li:nth-child(odd),#list>li:nth-child(even),#list>li:hover,.mecca-shop:hover{transform:none}}
+</style>
 </head>
 <body>
 <main id="top">
