@@ -118,12 +118,105 @@ footer{color:#7a6a52}
 .coord-card .coord-photo{display:block;width:100%;height:300px;object-fit:cover;object-position:center 16%;border-radius:13px;animation:minibob 4.2s ease-in-out infinite}
 @media(max-width:560px){.stage{height:470px}.coord-card .coord-photo{height:280px}}
 @media (prefers-reduced-motion: reduce){.look{animation:none;opacity:0}.look.l1{opacity:1}.coord-card .coord-photo{animation:none}}
-</style></head>
+</style><style id="coord-magazine">
+:root{--ink:#111110;--paper:#f4f1ea;--grey:#8a877f;--line:#d8d3c8}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.9}
+main{width:100%;max-width:none;margin:0;padding:0 0 0}
+article{background:transparent;border:0;border-radius:0;padding:0;max-width:1240px;margin:0 auto}
+/* simple nav */
+.menu{position:sticky;top:0;z-index:60;margin:0;background:rgba(17,17,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid #2b2b29}
+.menu summary{max-width:1240px;margin:0 auto;padding:16px 28px;border:0;border-radius:0;background:transparent;color:var(--paper);box-shadow:none;font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;font-weight:600}
+.menu summary::after{color:var(--grey)}
+.menu-panel{max-width:1240px;margin:0 auto;padding:6px 28px 26px;display:flex;flex-wrap:wrap;gap:10px 34px;background:transparent;border:0;box-shadow:none}
+.menu-panel a{color:#cfccc2;text-decoration:none;font-size:.8rem;letter-spacing:.18em;padding:4px 0;border-bottom:1px solid transparent}
+.menu-panel a:hover{color:#fff;border-color:#fff}
+/* masthead */
+.mag-head{padding:9vh 28px 5vh;text-align:left}
+.mag-eyebrow{font-size:.68rem;letter-spacing:.55em;color:var(--grey);text-transform:uppercase;margin:0 0 26px}
+.mag-title{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.92;font-size:clamp(3.2rem,11vw,9.5rem);text-transform:uppercase;margin:0;color:var(--paper)}
+.mag-title span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--paper)}
+.mag-sub{margin:30px 0 0;font-size:.78rem;letter-spacing:.38em;color:#b9b5aa;text-transform:uppercase}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* hero: big photo */
+.coord-hero{margin:0;padding:0 28px}
+.coord-hero img{width:100%;height:min(92vh,980px);object-fit:cover;object-position:center 22%;display:block;filter:saturate(.88) contrast(1.04);will-change:transform}
+.coord-hero figcaption{padding:16px 2px 0;font-size:.68rem;letter-spacing:.34em;color:var(--grey);text-transform:uppercase;text-align:left}
+.style-chips{display:flex;flex-wrap:wrap;gap:0;margin:7vh 28px 0;border-top:1px solid #333330}
+.style-chips a{flex:1 1 160px;padding:20px 6px;color:var(--paper);text-decoration:none;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;border-bottom:1px solid #333330;text-align:center;transition:background .3s,color .3s}
+.style-chips a:hover{background:var(--paper);color:var(--ink)}
+.clothesline{display:none}
+.intro{max-width:680px;margin:10vh auto;padding:0 28px;font-size:1rem;color:#d8d4c9;text-align:center;line-height:2.2}
+/* stage: full-bleed portrait show */
+.stage{max-width:none;width:min(880px,calc(100% - 56px));height:min(86vh,900px);margin:0 auto;border:0;border-radius:0;background:#000;box-shadow:none}
+.look .cap{background:transparent;border:0;color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;font-size:clamp(1.4rem,4.5vw,2.6rem);font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 24px rgba(0,0,0,.65);margin:0 0 34px;padding:0 20px;text-align:center}
+/* sections: off-white magazine pages */
+h2{max-width:1240px;margin:14vh auto 0;padding:8vh 28px 0;font-size:clamp(1.7rem,5vw,3rem);font-weight:800;letter-spacing:.04em;color:var(--paper);line-height:1.25}
+h2::before{display:block;font-size:.68rem;letter-spacing:.55em;color:var(--grey);text-transform:uppercase;margin-bottom:20px;font-weight:600}
+article>h2:first-of-type::before{content:"Chapter 01 — Six Styles"}
+article>h2:last-of-type::before{content:"Chapter 02 — By Body Type"}
+article>h2+p{max-width:680px;margin:26px auto 0;padding:0 28px;color:#c9c5ba}
+.coord-grid{display:grid;grid-template-columns:1fr 1fr;gap:9vh 56px;max-width:1240px;margin:8vh auto 0;padding:0 28px}
+.coord-card{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;overflow:visible}
+.coord-card:nth-child(even){transform:translateY(64px)}
+.coord-card .coord-photo{width:100%;height:min(72vh,760px);object-fit:cover;object-position:center 16%;border-radius:0;display:block;filter:saturate(.9) contrast(1.03);animation:none}
+.coord-card h3{margin:30px 0 6px;font-size:1.45rem;font-weight:800;letter-spacing:.05em;color:var(--paper)}
+.coord-card h3::before{display:block;font-size:.66rem;letter-spacing:.5em;color:var(--grey);text-transform:uppercase;margin-bottom:12px;font-weight:600}
+.coord-grid .coord-card:nth-child(1) h3::before{content:"No.01 — American Casual"}
+.coord-grid .coord-card:nth-child(2) h3::before{content:"No.02 — Military Mix"}
+.coord-grid .coord-card:nth-child(3) h3::before{content:"No.03 — Euro Work"}
+.coord-grid .coord-card:nth-child(4) h3::before{content:"No.04 — 90s Street"}
+.coord-grid .coord-card:nth-child(5) h3::before{content:"No.05 — Denim on Denim"}
+.coord-grid .coord-card:nth-child(6) h3::before{content:"No.06 — Sweet & Tough"}
+.coord-card .items{color:#a9a59a;font-size:.78rem;letter-spacing:.22em;margin:0 0 14px}
+.coord-card p{color:#cfccc2;font-size:.92rem;max-width:34em}
+.coord-links{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:18vh 28px 12vh}
+.coord-links a{padding:18px 44px;border:1px solid var(--paper);color:var(--paper);text-decoration:none;font-size:.78rem;letter-spacing:.34em;transition:background .3s,color .3s}
+.coord-links a:hover{background:var(--paper);color:var(--ink)}
+.coord-links a.sub{border-color:#4a4a46;color:#b9b5aa}
+.footer-nav{display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:center;padding:8vh 28px 0;border-top:1px solid #2b2b29}
+.footer-nav a{color:#a9a59a;text-decoration:none;font-size:.75rem;letter-spacing:.24em}
+footer{padding:34px 28px 56px;text-align:center;color:#6f6c64;font-size:.66rem;letter-spacing:.5em}
+.btn{background:var(--paper);color:var(--ink);border-radius:0}
+/* scroll reveal: only after JS marks elements; visible without JS */
+.reveal{opacity:.28;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.coord-card.reveal:nth-child(even){transform:translateY(100px)}
+.coord-card.reveal.in:nth-child(even){transform:translateY(64px)}
+@media(max-width:760px){
+ .mag-head{padding:7vh 22px 4vh}.coord-hero{padding:0}.coord-hero img{height:78vh}
+ .coord-hero figcaption{padding:14px 22px 0}.style-chips{margin:6vh 22px 0}
+ .style-chips a{flex:1 1 42%;padding:16px 4px}
+ .stage{width:100%;height:82vh}
+ .coord-grid{grid-template-columns:1fr;gap:10vh;padding:0 22px}
+ .coord-card:nth-child(even),.coord-card.reveal:nth-child(even),.coord-card.reveal.in:nth-child(even){transform:none}
+ .coord-card.reveal{transform:translateY(36px)}.coord-card.reveal.in{transform:none}
+ .coord-card .coord-photo{height:74vh}
+ h2{padding:6vh 22px 0}.intro{padding:0 22px}
+ .menu summary,.menu-panel{padding-left:22px;padding-right:22px}
+}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}
+ .coord-card:nth-child(even){transform:none}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var els=document.querySelectorAll('.coord-hero,.style-chips,.intro,.stage,h2,.coord-card,.coord-links');
+ if(reduced||!('IntersectionObserver' in window))return;
+ els.forEach(function(el){el.classList.add('reveal')});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ els.forEach(function(el){io.observe(el)});
+ var hero=document.querySelector('.coord-hero img');
+ if(hero){var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){var y=window.scrollY;if(y<window.innerHeight*1.4){hero.style.transform='translateY('+(y*.06)+'px) scale(1.04)'}tick=false})},{passive:true})}
+});
+</script></head>
 <body>
 <main>
 <details class="menu"><summary>メニュー</summary><div class="menu-panel"><a href="index.html">トップ</a><a href="index.html#prefectures">都道府県から探す</a><a href="index.html#guide">エリアガイド</a><a href="column.html">コラム</a><a href="coordinate.html">コーディネート</a><a href="index.html#faq">よくある質問</a><a href="about.html">このサイトについて</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></div></details>
 <article>
-<h1>古着おすすめコーディネート</h1><figure class="coord-hero"><img fetchpriority="high" decoding="async" src="img/coordinate-hero.svg" alt="Vintage Coordinate「古着でつくる、あなただけのスタイル」。アメカジ（デニムジャケットとジーンズ）、ミリタリー（オリーブのジャケットとカーゴパンツ）、ヴィンテージトラッド（茶のコーデュロイジャケットとニット）、スポーツ（トラックジャケットとスウェットパンツ）、ユーロヴィンテージ（柄シャツと黒スラックス）、プレッピー（紺ニットとチェックパンツ）の6スタイル" width="1000" height="1070" loading="eager"><figcaption>Vintage Coordinate ― 古着でつくる、あなただけのスタイル（6スタイル）</figcaption></figure><nav class="style-chips" aria-label="スタイル別に古着屋を探す"><a href="genre/amekaji.html">American Casual</a><a href="genre/military.html">Military</a><a href="genre/vintage.html">Vintage Trad</a><a href="genre/street.html">Sports</a><a href="genre/euro.html">Euro Vintage</a><a href="genre/brand.html">Preppy</a></nav>
+<div class="mag-head"><p class="mag-eyebrow">Furugiya Database — Style Issue</p><p class="mag-title" aria-hidden="true">Vintage<span>Coordinate</span></p><p class="mag-sub">Six Styles / Body Type Guide / Japan</p></div><h1>古着おすすめコーディネート</h1><figure class="coord-hero"><img fetchpriority="high" decoding="async" src="img/coordinate-hero.svg" alt="Vintage Coordinate「古着でつくる、あなただけのスタイル」。アメカジ（デニムジャケットとジーンズ）、ミリタリー（オリーブのジャケットとカーゴパンツ）、ヴィンテージトラッド（茶のコーデュロイジャケットとニット）、スポーツ（トラックジャケットとスウェットパンツ）、ユーロヴィンテージ（柄シャツと黒スラックス）、プレッピー（紺ニットとチェックパンツ）の6スタイル" width="1000" height="1070" loading="eager"><figcaption>Vintage Coordinate ― 古着でつくる、あなただけのスタイル（6スタイル）</figcaption></figure><nav class="style-chips" aria-label="スタイル別に古着屋を探す"><a href="genre/amekaji.html">American Casual</a><a href="genre/military.html">Military</a><a href="genre/vintage.html">Vintage Trad</a><a href="genre/street.html">Sports</a><a href="genre/euro.html">Euro Vintage</a><a href="genre/brand.html">Preppy</a></nav>
 <div class="clothesline small" aria-hidden="true"><span class="cl-item"><i></i><svg viewBox="0 0 64 64" role="img" aria-label="Tシャツ"><path d="M21 9 L9 17 L15 29 L21 25 L21 53 Q21 55 23 55 L41 55 Q43 55 43 53 L43 25 L49 29 L55 17 L43 9 Q38 15 32 15 Q26 15 21 9 Z" fill="#FF6B5E"/><path d="M26 15 Q32 20 38 15" stroke="#E14B3E" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="27" y="33" width="10" height="8" rx="1.5" fill="#fff" opacity=".55"/></svg></span><span class="cl-item"><i></i><svg viewBox="0 0 64 64" role="img" aria-label="スウェット"><path d="M22 8 L10 13 L13 42 L20 40 L20 55 Q20 57 22 57 L42 57 Q44 57 44 55 L44 40 L51 42 L54 13 L42 8 Q38 14 32 14 Q26 14 22 8 Z" fill="#FFB340"/><path d="M27 14 Q32 18 37 14" stroke="#E8930C" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M20 50 L44 50" stroke="#E8930C" stroke-width="2.5"/></svg></span><span class="cl-item"><i></i><svg viewBox="0 0 64 64" role="img" aria-label="デニムパンツ"><path d="M21 8 L43 8 L45 55 L37 55 L32 27 L27 55 L19 55 Z" fill="#3A7BD5"/><rect x="21" y="8" width="22" height="6" fill="#2B5EA6"/><path d="M24 18 Q27 22 30 18 M34 18 Q37 22 40 18" stroke="#2B5EA6" fill="none" stroke-width="2" stroke-linecap="round"/></svg></span><span class="cl-item"><i></i><svg viewBox="0 0 64 64" role="img" aria-label="ワンピース"><path d="M25 8 L39 8 L37 21 L45 51 Q32 57 19 51 L27 21 Z" fill="#2EC4B6"/><path d="M26 21 L38 21" stroke="#1FA396" stroke-width="3"/><circle cx="32" cy="13" r="2.4" fill="#1FA396"/></svg></span><span class="cl-item"><i></i><svg viewBox="0 0 64 64" role="img" aria-label="キャップ"><path d="M13 36 Q13 19 32 19 Q51 19 51 36 Z" fill="#7C6BD9"/><path d="M8 36 L56 36 Q58 36 58 39 Q58 42 55 42 L9 42 Q6 42 6 39 Q6 36 8 36 Z" fill="#5A4BB0"/><circle cx="32" cy="18" r="3" fill="#5A4BB0"/><path d="M32 21 L32 34 M21 23 Q23 30 22 35 M43 23 Q41 30 42 35" stroke="#5A4BB0" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span class="cl-item"><i></i><svg viewBox="0 0 64 64" role="img" aria-label="スニーカー"><path d="M32 4 L21 25 M32 4 L43 25" stroke="#101828" stroke-width="2" stroke-linecap="round"/><g transform="rotate(-8 19 40)"><path d="M6 34 Q6 27 13 27 L23 27 L33 33 Q37 35 37 39 L37 43 Q37 45 35 45 L8 45 Q6 45 6 43 Z" fill="#fff" stroke="#101828" stroke-width="2"/><path d="M6 41 L37 41" stroke="#FF6B5E" stroke-width="3"/></g><g transform="rotate(8 45 40)"><path d="M27 34 Q27 27 34 27 L41 27 L51 33 Q55 35 55 39 L55 43 Q55 45 53 45 L29 45 Q27 45 27 43 Z" fill="#fff" stroke="#101828" stroke-width="2"/><path d="M27 41 L55 41" stroke="#2EC4B6" stroke-width="3"/></g></svg></span></div>
 <p class="intro">古着屋で見つけたアイテムで組む、おすすめコーディネート集です。まずは今日の着替えショーからどうぞ。気になるスタイルがあったら、近くの古着屋で似たアイテムを探してみてください。</p>
 <div class="stage" role="img" aria-label="Vintage Coordinate 6スタイルの着替えアニメーション"><div class="look l1"><img src="img/coordinate-american.svg" alt="デニムジャケットとジーンズのアメカジコーディネート" width="560" height="800" loading="eager" decoding="async"><span class="cap">Look 1：American Casual</span></div><div class="look l2"><img src="img/coordinate-military.svg" alt="オリーブのミリタリージャケットとカーゴパンツのコーディネート" width="560" height="800" loading="lazy" decoding="async"><span class="cap">Look 2：Military</span></div><div class="look l3"><img src="img/coordinate-trad.svg" alt="茶のコーデュロイジャケットと柄ニットのヴィンテージトラッド" width="560" height="800" loading="lazy" decoding="async"><span class="cap">Look 3：Vintage Trad</span></div><div class="look l4"><img src="img/coordinate-sports.svg" alt="トラックジャケットとスウェットパンツのスポーツコーディネート" width="560" height="800" loading="lazy" decoding="async"><span class="cap">Look 4：Sports</span></div><div class="look l5"><img src="img/coordinate-euro.svg" alt="柄シャツと黒スラックスのユーロヴィンテージ" width="560" height="800" loading="lazy" decoding="async"><span class="cap">Look 5：Euro Vintage</span></div><div class="look l6"><img src="img/coordinate-preppy.svg" alt="紺ニットとチェックパンツのプレッピーコーディネート" width="560" height="800" loading="lazy" decoding="async"><span class="cap">Look 6：Preppy</span></div></div>
