@@ -109,3 +109,92 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+/* シェア・パンくず・フッター回遊・巡回リスト・アクセシビリティ */
+(function(){
+"use strict";
+function esc(s){return String(s||"").replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var css=document.createElement("style");
+css.textContent=".skip-link{position:absolute;left:-9999px;top:0;background:#223850;color:#fff;padding:10px 16px;z-index:10000;border-radius:0 0 10px 0}.skip-link:focus{left:0}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #D98E3B;outline-offset:2px}.share-box{margin:22px auto;max-width:960px;padding:16px 18px;background:#fffdf7;border:1px dashed #C9A86A;border-radius:16px}.share-box h2{margin:0 0 10px;font-size:1.02rem}.share-row{display:flex;flex-wrap:wrap;gap:8px}.share-btn{display:inline-block;padding:8px 16px;border-radius:999px;border:1.5px dashed #2E4A68;background:#fff;color:#223850;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit;font-size:.92em}.share-btn:hover{background:#2E4A68;color:#FFF6DE}.crumb{max-width:960px;margin:10px auto 0;padding:0 18px;font-size:.86em;color:#6b6257}.crumb a{color:#2E4A68}.footer-nav{margin-top:14px;line-height:2}.footer-nav a{margin:0 6px}@media print{header,footer,.share-box,.fav-btn{display:none!important}}";
+document.head.appendChild(css);
+function init(){
+  var main=document.querySelector("main");
+  if(main&&!main.id)main.id="main";
+  if(main&&!document.querySelector(".skip-link")){
+    var sk=document.createElement("a");sk.className="skip-link";sk.href="#"+main.id;sk.textContent="本文へスキップ";
+    document.body.insertBefore(sk,document.body.firstChild);
+  }
+  /* パンくず（構造化データから表示） */
+  if(!document.querySelector(".crumb,[class*=breadcrumb]")){
+    var items=null;
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(s){
+      try{var d=JSON.parse(s.textContent);var arr=Array.isArray(d)?d:[d];
+        arr.forEach(function(x){if(x&&x["@type"]==="BreadcrumbList"&&x.itemListElement)items=x.itemListElement;});
+      }catch(e){}
+    });
+    if(items&&items.length>1&&main){
+      var nav=document.createElement("nav");nav.className="crumb";nav.setAttribute("aria-label","パンくずリスト");
+      nav.innerHTML=items.map(function(it,i){
+        var name=esc(it.name||"");var url=it.item||"";
+        if(i===items.length-1||!url)return '<span aria-current="page">'+name+"</span>";
+        return '<a href="'+esc(url)+'">'+name+"</a>";
+      }).join(" ＞ ");
+      main.insertBefore(nav,main.firstChild);
+    }
+  }
+  /* シェア */
+  if(!document.querySelector(".share-box")){
+    var url=location.href.split("#")[0],title=document.title;
+    var box=document.createElement("section");box.className="share-box";box.setAttribute("aria-label","このページをシェア");
+    box.innerHTML="<h2>このページをシェア</h2><div class=\"share-row\">"+
+      '<a class="share-btn" target="_blank" rel="noopener" aria-label="Xでシェア" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+"&url="+encodeURIComponent(url)+'">Xでシェア</a>'+
+      '<a class="share-btn" target="_blank" rel="noopener" aria-label="LINEでシェア" href="https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'">LINEでシェア</a>'+
+      '<button type="button" class="share-btn" data-copy-url aria-label="URLをコピー">URLをコピー</button></div>';
+    var footer=document.querySelector("footer");
+    if(main)main.appendChild(box);else if(footer)footer.parentNode.insertBefore(box,footer);else document.body.appendChild(box);
+    box.querySelector("[data-copy-url]").addEventListener("click",function(){
+      var b=this;
+      function done(){b.textContent="コピーしました";setTimeout(function(){b.textContent="URLをコピー"},2000)}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,function(){prompt("URLをコピーしてください",url)});
+      else prompt("URLをコピーしてください",url);
+    });
+  }
+  /* フッター回遊 */
+  var footers=document.querySelectorAll("footer");
+  var foot=footers.length?footers[footers.length-1]:null;
+  if(foot&&!foot.querySelector(".footer-nav")){
+    var fn=document.createElement("nav");fn.className="footer-nav";fn.setAttribute("aria-label","人気エリア・ジャンル・コラム");
+    fn.innerHTML='<a href="/area/tokyo-shimokitazawa.html">下北沢の古着屋</a><a href="/area/tokyo-koenji.html">高円寺の古着屋</a><a href="/area/tokyo-harajuku.html">原宿の古着屋</a><a href="/area/osaka-americamura.html">アメリカ村の古着屋</a><a href="/genre/amekaji.html">アメカジ</a><a href="/genre/euro.html">ヨーロッパ古着</a><a href="/genre/ladies.html">レディース</a><a href="/column.html">コラム一覧</a><a href="/listing.html">掲載・修正ガイド</a>';
+    foot.appendChild(fn);
+  }
+  /* お気に入り巡回リスト */
+  var favList=document.getElementById("favList");
+  if(favList&&!document.querySelector("[data-fav-route]")){
+    var row=document.createElement("p");row.style.margin="10px 0 0";
+    row.innerHTML='<button type="button" class="fav-btn" data-fav-route aria-label="お気に入りをGoogleマップで巡回">🗺 お気に入りをマップで巡回</button> <button type="button" class="fav-btn" data-fav-print aria-label="お気に入りリストを印刷">🖨 リストを印刷</button>';
+    favList.insertAdjacentElement("afterend",row);
+    function favs(){try{var v=JSON.parse(localStorage.getItem("furugiya_favorites_v1")||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+    row.querySelector("[data-fav-route]").addEventListener("click",function(){
+      var list=favs();
+      if(!list.length){alert("お気に入りがまだありません。店舗カードの「☆ お気に入りに保存」を押してください。");return}
+      var q=list.slice(0,10).map(function(x){return encodeURIComponent((x.name||"")+" "+(x.sub||""))}).join("/");
+      window.open("https://www.google.com/maps/dir/"+q,"_blank","noopener");
+    });
+    row.querySelector("[data-fav-print]").addEventListener("click",function(){
+      var list=favs();
+      if(!list.length){alert("お気に入りがまだありません。");return}
+      var w=window.open("","_blank");
+      if(!w)return;
+      w.document.write("<title>お気に入り古着屋リスト</title><h1>お気に入り古着屋リスト</h1><ol>"+
+        list.map(function(x){return "<li><strong>"+esc(x.name)+"</strong>"+(x.sub?"（"+esc(x.sub)+"）":"")+"<br>"+esc(location.origin+(x.url||""))+"</li>"}).join("")+
+        "</ol><p>古着屋データベース https://furugiya-db.com/</p>");
+      w.document.close();w.focus();w.print();
+    });
+  }
+  /* aria-label補完 */
+  document.querySelectorAll("button:not([aria-label])").forEach(function(b){
+    var t=(b.textContent||"").trim();if(t)b.setAttribute("aria-label",t.slice(0,40));
+  });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
