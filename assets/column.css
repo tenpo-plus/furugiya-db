@@ -113,20 +113,11 @@ footer nav{margin-bottom:14px;}
 @media(max-width:640px){header.top nav,footer nav{gap:12px;font-size:13px;}.logo{font-size:22px;}.article{padding:10px 0 40px;}}
 @media print{header.top,footer,.share-box{display:none!important;}}
 
-/* 本棚アニメ(ヘッダー余白) */
+/* 本棚アニメ(ヘッダー余白): 木枠+2段棚のSVG、しおりが揺れる */
 header.top{overflow:hidden;}
 .top-in{position:relative;z-index:1;}
-header.top::before{content:"";display:block;z-index:0;position:absolute;top:10px;right:14px;width:196px;height:56px;pointer-events:none;opacity:.95;background:
-linear-gradient(180deg,#9a6b3a,#6b4a28) left bottom/100% 6px no-repeat,
-linear-gradient(180deg,rgba(0,0,0,.28),transparent 30%) left bottom 6px/100% 44px no-repeat,
-repeating-linear-gradient(0deg,transparent 0 32px,rgba(244,238,225,.5) 32px 34px,transparent 34px 44px) left bottom 6px/100% 44px no-repeat,
-repeating-linear-gradient(90deg,#a23a2a 0 13px,#241a0d 13px 15px,#c79a3b 15px 26px,#241a0d 26px 28px,#2e5a4c 28px 43px,#241a0d 43px 45px,#7a4a6b 45px 56px,#241a0d 56px 58px,#33526b 58px 73px,#241a0d 73px 75px,#b5651d 75px 86px,#241a0d 86px 88px) left bottom 6px/100% 44px repeat-x;
-border-bottom:2px solid rgba(199,154,59,.55);transform-origin:50% 100%;animation:bookshelf-sway 5.2s ease-in-out infinite;}
-header.top::after{content:"";display:block;z-index:0;position:absolute;top:62px;right:52px;width:7px;height:20px;pointer-events:none;background:linear-gradient(180deg,#c79a3b,#a23a2a);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);transform-origin:50% 0;animation:bookshelf-ribbon 3.4s ease-in-out infinite;}
-@keyframes bookshelf-sway{0%,100%{transform:rotate(-.5deg) translateY(0);}50%{transform:rotate(.5deg) translateY(-2px);}}
-@keyframes bookshelf-ribbon{0%,100%{transform:rotate(-9deg);}50%{transform:rotate(9deg);}}
-@media(min-width:901px){header.top::before{right:auto;left:50%;margin-left:-98px;}header.top::after{right:auto;left:50%;margin-left:52px;}}
-@media(max-width:640px){header.top::before{width:112px;height:48px;top:12px;right:10px;background-size:100% 5px,100% 37px,100% 37px,100% 37px;background-position:left bottom,left bottom 5px,left bottom 5px,left bottom 5px;}header.top::after{top:56px;right:34px;height:16px;}}
-@media(max-width:430px){header.top::before{display:block;width:104px;height:46px;top:14px;right:8px;opacity:1;}header.top::after{display:block;top:56px;right:30px;}}
-@media(max-width:380px){header.top::before{display:block;width:96px;height:44px;top:14px;right:6px;opacity:1;}header.top::after{display:block;top:54px;right:26px;height:15px;}}
-@media(prefers-reduced-motion:reduce){header.top::before,header.top::after{animation:none;}}
+header.top::before{content:"";display:block;z-index:0;position:absolute;top:4px;right:14px;width:188px;aspect-ratio:220/96;pointer-events:none;background:url("bookshelf.svg?v=20261228") center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));}
+@media(min-width:901px){header.top::before{right:auto;left:50%;margin-left:-94px;}}
+@media(max-width:640px){header.top::before{width:124px;top:8px;right:8px;}}
+@media(max-width:430px){header.top::before{width:112px;}}
+@media(max-width:380px){header.top::before{width:104px;right:6px;}}
