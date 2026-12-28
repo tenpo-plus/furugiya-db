@@ -375,6 +375,44 @@ document.addEventListener('DOMContentLoaded',function(){
  }
 });
 </script>
+
+<style id="coord-stabilize">
+/* stabilize: final revealed state always wins over stacked legacy rules */
+html,body{overflow-x:clip}
+.reveal.in{opacity:1!important;filter:none!important;clip-path:inset(0 0 0 0)!important}
+.reveal:not(.coord-card).in{transform:none!important}
+@media(max-width:760px){.coord-grid .coord-card.reveal.in{transform:none!important}}
+@media(min-width:761px){
+ .coord-grid .coord-card.reveal.in:nth-child(odd){transform:none!important}
+ .coord-grid .coord-card.reveal.in:nth-child(even){transform:translateY(64px)!important}
+}
+.stage .look{backface-visibility:hidden}
+</style>
+<script id="coord-stabilize-js">
+document.addEventListener('DOMContentLoaded',function(){
+ function sweep(){
+  var limit=window.innerHeight*0.92;
+  document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+   if(el.getBoundingClientRect().top<limit)el.classList.add('in');
+  });
+  document.querySelectorAll('.reveal.in').forEach(function(el){
+   if(el.style.transitionDelay&&el.style.transitionDelay!=='0s'){
+    setTimeout(function(){el.style.transitionDelay='0s'},1300);
+   }
+  });
+ }
+ var tick=false;
+ function onScroll(){
+  if(tick)return;tick=true;
+  requestAnimationFrame(function(){sweep();tick=false});
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',onScroll);
+ window.addEventListener('pageshow',function(){setTimeout(sweep,60)});
+ requestAnimationFrame(function(){requestAnimationFrame(sweep)});
+ setTimeout(sweep,700);setTimeout(sweep,2000);setTimeout(sweep,4500);
+});
+</script>
 </head>
 <body>
 <main>
