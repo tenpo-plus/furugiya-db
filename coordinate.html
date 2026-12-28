@@ -409,6 +409,17 @@ document.addEventListener('DOMContentLoaded',function(){
  setTimeout(sweep,700);setTimeout(sweep,2000);setTimeout(sweep,4500);
 });
 </script>
+
+<style id="coord-menu-transparent">
+/* menu: translucent frosted glass, readable (2026-12-28) */
+.menu{background:rgba(16,32,52,.66)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px dashed rgba(224,138,60,.75);box-shadow:0 8px 28px rgba(6,14,26,.28)}
+.menu summary{color:#fff;font-size:.86rem;font-weight:800;letter-spacing:.3em;text-shadow:0 1px 10px rgba(0,0,0,.55);padding-top:15px;padding-bottom:15px}
+.menu summary::after{color:#f0a65a;font-size:1.15rem}
+.menu summary:focus-visible{outline:2px solid #f0a65a;outline-offset:-4px}
+.menu-panel{gap:9px;padding-top:4px;padding-bottom:20px}
+.menu-panel a{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:9px 15px;font-size:.86rem;font-weight:700;letter-spacing:.08em;text-shadow:0 1px 8px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.menu-panel a:hover,.menu-panel a:focus-visible{background:rgba(244,241,234,.92);color:#16283f;border-color:#f4f1ea;text-shadow:none}
+</style>
 </head>
 <body>
 <main>
