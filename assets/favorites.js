@@ -198,3 +198,26 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+/* 文字サイズ切替・トップへ戻る */
+(function(){
+"use strict";
+function applySize(big){document.documentElement.style.fontSize=big?"112.5%":"";}
+try{applySize(localStorage.getItem("furugiya_bigtext")==="1")}catch(e){}
+function init(){
+  if(document.querySelector("[data-bigtext]"))return;
+  var wrap=document.createElement("div");
+  wrap.style.cssText="position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;flex-direction:column;gap:8px";
+  wrap.innerHTML='<button type="button" data-bigtext aria-label="文字サイズを切り替える" style="padding:9px 14px;border-radius:999px;border:1.5px dashed #2E4A68;background:#FFFBEC;color:#223850;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(34,56,80,.25)">文字 大</button><button type="button" data-totop aria-label="トップへ戻る" style="padding:9px 14px;border-radius:999px;border:1.5px solid #2E4A68;background:#2E4A68;color:#FFF6DE;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(34,56,80,.25)">↑ トップ</button>';
+  document.body.appendChild(wrap);
+  var btn=wrap.querySelector("[data-bigtext]");
+  function label(){var big=false;try{big=localStorage.getItem("furugiya_bigtext")==="1"}catch(e){}btn.textContent=big?"文字 標準":"文字 大";btn.setAttribute("aria-pressed",big?"true":"false")}
+  label();
+  btn.addEventListener("click",function(){
+    var big=false;try{big=localStorage.getItem("furugiya_bigtext")==="1";localStorage.setItem("furugiya_bigtext",big?"0":"1")}catch(e){}
+    applySize(!big);label();
+  });
+  wrap.querySelector("[data-totop]").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+
