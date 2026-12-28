@@ -423,6 +423,15 @@ document.addEventListener('DOMContentLoaded',function(){
 .mag-sub{color:#fff;text-shadow:0 1px 10px rgba(74,36,50,.9)}
 @media(max-width:760px){.mag-head{min-height:min(118vw,760px);padding:10vh 22px 6vh;background-position:center 38%}}
 </style>
+
+<style id="coord-ladies-chapter-space">
+/* 章番号と余白の修正: h2が1つだけなのでChapter 01に固定し、導入文〜見出しの間隔を詰める */
+article>h2:first-of-type:last-of-type::before{content:"Chapter 01 — Six Styles"}
+.intro{margin:6vh auto 0}
+article>h2{margin-top:5vh;padding-top:0}
+.coord-grid{margin-top:6vh}
+@media(max-width:760px){.intro{margin-top:5vh}article>h2{margin-top:4vh;padding-top:0}.coord-grid{margin-top:5vh}}
+</style>
 </head>
 <body>
 <main>
