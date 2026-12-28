@@ -88,19 +88,19 @@ h2{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-s
 .coord-hero img{width:100%;max-width:680px;height:auto;border-radius:18px;display:inline-block;box-shadow:0 14px 34px rgba(40,30,15,.22)}
 .coord-hero figcaption{font-size:.85rem;color:#7a6a52;margin-top:10px;letter-spacing:.06em}
 .style-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
-.style-chips a{white-space:nowrap;padding:8px 16px;border-radius:999px;background:#2f4f3e;color:#fff;font-weight:800;font-size:.85rem;text-decoration:none;border:1px solid #2f4f3e}
-.style-chips a:hover{background:#fffdf7;color:#2f4f3e}
+.style-chips a{white-space:nowrap;padding:8px 16px;border-radius:0;background:transparent;color:#fff;font-weight:800;font-size:.85rem;text-decoration:none;border:0}
+.style-chips a:hover{background:var(--paper);color:var(--ink)}
 .stage{background:linear-gradient(#f7efdb,#fffdf7);border:1.5px dashed #c9a24b;border-radius:20px}
 .stage .floor{background:#e8dcc0}
 .look .cap{background:#241a10;color:#f4eee1}
 .coord-card{background:#fffdf7;border:1px solid #e3d3ae;border-radius:18px;box-shadow:0 4px 14px rgba(60,45,20,.07)}
 .coord-card h3{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;color:#241a10}
-.coord-card .items{color:#2f4f3e}
-.coord-links a{background:#2f4f3e}
-.coord-links a.sub{background:#fffdf7;color:#2f4f3e;border-color:#2f4f3e}
+.coord-card .items{color:#f4f1ea}
+.coord-links a{background:transparent}
+.coord-links a.sub{background:#fffdf7;color:#f4f1ea;border-color:#f4f1ea}
 .menu summary{border-color:#e3d3ae;background:#241a10;color:#f4eee1}
 .menu summary::after{color:#c9a24b}
-.menu-panel a{color:#2f4f3e}
+.menu-panel a{color:#f4f1ea}
 footer{color:#7a6a52}
 @media(max-width:560px){article{padding:22px 16px}h1{font-size:1.55rem}}
 </style><style>
@@ -143,7 +143,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);whi
 .coord-hero img{width:min(100%,920px);height:auto;aspect-ratio:1000/1070;object-fit:contain;object-position:center;margin:0 auto;display:block;background:#111110;filter:saturate(.88) contrast(1.04)}
 .ladies-hero{margin-top:7vh}.coord-hero figcaption{padding:16px 2px 0;font-size:.68rem;letter-spacing:.34em;color:var(--grey);text-transform:uppercase;text-align:left}
 .style-chips{display:flex;flex-wrap:wrap;gap:0;margin:7vh 28px 0;border-top:1px solid #333330}
-.style-chips a{flex:1 1 160px;padding:20px 6px;color:var(--paper);text-decoration:none;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;border-bottom:1px solid #333330;text-align:center;transition:background .3s,color .3s}
+.style-chips a{flex:1 1 160px;padding:20px 6px;background:transparent;border-radius:0;color:var(--paper);text-decoration:none;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;border-bottom:1px solid #333330;text-align:center;transition:background .3s,color .3s}
 .style-chips a:hover{background:var(--paper);color:var(--ink)}
 .clothesline{display:none}
 .intro{max-width:680px;margin:10vh auto;padding:0 28px;font-size:1rem;color:#d8d4c9;text-align:center;line-height:2.2}
