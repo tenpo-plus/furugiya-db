@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>店舗のネットがつながらない時の対処法｜ルーター配線・再起動・Wi-Fiトラブルシューティング【古着屋データベース】</title>
+<meta name="description" content="店舗のインターネットがつながらない、Wi-Fiが遅い・切れる、POSやキャッシュレス決済が止まった時の対処法。ONU・ホームゲートウェイ・Wi-Fiルーターの配線、WANポート、RT・BR・CNV切替、ランプ確認、正しい再起動の順番までまとめました。">
+<link rel="canonical" href="https://furugiya-db.com/net-trouble.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="店舗のネットがつながらない時の対処法｜配線・再起動・Wi-Fiトラブルシューティング">
+<meta property="og:description" content="ONU・ホームゲートウェイ・Wi-Fiルーターの配線、ランプ確認、正しい再起動の順番、POS・決済が止まった時の備えまで。">
+<meta property="og:url" content="https://furugiya-db.com/net-trouble.html">
+<meta property="og:site_name" content="古着屋データベース">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://furugiya-db.com/img/harajuku.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3668947902762840" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://furugiya-db.com/"},{"@type":"ListItem","position":2,"name":"店舗ネットのトラブルシューティング","item":"https://furugiya-db.com/net-trouble.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"店舗のネットが急につながらなくなったら最初に何をしますか？","acceptedAnswer":{"@type":"Answer","text":"まず影響範囲を確認します。全端末か1台だけか、Wi-Fiだけか有線もか、電話や決済も止まっているかで原因が変わります。次に機器の電源とランプ、LANケーブルの抜けを確認し、それでも直らなければONU・ホームゲートウェイ側から順に再起動します。"}},{"@type":"Question","name":"ルーターの再起動はどの順番でしますか？","acceptedAnswer":{"@type":"Answer","text":"電源を切る時はWi-Fiルーター、ホームゲートウェイ、ONUの順が目安です。入れる時はONU、ホームゲートウェイ、Wi-Fiルーターの順に、前の機器のランプが安定してから次を入れます。各機器で数分待つのがポイントです。契約先の案内がある場合はそちらを優先してください。"}},{"@type":"Question","name":"WANポートとLANポートを間違えるとどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"ホームゲートウェイやONUからのケーブルは、Wi-Fiルーター側のWAN（INTERNET）ポートに挿すのが基本です。LANポートに挿すとネットにつながらない、つながっても不安定になることがあります。"}},{"@type":"Question","name":"RT・BR・CNVの切替スイッチはどれにしますか？","acceptedAnswer":{"@type":"Answer","text":"機種と契約形態で正解が変わります。ホームゲートウェイがルーター役をしている環境ではWi-Fiルーターをブリッジ（BR/AP）にする場合が多く、二重ルーター状態は不安定さの原因になります。むやみに切り替えず、契約先や機器メーカーの案内を確認してください。"}},{"@type":"Question","name":"キャッシュレス決済が止まった時はどうしますか？","acceptedAnswer":{"@type":"Answer","text":"まず現金など代替の支払い方法を案内し、決済端末だけの問題か店舗全体のネット障害かを切り分けます。決済処理中の再起動は避け、端末の表示とエラー内容を控えてから対処します。"}},{"@type":"Question","name":"光ファイバーケーブルは抜いてもいいですか？","acceptedAnswer":{"@type":"Answer","text":"細い光ファイバーは折れや汚れに弱いため、自己判断で抜き差ししないでください。抜けかけや断線が疑われる場合は契約先へ連絡してください。"}}]}</script>
+<style>
+body{margin:0;background:#fff8ec;color:#2b2b2b;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.85}
+main{width:min(880px,100%);margin:0 auto;padding:28px 18px 56px;box-sizing:border-box}
+h1{font-size:1.65rem;margin:0 0 8px;line-height:1.45}h2{margin:36px 0 8px;padding-left:12px;border-left:6px solid #2E4A68;line-height:1.4}h3{margin:22px 0 4px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}nav a{padding:7px 14px;border:1px dashed #D98E3B;border-radius:999px;background:#FFFBEC;color:#223850;font-weight:700;font-size:.85rem;text-decoration:none}
+.box{background:#fffdf7;border:1px dashed #C9A86A;border-radius:16px;padding:18px 20px;margin:16px 0}.warn{background:#fff3e2;border-color:#D98E3B}.ok{background:#eef6ee;border-color:#7aa87a}
+ul,ol{padding-left:1.3em}.tag{display:inline-block;margin:4px;padding:8px 14px;border:1px dashed #C9A86A;border-radius:5px 999px 999px 5px;background:linear-gradient(180deg,#FFFBEC,#F3E5C3);color:#223850;font-weight:700;text-decoration:none}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:#fffdf7}th,td{border:1px solid #e0d2b8;padding:8px 10px;text-align:left;font-size:.95rem;vertical-align:top}th{background:#2E4A68;color:#FFF6DE}
+dl{margin:0}dt{font-weight:800;color:#223850;margin-top:18px}dd{margin:2px 0 0}
+footer{margin-top:44px;padding-top:18px;border-top:1px dashed #C9A86A;font-size:.9rem}footer a{color:#223850}
+.sym{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.sym button{padding:10px 16px;border-radius:999px;border:1.5px dashed #D98E3B;background:#FFFBEC;color:#223850;font-weight:800;cursor:pointer;font-size:.95rem}.sym button[aria-pressed="true"]{background:#2E4A68;color:#FFF6DE}
+#symResult{min-height:3em}.diagram{width:100%;height:auto;background:#fffdf7;border:1px dashed #C9A86A;border-radius:16px}
+.small{font-size:.88rem;color:#5b5348}.check label{display:block;margin:6px 0}
+@media print{nav,.sym{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">トップ</a><a href="guide.html">はじめてガイド</a><a href="column.html">コラム</a><a href="listing.html">掲載・修正ガイド</a><a href="contact.html">お問い合わせ</a></nav>
+<h1>店舗のネットがつながらない時の対処法<br>配線・ランプ・再起動のトラブルシューティング</h1>
+<p>レジのPOS、キャッシュレス決済、電話、店内Wi-Fi。店舗のネットが止まると営業そのものが止まります。慌てて全部の電源を抜く前に、<strong>「どこまで止まっているか」→「配線とランプ」→「正しい順番で再起動」</strong>の順で切り分けると、復旧が早くなります。古着屋に限らず、小さなお店全般で使える手順をまとめました。</p>
+<p class="small">※このページは一般的な対処の目安です。機器の型番や契約形態で正解が変わるため、契約先（回線事業者・プロバイダ）や機器メーカーの案内がある場合はそちらを優先してください。</p>
+
+<h2>症状を選ぶ（まずここから）</h2>
+<div class="sym" role="group" aria-label="症状の選択">
+<button type="button" data-sym="all" aria-pressed="false">全部つながらない</button>
+<button type="button" data-sym="wifi" aria-pressed="false">Wi-Fiだけダメ</button>
+<button type="button" data-sym="slow" aria-pressed="false">遅い・よく切れる</button>
+<button type="button" data-sym="pos" aria-pressed="false">POS・決済だけ止まる</button>
+<button type="button" data-sym="phone" aria-pressed="false">電話が使えない</button>
+</div>
+<div class="box" id="symResult" aria-live="polite"><p style="margin:0">症状を選ぶと、最初に見る場所を表示します。選ばなくても下の手順を上から進めれば大丈夫です。</p></div>
+
+<h2>1. まず5分チェック（電源を抜く前）</h2>
+<ol>
+<li><strong>影響範囲を確認</strong>：全端末か1台だけか／Wi-Fiだけか有線LANもか／電話・決済も止まっているか。1台だけならその端末側の問題が濃厚です。</li>
+<li><strong>停電・ブレーカー・電源タップ</strong>：機器の電源ランプが消えていないか。掃除や什器移動でタップのスイッチが切れていることがあります。</li>
+<li><strong>LANケーブルの抜け・半挿し</strong>：コネクタの爪が「カチッ」と入っているか、ケーブルが什器やドアに挟まれていないか。</li>
+<li><strong>工事・障害情報</strong>：スマホのモバイル回線で契約先の障害・メンテナンス情報を確認。地域一帯の障害なら待つのが正解です。</li>
+<li><strong>直前の変化</strong>：機器の移動、配線の組み替え、停電、落雷、設定変更の直後かどうかを思い出します。</li>
+</ol>
+<div class="box warn"><p style="margin:0"><strong>光ファイバーの細いケーブルは自己判断で抜き差ししないでください。</strong>折れや端面の汚れで復旧が遠のきます。抜けかけ・断線が疑われる場合は契約先へ。</p></div>
+
+<h2>2. 配線の基本（ONU → ホームゲートウェイ → Wi-Fiルーター）</h2>
+<svg class="diagram" viewBox="0 0 860 300" role="img" aria-label="配線図：光回線からONU、ホームゲートウェイを経てLANケーブルでWi-FiルーターのWANポートへつなぎ、スマホやパソコン、POS端末へつながる図">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E4A68"/></marker></defs>
+<g font-family="sans-serif" font-size="15" fill="#223850">
+<rect x="20" y="90" width="110" height="120" rx="10" fill="#fff" stroke="#2E4A68" stroke-width="2"/><text x="75" y="140" text-anchor="middle" font-weight="bold">ONU</text><text x="75" y="164" text-anchor="middle" font-size="12">光回線の入口</text>
+<rect x="210" y="70" width="150" height="160" rx="10" fill="#fff" stroke="#2E4A68" stroke-width="2"/><text x="285" y="130" text-anchor="middle" font-weight="bold">ホーム</text><text x="285" y="152" text-anchor="middle" font-weight="bold">ゲートウェイ</text><text x="285" y="178" text-anchor="middle" font-size="12">電話・ルーター役</text>
+<rect x="470" y="70" width="150" height="160" rx="10" fill="#fff" stroke="#D98E3B" stroke-width="3"/><text x="545" y="130" text-anchor="middle" font-weight="bold">Wi-Fiルーター</text><text x="545" y="156" text-anchor="middle" font-size="13">入口は WAN</text><text x="545" y="180" text-anchor="middle" font-size="12">RT / BR / CNV切替</text>
+<rect x="700" y="40" width="140" height="60" rx="10" fill="#FFFBEC" stroke="#C9A86A"/><text x="770" y="76" text-anchor="middle">スマホ・PC</text>
+<rect x="700" y="125" width="140" height="60" rx="10" fill="#FFFBEC" stroke="#C9A86A"/><text x="770" y="161" text-anchor="middle">POS・決済端末</text>
+<rect x="700" y="210" width="140" height="60" rx="10" fill="#FFFBEC" stroke="#C9A86A"/><text x="770" y="246" text-anchor="middle">電話機</text>
+<line x1="130" y1="150" x2="205" y2="150" stroke="#2E4A68" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="360" y1="150" x2="465" y2="150" stroke="#2E4A68" stroke-width="3" marker-end="url(#ar)"/>
+<text x="412" y="132" text-anchor="middle" font-size="12">LANケーブル</text>
+<path d="M620 110 L695 72" stroke="#7aa87a" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+<path d="M620 155 L695 155" stroke="#7aa87a" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M360 215 L695 240" stroke="#999" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#ar)"/>
+<text x="75" y="60" text-anchor="middle" font-size="12">光ファイバー</text>
+</g></svg>
+<ul>
+<li><strong>入口はWAN（INTERNET）ポート</strong>：ONU／ホームゲートウェイからのケーブルは、Wi-Fiルーター側の<strong>WAN</strong>に挿します。LANポート（1〜4）に挿すと、つながらない・不安定の原因になります。パソコンやPOSはLANポートかWi-Fiへ。</li>
+<li><strong>RT・BR・CNV切替スイッチ</strong>：ホームゲートウェイがルーター役をしている環境でWi-Fiルーターもルーター（RT）だと「二重ルーター」になり、決済や電話まわりで不調が出やすくなります。ブリッジ（BR／AP）にすべきかどうかは契約形態次第なので、<strong>むやみに切り替えず</strong>契約先・メーカー案内を確認。切り替えたら機器の再起動が必要です。</li>
+<li><strong>ケーブルはカテゴリー5e以上</strong>：古い・細い・長すぎるケーブルや、爪の折れたコネクタは速度低下と切断のもと。予備ケーブルを1本置いておくと切り分けが一瞬で済みます。</li>
+<li><strong>電話機はホームゲートウェイ側</strong>：ひかり電話はWi-Fiルーターではなくホームゲートウェイの電話ポートにつながっているのが通常です。電話だけダメな時はそちらを確認。</li>
+</ul>
+
+<h2>3. ランプの見方（目安）</h2>
+<table>
+<tr><th>ランプ</th><th>正常の目安</th><th>異常のサインと次の一手</th></tr>
+<tr><td>電源（POWER）</td><td>点灯</td><td>消灯→電源タップ・ACアダプタ確認。点滅が続く→起動中か故障、数分待って変化がなければ契約先へ。</td></tr>
+<tr><td>光回線（PON／光／AUTH等）</td><td>点灯</td><td>消灯・赤点滅→回線側の問題が濃厚。光ファイバーには触らず契約先へ連絡。</td></tr>
+<tr><td>インターネット（PPP／INTERNET）</td><td>点灯（通信時チカチカ）</td><td>消灯→接続設定やプロバイダ側の問題。配線確認後、再起動。それでもダメなら契約先へ。</td></tr>
+<tr><td>Wi-Fi（2.4GHz／5GHz）</td><td>点灯</td><td>消灯→Wi-Fi機能オフや本体ボタン誤操作の可能性。本体のWi-Fiボタンを確認。</td></tr>
+<tr><td>LANポート</td><td>接続機器分が点灯・点滅</td><td>ケーブルを挿しても消灯→ケーブル不良か相手機器の電源。予備ケーブルで試す。</td></tr>
+<tr><td>電話（TEL／ひかり電話）</td><td>点灯</td><td>消灯→電話サービス側の問題。ネットが使えても電話だけ止まることがあります。</td></tr>
+</table>
+<p class="small">ランプの名前と色の意味は機種ごとに違います。異常時は「どのランプが何色で、点灯か点滅か」をメモ・撮影しておくと、サポートへの説明が一気に楽になります。</p>
+
+<h2>4. 正しい再起動の順番</h2>
+<div class="box ok">
+<p style="margin-top:0"><strong>切る順番：</strong>Wi-Fiルーター → ホームゲートウェイ → ONU（各10秒以上あける）</p>
+<p style="margin-bottom:0"><strong>入れる順番：</strong>ONU →（ランプ安定まで数分）→ ホームゲートウェイ →（数分）→ Wi-Fiルーター →（数分）→ POS・決済端末・パソコン</p>
+</div>
+<ul>
+<li>全部同時にコンセントを抜いて同時に入れると、起動の順番が崩れてつながらないことがあります。<strong>上流（回線側）から1台ずつ</strong>が原則です。</li>
+<li>再起動直後は数分間つながりません。焦って何度も抜き差しすると、かえって長引きます。</li>
+<li>決済処理中・売上データ送信中の再起動は避け、端末の表示が落ち着いてから行います。</li>
+<li>再起動で直っても週に何度も起きる場合は、機器の寿命・熱・電源まわりの劣化が疑われます。発生日時を記録して契約先へ。</li>
+</ul>
+
+<h2>5. Wi-Fiが遅い・よく切れる</h2>
+<ul>
+<li><strong>置き場所</strong>：ルーターは店の中央寄り・高い位置・見通しの良い場所へ。金属什器、冷蔵庫、水槽、鏡の裏や床置きは電波を弱めます。レジまわりが遠い場合は中継機やメッシュWi-Fiも検討を。</li>
+<li><strong>2.4GHzと5GHzの使い分け</strong>：5GHzは速いが壁に弱く、2.4GHzは遠くまで届くが電子レンジや他店のWi-Fiと干渉しやすい。POSなど止めたくない機器は、可能なら<strong>有線LAN</strong>が一番安定します。</li>
+<li><strong>来客用Wi-Fiと業務用を分ける</strong>：お客様用と、POS・決済・バックヤード用はSSID（ネットワーク名）を分けるのが安全です。業務用のパスワードは店頭に貼らないこと。</li>
+<li><strong>混雑時間帯だけ遅い</strong>：近隣店舗のWi-Fi干渉や、店内の動画視聴・クラウド同期が帯域を圧迫している可能性。チャンネル変更は自動設定の見直しから。</li>
+<li><strong>古いルーター</strong>：何年も使った機器は速度も安定性も落ちます。接続台数が増えた店ほど、買い替え・レンタル交換の効果が出やすい部分です。</li>
+</ul>
+
+<h2>6. POS・キャッシュレス決済が止まった時</h2>
+<ol>
+<li>お客様へ代替の支払い方法（現金等）を先に案内し、レジ前を止めない。</li>
+<li>決済端末だけか、店内全部かを確認。スマホが店内Wi-Fiでつながるなら、端末側の問題が濃厚です。</li>
+<li>端末のエラー表示・コードを控える（写真が確実）。処理中表示のまま電源を切らない。</li>
+<li>端末の再起動は決済事業者の案内手順で。売上データが端末に残るタイプは、復旧後の送信確認まで行う。</li>
+<li>モバイル回線対応の決済端末や、スマホ決済など「第二の決済手段」を用意しておくと、障害日でも営業できます。</li>
+</ol>
+
+<h2>7. 契約先へ連絡する前のメモ（これがあると早い）</h2>
+<div class="box check">
+<label><input type="checkbox"> 発生日時と、直前にあった変化（停電・移動・工事など）</label>
+<label><input type="checkbox"> 止まっている範囲（全部／Wi-Fiだけ／電話だけ／決済だけ）</label>
+<label><input type="checkbox"> 機器の型番（ONU・ホームゲートウェイ・Wi-Fiルーター）</label>
+<label><input type="checkbox"> ランプの状態（名前・色・点灯／点滅）のメモか写真</label>
+<label><input type="checkbox"> 試したこと（ケーブル確認・再起動の順番と結果）</label>
+<label><input type="checkbox"> 契約者名・お客様番号・連絡先（契約書類を手元に）</label>
+</div>
+<p>このページを印刷してレジ下に置いておくと、スタッフが交代しても同じ手順で対処できます。</p>
+
+<h2>よくある質問</h2>
+<dl>
+<dt>店舗のネットが急につながらなくなったら最初に何をしますか？</dt>
+<dd>まず影響範囲を確認します。全端末か1台だけか、Wi-Fiだけか有線もか、電話や決済も止まっているかで原因が変わります。次に機器の電源とランプ、LANケーブルの抜けを確認し、それでも直らなければONU・ホームゲートウェイ側から順に再起動します。</dd>
+<dt>ルーターの再起動はどの順番でしますか？</dt>
+<dd>電源を切る時はWi-Fiルーター、ホームゲートウェイ、ONUの順が目安です。入れる時はONU、ホームゲートウェイ、Wi-Fiルーターの順に、前の機器のランプが安定してから次を入れます。各機器で数分待つのがポイントです。契約先の案内がある場合はそちらを優先してください。</dd>
+<dt>WANポートとLANポートを間違えるとどうなりますか？</dt>
+<dd>ホームゲートウェイやONUからのケーブルは、Wi-Fiルーター側のWAN（INTERNET）ポートに挿すのが基本です。LANポートに挿すとネットにつながらない、つながっても不安定になることがあります。</dd>
+<dt>RT・BR・CNVの切替スイッチはどれにしますか？</dt>
+<dd>機種と契約形態で正解が変わります。ホームゲートウェイがルーター役をしている環境ではWi-Fiルーターをブリッジ（BR/AP）にする場合が多く、二重ルーター状態は不安定さの原因になります。むやみに切り替えず、契約先や機器メーカーの案内を確認してください。</dd>
+<dt>キャッシュレス決済が止まった時はどうしますか？</dt>
+<dd>まず現金など代替の支払い方法を案内し、決済端末だけの問題か店舗全体のネット障害かを切り分けます。決済処理中の再起動は避け、端末の表示とエラー内容を控えてから対処します。</dd>
+<dt>光ファイバーケーブルは抜いてもいいですか？</dt>
+<dd>細い光ファイバーは折れや汚れに弱いため、自己判断で抜き差ししないでください。抜けかけや断線が疑われる場合は契約先へ連絡してください。</dd>
+</dl>
+
+<h2>お店まわりの関連ページ</h2>
+<p><a class="tag" href="listing.html">掲載・修正ガイド →</a><a class="tag" href="guide.html">はじめてガイド →</a><a class="tag" href="column.html">コラム一覧 →</a><a class="tag" href="index.html">全国1,625店舗の古着屋を探す →</a></p>
+
+<footer>
+<p><a href="index.html">トップ</a>｜<a href="about.html">このサイトについて</a>｜<a href="privacy.html">プライバシーポリシー</a>｜<a href="contact.html">お問い合わせ</a></p>
+<p class="small">著者：古着屋データベース運営者／更新日：2026年12月29日。本ページは一般的な対処法のまとめであり、特定の回線事業者・機器メーカーの公式サポートではありません。</p>
+</footer>
+</main>
+<script>
+(function(){
+var msgs={
+all:"<strong>全部止まっている場合：</strong>回線側か上流機器が濃厚です。電源とランプを確認し、障害情報をスマホでチェック。問題なければ「4. 正しい再起動の順番」でONU側から入れ直してください。光回線ランプが異常なら契約先へ。",
+wifi:"<strong>Wi-Fiだけダメな場合：</strong>有線や電話が生きていれば回線は無事です。Wi-Fiルーターの電源・Wi-Fiランプ・WANケーブルの抜けを確認し、Wi-Fiルーターだけ再起動してみてください。",
+slow:"<strong>遅い・切れる場合：</strong>「5. Wi-Fiが遅い・よく切れる」へ。置き場所、2.4GHz／5GHzの使い分け、来客用と業務用の分離が効きます。POSは有線化が一番安定します。",
+pos:"<strong>POS・決済だけの場合：</strong>まず代替の支払い方法を案内し、エラー表示を控えてください。店内Wi-Fiが生きていれば端末側の問題が濃厚です。「6. POS・キャッシュレス決済が止まった時」を参照。",
+phone:"<strong>電話だけダメな場合：</strong>ひかり電話はホームゲートウェイ側です。電話ランプと電話機のケーブルを確認し、ホームゲートウェイの再起動（順番は4章）を試してください。"
+};
+var btns=document.querySelectorAll("[data-sym]"),out=document.getElementById("symResult");
+btns.forEach(function(b){b.addEventListener("click",function(){
+btns.forEach(function(x){x.setAttribute("aria-pressed","false")});
+b.setAttribute("aria-pressed","true");
+out.innerHTML="<p style='margin:0'>"+msgs[b.getAttribute("data-sym")]+"</p>";
+});});
+})();
+</script>
+</body>
+</html>
