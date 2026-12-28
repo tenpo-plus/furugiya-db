@@ -1,0 +1,114 @@
+:root{--paper:#f4eee1;--paper2:#ece3d0;--ink:#292019;--sub:#7a6a55;--accent:#a23a2a;--accent2:#2e5a4c;--gold:#c79a3b;--line:#d8cbb0;--card:#fbf7ec;--shadow:0 10px 28px rgba(60,42,20,.14);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;background-image:radial-gradient(rgba(60,42,20,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px;}
+header.top{background:linear-gradient(180deg,#2b2118,#1e1710);color:#f4eee1;padding:18px 0 14px;border-bottom:4px double var(--gold);position:sticky;top:0;z-index:50;}
+.top-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+.logo{font-family:'Shippori Mincho B1',serif;font-size:26px;font-weight:800;letter-spacing:.08em;}
+.logo span{color:var(--gold);}
+.logo small{display:block;font-size:10px;letter-spacing:.32em;color:#c9b896;font-weight:500;}
+header.top nav,footer nav{display:flex;gap:20px;font-size:14px;font-weight:700;flex-wrap:wrap;}
+header.top nav a,footer nav a{opacity:.92;}
+header.top nav a:hover,footer nav a:hover{opacity:1;color:var(--gold);}
+.breadcrumb{font-size:12px;color:var(--sub);margin:26px 0 10px;}
+.breadcrumb a{text-decoration:underline;}
+.article{max-width:780px;margin:0 auto;padding:10px 0 50px;}
+.cat{display:inline-block;background:var(--accent2);color:#fff;font-size:11px;font-weight:900;letter-spacing:.12em;padding:4px 12px;border-radius:999px;margin-bottom:12px;}
+h1{font-family:'Shippori Mincho B1',serif;font-size:clamp(25px,4.4vw,36px);line-height:1.45;font-weight:800;margin-bottom:14px;}
+.byline,.meta{font-size:.82rem;color:var(--sub);margin:0 0 14px;}
+.byline a,.meta a{color:var(--accent2);font-weight:700;}
+.lead{font-size:16px;color:#4d4033;margin-bottom:8px;}
+.rule{border:none;border-top:1px solid var(--line);margin:24px 0;}
+.keypoints,.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:18px 22px;margin:20px 0;box-shadow:var(--shadow);}
+.keypoints h2,.card h2{font-family:'Zen Kaku Gothic New',sans-serif;font-size:15px;margin:0 0 8px;padding:0;border:none;color:var(--accent);}
+.keypoints ul{margin-left:20px;font-size:14.5px;}
+.article h2{font-family:'Shippori Mincho B1',serif;font-size:22px;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);}
+.article h3{font-size:17px;margin:22px 0 6px;color:var(--accent2);}
+.article p{margin-bottom:14px;font-size:15.5px;}
+.article ul,.article ol{margin:0 0 16px 22px;font-size:15.5px;}
+.article li{margin-bottom:6px;}
+.article strong{color:var(--accent);}
+.article p a,.article li a{color:var(--accent2);font-weight:700;text-decoration:underline;}
+.article img{max-width:100%;}
+.article figure{margin:0 0 18px;text-align:center;}
+.article figcaption{font-size:.85rem;color:var(--sub);margin-top:8px;}
+.note{background:var(--paper2);border:1px dashed var(--gold);border-radius:10px;padding:14px 18px;font-size:14px;margin:18px 0;}
+.cta{background:linear-gradient(135deg,#2e5a4c,#234539);color:#f4eee1;border-radius:14px;padding:24px;margin:36px 0;text-align:center;box-shadow:var(--shadow);}
+.cta h2{color:#fff;border:none;margin:0 0 8px;font-size:20px;}
+.cta p{font-size:14px;opacity:.92;margin-bottom:16px;}
+.cta a.btn{display:inline-block;background:var(--gold);color:#241a0d;font-weight:900;padding:12px 28px;border-radius:999px;font-size:15px;text-decoration:none;}
+.related{margin-top:40px;}
+.related h2{font-size:19px;}
+.related ul{list-style:none;margin:12px 0 0;}
+.related li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;font-weight:700;font-size:14.5px;}
+.related li:hover{border-color:var(--accent);}
+.related li a{color:inherit;text-decoration:none;}
+.related>p{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14.5px;line-height:2.1;}
+.rel a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;font-weight:700;font-size:14.5px;}
+.rel a:hover{border-color:var(--accent);}
+.back{display:inline-block;margin-top:26px;font-weight:700;color:var(--accent2);text-decoration:underline;}
+.col-nav{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;line-height:2;box-shadow:var(--shadow);}
+.col-nav.genre{border:1px dashed var(--gold);}
+.col-nav h2{font-family:'Zen Kaku Gothic New',sans-serif;font-size:1.05rem;margin:0 0 6px;padding:0;border:none;color:var(--accent);}
+.col-nav p{margin:0;font-size:.9rem;}
+footer{background:#1e1710;color:#c9b896;padding:34px 0 40px;margin-top:40px;font-size:13px;}
+footer .logo{color:#f4eee1;font-size:20px;margin-bottom:10px;}
+footer nav{margin-bottom:14px;}
+.clothesline{display:block;width:100%;height:auto;margin:6px auto 0;}
+/* 既存世代の部品を同配色に */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin:16px 0;}
+.card.route-card{border-left:1px solid var(--line);}
+.card h3{margin:0 0 6px;font-size:1rem;color:var(--ink);}
+.card h3 a{color:inherit;text-decoration:none;}
+.card p{margin:0;font-size:.85rem;}
+.route-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--accent2);color:#fff;font-size:.85rem;font-weight:800;flex:none;}
+.route-stay{font-size:.75rem;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--sub);font-weight:700;}
+.route-meta{font-size:.82rem;color:var(--sub);font-weight:700;}
+.route-links{margin-top:10px;font-size:.88rem;}
+.maplink{display:inline-block;background:var(--accent2);color:#fff!important;font-weight:800;padding:8px 18px;border-radius:999px;text-decoration:none!important;}
+.btn{display:inline-block;margin-top:10px;padding:9px 18px;border-radius:999px;background:var(--accent2);color:#fff;font-weight:800;text-decoration:none;font-size:.85rem;}
+.koenji-quick,.shimokita-quick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+.koenji-quick a,.shimokita-quick a{padding:8px 14px;border-radius:999px;background:#2b2118;color:#f4eee1;font-size:.8rem;font-weight:800;text-decoration:none;}
+.koenji-quick a.alt,.shimokita-quick a.alt{background:var(--card);color:var(--accent2);border:1px solid var(--line);}
+.cute-fig{margin:18px 0 24px;text-align:center;}
+.cute-fig img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center 34%;border-radius:14px;display:block;border:1px solid var(--line);}
+.cute-fig figcaption{font-size:.88rem;color:var(--sub);margin-top:8px;}
+.composite{position:relative;}
+.composite .bg{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:14px;display:block;}
+.composite .girl{position:absolute;right:14px;bottom:52px;width:42%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center 34%;border-radius:999px;border:3px solid #fff;box-shadow:var(--shadow);}
+/* ストリートビュー巡回ウィジェット(モデルコース5本) */
+.sv-route{margin:22px 0;padding:20px 18px 16px;background:linear-gradient(160deg,#234536,#1d3a2d 60%,#173025);border:2px dashed rgba(216,164,65,.55);border-radius:18px;color:#f5efe2;box-shadow:0 14px 34px rgba(20,40,30,.28)}
+.sv-route h2{margin:0;color:#fff;font-size:1.12rem;border:none;padding:0;font-family:'Zen Kaku Gothic New',sans-serif;}
+.sv-kicker{display:inline-block;background:#d8a441;color:#24351f;font-weight:800;font-size:.72rem;letter-spacing:.14em;padding:3px 10px;border-radius:3px;transform:rotate(-1.5deg);margin-bottom:8px}
+.sv-sub{margin:6px 0 0;color:#e8dfc9;font-size:.85rem}
+.sv-progress{height:8px;background:rgba(255,255,255,.18);border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.sv-bar{height:100%;width:0;background:repeating-linear-gradient(45deg,#d8a441 0 10px,#c1912f 10px 20px);border-radius:999px;transition:width .45s ease}
+.sv-count{font-size:.78rem;color:#e8dfc9;font-weight:700}
+.sv-card{background:#faf7ef;color:#1f1f1f;border-radius:14px;padding:18px;margin-top:12px;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.sv-card:before{content:"";position:absolute;inset:7px;border:1.5px dashed #cbbd97;border-radius:10px;pointer-events:none}
+.sv-step{display:inline-block;background:#2d4f3e;color:#fff;font-weight:800;font-size:.75rem;padding:3px 12px;border-radius:999px}
+.sv-name{font-size:1.25rem;font-weight:800;margin:8px 0 4px;line-height:1.4}
+.sv-meta{font-size:.82rem;color:#595959;font-weight:700;margin:0}
+.sv-note{font-size:.92rem;color:#333;margin:8px 0 0}
+.sv-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sv-actions a,.sv-actions button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:999px;font-weight:800;font-size:.92rem;text-decoration:none;cursor:pointer;border:0;font-family:inherit}
+.sv-view{background:#d8a441;color:#24351f;flex:1 1 200px}
+.sv-map{background:#fff;color:#2d4f3e;border:2px solid #2d4f3e!important}
+.sv-nav{display:flex;gap:10px;margin-top:12px}
+.sv-nav button{flex:1;min-height:52px;border-radius:999px;border:0;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer;background:#d8a441;color:#24351f}
+.sv-nav button:disabled{opacity:.35;cursor:default}
+.sv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sv-chip{border:1.5px dashed rgba(216,164,65,.7);background:transparent;color:#e8dfc9;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit}
+.sv-chip[aria-current="true"]{background:#d8a441;color:#24351f;border-style:solid}
+.sv-note2{font-size:.78rem;color:#cfc4a6;margin:12px 0 0}
+/* JS生成部品(シェア/目次/フッター回遊)を同配色に */
+.share-box{background:var(--card)!important;border:1px dashed var(--gold)!important;max-width:780px!important;}
+.col-toc{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:16px 20px;margin:18px 0;box-shadow:var(--shadow);}
+.col-toc h2{font-size:15px;margin:0 0 8px;padding:0;border:none;color:var(--accent);font-family:'Zen Kaku Gothic New',sans-serif;}
+.col-toc ol{margin:0 0 0 20px;font-size:14px;}
+.col-toc a{color:var(--accent2);text-decoration:underline;}
+.footer-nav{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 0 4px;font-size:.85rem;}
+.footer-nav a{color:#c9b896;text-decoration:underline;}
+@media(max-width:640px){header.top nav,footer nav{gap:12px;font-size:13px;}.logo{font-size:22px;}.article{padding:10px 0 40px;}}
+@media print{header.top,footer,.share-box{display:none!important;}}
