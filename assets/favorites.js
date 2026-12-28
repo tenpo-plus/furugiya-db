@@ -164,7 +164,7 @@ function init(){
   var foot=footers.length?footers[footers.length-1]:null;
   if(foot&&!foot.querySelector(".footer-nav")){
     var fn=document.createElement("nav");fn.className="footer-nav";fn.setAttribute("aria-label","人気エリア・ジャンル・コラム");
-    fn.innerHTML='<a href="/area/tokyo-shimokitazawa.html">下北沢の古着屋</a><a href="/area/tokyo-koenji.html">高円寺の古着屋</a><a href="/area/tokyo-harajuku.html">原宿の古着屋</a><a href="/area/osaka-americamura.html">アメリカ村の古着屋</a><a href="/genre/amekaji.html">アメカジ</a><a href="/genre/euro.html">ヨーロッパ古着</a><a href="/genre/ladies.html">レディース</a><a href="/column.html">コラム一覧</a><a href="/listing.html">掲載・修正ガイド</a>';
+    fn.innerHTML='<a href="/area/tokyo-shimokitazawa.html">下北沢の古着屋</a><a href="/area/tokyo-koenji.html">高円寺の古着屋</a><a href="/area/tokyo-harajuku.html">原宿の古着屋</a><a href="/area/osaka-americamura.html">アメリカ村の古着屋</a><a href="/genre/amekaji.html">アメカジ</a><a href="/genre/euro.html">ヨーロッパ古着</a><a href="/genre/ladies.html">レディース</a><a href="/column.html">コラム一覧</a><a href="/guide.html">はじめてガイド</a><a href="/glossary.html">古着用語集</a><a href="/size.html">サイズ換算表</a><a href="/listing.html">掲載・修正ガイド</a>';
     foot.appendChild(fn);
   }
   /* お気に入り巡回リスト */
@@ -221,3 +221,34 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 
+
+/* コラム目次・読了時間 */
+(function(){
+"use strict";
+function init(){
+  if(!/\/column\/[^/]+\.html$/.test(location.pathname))return;
+  if(document.querySelector(".col-toc"))return;
+  var main=document.querySelector("main")||document.body;
+  var h1=main.querySelector("h1");if(!h1)return;
+  var heads=Array.prototype.filter.call(main.querySelectorAll("h2"),function(h){
+    var t=(h.textContent||"").trim();
+    return t&&!/関連コラム|次に読む|このテーマの店を探す|このページをシェア/.test(t);
+  });
+  var text=(main.textContent||"").replace(/\s+/g,"");
+  var mins=Math.max(1,Math.round(text.length/500));
+  var box=document.createElement("nav");
+  box.className="col-toc";box.setAttribute("aria-label","目次");
+  box.style.cssText="margin:18px 0;padding:16px 18px;background:#fffdf7;border:1px dashed #C9A86A;border-radius:16px;line-height:2";
+  var html='<p style="margin:0 0 6px;font-weight:800;color:#223850">目次（読了目安 約'+mins+'分）</p>';
+  if(heads.length>=2){
+    html+='<ol style="margin:0;padding-left:1.4em">'+heads.map(function(h,i){
+      if(!h.id)h.id="sec-"+(i+1);
+      var a=document.createElement("a");a.href="#"+h.id;a.textContent=(h.textContent||"").trim();
+      return "<li>"+a.outerHTML+"</li>";
+    }).join("")+"</ol>";
+  }
+  box.innerHTML=html;
+  h1.insertAdjacentElement("afterend",box);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
