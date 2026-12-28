@@ -113,11 +113,11 @@ footer nav{margin-bottom:14px;}
 @media(max-width:640px){header.top nav,footer nav{gap:12px;font-size:13px;}.logo{font-size:22px;}.article{padding:10px 0 40px;}}
 @media print{header.top,footer,.share-box{display:none!important;}}
 
-/* 本棚アニメ(ヘッダー余白): 木枠+2段棚のSVG、しおりが揺れる */
+/* 本棚アニメ(ヘッダー背景): 大きく配置し文字の後ろに少し被せる。しおりが揺れる */
 header.top{overflow:hidden;}
-.top-in{position:relative;z-index:1;}
-header.top::before{content:"";display:block;z-index:0;position:absolute;top:4px;right:14px;width:188px;aspect-ratio:220/96;pointer-events:none;background:url("bookshelf.svg?v=20261228") center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));}
-@media(min-width:901px){header.top::before{right:auto;left:50%;margin-left:-94px;}}
-@media(max-width:640px){header.top::before{width:124px;top:8px;right:8px;}}
-@media(max-width:430px){header.top::before{width:112px;}}
-@media(max-width:380px){header.top::before{width:104px;right:6px;}}
+.top-in{position:relative;z-index:1;text-shadow:0 1px 6px rgba(20,14,8,.85),0 0 2px rgba(20,14,8,.9);}
+header.top::before{content:"";display:block;z-index:0;position:absolute;top:-14px;right:-24px;width:330px;aspect-ratio:220/96;pointer-events:none;opacity:.58;background:url("bookshelf.svg?v=20261228") center/contain no-repeat;filter:saturate(.92) brightness(1.06);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 92%,transparent 100%);}
+@media(min-width:901px){header.top::before{width:470px;top:-26px;right:6%;opacity:.52;}}
+@media(max-width:640px){header.top::before{width:252px;top:-8px;right:-34px;opacity:.55;}}
+@media(max-width:430px){header.top::before{width:238px;right:-38px;}}
+@media(max-width:380px){header.top::before{width:224px;right:-40px;}}
