@@ -337,6 +337,8 @@ body{overflow-x:clip}
 @keyframes randTilt{0%{opacity:0;transform:translateY(70px) rotate(-4deg) scale(1.03)}2.2%{opacity:1;transform:rotate(0) scale(1.015)}14.2%{opacity:1;transform:rotate(1.2deg) scale(1)}16.66%{opacity:0;transform:translateY(-40px) rotate(3deg)}100%{opacity:0}}
 @keyframes randClip{0%{opacity:1;clip-path:inset(0 100% 0 0);transform:scale(1.04)}2.2%{opacity:1;clip-path:inset(0 0 0 0);transform:scale(1.02)}14.2%{opacity:1;clip-path:inset(0 0 0 0);transform:scale(1)}16.66%{opacity:0;clip-path:inset(0 0 0 100%)}100%{opacity:0}}
 @keyframes randRise{0%{opacity:0;transform:translateY(90px) scale(1.03)}2.2%{opacity:1;transform:translateY(0) scale(1.015)}14.2%{opacity:1;transform:translateY(-12px) scale(1)}16.66%{opacity:0;transform:translateY(-60px)}100%{opacity:0}}
+.coord-grid .coord-card.reveal[data-fx]{animation:none}
+@media(min-width:761px){.coord-grid .coord-card.reveal[data-fx].in:nth-child(even){transform:translateY(64px)}}
 @media (prefers-reduced-motion: reduce){
  .reveal[data-fx]{opacity:1;transform:none;filter:none;clip-path:none;transition:none}
 }
@@ -346,12 +348,22 @@ document.addEventListener('DOMContentLoaded',function(){
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
  var fx=['left','right','zoom','tilt','clip','rise'],last='';
- document.querySelectorAll('.reveal').forEach(function(el){
+ function assign(el,pick){
+  last=pick;el.setAttribute('data-fx',pick);
+  el.style.transitionDelay=(Math.random()*0.2).toFixed(2)+'s';
+  el.addEventListener('transitionend',function(){el.style.transitionDelay='0s'},{once:true});
+ }
+ var deck=shuffle(fx.slice());
+ document.querySelectorAll('.coord-grid .coord-card.reveal').forEach(function(el,i){
+  if(i>0&&i%fx.length===0)deck=shuffle(fx.slice());
+  var pick=deck[i%fx.length];
+  if(pick===last&&i%fx.length<fx.length-1){deck[i%fx.length]=deck[i%fx.length+1];deck[i%fx.length+1]=pick;pick=deck[i%fx.length]}
+  assign(el,pick);
+ });
+ document.querySelectorAll('.reveal:not(.coord-card)').forEach(function(el){
   var pick=fx[Math.floor(Math.random()*fx.length)];
   if(pick===last)pick=fx[(fx.indexOf(pick)+1+Math.floor(Math.random()*(fx.length-1)))%fx.length];
-  last=pick;el.setAttribute('data-fx',pick);
-  el.style.transitionDelay=(Math.random()*0.18).toFixed(2)+'s';
-  el.addEventListener('transitionend',function(){el.style.transitionDelay='0s'},{once:true});
+  assign(el,pick);
  });
  var looks=Array.prototype.slice.call(document.querySelectorAll('.stage .look'));
  if(looks.length>1){
