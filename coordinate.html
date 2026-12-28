@@ -211,7 +211,74 @@ document.addEventListener('DOMContentLoaded',function(){
  var hero=document.querySelector('.coord-hero img');
  if(hero){var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){var y=window.scrollY;if(y<window.innerHeight*1.4){hero.style.transform='none'}tick=false})},{passive:true})}
 });
-</script></head>
+</script>
+<style id="allhero-motion">
+/* allhero.co.jp inspired motion: big type reveal, image clip reveal, marquee, progress */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#c9a45c,#f4f1ea);z-index:9999;transition:width .12s linear}
+.mag-eyebrow{animation:ahFade 1s .1s cubic-bezier(.2,.7,.2,1) both}
+.mag-title{animation:ahTitle 1.15s .18s cubic-bezier(.16,1,.3,1) both}
+.mag-title span{animation:ahTitle2 1.15s .34s cubic-bezier(.16,1,.3,1) both}
+.mag-sub{animation:ahFade 1s .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ahTitle{from{opacity:0;transform:translateY(70px);letter-spacing:.12em}to{opacity:1;transform:none}}
+@keyframes ahTitle2{from{opacity:0;transform:translateY(70px) translateX(40px)}to{opacity:1;transform:none}}
+@keyframes ahFade{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.coord-hero{overflow:hidden}
+.coord-hero img{animation:ahClip 1.4s .45s cubic-bezier(.16,1,.3,1) both;will-change:transform}
+@keyframes ahClip{from{clip-path:inset(0 0 100% 0);transform:scale(1.08)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
+.ah-marquee{overflow:hidden;white-space:nowrap;border-top:1px solid #2b2b29;border-bottom:1px solid #2b2b29;padding:14px 0;margin:7vh 0 0}
+.ah-marquee-track{display:inline-block;animation:ahMarquee 26s linear infinite;font-size:.78rem;letter-spacing:.42em;text-transform:uppercase;color:#a9a59a}
+.ah-marquee-track b{color:#f4f1ea;font-weight:400}
+@keyframes ahMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(52px);filter:blur(6px);transition:opacity 1s ease,transform 1.05s cubic-bezier(.16,1,.3,1),filter 1s ease}
+.reveal.in{opacity:1;transform:none;filter:none}
+.coord-card.reveal:nth-child(odd){transition-delay:.05s}
+.coord-card.reveal:nth-child(even){transform:translateY(120px);transition-delay:.16s}
+.coord-card.reveal.in:nth-child(even){transform:translateY(64px)}
+.coord-card>div{overflow:hidden}
+.coord-photo{transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter 1.1s ease}
+.coord-card:hover .coord-photo{transform:scale(1.06);filter:brightness(1.05)}
+.style-chips a,.coord-links a{position:relative;overflow:hidden}
+.style-chips a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:#c9a45c;transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.style-chips a:hover::after{transform:scaleX(1)}
+h2{position:relative}
+h2.reveal::after{content:"";display:block;height:1px;background:linear-gradient(90deg,#c9a45c,transparent);margin-top:18px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s .25s cubic-bezier(.16,1,.3,1)}
+h2.reveal.in::after{transform:scaleX(1)}
+@media(max-width:760px){.coord-card.reveal:nth-child(even),.coord-card.reveal.in:nth-child(even){transform:none}.coord-card.reveal{transform:translateY(44px)}.coord-card.reveal.in{transform:none}}
+@media (prefers-reduced-motion: reduce){
+ .mag-eyebrow,.mag-title,.mag-title span,.mag-sub,.coord-hero img,.ah-marquee-track{animation:none}
+ .reveal{opacity:1;transform:none;filter:none;transition:none}
+ #scroll-progress{display:none}
+}
+</style>
+<script id="allhero-motion-js">
+document.addEventListener('DOMContentLoaded',function(){
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var bar=document.createElement('div');bar.id='scroll-progress';document.body.appendChild(bar);
+ var head=document.querySelector('.mag-head');
+ if(head&&!reduced){
+  var mq=document.createElement('div');mq.className='ah-marquee';mq.setAttribute('aria-hidden','true');
+  var txt='<b>Vintage Coordinate</b> &nbsp;—&nbsp; American Casual &nbsp;·&nbsp; Military &nbsp;·&nbsp; Vintage Trad &nbsp;·&nbsp; Sports &nbsp;·&nbsp; Euro Vintage &nbsp;·&nbsp; Preppy &nbsp;—&nbsp; ';
+  mq.innerHTML='<div class="ah-marquee-track">'+txt+txt+'</div>';
+  head.insertAdjacentElement('afterend',mq);
+ }
+ var hero=document.querySelector('.coord-hero img');
+ var tick=false;
+ function onScroll(){
+  if(tick)return;tick=true;
+  requestAnimationFrame(function(){
+   var h=document.documentElement;
+   var max=h.scrollHeight-window.innerHeight;
+   bar.style.width=(max>0?(window.scrollY/max*100):0)+'%';
+   if(hero&&!reduced&&window.scrollY<window.innerHeight*1.6){
+    hero.style.transform='translateY('+(window.scrollY*0.045)+'px) scale(1.02)';
+   }
+   tick=false;
+  });
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+});
+</script>
+</head>
 <body>
 <main>
 <details class="menu"><summary>メニュー</summary><div class="menu-panel"><a href="index.html">トップ</a><a href="index.html#prefectures">都道府県から探す</a><a href="index.html#guide">エリアガイド</a><a href="column.html">コラム</a><a href="coordinate.html">コーディネート</a><a href="coordinate-ladies.html">レディースコーディネート</a><a href="index.html#faq">よくある質問</a><a href="about.html">このサイトについて</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></div></details>
