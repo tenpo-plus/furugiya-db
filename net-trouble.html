@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>店舗のネットがつながらない時の対処法｜ルーター配線・再起動・Wi-Fiトラブルシューティング【古着屋データベース】</title>
-<meta name="description" content="店舗のインターネットがつながらない、Wi-Fiが遅い・切れる、POSやキャッシュレス決済が止まった時の対処法。ONU・ホームゲートウェイ・Wi-Fiルーターの配線、WANポート、RT・BR・CNV切替、ランプ確認、正しい再起動の順番までまとめました。">
+<title>店舗のネットがつながらない時の対処法｜RX-600KIとNEC Aterm WG1200の配線・ランプ・再起動【古着屋データベース】</title>
+<meta name="description" content="店舗のインターネットがつながらない、Wi-Fiが遅い・切れる、POSやキャッシュレス決済が止まった時の対処法。NTT RX-600KIとNEC Aterm WG1200HS3／HS4を例に、配線、WANポート、RT・BR・CNV切替、ランプの色、正しい再起動の順番を分かりやすくまとめました。">
 <link rel="canonical" href="https://furugiya-db.com/net-trouble.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article">
@@ -34,6 +34,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px dashed #C9A86A;font-size:
 .sym{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.sym button{padding:10px 16px;border-radius:999px;border:1.5px dashed #D98E3B;background:#FFFBEC;color:#223850;font-weight:800;cursor:pointer;font-size:.95rem}.sym button[aria-pressed="true"]{background:#2E4A68;color:#FFF6DE}
 #symResult{min-height:3em}.diagram{width:100%;height:auto;background:#fffdf7;border:1px dashed #C9A86A;border-radius:16px}
 .small{font-size:.88rem;color:#5b5348}.check label{display:block;margin:6px 0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0}.step{background:#fffdf7;border:2px solid #2E4A68;border-radius:16px;padding:16px}.step b.num{display:inline-block;background:#D98E3B;color:#223850;border-radius:999px;padding:2px 12px;margin-bottom:8px}.lamp{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.08em;margin-right:6px;border:1px solid #999}.g{background:#35b558}.o{background:#f39c2c}.r{background:#e23b3b}.off{background:#ddd}.big{font-size:1.08rem;font-weight:800}
 @media print{nav,.sym{display:none}}
 </style>
 </head>
@@ -53,6 +54,50 @@ footer{margin-top:44px;padding-top:18px;border-top:1px dashed #C9A86A;font-size:
 <button type="button" data-sym="phone" aria-pressed="false">電話が使えない</button>
 </div>
 <div class="box" id="symResult" aria-live="polite"><p style="margin:0">症状を選ぶと、最初に見る場所を表示します。選ばなくても下の手順を上から進めれば大丈夫です。</p></div>
+
+
+<h2>この2台で見る：RX-600KI ＋ NEC Aterm WG1200</h2>
+<p class="big">結論から言うと、この組み合わせは「RX-600KIが本体（回線と電話の担当）／NEC WG1200がWi-Fi担当」です。</p>
+<div class="flow">
+<div class="step"><b class="num">STEP 1</b><h3 style="margin-top:0">RX-600KIを見る</h3><p style="margin:0">前面ランプで回線と電話が生きているか確認。ここがダメならWi-Fi側を触っても直りません。</p></div>
+<div class="step"><b class="num">STEP 2</b><h3 style="margin-top:0">ケーブルを見る</h3><p style="margin:0">RX-600KIのLANポート → NEC WG1200の<strong>WANポート</strong>。ここが一番多い差し間違いです。</p></div>
+<div class="step"><b class="num">STEP 3</b><h3 style="margin-top:0">NEC WG1200を見る</h3><p style="margin:0">背面スイッチは原則<strong>BR</strong>（ブリッジ）。ACTIVEランプ橙点灯がBRの正常サインです。</p></div>
+</div>
+
+<h3>配線はこの1本だけ覚える</h3>
+<div class="box ok"><p style="margin:0;font-size:1.05rem"><strong>RX-600KI「LAN」ポート</strong>　─ LANケーブル ─▶　<strong>NEC WG1200「WAN」ポート</strong></p>
+<p style="margin:8px 0 0">パソコン・POS・決済端末の有線は、空いているLANポート（RX-600KI側でもNEC側でも可）へ。電話機はRX-600KIの電話ポートへ。NEC側のLANに回線ケーブルを挿すとつながりません。</p></div>
+
+<h3>RX-600KI（NTTホームゲートウェイ）のランプ</h3>
+<table>
+<tr><th>ランプ</th><th>正常</th><th>異常と意味</th></tr>
+<tr><td>電源</td><td><span class="lamp g"></span>緑点灯</td><td><span class="lamp off"></span>消灯＝電源が来ていない。タップとACアダプタを確認。</td></tr>
+<tr><td>アラーム</td><td><span class="lamp off"></span>消灯</td><td><span class="lamp r"></span>赤点灯＝装置障害（更新中にも点くことがある）。<strong>初期状態も橙点灯なら更新中の可能性が高いので電源を切らずに待つ。</strong>約15分待っても赤のままなら、10秒以上あけて電源入れ直し、それでもダメなら契約先へ。</td></tr>
+<tr><td>PPP</td><td><span class="lamp g"></span>緑点灯（<span class="lamp o"></span>橙は2セッション以上）</td><td><span class="lamp off"></span>消灯＝オフライン。ただし接続方式によっては点かない場合もあります。ネットが使えない＋PPP消灯なら契約先へ相談。</td></tr>
+<tr><td>ひかり電話</td><td><span class="lamp g"></span>緑点灯（通話中は点滅）</td><td><span class="lamp off"></span>消灯＝電話が使えない状態。10秒以上あけて電源入れ直し、直らなければ契約先へ。</td></tr>
+<tr><td>ACT</td><td><span class="lamp g"></span>緑点灯／通信中は点滅</td><td><span class="lamp off"></span>消灯＝ルーター・電話機能が使えない状態。</td></tr>
+<tr><td>登録</td><td><span class="lamp g"></span>緑点灯</td><td><span class="lamp r"></span>赤点灯・赤点滅＝設定情報が取得できていない。回線側の問題が濃厚なので契約先へ。</td></tr>
+<tr><td>初期状態</td><td><span class="lamp off"></span>消灯</td><td><span class="lamp o"></span>橙点灯＝工場出荷状態（更新中にも点く）。橙点滅＝IPアドレス重複。むやみに初期化ボタンは押さない。</td></tr>
+</table>
+<p class="small">節電機能が働いている時は一部のランプが消灯します。ランプ名・色・点灯／点滅を写真に撮っておくとサポート説明が早くなります。</p>
+
+<h3>NEC Aterm WG1200HS3／HS4（Wi-Fiルーター）のランプとスイッチ</h3>
+<table>
+<tr><th>場所</th><th>正常</th><th>ポイント</th></tr>
+<tr><td>背面スイッチ RT／BR／CNV</td><td><strong>BR</strong>（RX-600KIがある場合）</td><td>RX-600KIがルーター役なので、NECはWi-Fiだけ担当するBRが基本。RTのままだと二重ルーターで不安定になりやすい。CNVは中継機／子機用で、通常の店舗Wi-Fiでは使いません。<strong>切り替えは電源を切ってから</strong>行い、入れ直して数分待ちます。</td></tr>
+<tr><td>POWER</td><td><span class="lamp g"></span>緑点灯</td><td>消灯＝電源まわり。橙点灯は中継機／子機（CNV）設定時などに出ます。</td></tr>
+<tr><td>ACTIVE</td><td>BR時：<span class="lamp o"></span>橙点灯／RT時：<span class="lamp g"></span>緑点灯</td><td>速い緑点滅は動作モード自動判定中。しばらく待ってください。消灯が続く場合はWANケーブルとRX-600KI側を確認。</td></tr>
+<tr><td>2.4GHz／5GHz</td><td><span class="lamp g"></span>緑点灯または点滅</td><td>消灯＝その帯域のWi-Fiが止まっています。スマホでSSIDが見えるかも合わせて確認。</td></tr>
+<tr><td>WAN</td><td><span class="lamp g"></span>緑点灯または点滅</td><td>消灯＝RX-600KIとのケーブルがつながっていないサイン。WANポートに挿さっているか、予備ケーブルで試す。</td></tr>
+<tr><td>LAN</td><td>有線接続分が<span class="lamp g"></span>緑点灯／点滅</td><td>挿しても消灯ならケーブル不良か相手機器の電源。</td></tr>
+</table>
+<div class="box warn"><p style="margin:0"><strong>注意：</strong>契約形態によってはNEC側をRTで使う設定（v6プラス等）の場合もあります。今まで正常だったスイッチ位置は、自己判断で変える前に契約先の案内を確認してください。変える場合は元の位置を写真に残すのが安全です。</p></div>
+
+<h3>この2台の再起動はこの順番</h3>
+<div class="box ok">
+<p style="margin-top:0"><strong>切る：</strong>① NEC WG1200 → ② RX-600KI（各10秒以上あける）</p>
+<p style="margin-bottom:0"><strong>入れる：</strong>① RX-600KI → ランプが安定するまで数分待つ → ② NEC WG1200 → 数分待つ → ③ POS・決済端末・パソコン</p>
+</div>
 
 <h2>1. まず5分チェック（電源を抜く前）</h2>
 <ol>
