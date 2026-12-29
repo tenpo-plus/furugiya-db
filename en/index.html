@@ -220,6 +220,53 @@ html,body{overflow-x:clip;max-width:100%}
  .loop-stage{aspect-ratio:1/1.12}
 }
 @media(prefers-reduced-motion:reduce){.loop-dot{transition:none}}
+
+/* ===== Tokyo Vintage Loop interactive UI (2026-12-29) ===== */
+.loop-stage{touch-action:pan-y}
+.loop-node{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.loop-node .loop-label{transition:transform .2s,background .2s,color .2s,opacity .2s}
+.loop-node.is-selected{z-index:4}
+.loop-node.is-selected .loop-dot{background:var(--lc);color:#fff;transform:scale(1.22);box-shadow:0 0 0 4px #fff8ea,0 0 0 8px var(--lc),0 8px 18px rgba(20,18,16,.35)}
+.loop-node.is-selected .loop-label{background:var(--lc);transform:translateX(-50%) scale(1.06)}
+.loop-node.is-selected .loop-label b,.loop-node.is-selected .loop-label span{color:#fff}
+.loop-node:not(.is-selected) .loop-label{opacity:.88}
+@media(min-width:641px){
+ .loop-node.pos-t2.is-selected .loop-label,.loop-node.pos-t3.is-selected .loop-label{transform:translateY(-50%) scale(1.06)}
+ .loop-node.pos-t5.is-selected .loop-label,.loop-node.pos-t6.is-selected .loop-label{transform:translateY(-50%) scale(1.06)}
+}
+.loop-center{padding:0 24%}
+.loop-center b{font-size:clamp(1.15rem,5.6vw,2.15rem);letter-spacing:.01em;overflow-wrap:anywhere;transition:opacity .18s,transform .18s}
+.loop-center.is-changing b,.loop-center.is-changing span,.loop-center.is-changing i{opacity:0;transform:translateY(6px)}
+.loop-center span,.loop-center i{transition:opacity .18s,transform .18s}
+.loop-train{position:absolute;left:50%;top:15%;z-index:5;width:34px;height:34px;margin:-46px 0 0 -17px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#17452c;color:#fff;font-size:17px;line-height:1;border:3px solid #fff8ea;box-shadow:0 4px 12px rgba(20,18,16,.35);pointer-events:none;transition:left .65s cubic-bezier(.65,0,.25,1),top .65s cubic-bezier(.65,0,.25,1)}
+.loop-detail{position:relative;max-width:660px;margin:-6px auto 0;background:#fffdf6;border:3px solid var(--ink);border-left:14px solid var(--loop-accent,#0068b7);border-radius:16px;box-shadow:7px 7px 0 rgba(20,18,16,.9);padding:18px 20px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 22px;transition:border-color .25s}
+.loop-detail-code{font-size:.68rem;font-weight:900;letter-spacing:.18em;color:var(--loop-accent,#0068b7)}
+.loop-detail h3{margin:3px 0 5px;font-size:clamp(1.45rem,5vw,2.1rem);line-height:1.05;color:var(--ink)}
+.loop-detail p{margin:0;color:#554c3e;line-height:1.55;font-size:.94rem}
+.loop-detail-side{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:104px}
+.loop-detail-side b{font-size:2.35rem;line-height:1;color:var(--loop-accent,#0068b7)}
+.loop-detail-side>span{font-size:.62rem;font-weight:900;letter-spacing:.22em;color:#7a6d58;margin:3px 0 10px}
+.loop-open{display:inline-block;background:#17452c;color:#fff;text-decoration:none;font-weight:900;font-size:.78rem;letter-spacing:.08em;padding:11px 14px;border-radius:999px;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,background .15s}
+.loop-open:hover,.loop-open:focus-visible{background:var(--loop-accent,#0068b7);transform:translate(-1px,-2px)}
+.loop-controls{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:2px dashed #d8c9a8;padding-top:12px;margin-top:4px}
+.loop-controls button{appearance:none;border:2px solid var(--ink);background:#fff8ea;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.76rem;font-weight:900;letter-spacing:.06em;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.loop-controls button:hover,.loop-controls button:focus-visible{background:#17452c;color:#fff}
+.loop-progress{display:flex;gap:6px;align-items:center}
+.loop-progress i{width:22px;height:6px;border-radius:99px;background:#ddd0b2;transition:background .2s,transform .2s}
+.loop-progress i.on{background:var(--loop-accent,#0068b7);transform:scaleY(1.5)}
+.station.loop-selected .ticket{outline:4px solid #80c241;outline-offset:3px}
+@media(max-width:640px){
+ .loop-center{padding:0 23%}
+ .loop-train{width:30px;height:30px;margin:-40px 0 0 -15px;font-size:15px}
+ .loop-detail{grid-template-columns:1fr auto;padding:15px 15px 13px;border-left-width:10px;gap:6px 12px}
+ .loop-detail-side{min-width:82px}.loop-detail-side b{font-size:1.9rem}
+ .loop-open{font-size:.7rem;padding:10px 11px}
+ .loop-progress i{width:14px}
+ .loop-controls button{padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .loop-train,.loop-center b,.loop-center span,.loop-center i,.loop-node .loop-label,.loop-detail,.loop-progress i{transition:none}
+}
 </style>
 </head>
 <body>
@@ -248,16 +295,22 @@ html,body{overflow-x:clip;max-width:100%}
 
 <div class="tokyo-loop" id="tokyo-loop">
 <div class="sec-head"><span class="no">T1–T6</span><h2>Tokyo Vintage Loop</h2></div>
-<p class="sub">Six Tokyo vintage neighborhoods on one circle — 226 shops. Tap a station to open its guide.</p>
+<p class="sub">Six Tokyo vintage neighborhoods on one circle — 226 shops. Tap a station, use the arrows, or swipe the circle.</p>
 <div class="loop-stage" role="navigation" aria-label="Tokyo vintage loop, six neighborhoods">
 <div class="loop-ring" aria-hidden="true"></div>
-<div class="loop-center" aria-hidden="true"><b>TOKYO</b><span>VINTAGE LOOP</span><i>226 SHOPS</i></div>
-<a class="loop-node pos-t1 line-odakyu" href="shimokitazawa.html" aria-label="T1 Shimokitazawa, 65 shops"><span class="loop-dot">T1</span><span class="loop-label"><b>SHIMOKITAZAWA</b><span>65 SHOPS</span></span></a>
-<a class="loop-node pos-t2 line-chuo" href="koenji.html" aria-label="T2 Koenji, 75 shops"><span class="loop-dot">T2</span><span class="loop-label"><b>KOENJI</b><span>75 SHOPS</span></span></a>
-<a class="loop-node pos-t3 line-yamanote" href="harajuku.html" aria-label="T3 Harajuku, 30 shops"><span class="loop-dot">T3</span><span class="loop-label"><b>HARAJUKU</b><span>30 SHOPS</span></span></a>
-<a class="loop-node pos-t4 line-chuo" href="nakano.html" aria-label="T4 Nakano, 11 shops"><span class="loop-dot">T4</span><span class="loop-label"><b>NAKANO</b><span>11 SHOPS</span></span></a>
-<a class="loop-node pos-t5 line-toyoko" href="nakameguro.html" aria-label="T5 Nakameguro, 25 shops"><span class="loop-dot">T5</span><span class="loop-label"><b>NAKAMEGURO</b><span>25 SHOPS</span></span></a>
-<a class="loop-node pos-t6 line-toyoko" href="yutenji.html" aria-label="T6 Yutenji, 20 shops"><span class="loop-dot">T6</span><span class="loop-label"><b>YUTENJI</b><span>20 SHOPS</span></span></a>
+<div class="loop-train" id="loop-train" aria-hidden="true">🚃</div>
+<div class="loop-center" id="loop-center" aria-hidden="true"><b id="loop-center-name">SHIMOKITAZAWA</b><span id="loop-center-line">ODAKYU LINE</span><i id="loop-center-count">65 SHOPS</i></div>
+<a class="loop-node pos-t1 line-odakyu is-selected" href="shimokitazawa.html" data-code="T1" data-name="Shimokitazawa" data-shops="65" data-line="Odakyu Line" data-color="#0068b7" data-desc="The capital of Tokyo vintage — dense, walkable, endless racks." aria-pressed="true" aria-label="T1 Shimokitazawa, 65 shops, Odakyu Line. Select to preview"><span class="loop-dot">T1</span><span class="loop-label"><b>SHIMOKITAZAWA</b><span>65 SHOPS</span></span></a>
+<a class="loop-node pos-t2 line-chuo" href="koenji.html" data-code="T2" data-name="Koenji" data-shops="75" data-line="Chuo Line" data-color="#f15a22" data-desc="Tokyo's deepest vintage town, famous for true vintage and punk roots." aria-pressed="false" aria-label="T2 Koenji, 75 shops, Chuo Line. Select to preview"><span class="loop-dot">T2</span><span class="loop-label"><b>KOENJI</b><span>75 SHOPS</span></span></a>
+<a class="loop-node pos-t3 line-yamanote" href="harajuku.html" data-code="T3" data-name="Harajuku" data-shops="30" data-line="Yamanote Line" data-color="#80c241" data-desc="Street fashion's home ground, vintage next to the newest trends." aria-pressed="false" aria-label="T3 Harajuku, 30 shops, Yamanote Line. Select to preview"><span class="loop-dot">T3</span><span class="loop-label"><b>HARAJUKU</b><span>30 SHOPS</span></span></a>
+<a class="loop-node pos-t4 line-chuo" href="nakano.html" data-code="T4" data-name="Nakano" data-shops="11" data-line="Chuo Line" data-color="#f15a22" data-desc="Subculture central — vintage alongside anime and collectibles." aria-pressed="false" aria-label="T4 Nakano, 11 shops, Chuo Line. Select to preview"><span class="loop-dot">T4</span><span class="loop-label"><b>NAKANO</b><span>11 SHOPS</span></span></a>
+<a class="loop-node pos-t5 line-toyoko" href="nakameguro.html" data-code="T5" data-name="Nakameguro" data-shops="25" data-line="Tokyu Toyoko Line" data-color="#da0442" data-desc="Riverside streets with carefully curated, design-led vintage." aria-pressed="false" aria-label="T5 Nakameguro, 25 shops, Tokyu Toyoko Line. Select to preview"><span class="loop-dot">T5</span><span class="loop-label"><b>NAKAMEGURO</b><span>25 SHOPS</span></span></a>
+<a class="loop-node pos-t6 line-toyoko" href="yutenji.html" data-code="T6" data-name="Yutenji" data-shops="20" data-line="Tokyu Toyoko Line" data-color="#da0442" data-desc="A quiet local neighborhood that quietly became a vintage pocket." aria-pressed="false" aria-label="T6 Yutenji, 20 shops, Tokyu Toyoko Line. Select to preview"><span class="loop-dot">T6</span><span class="loop-label"><b>YUTENJI</b><span>20 SHOPS</span></span></a>
+</div>
+<div class="loop-detail" id="loop-detail" style="--loop-accent:#0068b7" aria-live="polite">
+<div><span class="loop-detail-code" id="loop-detail-code">T1 · ODAKYU LINE</span><h3 id="loop-detail-name">Shimokitazawa</h3><p id="loop-detail-desc">The capital of Tokyo vintage — dense, walkable, endless racks.</p></div>
+<div class="loop-detail-side"><b id="loop-detail-count">65</b><span>SHOPS</span><a class="loop-open" id="loop-open" href="shimokitazawa.html">OPEN GUIDE →</a></div>
+<div class="loop-controls"><button type="button" id="loop-prev" aria-label="Previous Tokyo station">← PREV</button><span class="loop-progress" id="loop-progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><button type="button" id="loop-next" aria-label="Next Tokyo station">NEXT →</button></div>
 </div>
 </div>
 
@@ -337,6 +390,59 @@ if(matchMedia('(pointer:fine)').matches&&!reduce){
     s.addEventListener('pointerleave',function(){t.style.transform='';t.style.boxShadow=''});
   });
 }
+})();
+</script>
+
+<script>
+(function(){
+var nodes=[].slice.call(document.querySelectorAll('.loop-node'));
+if(!nodes.length)return;
+var stage=document.querySelector('.loop-stage'),center=document.getElementById('loop-center'),
+cName=document.getElementById('loop-center-name'),cLine=document.getElementById('loop-center-line'),
+cCount=document.getElementById('loop-center-count'),train=document.getElementById('loop-train'),
+detail=document.getElementById('loop-detail'),dCode=document.getElementById('loop-detail-code'),
+dName=document.getElementById('loop-detail-name'),dDesc=document.getElementById('loop-detail-desc'),
+dCount=document.getElementById('loop-detail-count'),open=document.getElementById('loop-open'),
+bars=[].slice.call(document.querySelectorAll('#loop-progress i')),
+reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,current=0,timer=null;
+function apply(i,focus){
+  current=(i+nodes.length)%nodes.length;
+  var n=nodes[current],d=n.dataset;
+  nodes.forEach(function(x,j){x.classList.toggle('is-selected',j===current);x.setAttribute('aria-pressed',j===current?'true':'false')});
+  bars.forEach(function(x,j){x.classList.toggle('on',j===current)});
+  detail.style.setProperty('--loop-accent',d.color);
+  dCode.textContent=d.code+' · '+d.line.toUpperCase();
+  dName.textContent=d.name;dDesc.textContent=d.desc;dCount.textContent=d.shops;
+  open.href=n.getAttribute('href');open.setAttribute('aria-label','Open the '+d.name+' guide, '+d.shops+' shops');
+  var cs=getComputedStyle(n);train.style.left=cs.left;train.style.top=cs.top;
+  document.querySelectorAll('.station').forEach(function(s){s.classList.toggle('loop-selected',s.getAttribute('href')===n.getAttribute('href'))});
+  function swap(){cName.textContent=d.name.toUpperCase();cLine.textContent=d.line.toUpperCase();cCount.textContent=d.shops+' SHOPS';center.classList.remove('is-changing')}
+  if(reduce){swap()}else{center.classList.add('is-changing');clearTimeout(timer);timer=setTimeout(swap,150)}
+  if(focus)n.focus({preventScroll:true});
+  try{history.replaceState(null,'','#tokyo-loop-'+d.code.toLowerCase())}catch(e){}
+}
+nodes.forEach(function(n,i){
+  n.addEventListener('click',function(e){e.preventDefault();apply(i,false)});
+  n.addEventListener('dblclick',function(){location.href=n.getAttribute('href')});
+  n.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();apply(current+1,true)}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();apply(current-1,true)}
+    else if(e.key==='Home'){e.preventDefault();apply(0,true)}
+    else if(e.key==='End'){e.preventDefault();apply(nodes.length-1,true)}
+  });
+});
+document.getElementById('loop-prev').addEventListener('click',function(){apply(current-1,false)});
+document.getElementById('loop-next').addEventListener('click',function(){apply(current+1,false)});
+var tx=null,ty=null;
+stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',function(e){
+  if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=ty=null;
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4)apply(current+(dx<0?1:-1),false);
+},{passive:true});
+addEventListener('resize',function(){var cs=getComputedStyle(nodes[current]);train.style.left=cs.left;train.style.top=cs.top});
+var m=(location.hash||'').match(/^#tokyo-loop-(t[1-6])$/i),start=0;
+if(m)nodes.forEach(function(n,i){if(n.dataset.code.toLowerCase()===m[1].toLowerCase())start=i});
+apply(start,false);
 })();
 </script>
 </body>
