@@ -824,6 +824,12 @@ nav[aria-label="ジャンル別ページ"]>a:hover{background:var(--denim-soft,#
 #list>li:not([data-pref="東京都"]):hover{border-color:#005BAC}
 #list>li[data-pref="東京都"]::before{border-color:var(--lc);opacity:.65}
 #list>li:not([data-pref="東京都"] )::before{border-color:rgba(0,91,172,.45)}
+/* 東京のみ円を描くUI（最寄り線カラーのリングが回って円を描く） */
+#list>li[data-pref="東京都"]{position:relative;overflow:hidden;padding-right:72px}
+#list>li[data-pref="東京都"]::after{content:"";position:absolute;top:15px;right:13px;left:auto;width:42px;height:42px;border-radius:50%;border:5px solid var(--lc,#80C241);border-top-color:transparent;outline:2px dashed var(--lc,#80C241);outline-offset:4px;opacity:.92;pointer-events:none;z-index:2;background:radial-gradient(circle at 50% 0,var(--lc,#80C241) 0 6px,transparent 7px),radial-gradient(circle at 50% 50%,var(--lc,#80C241) 0 4px,transparent 5px);animation:tokyoCircle 2.8s linear infinite}
+#list>li[data-pref="東京都"]:hover::after{animation-duration:.9s}
+@keyframes tokyoCircle{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#list>li[data-pref="東京都"]::after{animation:none;border-top-color:var(--lc,#80C241)}}
 #list>li .meta::after{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#fff;vertical-align:middle}
 #list>li:not([data-pref="東京都"]) .meta::after{content:"新幹線";background:#005BAC}
 #list>li[data-pref="東京都"][data-area="高円寺"]{--lc:#F15A22;--lf:#fff}

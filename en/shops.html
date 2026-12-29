@@ -46,6 +46,12 @@ footer a{color:#f2c14e}
 /* Tokyo = nearest-line colour frame, others = Shinkansen blue frame */
 .shop.lineframe{border:3px solid var(--lc,#80C241);background:linear-gradient(180deg,var(--lc,#80C241) 0 10px,transparent 10px),#fffdf6;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px var(--lc,#80C241),0 4px 14px rgba(34,56,80,.07)}
 .shop.shinkansen{border:3px solid #005BAC;background:linear-gradient(180deg,#005BAC 0 8px,#fff 8px 11px,#005BAC 11px 14px,transparent 14px),#fffdf6;box-shadow:inset 0 0 0 2px #fff,0 3px 10px rgba(0,0,0,.06)}
+/* Tokyo only: circle-drawing ring UI */
+.shop.lineframe{position:relative;overflow:hidden;padding-right:70px}
+.shop.lineframe::after{content:"";position:absolute;top:15px;right:13px;left:auto;width:42px;height:42px;border-radius:50%;border:5px solid var(--lc,#80C241);border-top-color:transparent;outline:2px dashed var(--lc,#80C241);outline-offset:4px;opacity:.92;pointer-events:none;z-index:2;background:radial-gradient(circle at 50% 0,var(--lc,#80C241) 0 6px,transparent 7px),radial-gradient(circle at 50% 50%,var(--lc,#80C241) 0 4px,transparent 5px);animation:tokyoCircle 2.8s linear infinite}
+.shop.lineframe:hover::after{animation-duration:.9s}
+@keyframes tokyoCircle{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.shop.lineframe::after{animation:none;border-top-color:var(--lc,#80C241)}}
 .line-badge{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#fff;vertical-align:middle}
 .line-badge.lineframe{background:var(--lc,#80C241);color:var(--lf,#fff)}
 .line-badge.shinkansen{background:#005BAC}
@@ -56,7 +62,7 @@ footer a{color:#f2c14e}
 <main>
 <section class="hero"><span class="kick">ENGLISH SHOP GUIDE</span>
 <h1>All 1,625 vintage shops in Japan</h1>
-<p>Every shop in our database, with a short English introduction. Search by name or keyword, filter by prefecture or genre, then tap Google Maps to navigate. Shop names and addresses stay in Japanese so you can match signs and show drivers. Tokyo shops wear a frame in the colour of their nearest train line (the badge names the line); every other shop wears Shinkansen blue.</p></section>
+<p>Every shop in our database, with a short English introduction. Search by name or keyword, filter by prefecture or genre, then tap Google Maps to navigate. Shop names and addresses stay in Japanese so you can match signs and show drivers. Tokyo shops wear a frame in the colour of their nearest train line (the badge names the line) with a ring that keeps drawing a circle; every other shop wears Shinkansen blue.</p></section>
 <div class="stats"><span class="stat"><b>1,625</b> SHOPS</span><span class="stat"><b>47</b> PREFECTURES</span><span class="stat"><b>15</b> FAMOUS AREAS</span></div>
 <div class="filter" role="search">
 <input id="q" type="search" placeholder="Search name, area, keyword (e.g. denim, Kyoto)" aria-label="Search shops">
