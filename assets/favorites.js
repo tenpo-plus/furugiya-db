@@ -115,7 +115,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 "use strict";
 function esc(s){return String(s||"").replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var css=document.createElement("style");
-css.textContent=".skip-link{position:absolute;left:-9999px;top:0;background:#223850;color:#fff;padding:10px 16px;z-index:10000;border-radius:0 0 10px 0}.skip-link:focus{left:0}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #D98E3B;outline-offset:2px}.share-box{margin:22px auto;max-width:960px;padding:16px 18px;background:#fffdf7;border:1px dashed #C9A86A;border-radius:16px}.share-box h2{margin:0 0 10px;font-size:1.02rem}.share-row{display:flex;flex-wrap:wrap;gap:8px}.share-btn{display:inline-block;padding:8px 16px;border-radius:999px;border:1.5px dashed #2E4A68;background:#fff;color:#223850;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit;font-size:.92em}.share-btn:hover{background:#2E4A68;color:#FFF6DE}.crumb{max-width:960px;margin:10px auto 0;padding:0 18px;font-size:.86em;color:#6b6257}.crumb a{color:#2E4A68}.footer-nav{margin-top:14px;line-height:2}.footer-nav a{margin:0 6px}@media print{header,footer,.share-box,.fav-btn{display:none!important}}";
+css.textContent=".skip-link{position:absolute;left:-9999px;top:0;background:#223850;color:#fff;padding:10px 16px;z-index:10000;border-radius:0 0 10px 0}.skip-link:focus{left:0}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #D98E3B;outline-offset:2px}.share-box{margin:22px auto;max-width:960px;padding:16px 18px;background:#fffdf7;border:1px dashed #C9A86A;border-radius:16px}.share-box h2{margin:0 0 10px;font-size:1.02rem}.share-row{display:flex;flex-wrap:wrap;gap:8px}.share-btn{display:inline-block;padding:8px 16px;border-radius:999px;border:1.5px dashed #2E4A68;background:#fff;color:#223850;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit;font-size:.92em}.share-btn:hover{background:#2E4A68;color:#FFF6DE}.crumb{max-width:960px;margin:10px auto 0;padding:0 18px;font-size:.86em;color:#6b6257}.crumb a{color:#2E4A68}.footer-nav{margin-top:14px;line-height:2}.footer-nav a{margin:0 6px}.all-links-nav{margin:18px auto 4px;max-width:960px;text-align:left;background:rgba(255,253,247,.65);border:1.5px dashed #C9A86A;border-radius:16px;padding:14px 16px;line-height:1.9}.all-links-nav h2{margin:0 0 8px;font-size:1rem;color:#223850}.all-links-nav p{margin:6px 0}.all-links-nav b{color:#2d4f3e;margin-right:6px}.all-links-nav a{margin:0 5px;color:#223850;font-weight:700}@media print{header,footer,.share-box,.fav-btn{display:none!important}}";
 document.head.appendChild(css);
 function init(){
   var main=document.querySelector("main");
@@ -166,6 +166,16 @@ function init(){
     var fn=document.createElement("nav");fn.className="footer-nav";fn.setAttribute("aria-label","人気エリア・ジャンル・コラム");
     fn.innerHTML='<a href="/area/tokyo-shimokitazawa.html">下北沢の古着屋</a><a href="/area/tokyo-koenji.html">高円寺の古着屋</a><a href="/area/tokyo-harajuku.html">原宿の古着屋</a><a href="/area/osaka-americamura.html">アメリカ村の古着屋</a><a href="/genre/amekaji.html">アメカジ</a><a href="/genre/euro.html">ヨーロッパ古着</a><a href="/genre/ladies.html">レディース</a><a href="/column.html">コラム一覧</a><a href="/guide.html">はじめてガイド</a><a href="/glossary.html">古着用語集</a><a href="/size.html">サイズ換算表</a><a href="/listing.html">掲載・修正ガイド</a>';
     foot.appendChild(fn);
+  }
+  /* 全リンク回遊（共通JS読み込み全ページ） */
+  if(foot&&!foot.querySelector(".all-links-nav")&&location.pathname!=="/links.html"){
+    var al=document.createElement("nav");al.className="all-links-nav";al.setAttribute("aria-label","全リンク");
+    al.innerHTML='<h2>全リンク</h2>'
+      +'<p><b>探す</b><a href="/links.html">全リンク一覧</a><a href="/index.html#prefectures">都道府県から探す</a><a href="/index.html#guide">エリアガイド</a><a href="/column.html">コラム一覧（全101本）</a></p>'
+      +'<p><b>ジャンル</b><a href="/genre/amekaji.html">アメカジ</a><a href="/genre/euro.html">ヨーロッパ</a><a href="/genre/ladies.html">レディース</a><a href="/genre/military.html">ミリタリー・ワーク</a><a href="/genre/vintage.html">ヴィンテージ</a><a href="/genre/denim.html">デニム</a><a href="/genre/brand.html">ブランド</a><a href="/genre/street.html">ストリート</a></p>'
+      +'<p><b>便利機能</b><a href="/meguri.html">巡りプランナー</a><a href="/shindan.html">古着屋巡り診断</a><a href="/guide.html">はじめてガイド</a><a href="/glossary.html">古着用語集</a><a href="/tag.html">ブランドタグ判別</a><a href="/size.html">サイズ換算表</a><a href="/listing.html">掲載・修正ガイド</a></p>'
+      +'<p><b>コーデ・英語</b><a href="/coordinate.html">メンズコーディネート</a><a href="/coordinate-ladies.html">レディースコーディネート</a><a href="/ladies-mix.html">古着女子のMIXコーデ図鑑</a><a href="/en/index.html">English Guide</a></p>';
+    foot.appendChild(al);
   }
   /* お気に入り巡回リスト */
   var favList=document.getElementById("favList");
