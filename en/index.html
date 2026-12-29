@@ -185,6 +185,41 @@ html,body{overflow-x:clip;max-width:100%}
   .ticket .stub{flex-basis:64px}
   .ticket h3{font-size:1.12rem}
 }
+
+/* ===== T1-T6 Tokyo Vintage Loop circle (2026-12-29) ===== */
+.dot.tokyo-circle{border-radius:50%;background:#fffdf6;color:var(--ink);border:5px solid var(--lc,#1f5c3d);box-shadow:0 0 0 3px #fffdf6,0 0 0 6px var(--lc,#1f5c3d),0 3px 8px rgba(20,18,16,.25);aspect-ratio:1}
+.line-odakyu{--lc:#0068b7}.line-chuo{--lc:#f15a22}.line-yamanote{--lc:#80c241}.line-toyoko{--lc:#da0442}
+.station.active .dot.tokyo-circle{background:var(--lc);color:#fff;transform:scale(1.12)}
+.tokyo-loop{margin:6px 0 34px}
+.loop-stage{position:relative;width:min(660px,100%);aspect-ratio:1/1.04;margin:10px auto 0}
+.loop-ring{position:absolute;inset:15% 17%;border-radius:50%;border:14px solid #80c241;box-shadow:0 0 0 3px #fff8ea,0 0 0 5px #c9a227,inset 0 0 0 3px #fff8ea,inset 0 0 0 5px #1f5c3d}
+.loop-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.loop-center b{font-size:clamp(1.7rem,7vw,2.8rem);letter-spacing:.04em;color:#17452c;line-height:1}
+.loop-center span{color:var(--red);font-weight:900;letter-spacing:.22em;font-size:clamp(.62rem,2.6vw,.85rem);margin-top:6px}
+.loop-center i{font-style:normal;font-weight:800;color:#5b5245;margin-top:6px;font-size:clamp(.72rem,3vw,.95rem)}
+.loop-node{position:absolute;transform:translate(-50%,-50%);text-decoration:none;z-index:2}
+.loop-dot{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:#fffdf6;color:var(--ink);font-weight:900;font-size:1.05rem;border:6px solid var(--lc);box-shadow:0 0 0 3px #fff8ea,0 3px 9px rgba(20,18,16,.3);transition:transform .18s,background .18s,color .18s}
+.loop-node:hover .loop-dot,.loop-node:focus-visible .loop-dot{background:var(--lc);color:#fff;transform:scale(1.14)}
+.loop-label{position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);width:104px;background:#fffdf6;border:2px solid var(--lc);border-radius:10px;box-shadow:4px 4px 0 rgba(20,18,16,.85);padding:5px 7px;text-align:center;line-height:1.15}
+.loop-label b{display:block;font-size:.68rem;letter-spacing:.03em;color:var(--ink)}
+.loop-label span{font-size:.66rem;font-weight:900;color:var(--red)}
+.loop-node.pos-t1{left:50%;top:15%}.loop-node.pos-t2{left:83%;top:32.5%}.loop-node.pos-t3{left:83%;top:67.5%}
+.loop-node.pos-t4{left:50%;top:85%}.loop-node.pos-t5{left:17%;top:67.5%}.loop-node.pos-t6{left:17%;top:32.5%}
+.loop-node.pos-t1 .loop-label{top:auto;bottom:calc(100% + 7px)}
+@media(min-width:641px){
+ .loop-label{width:132px;padding:7px 10px}.loop-label b{font-size:.8rem}.loop-label span{font-size:.75rem}
+ .loop-node.pos-t2 .loop-label,.loop-node.pos-t3 .loop-label{left:calc(100% + 10px);top:50%;transform:translateY(-50%);text-align:left}
+ .loop-node.pos-t5 .loop-label,.loop-node.pos-t6 .loop-label{left:auto;right:calc(100% + 10px);top:50%;transform:translateY(-50%);text-align:left}
+ .loop-ring{inset:15% 21%}
+ .loop-node.pos-t2,.loop-node.pos-t3{left:79%}.loop-node.pos-t5,.loop-node.pos-t6{left:21%}
+}
+@media(max-width:640px){
+ .dot.tokyo-circle{border-width:4px;box-shadow:0 0 0 2px #fffdf6,0 0 0 5px var(--lc,#1f5c3d),0 3px 8px rgba(20,18,16,.25)}
+ .loop-dot{width:48px;height:48px;border-width:5px;font-size:.92rem}
+ .loop-label{width:88px;padding:4px 5px}.loop-label b{font-size:.6rem}
+ .loop-stage{aspect-ratio:1/1.12}
+}
+@media(prefers-reduced-motion:reduce){.loop-dot{transition:none}}
 </style>
 </head>
 <body>
@@ -210,17 +245,33 @@ html,body{overflow-x:clip;max-width:100%}
 <article><b>STEP 3</b><h3>Try it on</h3><p>Sizes run smaller than in the US/EU and vintage sizing varies by era — the fitting room is your friend.</p></article>
 </div>
 
+
+<div class="tokyo-loop" id="tokyo-loop">
+<div class="sec-head"><span class="no">T1–T6</span><h2>Tokyo Vintage Loop</h2></div>
+<p class="sub">Six Tokyo vintage neighborhoods on one circle — 226 shops. Tap a station to open its guide.</p>
+<div class="loop-stage" role="navigation" aria-label="Tokyo vintage loop, six neighborhoods">
+<div class="loop-ring" aria-hidden="true"></div>
+<div class="loop-center" aria-hidden="true"><b>TOKYO</b><span>VINTAGE LOOP</span><i>226 SHOPS</i></div>
+<a class="loop-node pos-t1 line-odakyu" href="shimokitazawa.html" aria-label="T1 Shimokitazawa, 65 shops"><span class="loop-dot">T1</span><span class="loop-label"><b>SHIMOKITAZAWA</b><span>65 SHOPS</span></span></a>
+<a class="loop-node pos-t2 line-chuo" href="koenji.html" aria-label="T2 Koenji, 75 shops"><span class="loop-dot">T2</span><span class="loop-label"><b>KOENJI</b><span>75 SHOPS</span></span></a>
+<a class="loop-node pos-t3 line-yamanote" href="harajuku.html" aria-label="T3 Harajuku, 30 shops"><span class="loop-dot">T3</span><span class="loop-label"><b>HARAJUKU</b><span>30 SHOPS</span></span></a>
+<a class="loop-node pos-t4 line-chuo" href="nakano.html" aria-label="T4 Nakano, 11 shops"><span class="loop-dot">T4</span><span class="loop-label"><b>NAKANO</b><span>11 SHOPS</span></span></a>
+<a class="loop-node pos-t5 line-toyoko" href="nakameguro.html" aria-label="T5 Nakameguro, 25 shops"><span class="loop-dot">T5</span><span class="loop-label"><b>NAKAMEGURO</b><span>25 SHOPS</span></span></a>
+<a class="loop-node pos-t6 line-toyoko" href="yutenji.html" aria-label="T6 Yutenji, 20 shops"><span class="loop-dot">T6</span><span class="loop-label"><b>YUTENJI</b><span>20 SHOPS</span></span></a>
+</div>
+</div>
+
 <div class="sec-head" id="stations"><span class="no">02</span><h2>The Vintage Line</h2></div>
 <p class="sub">Fifteen famous vintage neighborhoods, north to south. Tap a ticket to open the area guide.</p>
 <div class="line-wrap">
 <a class="station" href="tanukikoji.html"><span class="dot">S1</span><span class="ticket"><span class="body"><span class="city">SAPPORO · HOKKAIDO</span><h3>Tanukikoji</h3><p>Arcade streets and cold-weather vintage in Japan's north.</p></span><span class="stub" style="background-image:url(../img/tanukikoji.jpg)"><span>12 SHOPS</span></span></span></a>
 <a class="station" href="ichibancho.html"><span class="dot">S2</span><span class="ticket"><span class="body"><span class="city">SENDAI · TOHOKU</span><h3>Ichibancho</h3><p>Sendai's central shopping streets, with local vintage mixed in.</p></span><span class="stub" style="background-image:url(../img/ichibancho.jpg)"><span>9 SHOPS</span></span></span></a>
-<a class="station" href="shimokitazawa.html"><span class="dot">T1</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Shimokitazawa</h3><p>The capital of Tokyo vintage — dense, walkable, endless racks.</p></span><span class="stub" style="background-image:url(../img/shimokitazawa.jpg)"><span>65 SHOPS</span></span></span></a>
-<a class="station" href="koenji.html"><span class="dot">T2</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Koenji</h3><p>Tokyo's deepest vintage town, famous for true vintage and punk roots.</p></span><span class="stub" style="background-image:url(../img/koenji.jpg)"><span>75 SHOPS</span></span></span></a>
-<a class="station" href="harajuku.html"><span class="dot">T3</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Harajuku</h3><p>Street fashion's home ground, vintage next to the newest trends.</p></span><span class="stub" style="background-image:url(../img/harajuku.jpg)"><span>30 SHOPS</span></span></span></a>
-<a class="station" href="nakano.html"><span class="dot">T4</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Nakano</h3><p>Subculture central — vintage alongside anime and collectibles.</p></span><span class="stub" style="background-image:url(../img/nakano.jpg)"><span>11 SHOPS</span></span></span></a>
-<a class="station" href="nakameguro.html"><span class="dot">T5</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Nakameguro</h3><p>Riverside streets with carefully curated, design-led vintage.</p></span><span class="stub" style="background-image:url(../img/nakameguro.jpg)"><span>25 SHOPS</span></span></span></a>
-<a class="station" href="yutenji.html"><span class="dot">T6</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Yutenji</h3><p>A quiet local neighborhood that quietly became a vintage pocket.</p></span><span class="stub" style="background-image:url(../img/yutenji.jpg)"><span>20 SHOPS</span></span></span></a>
+<a class="station" href="shimokitazawa.html"><span class="dot tokyo-circle line-odakyu">T1</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Shimokitazawa</h3><p>The capital of Tokyo vintage — dense, walkable, endless racks.</p></span><span class="stub" style="background-image:url(../img/shimokitazawa.jpg)"><span>65 SHOPS</span></span></span></a>
+<a class="station" href="koenji.html"><span class="dot tokyo-circle line-chuo">T2</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Koenji</h3><p>Tokyo's deepest vintage town, famous for true vintage and punk roots.</p></span><span class="stub" style="background-image:url(../img/koenji.jpg)"><span>75 SHOPS</span></span></span></a>
+<a class="station" href="harajuku.html"><span class="dot tokyo-circle line-yamanote">T3</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Harajuku</h3><p>Street fashion's home ground, vintage next to the newest trends.</p></span><span class="stub" style="background-image:url(../img/harajuku.jpg)"><span>30 SHOPS</span></span></span></a>
+<a class="station" href="nakano.html"><span class="dot tokyo-circle line-chuo">T4</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Nakano</h3><p>Subculture central — vintage alongside anime and collectibles.</p></span><span class="stub" style="background-image:url(../img/nakano.jpg)"><span>11 SHOPS</span></span></span></a>
+<a class="station" href="nakameguro.html"><span class="dot tokyo-circle line-toyoko">T5</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Nakameguro</h3><p>Riverside streets with carefully curated, design-led vintage.</p></span><span class="stub" style="background-image:url(../img/nakameguro.jpg)"><span>25 SHOPS</span></span></span></a>
+<a class="station" href="yutenji.html"><span class="dot tokyo-circle line-toyoko">T6</span><span class="ticket"><span class="body"><span class="city">TOKYO</span><h3>Yutenji</h3><p>A quiet local neighborhood that quietly became a vintage pocket.</p></span><span class="stub" style="background-image:url(../img/yutenji.jpg)"><span>20 SHOPS</span></span></span></a>
 <a class="station" href="osu.html"><span class="dot">N1</span><span class="ticket"><span class="body"><span class="city">NAGOYA · AICHI</span><h3>Osu</h3><p>Arcades, electronics and vintage — Nagoya's treasure district.</p></span><span class="stub" style="background-image:url(../img/osu.jpg)"><span>24 SHOPS</span></span></span></a>
 <a class="station" href="kyoto.html"><span class="dot">K1</span><span class="ticket"><span class="body"><span class="city">KYOTO</span><h3>Kyoto</h3><p>Gokomachi &amp; Kawaramachi — vintage in the old capital's center.</p></span><span class="stub" style="background-image:url(../img/kyoto.jpg)"><span>12 SHOPS</span></span></span></a>
 <a class="station" href="americamura.html"><span class="dot">O1</span><span class="ticket"><span class="body"><span class="city">OSAKA</span><h3>Americamura</h3><p>Osaka's youth-fashion heart, built on American vintage.</p></span><span class="stub" style="background-image:url(../img/americamura.jpg)"><span>18 SHOPS</span></span></span></a>
