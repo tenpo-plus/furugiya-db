@@ -46,6 +46,14 @@ footer a{color:#f2c14e}
 /* Tokyo = nearest-line colour frame, others = Shinkansen blue frame */
 .shop.lineframe{border:3px solid var(--lc,#80C241);background:linear-gradient(180deg,var(--lc,#80C241) 0 10px,transparent 10px),#fffdf6;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px var(--lc,#80C241),0 4px 14px rgba(34,56,80,.07)}
 .shop.shinkansen{border:3px solid #005BAC;background:linear-gradient(180deg,#005BAC 0 8px,#fff 8px 11px,#005BAC 11px 14px,transparent 14px),#fffdf6;box-shadow:inset 0 0 0 2px #fff,0 3px 10px rgba(0,0,0,.06)}
+/* Kokusai-dori (Naha) = airplane */
+.shop.plane{position:relative;overflow:hidden;border:3px solid #00a6c8;background:linear-gradient(180deg,#7fd8ef 0 8px,#fff 8px 11px,#00a6c8 11px 14px,transparent 14px),linear-gradient(180deg,#f2fcff,#fff6de);box-shadow:inset 0 0 0 2px #fff,0 4px 14px rgba(0,127,168,.14)}
+.shop.plane::before{border-color:#00a6c8}
+.shop.plane::after{content:"";position:absolute;top:16px;right:14px;width:34px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23007fa8' d='M21.5 15.5v-2l-8.5-5V3.2a1.2 1.2 0 0 0-2.4 0v5.3l-8.5 5v2l8.5-2.6v5l-2.3 1.7v1.5l3.5-1 3.5 1v-1.5L13 17.9v-5z'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(45deg);pointer-events:none;z-index:2;animation:planeFly 3.2s ease-in-out infinite}
+.line-badge.plane{background:linear-gradient(90deg,#007fa8,#00a6c8);color:#fff}
+@keyframes planeFly{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(7px,-7px)}}
+@media(prefers-reduced-motion:reduce){.shop.plane::after{animation:none}}
+.shop.plane{padding-right:60px}
 /* Tokyo only: circle-drawing ring UI */
 .shop.lineframe{position:relative;overflow:hidden;padding-right:70px}
 .shop.lineframe::after{content:"";position:absolute;top:15px;right:13px;left:auto;width:42px;height:42px;border-radius:50%;border:5px solid var(--lc,#80C241);border-top-color:transparent;outline:2px dashed var(--lc,#80C241);outline-offset:4px;opacity:.92;pointer-events:none;z-index:2;background:radial-gradient(circle at 50% 0,var(--lc,#80C241) 0 6px,transparent 7px),radial-gradient(circle at 50% 50%,var(--lc,#80C241) 0 4px,transparent 5px);animation:tokyoCircle 2.8s linear infinite}
@@ -62,7 +70,7 @@ footer a{color:#f2c14e}
 <main>
 <section class="hero"><span class="kick">ENGLISH SHOP GUIDE</span>
 <h1>All 1,625 vintage shops in Japan</h1>
-<p>Every shop in our database, with a short English introduction. Search by name or keyword, filter by prefecture or genre, then tap Google Maps to navigate. Shop names and addresses stay in Japanese so you can match signs and show drivers. Tokyo shops wear a frame in the colour of their nearest train line (the badge names the line) with a ring that keeps drawing a circle; every other shop wears Shinkansen blue.</p></section>
+<p>Every shop in our database, with a short English introduction. Search by name or keyword, filter by prefecture or genre, then tap Google Maps to navigate. Shop names and addresses stay in Japanese so you can match signs and show drivers. Tokyo shops wear a frame in the colour of their nearest train line (the badge names the line) with a ring that keeps drawing a circle; Kokusai-dori shops in Naha wear an airplane design; every other shop wears Shinkansen blue.</p></section>
 <div class="stats"><span class="stat"><b>1,625</b> SHOPS</span><span class="stat"><b>47</b> PREFECTURES</span><span class="stat"><b>15</b> FAMOUS AREAS</span></div>
 <div class="filter" role="search">
 <input id="q" type="search" placeholder="Search name, area, keyword (e.g. denim, Kyoto)" aria-label="Search shops">
@@ -154,8 +162,8 @@ var LINES={"高円寺": ["CHUO", "#F15A22", "#fff"], "中野": ["CHUO", "#F15A22
 function card(r){
  var links='<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r[0]+' '+(r[4]||r[2]))+'">Google Maps</a>';
  if(r[5])links+=' <a href="../'+esc(r[5])+'">Shop page (Japanese)</a>';
- var L=(r[1]==="Tokyo"&&LINES[r[2]])||null;
-  return '<article class="shop '+(L?"lineframe":"shinkansen")+'"'+(L?' style="--lc:'+L[1]+';--lf:'+L[2]+'"':"")+'><span class="where">'+esc(r[1])+' · '+esc(r[2])+'<span class="line-badge '+(L?"lineframe":"shinkansen")+'">'+(L?L[0]:"SHINKANSEN")+'</span></span><h3>'+esc(r[0])+'</h3>'
+ var L=(r[1]==="Tokyo"&&LINES[r[2]])||null;var PL=(r[1]==="Okinawa"&&r[2]==="那覇");
+  return '<article class="shop '+(L?"lineframe":(PL?"plane":"shinkansen"))+'"'+(L?' style="--lc:'+L[1]+';--lf:'+L[2]+'"':"")+'><span class="where">'+esc(r[1])+' · '+esc(r[2])+'<span class="line-badge '+(L?"lineframe":(PL?"plane":"shinkansen"))+'">'+(L?L[0]:(PL?"✈ PLANE":"SHINKANSEN"))+'</span></span><h3>'+esc(r[0])+'</h3>'
   +'<span class="tags">'+esc(r[6])+'</span><p class="intro">'+esc(r[3])+'</p>'
   +(r[4]?'<p class="addr">'+esc(r[4])+'</p>':'')+'<p class="links">'+links+'</p></article>';
 }
