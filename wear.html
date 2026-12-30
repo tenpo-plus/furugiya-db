@@ -410,6 +410,66 @@ form.grid input:focus,form.grid select:focus,form.grid textarea:focus{outline:2p
  .today img{width:34%}
  .topbar .logo{font-size:.85rem}
 }
+
+/* ===== HERO WHITE (wear-hero-white-20261230) 前のヒーローを白ベースで ===== */
+.hero{background:#fffaf0;color:#1e3329;min-height:calc(100svh - 53px);border-bottom:1px solid #eee3cb}
+.hero-collage,.hero-shade,.hero-big,.hero-stamp,.hero-marquee,.hero-scroll{display:block!important}
+.hero-collage{opacity:.62}
+.hero-col img{filter:saturate(.88) brightness(1.04)}
+.hero-shade{background:linear-gradient(100deg,rgba(255,253,247,.97) 0%,rgba(255,250,240,.92) 42%,rgba(255,250,240,.55) 78%,rgba(255,250,240,.38) 100%),linear-gradient(0deg,rgba(255,250,240,.96),transparent 40%)}
+.hero::after{display:block;background:radial-gradient(420px circle at var(--mx,72%) var(--my,32%),rgba(242,193,78,.22),transparent 65%)}
+.hero-big{color:transparent;-webkit-text-stroke:2px rgba(154,116,31,.34)}
+.hero-inner{padding:64px 20px 30px;justify-content:center}
+.hero .en{color:#9a741f;letter-spacing:.42em;font-size:.78rem}
+.hero h1{font-size:clamp(2.4rem,8.5vw,5rem);line-height:1.12;margin:10px 0 14px;color:#1e3329;text-shadow:0 2px 18px rgba(255,255,255,.85);overflow-wrap:break-word}
+.hero h1 br{display:block}
+.hero h1 .accent{color:#9a741f}
+.hero p{color:#43534a;font-size:1rem;line-height:1.8;text-shadow:0 1px 10px rgba(255,255,255,.9)}
+.hero-cta{margin-top:26px;gap:12px}
+.hero-cta button,.hero-cta a{min-height:0;padding:14px 26px;font-size:1rem;border-radius:999px;border:2px solid #1e3329;transition:transform .15s,box-shadow .15s}
+.hero-cta .gold{background:#f2c14e;color:#26221c;border-color:#d9a92f;box-shadow:0 10px 26px rgba(217,169,47,.32)}
+.hero-cta .ghost{background:rgba(255,255,255,.82);color:#1e3329;border-color:rgba(30,51,41,.55);backdrop-filter:blur(6px)}
+.hero-cta button:hover,.hero-cta a:hover{transform:translateY(-2px)}
+.hero .stats{margin-top:24px;gap:10px}
+.hero .stats span{background:rgba(255,255,255,.78);border:1px solid #e2d5b8;backdrop-filter:blur(6px);padding:6px 14px;border-radius:999px;color:#5b6a60;font-size:.86rem}
+.hero .stats b{color:#1e3329}
+.hero-styles{margin-top:18px;gap:8px}
+.hero-styles .lab{color:#9a741f}
+.hero-styles button{background:rgba(255,255,255,.82);color:#1e3329;border:1px solid #d9cba6;backdrop-filter:blur(6px);padding:7px 16px;font-size:.86rem}
+.hero-styles button::before{content:""}
+.hero-styles button:hover{background:#1e3329;color:#fff;border-color:#1e3329}
+.hero-stamp{filter:drop-shadow(0 6px 16px rgba(120,90,20,.22))}
+.hero-stamp text{fill:#9a741f}
+.hero-stamp .core{fill:rgba(255,255,255,.86);stroke:#d9a92f}
+.hero-stamp .heart{fill:#d9a92f}
+.hero-marquee{background:#f2c14e;color:#26221c;border-top:2px solid #e8ddc4}
+.hero-scroll{color:#7a641f}
+/* ヘッダー右の名前切れ修正 */
+.topbar nav{-webkit-mask-image:none;mask-image:none;padding-right:0;overflow:visible}
+.topbar #navMember{max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 下部固定ナビ中央＋の崩れ修正 */
+.bottomnav{align-items:flex-end}
+.bottomnav button{background:transparent;box-shadow:none}
+.bottomnav button.postbtn{background:transparent;color:#111;padding:0 10px 4px}
+.bottomnav button.postbtn .ic{flex:none;width:48px;height:48px;aspect-ratio:1;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.45rem;line-height:1;margin-top:-22px;box-shadow:0 6px 16px rgba(0,0,0,.22);border:3px solid #fff}
+.bottomnav button.postbtn .lab{display:block;background:transparent;color:#111;font-size:.66rem;font-weight:700;line-height:1.3;margin-top:2px}
+@media(max-width:640px){
+ .hero{min-height:calc(100svh - 53px)}
+ .hero-inner{padding:44px 18px 24px}
+ .hero h1{font-size:clamp(2.15rem,11vw,3.2rem)}
+ .hero-cta button,.hero-cta a{padding:13px 20px;font-size:.95rem}
+ .hero-stamp{width:88px;height:88px;right:14px;bottom:78px}
+ .topbar{padding:8px 10px;gap:6px}
+ .topbar .logo{font-size:.78rem;letter-spacing:.02em}
+ .topbar nav{gap:2px}
+ .topbar nav a:first-child{display:none}
+ .topbar nav a,.topbar nav button{padding:6px 7px;font-size:.76rem}
+ .topbar #navMember{max-width:6.2em}
+ .topbar nav .cta{padding:7px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-col,.hero-stamp,.hero-marquee-track{animation:none}
+}
 </style>
 </head>
 <body>
@@ -419,13 +479,13 @@ form.grid input:focus,form.grid select:focus,form.grid textarea:focus{outline:2p
 <div class="hero-big" aria-hidden="true">OOTD</div>
 <a class="hero-scroll" href="#feedTop">SCROLL ↓</a>
 <div class="hero-inner"><div class="en">WEAR YOUR VINTAGE</div>
-<h1>FURUGI<br><span class="accent">TODAY'S OOTD</span></h1>
-<p>みんなの古着コーデ投稿フィードです。気になるコーデにいいね・保存して、アイテムから取り扱いのある古着屋へ。簡単会員で、自分の今日のコーデ（OOTD）も投稿できます。</p>
+<h1>FURUGI <br><span class="accent">TODAY'S OOTD</span></h1>
+<p>みんなの古着コーデ投稿フィードです。気になるコーデにいいね・保存して、アイテムから取り扱いのある古着屋へ。会員登録して、自分の今日のコーデ（OOTD）も投稿できます。</p>
 <div class="hero-cta"><button type="button" class="gold" id="heroPost">＋ コーデを投稿する</button><button type="button" class="ghost" id="heroMember">簡単会員登録</button><a class="ghost" href="#feedTop">フィードを見る ↓</a></div>
 <div class="stats"><span>コーデ <b id="statPosts">32</b> 件</span><span>スタイル <b>8</b> 種</span><span>あなたのいいね <b id="statLikes">0</b></span><span>保存 <b id="statSaves">0</b></span></div>
 <div class="hero-styles"><span class="lab">STYLE ▸</span><button type="button" data-hero-style="MIX">MIX</button><button type="button" data-hero-style="ユーロ">ユーロ</button><button type="button" data-hero-style="ミリタリー">ミリタリー</button><button type="button" data-hero-style="ストリート">ストリート</button><button type="button" data-hero-style="アメカジ">アメカジ</button><button type="button" data-hero-style="きれいめ">きれいめ</button><button type="button" data-hero-style="トラッド">トラッド</button><button type="button" data-hero-style="プレッピー">プレッピー</button></div></div>
-<svg class="hero-stamp" viewBox="0 0 120 120" aria-hidden="true"><circle class="core" cx="60" cy="60" r="56"/><defs><path id="heroStampPath" d="M60,14 a46,46 0 1,1 -0.01,0"/></defs><text><textPath href="#heroStampPath">FURUGI TODAY'S OOTD ★ 32 COORDINATES ★ </textPath></text><text class="heart" x="60" y="72">♥</text></svg>
-<div class="hero-marquee" aria-hidden="true"><div class="hero-marquee-track"><span>FURUGI TODAY'S OOTD ★ みんなの古着コーデ ★ いいね・保存・フォロー ★ ニックネームだけの簡単会員 ★ 自分のコーデも投稿できます ★</span><span>FURUGI TODAY'S OOTD ★ みんなの古着コーデ ★ いいね・保存・フォロー ★ ニックネームだけの簡単会員 ★ 自分のコーデも投稿できます ★</span></div></div>
+<svg class="hero-stamp" viewBox="0 0 120 120" aria-hidden="true"><circle class="core" cx="60" cy="60" r="56"/><defs><path id="heroStampPath" d="M60,14 a46,46 0 1,1 -0.01,0"/></defs><text><textPath href="#heroStampPath">FURUGI TODAY'S OOTD ★ WEAR YOUR VINTAGE ★ </textPath></text><text class="heart" x="60" y="72">♥</text></svg>
+<div class="hero-marquee" aria-hidden="true"><div class="hero-marquee-track"><span>FURUGI TODAY'S OOTD ★ みんなの古着コーデ ★ いいね・保存・フォロー ★ 会員登録して投稿 ★ 自分のコーデも投稿できます ★</span><span>FURUGI TODAY'S OOTD ★ みんなの古着コーデ ★ いいね・保存・フォロー ★ 会員登録して投稿 ★ 自分のコーデも投稿できます ★</span></div></div>
 </section>
 <div class="wrap">
 <div class="memberbar" id="memberBar"></div>
@@ -1070,7 +1130,7 @@ $$('[data-hero-style]').forEach(function(b){b.onclick=function(){
 <nav class="bottomnav" aria-label="下部ナビ">
 <button type="button" data-bnav="home" class="on"><span class="ic" aria-hidden="true">⌂</span>ホーム</button>
 <button type="button" data-bnav="search"><span class="ic" aria-hidden="true">⌕</span>探す</button>
-<button type="button" data-bnav="post" class="postbtn"><span class="ic" aria-hidden="true">＋</span>投稿</button>
+<button type="button" data-bnav="post" class="postbtn"><span class="ic" aria-hidden="true">＋</span><span class="lab">投稿</span></button>
 <button type="button" data-bnav="saved"><span class="ic" aria-hidden="true">♡</span>保存</button>
 <button type="button" data-bnav="mypage"><span class="ic" aria-hidden="true">◉</span>マイページ</button>
 </nav>

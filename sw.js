@@ -1,4 +1,4 @@
-const CACHE = 'furugiya-db-v69';
+const CACHE = 'furugiya-db-v70';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
