@@ -20,7 +20,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"FURUGI TODAY'S OOTD","url":"https://furugiya-db.com/wear.html","description":"古着コーディネートの投稿フィード","isPartOf":{"@type":"WebSite","name":"古着屋データベース","url":"https://furugiya-db.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"会員登録に何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存され、再発行はできないので忘れないようご注意ください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。"}},{"@type":"Question","name":"自分のコーデは投稿できますか？","acceptedAnswer":{"@type":"Answer","text":"会員登録後、写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。新しい投稿は24時間限定でフィードの一番上に表示され、その後は通常の並びに戻ります。自分の投稿はいつでも削除できます。"}},{"@type":"Question","name":"気になるアイテムはどこで買えますか？","acceptedAnswer":{"@type":"Answer","text":"コーデ詳細のアイテムから、ジャンル別・お店紹介の絞り込みへ進んで取り扱いのある古着屋を探せます。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"会員登録に何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存されます。登録時に発行される復旧コードがあれば、忘れたときに再設定できます。復旧コードも無くすと再設定できないので、大切に保管してください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。"}},{"@type":"Question","name":"自分のコーデは投稿できますか？","acceptedAnswer":{"@type":"Answer","text":"会員登録後、写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。新しい投稿は24時間限定でフィードの一番上に表示され、その後は通常の並びに戻ります。自分の投稿はいつでも削除できます。"}},{"@type":"Question","name":"気になるアイテムはどこで買えますか？","acceptedAnswer":{"@type":"Answer","text":"コーデ詳細のアイテムから、ジャンル別・お店紹介の絞り込みへ進んで取り扱いのある古着屋を探せます。"}}]}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf6ef;color:#26221c;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.7}
 a{color:#2d4f3e}button{font:inherit;cursor:pointer}
@@ -236,6 +236,46 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
  .stats{gap:7px}
  .stats span{padding:4px 12px;font-size:.8rem}
 }
+/* ===== STYLISH (wear-recovery-20261230) ===== */
+body{background:#f7f2e7}
+.topbar{background:rgba(32,28,22,.92);border-bottom:1px solid rgba(242,193,78,.35);box-shadow:0 6px 24px rgba(38,34,28,.18)}
+.topbar .logo{font-size:.88rem;letter-spacing:.05em}
+.topbar nav{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:14px}
+#navMember{max-width:8.5em;overflow:hidden;text-overflow:ellipsis}
+.memberbar{border:1px solid #e9dfc9;background:linear-gradient(135deg,#fffdf7,#fdf6e3);box-shadow:0 8px 24px rgba(38,34,28,.07);border-radius:20px}
+.memberbar .avatar{box-shadow:0 0 0 2px #f2c14e,0 4px 12px rgba(38,34,28,.18)}
+.memberbar .btn{padding:8px 16px;font-size:.88rem}
+#publishBar{border-style:solid!important}
+.today{padding:0;gap:0;align-items:stretch;background:linear-gradient(120deg,#26221c 55%,#1d3529);border:1px solid rgba(242,193,78,.4);box-shadow:0 14px 34px rgba(38,34,28,.22);border-radius:22px}
+.today img{width:168px;height:auto;min-height:210px;border-radius:0;object-position:center 12%}
+.today>div{padding:20px 20px 18px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.today .en{display:flex;align-items:center;gap:10px}
+.today .en::after{content:"";height:1px;width:44px;background:#f2c14e;opacity:.7}
+.today h2{font-size:1.32rem;line-height:1.45;margin:8px 0 6px}
+.today-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.today .btn{padding:9px 18px;font-size:.9rem;margin-top:0}
+.today .btn.ghost{background:transparent;color:#fff6de;border:1.5px solid rgba(255,246,222,.55)}
+.controls{background:rgba(247,242,231,.94)}
+.tabs,.chips{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:18px}
+.tabs button{padding:7px 15px;font-size:.9rem;box-shadow:0 2px 8px rgba(38,34,28,.05)}
+.chip{font-size:.82rem}
+.searchrow input[type=search],.searchrow select{border-color:#e2d7bd;box-shadow:0 2px 8px rgba(38,34,28,.04)}
+.count{font-size:.82rem;letter-spacing:.02em}
+.post{border-color:#eadfc6;box-shadow:0 6px 20px rgba(38,34,28,.07);transition:transform .18s,box-shadow .18s}
+@media(hover:hover){.post:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(38,34,28,.13)}}
+.badge{backdrop-filter:blur(4px);box-shadow:0 3px 10px rgba(38,34,28,.25)}
+.sheet{border-radius:26px 26px 0 0;box-shadow:0 -12px 40px rgba(20,17,12,.35)}
+@media(min-width:700px){.sheet{border-radius:26px}}
+form.grid input,form.grid select,form.grid textarea{border-color:#e2d7bd;border-radius:14px}
+form.grid input:focus,form.grid select:focus,form.grid textarea:focus{outline:2px solid rgba(242,193,78,.65);border-color:#d9a441}
+@media(max-width:640px){
+ .topbar .logo{font-size:.82rem}
+ .today img{width:34%;min-height:190px}
+ .today>div{padding:16px 14px 14px}
+ .today h2{font-size:1.12rem}
+ .today .btn{padding:8px 13px;font-size:.84rem}
+ .memberbar .sp{margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -258,7 +298,7 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 <div class="memberbar" id="publishBar" hidden style="margin-top:10px;border-color:#d9a441;background:#fff8e6"><span class="avatar">!</span><div><b>端末内に未公開のコーデがあります</b><small>タップすると、みんなのフィードに公開されて他の人の端末でも表示されます。</small></div><div class="sp"><button type="button" class="btn gold" id="publishMine">みんなに公開する</button></div></div>
 <section class="today" aria-label="今日の1コーデ"><img id="todayImg" src="img/ladies-mix-leather-bag.svg?v=20261229bag" alt="今日の1コーデ">
 <div><div class="en">TODAY'S COORDINATE</div><h2 id="todayTitle">レザーバッグを主役に白スニーカーで抜く全身MIX</h2><p id="todayMeta">MIX編集部・MIX・通年</p>
-<button type="button" class="btn gold" id="todayOpen">このコーデを見る</button> <button type="button" class="btn ghost" id="todayShuffle">別のコーデ</button></div></section>
+<div class="today-btns"><button type="button" class="btn gold" id="todayOpen">このコーデを見る</button><button type="button" class="btn ghost" id="todayShuffle">別のコーデ</button></div></div></section>
 <div class="controls" id="feedTop">
 <div class="tabs" role="tablist" aria-label="表示切替">
 <button type="button" class="on" data-tab="all">すべて</button><button type="button" data-tab="メンズ">メンズ</button><button type="button" data-tab="レディース">レディース</button><button type="button" data-tab="follow">フォロー中</button><button type="button" data-tab="saved">保存済み</button><button type="button" data-tab="mine">自分の投稿</button>
@@ -464,7 +504,7 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 <div class="empty" id="empty" hidden>条件に合うコーデがありません。絞り込みを変えてみてください。</div>
 <section class="ranking"><h2>いいねランキング TOP3</h2><div class="rankrow" id="ranking"></div></section>
 <section class="faq"><h2>よくある質問</h2>
-<details><summary>会員登録に何が必要ですか？</summary><p>ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存され、再発行はできないので忘れないようご注意ください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。プロフィール画像は会員情報からいつでも設定・変更でき、投稿カードにも表示されます。</p></details>
+<details><summary>会員登録に何が必要ですか？</summary><p>ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存されます。登録時に発行される復旧コードがあれば、忘れたときに再設定できます。復旧コードも無くすと再設定できないので、大切に保管してください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。プロフィール画像は会員情報からいつでも設定・変更でき、投稿カードにも表示されます。</p></details>
 <details><summary>自分のコーデは投稿できますか？</summary><p>会員登録後「＋ コーデ投稿」から写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。新しい投稿は24時間限定でフィードの一番上に表示され、その後は通常の並びに戻ります。自分の投稿はいつでも削除できます。</p></details>
 <details><summary>気になるアイテムはどこで買えますか？</summary><p>コーデ詳細のアイテムをタップすると、お店紹介の絞り込みやジャンル別ページへ進んで、取り扱いのある古着屋を探せます。</p></details>
 </section>
@@ -474,7 +514,7 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-label="コーデ詳細"><div class="sheet" id="detailSheet"></div></div>
 <div class="modal" id="memberModal" role="dialog" aria-modal="true" aria-label="会員登録・ログイン"><div class="sheet">
 <button type="button" class="close" data-close aria-label="閉じる">×</button><h2 id="memberTitle">簡単会員登録</h2>
-<p class="note" id="memberNote">ニックネーム・男女・世代・メールアドレスとパスワード（8文字以上）で登録します。メールアドレスはログイン用で公開されません。パスワードの再発行はできないので、忘れないようご注意ください。</p>
+<p class="note" id="memberNote">ニックネーム・男女・世代・メールアドレスとパスワード（8文字以上）で登録します。メールアドレスはログイン用で公開されません。登録時に復旧コードを発行します。パスワードを忘れたときは復旧コードで再設定できるので、コードを大切に保管してください。</p>
 <div class="radios" style="margin-bottom:12px"><button type="button" class="btn gold" id="modeReg">新規登録</button><button type="button" class="btn ghost" id="modeLogin">ログイン</button></div>
 <form class="grid" id="memberForm">
 <label id="nicknameWrap">ニックネーム（必須）<input name="nickname" maxlength="20" placeholder="例：ふるぎ好き" autocomplete="nickname"></label>
@@ -485,11 +525,14 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 <label><input type="radio" name="gender" value="その他">その他</label></div></div>
 <label id="generationWrap">世代（必須）<select name="generation"><option value="">選んでください</option><option>10代</option><option>20代</option><option>30代</option><option>40代</option><option>50代</option><option>60代以上</option></select></label>
 <label>メールアドレス（必須）<input name="email" type="email" required placeholder="例：you@example.com" autocomplete="email"></label>
+<label id="recoveryWrap" hidden>復旧コード（登録時に発行）<input name="recoveryCode" autocomplete="off" placeholder="例：ABCD-EFGH-JKLM-NPQR" style="text-transform:uppercase"></label>
 <label><span id="pwLabel">パスワード（8文字以上・必須）</span><input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="8文字以上"></label>
 <label id="pw2Wrap">パスワード確認（もう一度）<input name="password2" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="同じパスワードを入力"></label>
 <div class="err" id="memberErr"></div>
 <button type="submit" class="btn gold" id="memberSubmit">登録する</button>
 <button type="button" class="btn ghost" id="memberLogout" hidden>ログアウト</button>
+<button type="button" class="btn ghost" id="forgotPw" hidden>パスワードを忘れた方（復旧コードで再設定）</button>
+<div id="recoveryBox" hidden style="border:1.5px dashed #c9a86a;border-radius:14px;padding:12px 14px;background:#fff8e6"><b>パスワード復旧コード</b><p class="note" id="recoveryNote" style="margin:6px 0">パスワードを忘れたときに使います。発行するとコードが1回だけ表示されるので、スクリーンショットやメモで保管してください。再発行すると古いコードは使えなくなります。</p><button type="button" class="btn ghost" id="issueRecovery">復旧コードを発行する</button></div>
 </form></div></div>
 <div class="modal" id="postModal" role="dialog" aria-modal="true" aria-label="コーデ投稿"><div class="sheet">
 <button type="button" class="close" data-close aria-label="閉じる">×</button><h2>コーデを投稿する</h2>
@@ -592,8 +635,8 @@ function renderMember(){
   if(member){
     bar.innerHTML='<button type="button" class="avatar" id="barAvatar" aria-label="プロフィール画像を変更" title="タップでプロフィール画像を変更">'
     +(member.avatar?'<img src="'+member.avatar+'" alt="">':esc(member.nickname.charAt(0)))
-    +'</button><div><b>'+esc(member.nickname)+' さん</b><small>'+esc(member.gender)+'・'+esc(member.generation)+'・自分の投稿 '+mine.length+'件・いいね '+likes.length+'・保存 '+saves.length+(hasPassword()?'':'・パスワード未設定')+'</small></div>'
-    +'<div class="sp"><button type="button" class="btn gold" id="barPost">＋ コーデ投稿</button><button type="button" class="btn ghost" id="barEdit">会員情報</button></div>';
+    +'</button><div><b>'+esc(member.nickname)+' さん</b><small>'+esc(member.gender)+'・'+esc(member.generation)+'・自分の投稿 '+mine.length+'件・いいね '+likes.length+'・保存 '+saves.length+(hasPassword()?'':'・パスワード未設定')+(member.authToken&&member.hasRecovery===false?'・復旧コード未発行（会員情報から発行）':'')+'</small></div>'
+    +'<div class="sp"><button type="button" class="btn gold" id="barPost">＋ コーデ投稿</button><button type="button" class="btn ghost" id="barEdit">会員情報</button><button type="button" class="btn ghost" id="barLogout">ログアウト</button></div>';
     $('#navMember').textContent=member.nickname+' さん';
   }else{
     bar.innerHTML='<span class="avatar">?</span><div><b>簡単会員でコーデ投稿</b><small>ニックネーム・男女・世代・メールアドレス＋パスワードで登録</small></div>'
@@ -603,6 +646,7 @@ function renderMember(){
   var ba=$('#barAvatar');if(ba)ba.onclick=openMember;
   var bp=$('#barPost');if(bp)bp.onclick=openPost;
   var be=$('#barEdit');if(be)be.onclick=openMember;
+  var bl=$('#barLogout');if(bl)bl.onclick=doLogout;
   var bj=$('#barJoin');if(bj)bj.onclick=openMember;
 }
 function openModal(id){$(id).classList.add('open');}
@@ -610,16 +654,21 @@ function closeModals(){$$('.modal').forEach(function(m){m.classList.remove('open
 var memberMode='register';
 function setMemberMode(mode){
   memberMode=mode;var f=$('#memberForm');$('#memberErr').textContent='';
-  var login=mode==='login';
-  $('#nicknameWrap').style.display=login?'none':'';
-  $('#avatarWrap').style.display=login?'none':'';
-  $('#genderWrap').style.display=login?'none':'';
-  $('#generationWrap').style.display=login?'none':'';
+  var login=mode==='login',reset=mode==='reset';
+  $('#nicknameWrap').style.display=(login||reset)?'none':'';
+  $('#avatarWrap').style.display=(login||reset)?'none':'';
+  $('#genderWrap').style.display=(login||reset)?'none':'';
+  $('#generationWrap').style.display=(login||reset)?'none':'';
   $('#pw2Wrap').style.display=login?'none':'';
-  $('#modeReg').className='btn '+(login?'ghost':'gold');
+  $('#recoveryWrap').hidden=!reset;
+  $('#forgotPw').hidden=!login;
+  $('#recoveryBox').hidden=!(member&&member.authToken&&!login&&!reset);
+  if(member&&member.hasRecovery)$('#issueRecovery').textContent='復旧コードを再発行する（古いコードは無効）';
+  $('#modeReg').className='btn '+((login||reset)?'ghost':'gold');
   $('#modeLogin').className='btn '+(login?'gold':'ghost');
   f.password.autocomplete=login?'current-password':'new-password';
-  if(login){$('#memberTitle').textContent='ログイン';$('#memberSubmit').textContent='ログインする';$('#pwLabel').textContent='パスワード（必須）';}
+  if(reset){$('#memberTitle').textContent='パスワード再設定';$('#memberSubmit').textContent='パスワードを再設定する';$('#pwLabel').textContent='新しいパスワード（8文字以上・必須）';}
+  else if(login){$('#memberTitle').textContent='ログイン';$('#memberSubmit').textContent='ログインする';$('#pwLabel').textContent='パスワード（必須）';}
   else if(member){$('#memberTitle').textContent=hasPassword()?'会員情報':'パスワードを設定';
     $('#memberSubmit').textContent=hasPassword()?'保存する':'パスワードを設定して登録する';
     $('#pwLabel').textContent=hasPassword()?'新しいパスワード（変更する場合のみ・8文字以上）':'パスワード（8文字以上・必須）';}
@@ -723,6 +772,18 @@ $('#memberForm').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,err=$('#memberErr');err.textContent='';
   var email=f.email.value.trim().toLowerCase(),pw=f.password.value;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='メールアドレスを正しく入力してください。';return;}
+  if(memberMode==='reset'){
+    var code=f.recoveryCode.value.trim();
+    if(!code){err.textContent='復旧コードを入力してください。';return;}
+    if(pw.length<8){err.textContent='新しいパスワードは8文字以上にしてください。';return;}
+    if(pw!==f.password2.value){err.textContent='パスワード確認が一致しません。';return;}
+    api('/auth/reset-password',{method:'POST',body:JSON.stringify({email:email,recoveryCode:code,newPassword:pw})})
+    .then(function(d){var m=d.member;m.authToken=d.token;m.ts=Date.now();
+      saveMember(m,m.nickname+' さん、パスワードを再設定してログインしました');
+      showRecoveryCode(d.recoveryCode,'パスワードを再設定しました。使った復旧コードは無効になり、新しいコードを発行しました。');})
+    .catch(function(ex){err.textContent=ex.status===429?'試行回数が多すぎます。1時間ほど待ってから再度お試しください。':'メールアドレスか復旧コードが違います。コードをお持ちでない場合は再設定できません。';});
+    return;
+  }
   if(memberMode==='login'){
     if(pw.length<8){err.textContent='パスワードは8文字以上です。';return;}
     api('/auth/login',{method:'POST',body:JSON.stringify({email:email,password:pw})})
@@ -765,7 +826,7 @@ $('#memberForm').addEventListener('submit',function(e){
     return;
   }
   api('/auth/register',{method:'POST',body:JSON.stringify({nickname:nickname,gender:g.value,generation:generation,email:email,password:pw,avatar:avatarData||undefined})})
-  .then(function(d){var m=d.member;m.authToken=d.token;m.ts=Date.now();saveMember(m,m.nickname+' さん、登録しました');})
+  .then(function(d){var m=d.member;m.authToken=d.token;m.ts=Date.now();saveMember(m,m.nickname+' さん、登録しました');showRecoveryCode(d.recoveryCode);})
   .catch(function(ex){
     if(ex.status===409){err.textContent=(ex.data&&ex.data.error==='nickname_taken')?'そのニックネームは使われています。別のニックネームにしてください。':'このメールアドレスは登録済みです。ログインしてください。';setMemberMode('login');f.email.value=email;return;}
     if(ex.status===400){err.textContent='入力内容を確認してください（パスワードは8文字以上）。';return;}
@@ -785,10 +846,25 @@ $('#memberForm').avatar.addEventListener('change',function(){
   img.src=url;
 });
 $('#avatarRemove').onclick=function(){avatarData='';$('#memberForm').avatar.value='';setAvatarPreview();};
-$('#memberLogout').onclick=function(){
+function showRecoveryCode(code,msg){
+  if(!code)return;
+  alert((msg||'パスワード復旧コードを発行しました。')+'\n\n'+code+'\n\nこのコードは今だけ表示されます。スクリーンショットやメモで大切に保管してください。パスワードを忘れたとき、ログイン画面の「パスワードを忘れた方」からこのコードで再設定できます。');
+}
+function doLogout(){
   if(!confirm('ログアウトしますか？（自分の投稿は残ります）'))return;
   if(member&&member.authToken)api('/auth/logout',{method:'POST',body:'{}'}).catch(function(){});
   member=null;localStorage.removeItem('wearMember');closeModals();renderMember();updatePublishBar();toast('ログアウトしました');
+}
+$('#memberLogout').onclick=doLogout;
+$('#forgotPw').onclick=function(){setMemberMode('reset');};
+$('#issueRecovery').onclick=function(){
+  var cur=prompt('復旧コードを発行するため、現在のパスワードを入力してください');
+  if(cur===null)return;
+  api('/auth/recovery-code',{method:'POST',body:JSON.stringify({currentPassword:cur})})
+  .then(function(d){if(member){member.hasRecovery=true;LS.set('wearMember',member);renderMember();}
+    $('#issueRecovery').textContent='復旧コードを再発行する（古いコードは無効）';
+    showRecoveryCode(d.recoveryCode,'パスワード復旧コードを発行しました。古いコードは使えなくなります。');})
+  .catch(function(ex){$('#memberErr').textContent=ex.status===401?'現在のパスワードが違います。':'発行できませんでした。時間をおいて再度お試しください。';});
 };
 var photoData='';
 $('#postForm').photo.addEventListener('change',function(){
