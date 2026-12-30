@@ -67,7 +67,13 @@ a{color:#2d4f3e}button{font:inherit;cursor:pointer}
 .badge{position:absolute;left:10px;top:10px;background:#f2c14e;color:#26221c;font-weight:900;font-size:.75rem;border-radius:999px;padding:3px 12px}
 .pbody{padding:13px 15px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
 .prow{display:flex;align-items:center;gap:8px}
-.avatar{width:34px;height:34px;border-radius:50%;background:#2d4f3e;color:#f2c14e;display:inline-flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.avatar{width:34px;height:34px;border-radius:50%;background:#2d4f3e;color:#f2c14e;display:inline-flex;align-items:center;justify-content:center;font-weight:900;flex:none;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+button.avatar{border:none;padding:0;cursor:pointer;position:relative}
+button.avatar::after{content:'✎';position:absolute;right:-1px;bottom:-1px;width:16px;height:16px;border-radius:50%;background:#f2c14e;color:#26221c;font-size:.6rem;display:flex;align-items:center;justify-content:center;border:1.5px solid #fffdf7}
+.avatarpick{display:flex;align-items:center;gap:14px}
+.avatarpick .avatar{width:64px;height:64px;font-size:1.5rem}
+.avatarpick small{display:block;color:#7a7264;font-weight:400;margin-top:3px}
 .aname{font-weight:900;font-size:.92rem}
 .follow{margin-left:auto;border:1.5px solid #2d4f3e;background:#fff;color:#2d4f3e;border-radius:999px;padding:3px 13px;font-size:.78rem;font-weight:900}
 .follow.on{background:#2d4f3e;color:#fff6de}
@@ -456,7 +462,7 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 <div class="empty" id="empty" hidden>条件に合うコーデがありません。絞り込みを変えてみてください。</div>
 <section class="ranking"><h2>いいねランキング TOP3</h2><div class="rankrow" id="ranking"></div></section>
 <section class="faq"><h2>よくある質問</h2>
-<details><summary>会員登録に何が必要ですか？</summary><p>ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存され、再発行はできないので忘れないようご注意ください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。</p></details>
+<details><summary>会員登録に何が必要ですか？</summary><p>ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存され、再発行はできないので忘れないようご注意ください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。プロフィール画像は会員情報からいつでも設定・変更でき、投稿カードにも表示されます。</p></details>
 <details><summary>自分のコーデは投稿できますか？</summary><p>会員登録後「＋ コーデ投稿」から写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。自分の投稿はいつでも削除できます。</p></details>
 <details><summary>気になるアイテムはどこで買えますか？</summary><p>コーデ詳細のアイテムをタップすると、お店紹介の絞り込みやジャンル別ページへ進んで、取り扱いのある古着屋を探せます。</p></details>
 </section>
@@ -470,6 +476,7 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 <div class="radios" style="margin-bottom:12px"><button type="button" class="btn gold" id="modeReg">新規登録</button><button type="button" class="btn ghost" id="modeLogin">ログイン</button></div>
 <form class="grid" id="memberForm">
 <label id="nicknameWrap">ニックネーム（必須）<input name="nickname" maxlength="20" placeholder="例：ふるぎ好き" autocomplete="nickname"></label>
+<div id="avatarWrap"><label>プロフィール画像（任意）</label><div class="avatarpick"><span class="avatar" id="avatarPreview">?</span><div><input name="avatar" type="file" accept="image/*" aria-label="プロフィール画像を選ぶ"><small>選ぶと正方形に切り抜いて丸く表示されます。投稿カードにも出ます。</small><button type="button" class="btn ghost" id="avatarRemove" hidden style="padding:4px 14px;margin-top:6px">画像を外す</button></div></div></div>
 <div id="genderWrap"><label>男女（必須）</label><div class="radios">
 <label><input type="radio" name="gender" value="男性">男性</label>
 <label><input type="radio" name="gender" value="女性">女性</label>
@@ -510,12 +517,14 @@ function api(path,opt){opt=opt||{};var h={'content-type':'application/json'};if(
 /* wear-password-20261230 */
 function sha256hex(str){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0');}).join('');});}
 function hasPassword(){return !!(member&&(member.authToken||member.pwHash));}
-function loadShared(){return api('/posts').then(function(d){shared=(d.posts||[]).map(function(p){p.mine=myShared.indexOf(p.id)>=0;return p;});apiOK=true;renderFeed();renderMember();updatePublishBar();if(member&&member.authToken){api('/auth/me').catch(function(e){if(e.status===401){member.authToken=null;LS.set('wearMember',member);renderMember();}});}if(location.hash&&findPost(location.hash.slice(1)))openDetail(location.hash.slice(1));}).catch(function(){apiOK=false;updatePublishBar();});}
+function loadShared(){return api('/posts').then(function(d){shared=(d.posts||[]).map(function(p){p.mine=myShared.indexOf(p.id)>=0;return p;});apiOK=true;renderFeed();renderMember();updatePublishBar();if(member&&member.authToken){api('/auth/me').then(function(d){if(d.member){var t=member.authToken;member=Object.assign({},member,d.member);member.authToken=t;LS.set('wearMember',member);renderMember();renderFeed();}}).catch(function(e){if(e.status===401){member.authToken=null;LS.set('wearMember',member);renderMember();}});}if(location.hash&&findPost(location.hash.slice(1)))openDetail(location.hash.slice(1));}).catch(function(){apiOK=false;updatePublishBar();});}
 function updatePublishBar(){var b=$('#publishBar');if(b)b.hidden=!(apiOK&&mine.length>0);}
 function publishPost(p){return api('/posts',{method:'POST',body:JSON.stringify({img:p.img,title:p.title,gender:p.gender,style:p.style,season:p.season,items:p.items,tags:p.tags,author:p.author,generation:member?member.generation:'',ownerToken:ownerToken})}).then(function(d){var sp=d.post;sp.mine=true;shared.unshift(sp);myShared.push(sp.id);LS.set('wearMyShared',myShared);return sp;});}
 var state={tab:'all',style:'',q:'',sort:'rec'};
 function $(s,r){return (r||document).querySelector(s);}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function avatarHTML(name,img){if(img&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img))return '<span class="avatar"><img src="'+img+'" alt="'+esc(name)+'のプロフィール画像"></span>';return '<span class="avatar">'+esc(String(name||'?').charAt(0))+'</span>';}
+function postAvatar(p){return p.authorAvatar||(member&&p.author===member.nickname?member.avatar:'');}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2400);}
 function allPosts(){return shared.concat(mine,POSTS);}
 function findPost(id){return allPosts().filter(function(p){return p.id===id;})[0];}
@@ -530,7 +539,7 @@ function cardHTML(p){
   var search=[p.title,p.style,p.season,p.author].concat(p.items,p.tags).join(' ');
   return '<article class="post" data-id="'+p.id+'" data-gender="'+esc(p.gender)+'" data-style="'+esc(p.style)+'" data-season="'+esc(p.season)+'" data-author="'+esc(p.author)+'" data-likes="'+p.likes+'" data-search="'+esc(search)+'">'
   +'<button type="button" class="ph" data-open="'+p.id+'"><img src="'+p.img+'" alt="'+esc(p.title)+'" loading="lazy"><span class="badge">'+esc(p.style)+'</span></button>'
-  +'<div class="pbody"><div class="prow"><span class="avatar">'+esc(p.author.charAt(0))+'</span><span class="aname">'+esc(p.author)+'</span>'
+  +'<div class="pbody"><div class="prow">'+avatarHTML(p.author,postAvatar(p))+'<span class="aname">'+esc(p.author)+'</span>'
   +(p.mine?'<button type="button" class="follow" data-del="'+p.id+'">削除</button>':'<button type="button" class="follow'+(fol?' on':'')+'" data-follow="'+esc(p.author)+'">'+(fol?'フォロー中':'フォロー')+'</button>')
   +'</div><h3>'+esc(p.title)+'</h3><p class="meta">'+esc(p.gender)+'・'+esc(p.season)+'・'+esc(p.items.slice(0,3).join(' / '))+'</p>'
   +'<div class="tags">'+p.tags.map(function(t){return '<button type="button" class="tag" data-tag="'+esc(t)+'">#'+esc(t)+'</button>';}).join('')+'</div>'
@@ -567,7 +576,9 @@ function renderRanking(){
 function renderMember(){
   var bar=$('#memberBar');
   if(member){
-    bar.innerHTML='<span class="avatar">'+esc(member.nickname.charAt(0))+'</span><div><b>'+esc(member.nickname)+' さん</b><small>'+esc(member.gender)+'・'+esc(member.generation)+'・自分の投稿 '+mine.length+'件・いいね '+likes.length+'・保存 '+saves.length+(hasPassword()?'':'・パスワード未設定')+'</small></div>'
+    bar.innerHTML='<button type="button" class="avatar" id="barAvatar" aria-label="プロフィール画像を変更" title="タップでプロフィール画像を変更">'
+    +(member.avatar?'<img src="'+member.avatar+'" alt="">':esc(member.nickname.charAt(0)))
+    +'</button><div><b>'+esc(member.nickname)+' さん</b><small>'+esc(member.gender)+'・'+esc(member.generation)+'・自分の投稿 '+mine.length+'件・いいね '+likes.length+'・保存 '+saves.length+(hasPassword()?'':'・パスワード未設定')+'</small></div>'
     +'<div class="sp"><button type="button" class="btn gold" id="barPost">＋ コーデ投稿</button><button type="button" class="btn ghost" id="barEdit">会員情報</button></div>';
     $('#navMember').textContent=member.nickname+' さん';
   }else{
@@ -575,6 +586,7 @@ function renderMember(){
     +'<div class="sp"><button type="button" class="btn gold" id="barJoin">会員登録する</button></div>';
     $('#navMember').textContent='会員登録';
   }
+  var ba=$('#barAvatar');if(ba)ba.onclick=openMember;
   var bp=$('#barPost');if(bp)bp.onclick=openPost;
   var be=$('#barEdit');if(be)be.onclick=openMember;
   var bj=$('#barJoin');if(bj)bj.onclick=openMember;
@@ -586,6 +598,7 @@ function setMemberMode(mode){
   memberMode=mode;var f=$('#memberForm');$('#memberErr').textContent='';
   var login=mode==='login';
   $('#nicknameWrap').style.display=login?'none':'';
+  $('#avatarWrap').style.display=login?'none':'';
   $('#genderWrap').style.display=login?'none':'';
   $('#generationWrap').style.display=login?'none':'';
   $('#pw2Wrap').style.display=login?'none':'';
@@ -598,8 +611,14 @@ function setMemberMode(mode){
     $('#pwLabel').textContent=hasPassword()?'新しいパスワード（変更する場合のみ・8文字以上）':'パスワード（8文字以上・必須）';}
   else{$('#memberTitle').textContent='簡単会員登録';$('#memberSubmit').textContent='登録する';$('#pwLabel').textContent='パスワード（8文字以上・必須）';}
 }
+var avatarData=null; /* null=変更なし / ''=外す / dataURL=新しい画像 */
+function setAvatarPreview(){
+  var pv=$('#avatarPreview'),img=avatarData===null?(member?member.avatar:''):avatarData;
+  pv.innerHTML=img?'<img src="'+img+'" alt="">':esc(member?member.nickname.charAt(0):'?');
+  $('#avatarRemove').hidden=!img;
+}
 function openMember(mode){
-  var f=$('#memberForm');f.reset();$('#memberErr').textContent='';
+  var f=$('#memberForm');f.reset();$('#memberErr').textContent='';avatarData=null;setAvatarPreview();
   if(member){f.nickname.value=member.nickname;f.email.value=member.email;f.generation.value=member.generation;
     $$('input[name=gender]',f).forEach(function(r){r.checked=r.value===member.gender;});
     $('#memberLogout').hidden=false;
@@ -619,7 +638,7 @@ function openDetail(id){
   var liked=likes.indexOf(p.id)>=0,saved=saves.indexOf(p.id)>=0;
   var rel=allPosts().filter(function(x){return x.id!==p.id&&x.style===p.style;}).slice(0,3);
   $('#detailSheet').innerHTML='<button type="button" class="close" data-close aria-label="閉じる">×</button>'
-  +'<div class="prow"><span class="avatar">'+esc(p.author.charAt(0))+'</span><span class="aname">'+esc(p.author)+'</span><span class="meta">'+esc(p.gender)+'・'+esc(p.style)+'・'+esc(p.season)+'</span></div>'
+  +'<div class="prow">'+avatarHTML(p.author,postAvatar(p))+'<span class="aname">'+esc(p.author)+'</span><span class="meta">'+esc(p.gender)+'・'+esc(p.style)+'・'+esc(p.season)+'</span></div>'
   +'<h2>'+esc(p.title)+'</h2><div class="tags">'+p.tags.map(function(t){return '<button type="button" class="tag" data-tag="'+esc(t)+'">#'+esc(t)+'</button>';}).join('')+'</div>'
   +'<div class="dgrid"><img class="main" src="'+p.img+'" alt="'+esc(p.title)+'"><div>'
   +'<h3 style="margin:0">着用アイテム</h3><ul class="items">'
@@ -684,7 +703,7 @@ $('#navPost').onclick=openPost;
 $('#modeReg').onclick=function(){setMemberMode('register');};
 $('#modeLogin').onclick=function(){setMemberMode('login');};
 function saveMember(m,msg){member=m;LS.set('wearMember',member);
-  mine.forEach(function(p){p.author=member.nickname;});LS.set('wearMine',mine);
+  mine.forEach(function(p){p.author=member.nickname;p.authorAvatar=member.avatar||'';});LS.set('wearMine',mine);
   closeModals();renderMember();renderFeed();updatePublishBar();toast(msg);}
 $('#memberForm').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,err=$('#memberErr');err.textContent='';
@@ -717,7 +736,7 @@ $('#memberForm').addEventListener('submit',function(e){
   var localSave=function(){
     var salt='s'+Date.now().toString(36)+Math.random().toString(36).slice(2);
     var done=function(pwHash,pwSalt){
-      saveMember({nickname:nickname,gender:g.value,generation:generation,email:email,ts:Date.now(),pwHash:pwHash,pwSalt:pwSalt},
+      saveMember({nickname:nickname,gender:g.value,generation:generation,email:email,ts:Date.now(),pwHash:pwHash,pwSalt:pwSalt,avatar:avatarData===null?(member?member.avatar||'':''):avatarData},
         nickname+' さん、登録しました');
     };
     if(pw)sha256hex(salt+':'+pw).then(function(h){done(h,salt);});
@@ -726,12 +745,12 @@ $('#memberForm').addEventListener('submit',function(e){
   if(member&&member.authToken){
     var cur=prompt('変更を確認するため、現在のパスワードを入力してください');
     if(cur===null)return;
-    api('/auth/update',{method:'POST',body:JSON.stringify({nickname:nickname,gender:g.value,generation:generation,currentPassword:cur,newPassword:pw||undefined})})
+    api('/auth/update',{method:'POST',body:JSON.stringify({nickname:nickname,gender:g.value,generation:generation,currentPassword:cur,newPassword:pw||undefined,avatar:avatarData===null?undefined:avatarData})})
     .then(function(d){var m=d.member;m.authToken=member.authToken;m.ts=Date.now();saveMember(m,'会員情報を保存しました');})
     .catch(function(ex){err.textContent=ex.status===409?'そのニックネームは使われています。':ex.status===401?'現在のパスワードが違います。':'保存できませんでした。時間をおいて再度お試しください。';});
     return;
   }
-  api('/auth/register',{method:'POST',body:JSON.stringify({nickname:nickname,gender:g.value,generation:generation,email:email,password:pw})})
+  api('/auth/register',{method:'POST',body:JSON.stringify({nickname:nickname,gender:g.value,generation:generation,email:email,password:pw,avatar:avatarData||undefined})})
   .then(function(d){var m=d.member;m.authToken=d.token;m.ts=Date.now();saveMember(m,m.nickname+' さん、登録しました');})
   .catch(function(ex){
     if(ex.status===409){err.textContent=(ex.data&&ex.data.error==='nickname_taken')?'そのニックネームは使われています。別のニックネームにしてください。':'このメールアドレスは登録済みです。ログインしてください。';setMemberMode('login');f.email.value=email;return;}
@@ -739,6 +758,19 @@ $('#memberForm').addEventListener('submit',function(e){
     localSave();
   });
 });
+$('#memberForm').avatar.addEventListener('change',function(){
+  var file=this.files[0];if(!file)return;
+  var img=new Image(),url=URL.createObjectURL(file);
+  img.onload=function(){
+    var side=Math.min(img.width,img.height),c=document.createElement('canvas');
+    c.width=240;c.height=240;
+    c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,240,240);
+    avatarData=c.toDataURL('image/jpeg',0.82);setAvatarPreview();
+    URL.revokeObjectURL(url);
+  };
+  img.src=url;
+});
+$('#avatarRemove').onclick=function(){avatarData='';$('#memberForm').avatar.value='';setAvatarPreview();};
 $('#memberLogout').onclick=function(){
   if(!confirm('ログアウトしますか？（自分の投稿は残ります）'))return;
   if(member&&member.authToken)api('/auth/logout',{method:'POST',body:'{}'}).catch(function(){});
@@ -765,7 +797,7 @@ $('#postForm').addEventListener('submit',function(e){
   var tags=f.tags.value.split(/\s+/).map(function(s){return s.replace(/^#/,'');}).filter(Boolean);
   var p={id:'m'+Date.now(),img:photoData,gender:f.gender.value,style:f.style.value,season:f.season.value,
     title:f.title.value.trim(),items:items.length?items:['古着アイテム'],tags:tags.length?tags:['マイコーデ'],
-    author:member.nickname,likes:0,mine:true,ts:Date.now()};
+    author:member.nickname,authorAvatar:member.avatar||'',likes:0,mine:true,ts:Date.now()};
   var done=function(msg){photoData='';closeModals();state.tab='mine';
     $$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab==='mine');});
     renderFeed();renderMember();updatePublishBar();toast(msg);};
