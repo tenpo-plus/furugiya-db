@@ -168,6 +168,66 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 @media(prefers-reduced-motion:reduce){
  .hero-col,.hero-stamp,.hero-marquee-track{animation:none}
 }
+
+/* ===== READABLE (wear-readable-20261230) ===== */
+/* ヘッダー: 1行に収めてタイトル改行をなくす */
+.topbar{flex-wrap:nowrap;gap:8px;padding:8px 12px;min-height:52px}
+.topbar .logo{white-space:nowrap;font-size:.98rem;line-height:1.25;flex:none}
+.topbar .logo small{white-space:nowrap;font-size:.55rem;letter-spacing:.22em}
+.topbar nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a,.topbar nav button{white-space:nowrap;flex:none;padding:6px 12px}
+/* 操作部: sticky位置をヘッダー高さに合わせ、タブ/チップは横スクロール1行 */
+.controls{top:52px;padding:8px 0 6px}
+.tabs,.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.tabs button,.chip{white-space:nowrap;flex:none}
+.tabs button{padding:7px 16px;color:#403a30}
+.chip{padding:5px 13px;color:#403a30}
+.searchrow{flex-wrap:nowrap;margin-top:8px}
+.searchrow input[type=search]{flex:1;min-width:0;padding:10px 15px}
+.searchrow select{flex:none;padding:10px 10px}
+.count{color:#6b6252;margin:6px 2px 2px}
+/* 文字を濃く */
+.meta{color:#6b6252}
+.memberbar small{color:#6b6252}
+.faq p{color:#4a4338}
+/* ヒーロー本文・ボタンを見やすく */
+.hero p{font-size:1.02rem;line-height:1.85}
+.hero-cta button,.hero-cta a{min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+.hero-styles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hero-styles::-webkit-scrollbar{display:none}
+.hero-styles button,.hero-styles .lab{white-space:nowrap;flex:none}
+@media(max-width:640px){
+ .topbar .logo{font-size:.9rem}
+ .topbar .logo small{display:none}
+ .topbar nav a,.topbar nav button{padding:6px 10px;font-size:.78rem}
+ .controls{top:52px}
+ .wrap{padding:14px 10px 50px}
+ /* フィード2列(Wear風)で一覧性アップ */
+ .feed{grid-template-columns:repeat(2,1fr);gap:10px}
+ .ph img{height:auto;aspect-ratio:3/4}
+ .post{border-radius:16px}
+ .pbody{padding:10px 11px 12px;gap:5px}
+ .avatar{width:28px;height:28px;font-size:.85rem}
+ .aname{font-size:.82rem}
+ .follow{padding:2px 9px;font-size:.72rem}
+ .post h3{font-size:.9rem;line-height:1.5}
+ .meta{font-size:.76rem;line-height:1.55}
+ .tag{font-size:.72rem;padding:2px 8px}
+ .actions{gap:5px}
+ .actions button{padding:6px 9px;font-size:.78rem}
+ .badge{left:8px;top:8px;font-size:.7rem;padding:2px 10px}
+ .memberbar{padding:12px 14px}
+ .today{padding:13px;gap:12px}
+ .today img{width:84px;height:112px}
+ .hero-inner{padding:36px 18px 22px}
+ .hero h1{font-size:2.7rem}
+ .hero-cta{gap:9px}
+ .hero-cta button,.hero-cta a{padding:12px 18px;font-size:.95rem}
+ .stats{gap:7px}
+ .stats span{padding:4px 12px;font-size:.8rem}
+}
 </style>
 </head>
 <body>
@@ -195,7 +255,7 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 <button type="button" class="on" data-tab="all">すべて</button><button type="button" data-tab="メンズ">メンズ</button><button type="button" data-tab="レディース">レディース</button><button type="button" data-tab="follow">フォロー中</button><button type="button" data-tab="saved">保存済み</button><button type="button" data-tab="mine">自分の投稿</button>
 </div>
 <div class="chips" aria-label="スタイル絞り込み"><button type="button" class="chip on" data-style="">すべて</button><button type="button" class="chip" data-style="MIX">MIX</button><button type="button" class="chip" data-style="ユーロ">ユーロ</button><button type="button" class="chip" data-style="ミリタリー">ミリタリー</button><button type="button" class="chip" data-style="ストリート">ストリート</button><button type="button" class="chip" data-style="アメカジ">アメカジ</button><button type="button" class="chip" data-style="きれいめ">きれいめ</button><button type="button" class="chip" data-style="トラッド">トラッド</button><button type="button" class="chip" data-style="プレッピー">プレッピー</button></div>
-<div class="searchrow"><input type="search" id="q" placeholder="アイテム・タグ・キーワードで検索（例：スウェット）" aria-label="コーデ検索">
+<div class="searchrow"><input type="search" id="q" placeholder="アイテム・タグで検索" aria-label="コーデ検索">
 <select id="sort" aria-label="並び替え"><option value="rec">おすすめ順</option><option value="likes">いいね順</option><option value="new">新着順</option></select></div>
 </div>
 <p class="count" id="count" aria-live="polite"></p>
