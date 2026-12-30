@@ -126,10 +126,30 @@ body[data-colorway="purple"]{--volt:#C77DFF;--volt-deep:#8B3DFF;--glow:rgba(199,
 .pref-sec>h3{position:sticky;top:64px;z-index:5;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 @media(max-width:640px){.sn-shoe{opacity:.55;right:-6%;top:16%}.sn-size-out{grid-template-columns:repeat(2,1fr)}.pref-sec>h3{top:56px}}
 @media(prefers-reduced-motion:reduce){.sn-shoe,.sn-hero::after{animation:none}.card,.sn-check article{transition:none}}
+
+/* sneaker-header 2026-12-30: sticky shoebox header, colorway-synced */
+header.sn-head{position:sticky;top:0;z-index:900;background:#101010;border-bottom:4px solid var(--volt);box-shadow:0 6px 24px rgba(0,0,0,.35),0 2px 14px var(--glow);overflow:hidden}
+header.sn-head::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.05) 26px 34px);pointer-events:none}
+header.sn-head::after{content:"SNEAKER DEPT ★ SNEAKER DEPT ★";position:absolute;right:-6px;top:50%;transform:translateY(-50%) rotate(-4deg);font-weight:900;font-style:italic;font-size:1.5rem;letter-spacing:.08em;color:transparent;-webkit-text-stroke:1.2px var(--glow);white-space:nowrap;pointer-events:none}
+header.sn-head .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.sn-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff!important}
+.sn-logo-mark{display:grid;place-items:center;width:42px;height:42px;background:var(--volt);border:3px solid #fff;border-radius:12px 12px 12px 3px;font-size:1.35rem;transform:rotate(-6deg);box-shadow:3px 3px 0 rgba(255,255,255,.85);transition:transform .2s ease}
+.sn-logo:hover .sn-logo-mark{transform:rotate(4deg) scale(1.08)}
+.sn-logo-text{line-height:1.15}
+.sn-logo-text b{display:block;font-size:1.02rem;font-weight:900;letter-spacing:.04em}
+.sn-logo-text small{display:block;font-size:.62rem;font-weight:900;letter-spacing:.32em;color:var(--volt)}
+.sn-head-nav{display:flex;flex-wrap:wrap;gap:7px;margin-left:auto}
+.sn-head-nav a{color:#fff!important;text-decoration:none;font-weight:900;font-size:.82rem;padding:6px 13px;border:2px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.06);transition:all .15s ease}
+.sn-head-nav a:hover{background:var(--volt);color:#101010!important;border-color:#fff;transform:translateY(-2px) rotate(-1deg);box-shadow:0 4px 0 rgba(255,255,255,.7)}
+.sn-head-nav a.sn-head-cta{background:var(--volt);color:#101010!important;border-color:var(--volt)}
+.sn-head-nav a.sn-head-cta:hover{background:#fff}
+.pref-sec>h3{top:76px}
+@media(max-width:640px){header.sn-head::after{font-size:1.05rem;opacity:.7}.sn-logo-text b{font-size:.92rem}.sn-head-nav{margin-left:0}.sn-head-nav a{font-size:.76rem;padding:5px 10px}.pref-sec>h3{top:118px}}
+@media(prefers-reduced-motion:reduce){.sn-logo-mark,.sn-head-nav a{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="../index.html">古着屋データベース</a>｜<a href="../shops.html?genre=%E3%82%B9%E3%83%8B%E3%83%BC%E3%82%AB%E3%83%BC">お店紹介で絞り込む</a>｜<a href="../column.html">コラム</a></div></header>
+<header class="sn-head"><div class="wrap"><a class="sn-logo" href="../index.html"><span class="sn-logo-mark" aria-hidden="true">👟</span><span class="sn-logo-text"><b>古着屋データベース</b><small>SNEAKER DEPARTMENT</small></span></a><nav class="sn-head-nav" aria-label="サイト内リンク"><a href="../index.html">トップ</a><a class="sn-head-cta" href="../shops.html?genre=%E3%82%B9%E3%83%8B%E3%83%BC%E3%82%AB%E3%83%BC">👟 お店紹介で絞り込む</a><a href="../column.html">コラム</a></nav></div></header>
 <main><section class="sn-hero"><span class="sn-kicker">SNEAKER DEPARTMENT</span><h1>👟 スニーカー部門<br><span class="volt">スニーカーを扱う古着屋</span>（22店）</h1><p class="sn-sub">ヴィンテージスニーカー専門店から、服と一緒に足元まで組める店まで。全国の取扱店をシューズボックスみたいに並べました。</p><div class="sn-stats"><span><b>22</b>店</span><span><b>15</b>都道府県</span><span><b>👟</b>試着推奨</span></div><svg class="sn-shoe" viewBox="0 0 320 150" aria-hidden="true"><path class="body" d="M18 108 C60 104 92 96 122 72 L168 34 C182 22 198 24 210 38 L232 62 C258 78 286 86 304 92 C314 96 316 108 306 112 L30 122 C16 122 8 110 18 108Z"/><path class="accent" d="M122 72 L168 34 C182 22 198 24 210 38 L224 54 C190 70 150 92 118 112 L84 114 C96 98 108 84 122 72Z"/><path class="sole" d="M14 118 L310 106 L312 126 C200 136 90 138 22 134 C10 132 6 120 14 118Z"/><path class="accent" d="M14 118 L310 106 L311 114 L16 126Z"/><g class="lace"><path d="M176 44 L196 58"/><path d="M162 58 L184 72"/><path d="M148 72 L170 86"/></g></svg><div class="sn-colorways"><span>COLORWAY</span><button type="button" class="sn-cw-volt" data-cw="volt" aria-label="ボルト" aria-pressed="true"></button><button type="button" class="sn-cw-infrared" data-cw="infrared" aria-label="インフラレッド" aria-pressed="false"></button><button type="button" class="sn-cw-royal" data-cw="royal" aria-label="ロイヤルブルー" aria-pressed="false"></button><button type="button" class="sn-cw-purple" data-cw="purple" aria-label="パープル" aria-pressed="false"></button><span id="sn-cw-name">VOLT</span></div><div class="sn-marquee" aria-hidden="true"><i>VINTAGE SNEAKERS ★ 古着屋データベース ★ SNEAKER DEPARTMENT ★ ヴィンテージスニーカー ★ VINTAGE SNEAKERS ★ 古着屋データベース ★ SNEAKER DEPARTMENT ★ ヴィンテージスニーカー ★&nbsp;</i></div></section><nav class="genre-nav" aria-label="ジャンル別ページ"><a href="amekaji.html">アメカジ</a><a href="euro.html">ヨーロッパ</a><a href="ladies.html">レディース</a><a href="military.html">ミリタリー</a><a href="vintage.html">ヴィンテージ</a><a href="denim.html">デニム</a><a href="brand.html">ブランド</a><a href="street.html">ストリート</a><a href="sneaker.html" aria-current="page">スニーカー</a></nav>
 <p>ヴィンテージスニーカー専門店から、古着と一緒にスニーカーを置く店まで、紹介文にスニーカーの取扱いがある22店を集めました。高円寺のSKROVAや川崎のNEWJOKEのような専門性の高い店もあれば、SAFARIやSaturateのように服と合わせて足元まで組み立てられる店もあります。</p>
 <p>年代物のスニーカーは、ソールの加水分解・接着の劣化・サイズ表記のずれが要注意ポイントです。履く前提ならソールの硬さとひび割れを確かめて試着し、サイズはcm表記と実寸の両方で判断しましょう。関連ジャンルの<a href="street.html">ストリート古着</a>・<a href="brand.html">ブランド古着</a>・<a href="vintage.html">ヴィンテージ古着</a>もあわせてどうぞ。掲載店は紹介文にスニーカーの取扱いが含まれる店で、在庫や営業状況は来店前に公式情報でご確認ください。</p>
