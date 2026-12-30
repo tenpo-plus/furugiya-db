@@ -20,7 +20,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"FURUGI TODAY'S OOTD","url":"https://furugiya-db.com/wear.html","description":"古着コーディネートの投稿フィード","isPartOf":{"@type":"WebSite","name":"古着屋データベース","url":"https://furugiya-db.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"会員登録に何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存されます。登録時に発行される復旧コードがあれば、忘れたときに再設定できます。復旧コードも無くすと再設定できないので、大切に保管してください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。"}},{"@type":"Question","name":"自分のコーデは投稿できますか？","acceptedAnswer":{"@type":"Answer","text":"会員登録後、写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。新しい投稿は24時間限定でフィードの一番上に表示され、その後は通常の並びに戻ります。自分の投稿はいつでも削除できます。"}},{"@type":"Question","name":"気になるアイテムはどこで買えますか？","acceptedAnswer":{"@type":"Answer","text":"コーデ詳細のアイテムから、ジャンル別・お店紹介の絞り込みへ進んで取り扱いのある古着屋を探せます。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"会員登録に何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存されます。登録時に発行される復旧コードがあれば、忘れたときに再設定できます。復旧コードも無くすと再設定できないので、大切に保管してください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。"}},{"@type":"Question","name":"自分のコーデは投稿できますか？","acceptedAnswer":{"@type":"Answer","text":"会員登録後、写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。新しい投稿は24時間限定でフィードの一番上に表示され、その後は通常の並びに戻ります。自分の投稿はいつでも削除できます。"}},{"@type":"Question","name":"気になるアイテムはどこで買えますか？","acceptedAnswer":{"@type":"Answer","text":"コーデ詳細のアイテムから、ジャンル別・お店紹介の絞り込みへ進んで取り扱いのある古着屋を探せます。"}},{"@type":"Question","name":"古着屋の店側がコーデに自店を紐づけできますか？","acceptedAnswer":{"@type":"Answer","text":"コーデ詳細の取扱い店から、ログインして対象アイテムと自店を選ぶと、店側申告として店舗ページとGoogleマップへのリンク付きで表示されます。"}}]}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf6ef;color:#26221c;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.7}
 a{color:#2d4f3e}button{font:inherit;cursor:pointer}
@@ -544,6 +544,41 @@ form.grid input:focus,form.grid select:focus,form.grid textarea:focus{outline:2p
 @media(prefers-reduced-motion:reduce){
  .hero-col,.hero-stamp,.hero-marquee-track{animation:none!important}
 }
+
+/* ===== SHOP LINK (wear-shop-link-20261230) ===== */
+.shoplinks{margin:16px 0 4px;border-top:1px solid #eee;padding-top:14px}
+.shoplinks h3{margin:0 0 4px;font-size:1rem}
+.shoplinks .sl-note{margin:0 0 10px;color:#888;font-size:.8rem;line-height:1.6}
+.sl-card{border:1.5px dashed #c9a86a;background:#fffdf6;border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.sl-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sl-badge{flex:none;background:#2d4f3e;color:#fff6de;font-size:.68rem;font-weight:900;
+ border-radius:999px;padding:2px 9px;letter-spacing:.04em}
+.sl-name{font-weight:900;font-size:1rem;color:#26221c;text-decoration:none}
+.sl-area{color:#888;font-size:.8rem}
+.sl-item{margin:6px 0 0;font-size:.88rem}
+.sl-item b{color:#2d4f3e}
+.sl-memo{margin:4px 0 0;font-size:.88rem;color:#555}
+.sl-by{margin:6px 0 0;color:#999;font-size:.76rem}
+.sl-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sl-btns a,.sl-btns button{border-radius:999px;padding:7px 16px;font-size:.84rem;font-weight:800;
+ text-decoration:none;border:1.5px solid #2d4f3e;color:#2d4f3e;background:#fff}
+.sl-btns a.sl-main{background:#2d4f3e;color:#fff6de}
+.sl-btns button.sl-del{border-color:#d8b4b4;color:#b03a3a}
+.sl-empty{color:#999;font-size:.88rem;margin:0 0 10px}
+.sl-open{width:100%;margin-top:2px}
+.sl-results{display:grid;gap:6px;max-height:264px;overflow:auto}
+.sl-results button{text-align:left;background:#fff;border:1.5px solid #e2d7bd;border-radius:12px;
+ padding:9px 12px;font:inherit;line-height:1.45}
+.sl-results button b{display:block;font-size:.94rem}
+.sl-results button small{color:#888}
+.sl-results button.on{border-color:#2d4f3e;background:#f2f6f0}
+.sl-selected{border:1.5px dashed #c9a86a;background:#fffdf6;border-radius:12px;padding:10px 12px;
+ font-size:.9rem}
+.sl-check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.6}
+.sl-check input{width:20px;height:20px;flex:none;margin-top:3px}
+@media(max-width:640px){
+ .sl-btns a,.sl-btns button{flex:1;text-align:center;padding:9px 8px}
+}
 </style>
 </head>
 <body>
@@ -775,6 +810,7 @@ form.grid input:focus,form.grid select:focus,form.grid textarea:focus{outline:2p
 <details><summary>会員登録に何が必要ですか？</summary><p>ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存されます。登録時に発行される復旧コードがあれば、忘れたときに再設定できます。復旧コードも無くすと再設定できないので、大切に保管してください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。プロフィール画像は会員情報からいつでも設定・変更でき、投稿カードにも表示されます。</p></details>
 <details><summary>自分のコーデは投稿できますか？</summary><p>会員登録後「＋ コーデ投稿」から写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。新しい投稿は24時間限定でフィードの一番上に表示され、その後は通常の並びに戻ります。自分の投稿はいつでも削除できます。</p></details>
 <details><summary>気になるアイテムはどこで買えますか？</summary><p>コーデ詳細のアイテムをタップすると、お店紹介の絞り込みやジャンル別ページへ進んで、取り扱いのある古着屋を探せます。</p></details>
+<details><summary>古着屋の店側がコーデに自店を紐づけできますか？</summary><p>できます。コーデ詳細の「取扱い店」から「店側として紐づける」を押し、ログインして対象アイテムと自店（サイト掲載店から検索して選択）を選ぶと、「店側申告」として店舗ページとGoogleマップへのリンク付きで表示されます。投稿者は自分の投稿に付いた紐づけを外せます。</p></details>
 </section>
 </div>
 <footer><a href="index.html">トップ</a><a href="coordinate.html">メンズコーディネート</a><a href="coordinate-ladies.html">レディースコーディネート</a><a href="ladies-mix.html">古着女子のMIXコーデ図鑑</a><a href="links.html">全リンク</a><a href="about.html">このサイトについて</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a><p>古着屋データベース｜全国1,626店舗</p></footer>
@@ -817,6 +853,19 @@ form.grid input:focus,form.grid select:focus,form.grid textarea:focus{outline:2p
 <div class="err" id="postErr"></div>
 <button type="submit" class="btn gold">投稿する</button>
 </form></div></div>
+<div class="modal" id="shopLinkModal" role="dialog" aria-modal="true" aria-label="店側として紐づける"><div class="sheet">
+<button type="button" class="close" data-close aria-label="閉じる">×</button><h2>店側として紐づける</h2>
+<p class="note">このコーデのアイテムを取り扱っている古着屋の関係者の方が、自店を紐づけできます。表示は「店側申告」として出ます。店舗ページで店の情報を確認できる形にしています。</p>
+<form class="grid" id="shopLinkForm">
+<label>対象アイテム<select name="item" id="slItem"></select></label>
+<label>店を検索（店名・エリア）<input name="shopq" id="slShopQ" placeholder="例：SPiCe、下北沢、高円寺" autocomplete="off"></label>
+<div class="sl-results" id="slResults"></div>
+<div class="sl-selected" id="slSelected" hidden></div>
+<label>ひとこと（任意・80文字まで）<input name="note" id="slNote" maxlength="80" placeholder="例：似たデニムジャケット在庫あります"></label>
+<label class="sl-check"><input type="checkbox" id="slDeclared"><span>私はこの店の関係者です（店側申告として表示されます）</span></label>
+<div class="err" id="slErr"></div>
+<button type="submit" class="btn gold" id="slSubmit">この店を紐づける</button>
+</form></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 var POSTS=[{"id": "w01", "img": "img/coordinate-american.svg", "gender": "メンズ", "style": "アメカジ", "season": "通年", "title": "デニムジャケット×ジーンズの王道アメカジ", "items": ["デニムジャケット", "白Tシャツ", "ジーンズ", "スニーカー"], "tags": ["デニムオンデニム", "王道"], "author": "メンズ編集部", "likes": 128, "src": "coordinate.html"}, {"id": "w02", "img": "img/coordinate-military.svg", "gender": "メンズ", "style": "ミリタリー", "season": "秋冬", "title": "オリーブのフィールドジャケットで組むミリタリーMIX", "items": ["ミリタリージャケット", "カーゴパンツ", "ブーツ"], "tags": ["軍物", "オリーブ"], "author": "メンズ編集部", "likes": 104, "src": "coordinate.html"}, {"id": "w03", "img": "img/coordinate-euro.svg", "gender": "メンズ", "style": "ユーロ", "season": "春夏", "title": "柄シャツを主役にしたユーロヴィンテージ", "items": ["柄シャツ", "黒スラックス", "革靴"], "tags": ["ユーロ", "柄シャツ"], "author": "メンズ編集部", "likes": 96, "src": "coordinate.html"}, {"id": "w04", "img": "img/coordinate-sports.svg", "gender": "メンズ", "style": "ストリート", "season": "通年", "title": "トラックジャケットの90sスポーツMIX", "items": ["トラックジャケット", "スウェットパンツ", "スニーカー"], "tags": ["90年代", "スポーツ"], "author": "メンズ編集部", "likes": 117, "src": "coordinate.html"}, {"id": "w05", "img": "img/coordinate-preppy.svg", "gender": "メンズ", "style": "プレッピー", "season": "秋冬", "title": "紺ニット×チェックパンツのプレッピー", "items": ["ニット", "チェックパンツ", "ローファー"], "tags": ["きれいめ", "チェック"], "author": "メンズ編集部", "likes": 83, "src": "coordinate.html"}, {"id": "w06", "img": "img/coordinate-trad.svg", "gender": "メンズ", "style": "トラッド", "season": "秋冬", "title": "コーデュロイジャケットと柄ニットのヴィンテージトラッド", "items": ["コーデュロイジャケット", "柄ニット", "スラックス"], "tags": ["トラッド", "柄ニット"], "author": "メンズ編集部", "likes": 79, "src": "coordinate.html"}, {"id": "w07", "img": "img/coordinate-denim.svg", "gender": "メンズ", "style": "アメカジ", "season": "通年", "title": "濃淡で見せるデニムオンデニム", "items": ["デニムジャケット", "ジーンズ", "白スニーカー"], "tags": ["デニム", "濃淡"], "author": "メンズ編集部", "likes": 141, "src": "coordinate.html"}, {"id": "w08", "img": "img/ladies-photo-a22.svg?v=20261229sun", "gender": "レディース", "style": "アメカジ", "season": "通年", "title": "青と紫のジャケット×デニムの甘辛アメカジ", "items": ["ジャケット", "デニム", "スニーカー"], "tags": ["甘辛", "デニム"], "author": "古着女子", "likes": 156, "src": "coordinate-ladies.html"}, {"id": "w09", "img": "img/ladies-photo-a15.svg?v=20261229face", "gender": "レディース", "style": "ミリタリー", "season": "春", "title": "ミリタリージャケット×白ロングスカート", "items": ["ミリタリージャケット", "ロングスカート"], "tags": ["軍物", "白スカート"], "author": "古着女子", "likes": 149, "src": "coordinate-ladies.html"}, {"id": "w10", "img": "img/ladies-photo-a31.svg?v=20261229sun", "gender": "レディース", "style": "ユーロ", "season": "春夏", "title": "花柄シャツ×黒ワイドパンツのユーロヴィンテージ", "items": ["花柄シャツ", "ワイドパンツ"], "tags": ["花柄", "ユーロ"], "author": "古着女子", "likes": 132, "src": "coordinate-ladies.html"}, {"id": "w11", "img": "img/ladies-photo-a32.svg?v=20261229face", "gender": "レディース", "style": "プレッピー", "season": "秋", "title": "緑ニットベスト×チェックスカート", "items": ["ニットベスト", "チェックスカート", "ローファー"], "tags": ["プレッピー", "チェック"], "author": "古着女子", "likes": 121, "src": "coordinate-ladies.html"}, {"id": "w12", "img": "img/ladies-photo-a21.svg?v=20261229sun", "gender": "レディース", "style": "ストリート", "season": "通年", "title": "ロゴスウェット×白スカートのスポーツMIX", "items": ["ロゴスウェット", "白スカート", "スニーカー"], "tags": ["スウェット", "スポーツ"], "author": "古着女子", "likes": 168, "src": "coordinate-ladies.html"}, {"id": "w13", "img": "img/ladies-photo-a24.svg?v=20261229face", "gender": "レディース", "style": "トラッド", "season": "秋冬", "title": "チェックジャケット×生成りワイドパンツ", "items": ["チェックジャケット", "ワイドパンツ"], "tags": ["トラッド", "生成り"], "author": "古着女子", "likes": 98, "src": "coordinate-ladies.html"}, {"id": "w14", "img": "img/ladies-photo-a35.svg?v=20261229sun", "gender": "レディース", "style": "MIX", "season": "通年", "title": "デニムジャケット×黒の花柄ワンピース甘辛MIX", "items": ["デニムジャケット", "花柄ワンピース"], "tags": ["甘辛MIX", "ワンピース"], "author": "古着女子", "likes": 174, "src": "coordinate-ladies.html"}, {"id": "w15", "img": "img/ladies-photo-b23.svg?v=20261229sun", "gender": "レディース", "style": "きれいめ", "season": "春", "title": "白ブラウス×デニムのきれいめ古着", "items": ["白ブラウス", "デニム"], "tags": ["きれいめ", "ブラウス"], "author": "古着女子", "likes": 112, "src": "coordinate-ladies.html"}, {"id": "w16", "img": "img/ladies-photo-a23.svg?v=20261229face", "gender": "レディース", "style": "きれいめ", "season": "休日", "title": "生成りカーディガン×カーキスカートの休日コーデ", "items": ["カーディガン", "カーキスカート"], "tags": ["休日", "生成り"], "author": "古着女子", "likes": 91, "src": "coordinate-ladies.html"}, {"id": "w17", "img": "img/ladies-photo-a14.svg?v=20261229face", "gender": "レディース", "style": "MIX", "season": "春", "title": "白襟ブラウス×チェックワンピースの春コーデ", "items": ["ブラウス", "チェックワンピース"], "tags": ["春", "ワンピース"], "author": "古着女子", "likes": 126, "src": "coordinate-ladies.html"}, {"id": "w18", "img": "img/ladies-photo-b25.svg?v=20261229face", "gender": "レディース", "style": "ストリート", "season": "夏", "title": "ロゴスウェット×生成りスカートの夏コーデ", "items": ["ロゴスウェット", "スカート", "スニーカー"], "tags": ["夏", "スウェット"], "author": "古着女子", "likes": 108, "src": "coordinate-ladies.html"}, {"id": "w19", "img": "img/ladies-photo-b26.svg?v=20261229face", "gender": "レディース", "style": "ユーロ", "season": "秋", "title": "柄シャツ×カーキパンツの秋コーデ", "items": ["柄シャツ", "カーキパンツ"], "tags": ["秋", "柄シャツ"], "author": "古着女子", "likes": 87, "src": "coordinate-ladies.html"}, {"id": "w20", "img": "img/ladies-photo-b36.svg?v=20261229sun", "gender": "レディース", "style": "ミリタリー", "season": "冬", "title": "ミリタリージャケット×デニムの冬コーデ", "items": ["ミリタリージャケット", "デニム", "ブーツ"], "tags": ["冬", "軍物"], "author": "古着女子", "likes": 119, "src": "coordinate-ladies.html"}, {"id": "w21", "img": "img/ladies-mix-coordinate-euro.svg?v=20261229coord", "gender": "レディース", "style": "ユーロ", "season": "通年", "title": "柄ブラウス×ロングスカートのユーロMIX", "items": ["柄ブラウス", "ロングスカート"], "tags": ["MIX", "ユーロ"], "author": "MIX編集部", "likes": 137, "src": "ladies-mix.html"}, {"id": "w22", "img": "img/ladies-photo-b31.svg?v=20261229sun2", "gender": "レディース", "style": "MIX", "season": "通年", "title": "ボーダーシャツ×ワイドデニムのMIXコーデ", "items": ["ボーダーシャツ", "ワイドデニム", "スニーカー"], "tags": ["MIX", "ボーダー"], "author": "MIX編集部", "likes": 144, "src": "ladies-mix.html"}, {"id": "w23", "img": "img/ladies-photo-b16.svg?v=20261229sun2", "gender": "レディース", "style": "ミリタリー", "season": "通年", "title": "ミリタリージャケット×花柄スカートのMIX", "items": ["ミリタリージャケット", "花柄スカート"], "tags": ["MIX", "甘辛"], "author": "MIX編集部", "likes": 151, "src": "ladies-mix.html"}, {"id": "w24", "img": "img/ladies-photo-a34.svg?v=20261229sun", "gender": "レディース", "style": "ストリート", "season": "秋冬", "title": "スタジャン×ワイドデニムのストリートMIX", "items": ["スタジャン", "ワイドデニム", "スニーカー"], "tags": ["スタジャン", "ストリート"], "author": "MIX編集部", "likes": 162, "src": "ladies-mix.html"}, {"id": "w25", "img": "img/ladies-photo-a25.svg?v=20261229face", "gender": "レディース", "style": "MIX", "season": "通年", "title": "ロゴスウェット×デニムスカートのMIX", "items": ["ロゴスウェット", "デニムスカート"], "tags": ["MIX", "スウェット"], "author": "MIX編集部", "likes": 129, "src": "ladies-mix.html"}, {"id": "w26", "img": "img/ladies-photo-b32.svg?v=20261229sun", "gender": "レディース", "style": "MIX", "season": "通年", "title": "ロゴスウェット×プリーツスカートのMIX", "items": ["ロゴスウェット", "プリーツスカート"], "tags": ["MIX", "プリーツ"], "author": "MIX編集部", "likes": 118, "src": "ladies-mix.html"}, {"id": "w27", "img": "img/ladies-mix-leather-bag.svg?v=20261229bag", "gender": "レディース", "style": "MIX", "season": "通年", "title": "レザーバッグを主役に白スニーカーで抜く全身MIX", "items": ["レザーバッグ", "白スニーカー", "デニム"], "tags": ["バッグ主役", "白スニーカー"], "author": "MIX編集部", "likes": 183, "src": "ladies-mix.html"}, {"id": "w28", "img": "img/ladies-mix-loafer.svg?v=20261229loafer", "gender": "レディース", "style": "きれいめ", "season": "通年", "title": "バーガンディーローファーを主役にした足元MIX", "items": ["ローファー", "黒バッグ"], "tags": ["足元主役", "ローファー"], "author": "MIX編集部", "likes": 176, "src": "ladies-mix.html"}, {"id": "w29", "img": "img/ladies-mix-pattern-floral-check.svg?v=20261229pattern", "gender": "レディース", "style": "MIX", "season": "春夏", "title": "花柄ワンピース×チェックシャツの柄×柄MIX", "items": ["花柄ワンピース", "チェックシャツ"], "tags": ["柄×柄", "上級者"], "author": "MIX編集部", "likes": 159, "src": "ladies-mix.html"}, {"id": "w30", "img": "img/coordinate-ladies-amekaji.svg", "gender": "レディース", "style": "アメカジ", "season": "旅行", "title": "チェックシャツ×デニムの旅行コーデ", "items": ["チェックシャツ", "デニム", "スニーカー"], "tags": ["旅行", "チェック"], "author": "MIX編集部", "likes": 94, "src": "ladies-mix.html"}, {"id": "w31", "img": "img/coordinate-ladies-military.svg", "gender": "レディース", "style": "ミリタリー", "season": "仕事", "title": "ジャケット×ワイドパンツの仕事コーデ", "items": ["ジャケット", "ワイドパンツ"], "tags": ["仕事", "きれいめ"], "author": "MIX編集部", "likes": 88, "src": "ladies-mix.html"}, {"id": "w32", "img": "img/coordinate-ladies-euro.svg", "gender": "レディース", "style": "ユーロ", "season": "デート", "title": "柄シャツ×ロングスカートのデートコーデ", "items": ["柄シャツ", "ロングスカート"], "tags": ["デート", "ユーロ"], "author": "MIX編集部", "likes": 133, "src": "ladies-mix.html"}];
@@ -830,7 +879,7 @@ function api(path,opt){opt=opt||{};var h={'content-type':'application/json'};if(
 /* wear-password-20261230 */
 function sha256hex(str){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0');}).join('');});}
 function hasPassword(){return !!(member&&(member.authToken||member.pwHash));}
-function loadShared(){return api('/posts').then(function(d){shared=(d.posts||[]).map(function(p){p.mine=myShared.indexOf(p.id)>=0;return p;});apiOK=true;renderFeed();renderMember();updatePublishBar();if(member&&member.authToken){api('/auth/me').then(function(d){if(d.member){var t=member.authToken;member=Object.assign({},member,d.member);member.authToken=t;LS.set('wearMember',member);renderMember();renderFeed();}}).catch(function(e){if(e.status===401){member.authToken=null;LS.set('wearMember',member);renderMember();}});}if(location.hash&&findPost(location.hash.slice(1)))openDetail(location.hash.slice(1));}).catch(function(){apiOK=false;updatePublishBar();});}
+function loadShared(){loadShopLinks();return api('/posts').then(function(d){shared=(d.posts||[]).map(function(p){p.mine=myShared.indexOf(p.id)>=0;return p;});apiOK=true;renderFeed();renderMember();updatePublishBar();if(member&&member.authToken){api('/auth/me').then(function(d){if(d.member){var t=member.authToken;member=Object.assign({},member,d.member);member.authToken=t;LS.set('wearMember',member);renderMember();renderFeed();}}).catch(function(e){if(e.status===401){member.authToken=null;LS.set('wearMember',member);renderMember();}});}if(location.hash&&findPost(location.hash.slice(1)))openDetail(location.hash.slice(1));}).catch(function(){apiOK=false;updatePublishBar();});}
 function updatePublishBar(){var b=$('#publishBar');if(b)b.hidden=!(apiOK&&mine.length>0);}
 function publishPost(p){return api('/posts',{method:'POST',body:JSON.stringify({img:p.img,title:p.title,gender:p.gender,style:p.style,season:p.season,items:p.items,tags:p.tags,author:p.author,generation:member?member.generation:'',ownerToken:ownerToken})}).then(function(d){var sp=d.post;sp.mine=true;shared.unshift(sp);myShared.push(sp.id);LS.set('wearMyShared',myShared);return sp;});}
 var state={tab:'all',style:'',q:'',sort:'rec'};
@@ -852,12 +901,12 @@ function itemLink(item){
 }
 function cardHTML(p){
   var liked=likes.indexOf(p.id)>=0,saved=saves.indexOf(p.id)>=0,fol=follows.indexOf(p.author)>=0;
-  var search=[p.title,p.style,p.season,p.author].concat(p.items,p.tags).join(' ');
+  var search=[p.title,p.style,p.season,p.author].concat(p.items,p.tags,shopNamesFor(p.id)).join(' ');
   return '<article class="post" data-id="'+p.id+'" data-gender="'+esc(p.gender)+'" data-style="'+esc(p.style)+'" data-season="'+esc(p.season)+'" data-author="'+esc(p.author)+'" data-likes="'+p.likes+'" data-search="'+esc(search)+'">'
   +'<button type="button" class="ph" data-open="'+p.id+'"><img src="'+p.img+'" alt="'+esc(p.title)+'" loading="lazy"><span class="badge">'+esc(p.style)+'</span>'+(isFresh(p)?'<span class="badge new">'+freshLabel(p)+'</span>':'')+'</button>'
   +'<div class="pbody"><div class="prow">'+avatarHTML(p.author,postAvatar(p))+'<span class="aname">'+esc(p.author)+'</span>'
   +(p.mine?'<button type="button" class="follow" data-del="'+p.id+'">削除</button>':'<button type="button" class="follow'+(fol?' on':'')+'" data-follow="'+esc(p.author)+'">'+(fol?'フォロー中':'フォロー')+'</button>')
-  +'</div><h3>'+esc(p.title)+'</h3><p class="meta">'+esc(p.gender)+'・'+esc(p.season)+'・'+esc(p.items.slice(0,3).join(' / '))+'</p>'
+  +'</div><h3>'+esc(p.title)+'</h3><p class="meta">'+esc(p.gender)+'・'+esc(p.season)+'・'+esc(p.items.slice(0,3).join(' / '))+(shopLinksFor(p.id).length?'・取扱い店'+shopLinksFor(p.id).length+'店':'')+'</p>'
   +'<div class="tags">'+p.tags.map(function(t){return '<button type="button" class="tag" data-tag="'+esc(t)+'">#'+esc(t)+'</button>';}).join('')+'</div>'
   +'<div class="actions"><button type="button" class="like'+(liked?' on':'')+'" data-like="'+p.id+'" aria-pressed="'+liked+'">'+(liked?'♥':'♡')+' <span>'+likeCount(p)+'</span></button>'
   +'<button type="button" class="save'+(saved?' on':'')+'" data-save="'+p.id+'" aria-pressed="'+saved+'">'+(saved?'保存済み':'保存')+'</button>'
@@ -870,7 +919,7 @@ function renderFeed(){
     else if(state.tab==='saved'){if(saves.indexOf(p.id)<0)return false;}
     else if(state.tab==='mine'){if(!p.mine)return false;}
     if(state.style&&p.style!==state.style)return false;
-    if(state.q&&([p.title,p.style,p.season,p.author].concat(p.items,p.tags).join(' ').indexOf(state.q)<0))return false;
+    if(state.q&&([p.title,p.style,p.season,p.author].concat(p.items,p.tags,shopNamesFor(p.id)).join(' ').indexOf(state.q)<0))return false;
     return true;
   });
   var baseSort;
@@ -965,7 +1014,7 @@ function openPost(){
   openModal('#postModal');
 }
 function openDetail(id){
-  var p=findPost(id);if(!p)return;
+  var p=findPost(id);if(!p)return;currentDetailId=id;
   var liked=likes.indexOf(p.id)>=0,saved=saves.indexOf(p.id)>=0;
   var rel=allPosts().filter(function(x){return x.id!==p.id&&x.style===p.style;}).slice(0,3);
   $('#detailSheet').innerHTML='<button type="button" class="close" data-close aria-label="閉じる">×</button>'
@@ -974,7 +1023,7 @@ function openDetail(id){
   +'<div class="dgrid"><img class="main" src="'+p.img+'" alt="'+esc(p.title)+'"><div>'
   +'<h3 style="margin:0">着用アイテム</h3><ul class="items">'
   +p.items.map(function(it){return '<li><a href="'+itemLink(it)+'">'+esc(it)+'<span>扱う古着屋を探す →</span></a></li>';}).join('')
-  +'</ul><div class="actions"><button type="button" class="like'+(liked?' on':'')+'" data-like="'+p.id+'">'+(liked?'♥':'♡')+' <span>'+likeCount(p)+'</span></button>'
+  +'</ul>'+shopLinkSectionHTML(p)+'<div class="actions"><button type="button" class="like'+(liked?' on':'')+'" data-like="'+p.id+'">'+(liked?'♥':'♡')+' <span>'+likeCount(p)+'</span></button>'
   +'<button type="button" class="save'+(saved?' on':'')+'" data-save="'+p.id+'">'+(saved?'保存済み':'保存')+'</button>'
   +'<button type="button" class="detail" id="shareBtn">シェア</button></div>'
   +(p.src?'<p class="meta" style="margin-top:12px">詳しい解説：<a href="'+p.src+'">コーディネートガイドを見る →</a></p>':'')
@@ -988,8 +1037,138 @@ function openDetail(id){
   };
   if(location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id);
 }
+
+/* ===== SHOP LINK (wear-shop-link-20261230) ===== */
+var shopLinks=[],myShopLinks=LS.get('wearMyShopLinks',[]),currentDetailId='';
+var shopIndex=null,shopIndexPromise=null,linkPostId='',linkSelected=null;
+function shopLinksFor(postId){return shopLinks.filter(function(l){return l.postId===postId;});}
+function shopNamesFor(postId){return shopLinksFor(postId).map(function(l){return l.shopName;});}
+function loadShopLinks(){
+  return api('/shop-links').then(function(d){
+    shopLinks=d.links||[];renderFeed();
+    if(currentDetailId&&$('#detailModal').classList.contains('open'))openDetail(currentDetailId);
+  }).catch(function(){shopLinks=[];});
+}
+function shopMapURL(l){
+  return 'https://www.google.com/maps/search/?api=1&query='+
+    encodeURIComponent(l.shopName+' '+(l.address||(l.pref+' '+l.area)));
+}
+function shopLinkSectionHTML(p){
+  var links=shopLinksFor(p.id);
+  var h='<div class="shoplinks"><h3>取扱い店</h3>'
+    +'<p class="sl-note">店側申告による紐づけです。在庫や営業時間は店舗ページ・公式情報でご確認ください。</p>';
+  if(!links.length)h+='<p class="sl-empty">まだ紐づけはありません。</p>';
+  h+=links.map(function(l){
+    var canDel=!!(member&&member.authToken&&(l.mine||myShopLinks.indexOf(l.id)>=0||p.mine));
+    return '<div class="sl-card"><div class="sl-head"><span class="sl-badge">店側申告</span>'
+      +'<a class="sl-name" href="'+esc(l.page)+'">'+esc(l.shopName)+'</a>'
+      +'<span class="sl-area">'+esc(l.pref)+'・'+esc(l.area)+'</span></div>'
+      +'<p class="sl-item">取扱いアイテム：<b>'+esc(l.item)+'</b></p>'
+      +(l.note?'<p class="sl-memo">'+esc(l.note)+'</p>':'')
+      +'<p class="sl-by">'+esc(l.nickname)+' さんが店側として紐づけ</p>'
+      +'<div class="sl-btns"><a class="sl-main" href="'+esc(l.page)+'">店舗ページを見る →</a>'
+      +'<a href="'+shopMapURL(l)+'" target="_blank" rel="noopener">Googleマップで開く</a>'
+      +(canDel?'<button type="button" class="sl-del" data-linkdel="'+esc(l.id)+'">紐づけを外す</button>':'')
+      +'</div></div>';
+  }).join('');
+  h+='<button type="button" class="btn ghost sl-open" data-shoplink="'+esc(p.id)+'">🏪 店側として紐づける</button></div>';
+  return h;
+}
+function loadShopIndex(){
+  if(shopIndex)return Promise.resolve(shopIndex);
+  if(!shopIndexPromise){
+    shopIndexPromise=fetch('assets/wear-shops.json').then(function(r){
+      if(!r.ok)throw new Error(r.status);return r.json();
+    }).then(function(rows){shopIndex=rows;return rows;});
+  }
+  return shopIndexPromise;
+}
+function normShopQ(s){return String(s||'').toLowerCase().replace(/[\s　]+/g,'');}
+function renderShopResults(q){
+  var box=$('#slResults');q=normShopQ(q);
+  if(!shopIndex){box.innerHTML='<p class="sl-empty">店舗データを読み込み中…</p>';return;}
+  if(!q){box.innerHTML='<p class="sl-empty">店名やエリアで検索して、自店を選んでください（掲載1,618店から選択）。</p>';return;}
+  var hits=[];
+  for(var i=0;i<shopIndex.length;i++){
+    var r=shopIndex[i],name=normShopQ(r[0]),area=normShopQ(r[1]+r[2]);
+    var score=name===q?0:name.indexOf(q)===0?1:name.indexOf(q)>=0?2:area.indexOf(q)>=0?3:-1;
+    if(score>=0)hits.push([score,i,r]);
+  }
+  hits.sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});
+  hits=hits.slice(0,20);
+  if(!hits.length){box.innerHTML='<p class="sl-empty">見つかりませんでした。店名の一部やエリア名で検索してください。</p>';return;}
+  box.innerHTML=hits.map(function(x){
+    var r=x[2],on=linkSelected&&linkSelected.page===r[4]&&linkSelected.name===r[0];
+    return '<button type="button" class="'+(on?'on':'')+'" data-shopidx="'+x[1]+'"><b>'+esc(r[0])+'</b><small>'
+      +esc(r[1])+'・'+esc(r[2])+(r[3]?'　'+esc(r[3]):'')+'</small></button>';
+  }).join('');
+}
+function openShopLink(postId){
+  var p=findPost(postId);if(!p)return;
+  if(!member||!member.authToken){
+    toast('紐づけにはログインが必要です');
+    closeModals();openMember(member?'login':'register');return;
+  }
+  linkPostId=postId;linkSelected=null;
+  var sel=$('#slItem');
+  sel.innerHTML=p.items.map(function(it){return '<option>'+esc(it)+'</option>';}).join('')
+    +'<option>コーデ全体</option>';
+  $('#slShopQ').value='';$('#slNote').value='';$('#slDeclared').checked=false;
+  $('#slErr').textContent='';$('#slSelected').hidden=true;
+  renderShopResults('');
+  openModal('#shopLinkModal');
+  loadShopIndex().then(function(){renderShopResults($('#slShopQ').value);})
+    .catch(function(){$('#slErr').textContent='店舗データを読み込めませんでした。時間をおいて再度お試しください。';});
+}
+function submitShopLink(e){
+  e.preventDefault();
+  var err=$('#slErr');err.textContent='';
+  if(!linkSelected){err.textContent='検索して自店を選んでください。';return;}
+  if(!$('#slDeclared').checked){err.textContent='「私はこの店の関係者です」にチェックしてください。';return;}
+  var btn=$('#slSubmit');btn.disabled=true;btn.textContent='紐づけ中…';
+  api('/shop-links',{method:'POST',body:JSON.stringify({
+    postId:linkPostId,item:$('#slItem').value,
+    shop:linkSelected,note:$('#slNote').value.trim(),declared:true
+  })}).then(function(d){
+    shopLinks.unshift(d.link);
+    if(myShopLinks.indexOf(d.link.id)<0){myShopLinks.push(d.link.id);LS.set('wearMyShopLinks',myShopLinks);}
+    btn.disabled=false;btn.textContent='この店を紐づける';
+    closeModals();renderFeed();openDetail(linkPostId);
+    toast('取扱い店として紐づけました');
+  }).catch(function(ex){
+    btn.disabled=false;btn.textContent='この店を紐づける';
+    if(ex.status===409)err.textContent='この投稿にはすでに同じ店が紐づけられています。';
+    else if(ex.status===401)err.textContent='ログインの有効期限が切れました。再度ログインしてください。';
+    else if(ex.status===429)err.textContent='短時間に操作が集中しています。時間をおいて再度お試しください。';
+    else err.textContent='紐づけできませんでした。時間をおいて再度お試しください。';
+  });
+}
+function deleteShopLink(id){
+  if(!confirm('この紐づけを外しますか？'))return;
+  api('/shop-links/'+id,{method:'DELETE'}).then(function(){
+    shopLinks=shopLinks.filter(function(l){return l.id!==id;});
+    myShopLinks=myShopLinks.filter(function(x){return x!==id;});LS.set('wearMyShopLinks',myShopLinks);
+    renderFeed();
+    if(currentDetailId)openDetail(currentDetailId);
+    toast('紐づけを外しました');
+  }).catch(function(ex){
+    toast(ex.status===403?'この紐づけは外せません':'外せませんでした。時間をおいて再度お試しください');
+  });
+}
+$('#slShopQ').addEventListener('input',function(){renderShopResults(this.value);});
+$('#shopLinkForm').addEventListener('submit',submitShopLink);
 document.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.shoplink){openShopLink(t.dataset.shoplink);return;}
+  if(t.dataset.linkdel){deleteShopLink(t.dataset.linkdel);return;}
+  if(t.dataset.shopidx!==undefined&&shopIndex){
+    var r=shopIndex[Number(t.dataset.shopidx)];
+    if(r){linkSelected={name:r[0],pref:r[1],area:r[2],address:r[3],page:r[4]};
+      var sb=$('#slSelected');sb.hidden=false;
+      sb.innerHTML='選択中：<b>'+esc(r[0])+'</b>（'+esc(r[1])+'・'+esc(r[2])+'）';
+      renderShopResults($('#slShopQ').value);}
+    return;
+  }
   if(t.hasAttribute('data-close')){closeModals();return;}
   if(t.dataset.open){openDetail(t.dataset.open);return;}
   if(t.dataset.like){
@@ -1035,7 +1214,7 @@ $('#modeReg').onclick=function(){setMemberMode('register');};
 $('#modeLogin').onclick=function(){setMemberMode('login');};
 function saveMember(m,msg){member=m;LS.set('wearMember',member);
   mine.forEach(function(p){p.author=member.nickname;p.authorAvatar=member.avatar||'';});LS.set('wearMine',mine);
-  closeModals();renderMember();renderFeed();updatePublishBar();toast(msg);}
+  closeModals();renderMember();renderFeed();updatePublishBar();loadShopLinks();toast(msg);}
 $('#memberForm').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,err=$('#memberErr');err.textContent='';
   var email=f.email.value.trim().toLowerCase(),pw=f.password.value;
