@@ -54,8 +54,9 @@ body.shop-page h2,.shop-detail h2{font-size:1.12rem;margin:30px 0 10px;color:var
 body.shop-page h3{color:var(--green)}
 .shop-area,.area{color:var(--muted);margin:0 0 10px;font-size:.9rem}
 .tags{margin:0 0 12px}
-.tag,.genre-btn{display:inline-block;background:#f3e5c3;color:var(--green);border:1.5px dashed rgba(201,162,39,.7);border-radius:999px;padding:4px 14px;margin:0 6px 8px 0;font-size:.82rem;font-weight:800;text-decoration:none}
-a.tag:hover,.genre-btn:hover{background:var(--green);color:var(--cream);border-color:var(--gold-l)}
+/* チップは旧インラインCSSの !important 背景（深緑地）に負けないよう背景・文字色を固定 */
+.tag,.genre-btn{display:inline-block;background:#f3e5c3!important;color:var(--green)!important;border:1.5px dashed rgba(201,162,39,.7);border-radius:999px;padding:4px 14px;margin:0 6px 8px 0;font-size:.82rem;font-weight:800;text-decoration:none}
+a.tag:hover,.genre-btn:hover,a.tag:focus-visible,.genre-btn:focus-visible{background:var(--green)!important;color:var(--cream)!important;border-color:var(--gold-l)}
 .price,.shop-price{font-weight:700;color:var(--green-d)}
 .shop-intro p,.shop-detail p{font-size:.94rem;color:#3d382f}
 table,.info-table,.shop-table,.info{border-collapse:collapse;width:100%;max-width:100%;font-size:.92rem}
