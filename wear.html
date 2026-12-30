@@ -20,7 +20,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"みんなの古着コーデ","url":"https://furugiya-db.com/wear.html","description":"古着コーディネートの投稿フィード","isPartOf":{"@type":"WebSite","name":"古着屋データベース","url":"https://furugiya-db.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"会員登録に何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ニックネーム・男女・世代・メールアドレスだけです。パスワードは不要で、入力内容はこの端末の中だけに保存され、送信されません。"}},{"@type":"Question","name":"自分のコーデは投稿できますか？","acceptedAnswer":{"@type":"Answer","text":"会員登録後、写真とタイトル、アイテムを入れて投稿できます。投稿はこの端末の中に保存され、自分の投稿としてフィードに表示されます。"}},{"@type":"Question","name":"気になるアイテムはどこで買えますか？","acceptedAnswer":{"@type":"Answer","text":"コーデ詳細のアイテムから、ジャンル別・お店紹介の絞り込みへ進んで取り扱いのある古着屋を探せます。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"会員登録に何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ニックネーム・男女・世代・メールアドレスだけです。パスワードは不要で、メールアドレスはこの端末の中だけに保存され、送信されません。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。"}},{"@type":"Question","name":"自分のコーデは投稿できますか？","acceptedAnswer":{"@type":"Answer","text":"会員登録後、写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。自分の投稿はいつでも削除できます。"}},{"@type":"Question","name":"気になるアイテムはどこで買えますか？","acceptedAnswer":{"@type":"Answer","text":"コーデ詳細のアイテムから、ジャンル別・お店紹介の絞り込みへ進んで取り扱いのある古着屋を探せます。"}}]}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf6ef;color:#26221c;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.7}
 a{color:#2d4f3e}button{font:inherit;cursor:pointer}
@@ -247,6 +247,7 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 </section>
 <div class="wrap">
 <div class="memberbar" id="memberBar"></div>
+<div class="memberbar" id="publishBar" hidden style="margin-top:10px;border-color:#d9a441;background:#fff8e6"><span class="avatar">!</span><div><b>端末内に未公開のコーデがあります</b><small>タップすると、みんなのフィードに公開されて他の人の端末でも表示されます。</small></div><div class="sp"><button type="button" class="btn gold" id="publishMine">みんなに公開する</button></div></div>
 <section class="today" aria-label="今日の1コーデ"><img id="todayImg" src="img/ladies-mix-leather-bag.svg?v=20261229bag" alt="今日の1コーデ">
 <div><div class="en">TODAY'S COORDINATE</div><h2 id="todayTitle">レザーバッグを主役に白スニーカーで抜く全身MIX</h2><p id="todayMeta">MIX編集部・MIX・通年</p>
 <button type="button" class="btn gold" id="todayOpen">このコーデを見る</button> <button type="button" class="btn ghost" id="todayShuffle">別のコーデ</button></div></section>
@@ -455,7 +456,7 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 <div class="empty" id="empty" hidden>条件に合うコーデがありません。絞り込みを変えてみてください。</div>
 <section class="ranking"><h2>いいねランキング TOP3</h2><div class="rankrow" id="ranking"></div></section>
 <section class="faq"><h2>よくある質問</h2>
-<details><summary>会員登録に何が必要ですか？</summary><p>ニックネーム・男女・世代・メールアドレスだけです。パスワードは不要で、入力内容はこの端末の中だけに保存され、送信されません。</p></details>
+<details><summary>会員登録に何が必要ですか？</summary><p>ニックネーム・男女・世代・メールアドレスだけです。パスワードは不要で、メールアドレスはこの端末の中だけに保存され、送信されません。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。</p></details>
 <details><summary>自分のコーデは投稿できますか？</summary><p>会員登録後「＋ コーデ投稿」から写真とタイトル、アイテムを入れて投稿できます。投稿はこの端末の中に保存され、自分の投稿としてフィードに表示されます。</p></details>
 <details><summary>気になるアイテムはどこで買えますか？</summary><p>コーデ詳細のアイテムをタップすると、お店紹介の絞り込みやジャンル別ページへ進んで、取り扱いのある古着屋を探せます。</p></details>
 </section>
@@ -498,13 +499,21 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 var POSTS=[{"id": "w01", "img": "img/coordinate-american.svg", "gender": "メンズ", "style": "アメカジ", "season": "通年", "title": "デニムジャケット×ジーンズの王道アメカジ", "items": ["デニムジャケット", "白Tシャツ", "ジーンズ", "スニーカー"], "tags": ["デニムオンデニム", "王道"], "author": "メンズ編集部", "likes": 128, "src": "coordinate.html"}, {"id": "w02", "img": "img/coordinate-military.svg", "gender": "メンズ", "style": "ミリタリー", "season": "秋冬", "title": "オリーブのフィールドジャケットで組むミリタリーMIX", "items": ["ミリタリージャケット", "カーゴパンツ", "ブーツ"], "tags": ["軍物", "オリーブ"], "author": "メンズ編集部", "likes": 104, "src": "coordinate.html"}, {"id": "w03", "img": "img/coordinate-euro.svg", "gender": "メンズ", "style": "ユーロ", "season": "春夏", "title": "柄シャツを主役にしたユーロヴィンテージ", "items": ["柄シャツ", "黒スラックス", "革靴"], "tags": ["ユーロ", "柄シャツ"], "author": "メンズ編集部", "likes": 96, "src": "coordinate.html"}, {"id": "w04", "img": "img/coordinate-sports.svg", "gender": "メンズ", "style": "ストリート", "season": "通年", "title": "トラックジャケットの90sスポーツMIX", "items": ["トラックジャケット", "スウェットパンツ", "スニーカー"], "tags": ["90年代", "スポーツ"], "author": "メンズ編集部", "likes": 117, "src": "coordinate.html"}, {"id": "w05", "img": "img/coordinate-preppy.svg", "gender": "メンズ", "style": "プレッピー", "season": "秋冬", "title": "紺ニット×チェックパンツのプレッピー", "items": ["ニット", "チェックパンツ", "ローファー"], "tags": ["きれいめ", "チェック"], "author": "メンズ編集部", "likes": 83, "src": "coordinate.html"}, {"id": "w06", "img": "img/coordinate-trad.svg", "gender": "メンズ", "style": "トラッド", "season": "秋冬", "title": "コーデュロイジャケットと柄ニットのヴィンテージトラッド", "items": ["コーデュロイジャケット", "柄ニット", "スラックス"], "tags": ["トラッド", "柄ニット"], "author": "メンズ編集部", "likes": 79, "src": "coordinate.html"}, {"id": "w07", "img": "img/coordinate-denim.svg", "gender": "メンズ", "style": "アメカジ", "season": "通年", "title": "濃淡で見せるデニムオンデニム", "items": ["デニムジャケット", "ジーンズ", "白スニーカー"], "tags": ["デニム", "濃淡"], "author": "メンズ編集部", "likes": 141, "src": "coordinate.html"}, {"id": "w08", "img": "img/ladies-photo-a22.svg?v=20261229sun", "gender": "レディース", "style": "アメカジ", "season": "通年", "title": "青と紫のジャケット×デニムの甘辛アメカジ", "items": ["ジャケット", "デニム", "スニーカー"], "tags": ["甘辛", "デニム"], "author": "古着女子", "likes": 156, "src": "coordinate-ladies.html"}, {"id": "w09", "img": "img/ladies-photo-a15.svg?v=20261229face", "gender": "レディース", "style": "ミリタリー", "season": "春", "title": "ミリタリージャケット×白ロングスカート", "items": ["ミリタリージャケット", "ロングスカート"], "tags": ["軍物", "白スカート"], "author": "古着女子", "likes": 149, "src": "coordinate-ladies.html"}, {"id": "w10", "img": "img/ladies-photo-a31.svg?v=20261229sun", "gender": "レディース", "style": "ユーロ", "season": "春夏", "title": "花柄シャツ×黒ワイドパンツのユーロヴィンテージ", "items": ["花柄シャツ", "ワイドパンツ"], "tags": ["花柄", "ユーロ"], "author": "古着女子", "likes": 132, "src": "coordinate-ladies.html"}, {"id": "w11", "img": "img/ladies-photo-a32.svg?v=20261229face", "gender": "レディース", "style": "プレッピー", "season": "秋", "title": "緑ニットベスト×チェックスカート", "items": ["ニットベスト", "チェックスカート", "ローファー"], "tags": ["プレッピー", "チェック"], "author": "古着女子", "likes": 121, "src": "coordinate-ladies.html"}, {"id": "w12", "img": "img/ladies-photo-a21.svg?v=20261229sun", "gender": "レディース", "style": "ストリート", "season": "通年", "title": "ロゴスウェット×白スカートのスポーツMIX", "items": ["ロゴスウェット", "白スカート", "スニーカー"], "tags": ["スウェット", "スポーツ"], "author": "古着女子", "likes": 168, "src": "coordinate-ladies.html"}, {"id": "w13", "img": "img/ladies-photo-a24.svg?v=20261229face", "gender": "レディース", "style": "トラッド", "season": "秋冬", "title": "チェックジャケット×生成りワイドパンツ", "items": ["チェックジャケット", "ワイドパンツ"], "tags": ["トラッド", "生成り"], "author": "古着女子", "likes": 98, "src": "coordinate-ladies.html"}, {"id": "w14", "img": "img/ladies-photo-a35.svg?v=20261229sun", "gender": "レディース", "style": "MIX", "season": "通年", "title": "デニムジャケット×黒の花柄ワンピース甘辛MIX", "items": ["デニムジャケット", "花柄ワンピース"], "tags": ["甘辛MIX", "ワンピース"], "author": "古着女子", "likes": 174, "src": "coordinate-ladies.html"}, {"id": "w15", "img": "img/ladies-photo-b23.svg?v=20261229sun", "gender": "レディース", "style": "きれいめ", "season": "春", "title": "白ブラウス×デニムのきれいめ古着", "items": ["白ブラウス", "デニム"], "tags": ["きれいめ", "ブラウス"], "author": "古着女子", "likes": 112, "src": "coordinate-ladies.html"}, {"id": "w16", "img": "img/ladies-photo-a23.svg?v=20261229face", "gender": "レディース", "style": "きれいめ", "season": "休日", "title": "生成りカーディガン×カーキスカートの休日コーデ", "items": ["カーディガン", "カーキスカート"], "tags": ["休日", "生成り"], "author": "古着女子", "likes": 91, "src": "coordinate-ladies.html"}, {"id": "w17", "img": "img/ladies-photo-a14.svg?v=20261229face", "gender": "レディース", "style": "MIX", "season": "春", "title": "白襟ブラウス×チェックワンピースの春コーデ", "items": ["ブラウス", "チェックワンピース"], "tags": ["春", "ワンピース"], "author": "古着女子", "likes": 126, "src": "coordinate-ladies.html"}, {"id": "w18", "img": "img/ladies-photo-b25.svg?v=20261229face", "gender": "レディース", "style": "ストリート", "season": "夏", "title": "ロゴスウェット×生成りスカートの夏コーデ", "items": ["ロゴスウェット", "スカート", "スニーカー"], "tags": ["夏", "スウェット"], "author": "古着女子", "likes": 108, "src": "coordinate-ladies.html"}, {"id": "w19", "img": "img/ladies-photo-b26.svg?v=20261229face", "gender": "レディース", "style": "ユーロ", "season": "秋", "title": "柄シャツ×カーキパンツの秋コーデ", "items": ["柄シャツ", "カーキパンツ"], "tags": ["秋", "柄シャツ"], "author": "古着女子", "likes": 87, "src": "coordinate-ladies.html"}, {"id": "w20", "img": "img/ladies-photo-b36.svg?v=20261229sun", "gender": "レディース", "style": "ミリタリー", "season": "冬", "title": "ミリタリージャケット×デニムの冬コーデ", "items": ["ミリタリージャケット", "デニム", "ブーツ"], "tags": ["冬", "軍物"], "author": "古着女子", "likes": 119, "src": "coordinate-ladies.html"}, {"id": "w21", "img": "img/ladies-mix-coordinate-euro.svg?v=20261229coord", "gender": "レディース", "style": "ユーロ", "season": "通年", "title": "柄ブラウス×ロングスカートのユーロMIX", "items": ["柄ブラウス", "ロングスカート"], "tags": ["MIX", "ユーロ"], "author": "MIX編集部", "likes": 137, "src": "ladies-mix.html"}, {"id": "w22", "img": "img/ladies-photo-b31.svg?v=20261229sun2", "gender": "レディース", "style": "MIX", "season": "通年", "title": "ボーダーシャツ×ワイドデニムのMIXコーデ", "items": ["ボーダーシャツ", "ワイドデニム", "スニーカー"], "tags": ["MIX", "ボーダー"], "author": "MIX編集部", "likes": 144, "src": "ladies-mix.html"}, {"id": "w23", "img": "img/ladies-photo-b16.svg?v=20261229sun2", "gender": "レディース", "style": "ミリタリー", "season": "通年", "title": "ミリタリージャケット×花柄スカートのMIX", "items": ["ミリタリージャケット", "花柄スカート"], "tags": ["MIX", "甘辛"], "author": "MIX編集部", "likes": 151, "src": "ladies-mix.html"}, {"id": "w24", "img": "img/ladies-photo-a34.svg?v=20261229sun", "gender": "レディース", "style": "ストリート", "season": "秋冬", "title": "スタジャン×ワイドデニムのストリートMIX", "items": ["スタジャン", "ワイドデニム", "スニーカー"], "tags": ["スタジャン", "ストリート"], "author": "MIX編集部", "likes": 162, "src": "ladies-mix.html"}, {"id": "w25", "img": "img/ladies-photo-a25.svg?v=20261229face", "gender": "レディース", "style": "MIX", "season": "通年", "title": "ロゴスウェット×デニムスカートのMIX", "items": ["ロゴスウェット", "デニムスカート"], "tags": ["MIX", "スウェット"], "author": "MIX編集部", "likes": 129, "src": "ladies-mix.html"}, {"id": "w26", "img": "img/ladies-photo-b32.svg?v=20261229sun", "gender": "レディース", "style": "MIX", "season": "通年", "title": "ロゴスウェット×プリーツスカートのMIX", "items": ["ロゴスウェット", "プリーツスカート"], "tags": ["MIX", "プリーツ"], "author": "MIX編集部", "likes": 118, "src": "ladies-mix.html"}, {"id": "w27", "img": "img/ladies-mix-leather-bag.svg?v=20261229bag", "gender": "レディース", "style": "MIX", "season": "通年", "title": "レザーバッグを主役に白スニーカーで抜く全身MIX", "items": ["レザーバッグ", "白スニーカー", "デニム"], "tags": ["バッグ主役", "白スニーカー"], "author": "MIX編集部", "likes": 183, "src": "ladies-mix.html"}, {"id": "w28", "img": "img/ladies-mix-loafer.svg?v=20261229loafer", "gender": "レディース", "style": "きれいめ", "season": "通年", "title": "バーガンディーローファーを主役にした足元MIX", "items": ["ローファー", "黒バッグ"], "tags": ["足元主役", "ローファー"], "author": "MIX編集部", "likes": 176, "src": "ladies-mix.html"}, {"id": "w29", "img": "img/ladies-mix-pattern-floral-check.svg?v=20261229pattern", "gender": "レディース", "style": "MIX", "season": "春夏", "title": "花柄ワンピース×チェックシャツの柄×柄MIX", "items": ["花柄ワンピース", "チェックシャツ"], "tags": ["柄×柄", "上級者"], "author": "MIX編集部", "likes": 159, "src": "ladies-mix.html"}, {"id": "w30", "img": "img/coordinate-ladies-amekaji.svg", "gender": "レディース", "style": "アメカジ", "season": "旅行", "title": "チェックシャツ×デニムの旅行コーデ", "items": ["チェックシャツ", "デニム", "スニーカー"], "tags": ["旅行", "チェック"], "author": "MIX編集部", "likes": 94, "src": "ladies-mix.html"}, {"id": "w31", "img": "img/coordinate-ladies-military.svg", "gender": "レディース", "style": "ミリタリー", "season": "仕事", "title": "ジャケット×ワイドパンツの仕事コーデ", "items": ["ジャケット", "ワイドパンツ"], "tags": ["仕事", "きれいめ"], "author": "MIX編集部", "likes": 88, "src": "ladies-mix.html"}, {"id": "w32", "img": "img/coordinate-ladies-euro.svg", "gender": "レディース", "style": "ユーロ", "season": "デート", "title": "柄シャツ×ロングスカートのデートコーデ", "items": ["柄シャツ", "ロングスカート"], "tags": ["デート", "ユーロ"], "author": "MIX編集部", "likes": 133, "src": "ladies-mix.html"}];
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}};
 var member=LS.get('wearMember',null),likes=LS.get('wearLikes',[]),saves=LS.get('wearSaves',[]),follows=LS.get('wearFollows',[]),mine=LS.get('wearMine',[]);
+/* wear-shared-20261230 */
+var shared=[],apiOK=false,myShared=LS.get('wearMyShared',[]);
+var ownerToken=LS.get('wearOwnerToken','');
+if(!ownerToken){ownerToken='t'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);LS.set('wearOwnerToken',ownerToken);}
+function api(path,opt){return fetch('/wear-api'+path,Object.assign({headers:{'content-type':'application/json'}},opt||{})).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+function loadShared(){return api('/posts').then(function(d){shared=(d.posts||[]).map(function(p){p.mine=myShared.indexOf(p.id)>=0;return p;});apiOK=true;renderFeed();renderMember();updatePublishBar();if(location.hash&&findPost(location.hash.slice(1)))openDetail(location.hash.slice(1));}).catch(function(){apiOK=false;updatePublishBar();});}
+function updatePublishBar(){var b=$('#publishBar');if(b)b.hidden=!(apiOK&&mine.length>0);}
+function publishPost(p){return api('/posts',{method:'POST',body:JSON.stringify({img:p.img,title:p.title,gender:p.gender,style:p.style,season:p.season,items:p.items,tags:p.tags,author:p.author,generation:member?member.generation:'',ownerToken:ownerToken})}).then(function(d){var sp=d.post;sp.mine=true;shared.unshift(sp);myShared.push(sp.id);LS.set('wearMyShared',myShared);return sp;});}
 var state={tab:'all',style:'',q:'',sort:'rec'};
 function $(s,r){return (r||document).querySelector(s);}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2400);}
-function allPosts(){return mine.concat(POSTS);}
+function allPosts(){return shared.concat(mine,POSTS);}
 function findPost(id){return allPosts().filter(function(p){return p.id===id;})[0];}
-function likeCount(p){return p.likes+(likes.indexOf(p.id)>=0?1:0);}
+function likeCount(p){return p.shared?p.likes:p.likes+(likes.indexOf(p.id)>=0?1:0);}
 function itemLink(item){
   var g={'スニーカー':'genre/sneaker.html','白スニーカー':'genre/sneaker.html','デニムジャケット':'genre/denim.html','ジーンズ':'genre/denim.html','デニム':'genre/denim.html','ワイドデニム':'genre/denim.html','ミリタリージャケット':'genre/military.html','カーゴパンツ':'genre/military.html','柄シャツ':'genre/euro.html','花柄シャツ':'genre/euro.html','柄ブラウス':'genre/euro.html'}[item];
   if(g)return g;
@@ -611,7 +620,10 @@ document.addEventListener('click',function(e){
   if(t.dataset.like){
     var id=t.dataset.like,i=likes.indexOf(id);
     if(i>=0)likes.splice(i,1);else{likes.push(id);toast('いいねしました');}
-    LS.set('wearLikes',likes);renderFeed();renderMember();
+    LS.set('wearLikes',likes);
+    var sp=findPost(id);
+    if(sp&&sp.shared){sp.likes=Math.max(0,sp.likes+(i>=0?-1:1));api('/posts/'+id+'/like',{method:'POST',body:JSON.stringify({anonId:ownerToken,liked:i<0})}).then(function(d){sp.likes=d.likes;renderFeed();}).catch(function(){});}
+    renderFeed();renderMember();
     if($('#detailModal').classList.contains('open'))openDetail(id);
     return;
   }
@@ -628,7 +640,10 @@ document.addEventListener('click',function(e){
     LS.set('wearFollows',follows);renderFeed();return;
   }
   if(t.dataset.del){
-    if(confirm('この投稿を削除しますか？')){mine=mine.filter(function(p){return p.id!==t.dataset.del;});LS.set('wearMine',mine);renderFeed();renderMember();toast('削除しました');}
+    if(confirm('この投稿を削除しますか？')){
+      var dp=findPost(t.dataset.del);
+      if(dp&&dp.shared){api('/posts/'+dp.id,{method:'DELETE',body:JSON.stringify({ownerToken:ownerToken})}).catch(function(){});shared=shared.filter(function(p){return p.id!==dp.id;});myShared=myShared.filter(function(x){return x!==dp.id;});LS.set('wearMyShared',myShared);}
+      mine=mine.filter(function(p){return p.id!==t.dataset.del;});LS.set('wearMine',mine);renderFeed();renderMember();updatePublishBar();toast('削除しました');}
     return;
   }
   if(t.dataset.tag){state.q=t.dataset.tag;$('#q').value=state.q;closeModals();renderFeed();window.scrollTo({top:0,behavior:'smooth'});return;}
@@ -676,11 +691,14 @@ $('#postForm').addEventListener('submit',function(e){
   var p={id:'m'+Date.now(),img:photoData,gender:f.gender.value,style:f.style.value,season:f.season.value,
     title:f.title.value.trim(),items:items.length?items:['古着アイテム'],tags:tags.length?tags:['マイコーデ'],
     author:member.nickname,likes:0,mine:true,ts:Date.now()};
-  mine.unshift(p);
-  if(!LS.set('wearMine',mine)){mine.shift();$('#postErr').textContent='保存容量がいっぱいです。古い投稿を削除してください。';return;}
-  photoData='';closeModals();state.tab='mine';
-  $$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab==='mine');});
-  renderFeed();renderMember();toast('投稿しました');
+  var done=function(msg){photoData='';closeModals();state.tab='mine';
+    $$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab==='mine');});
+    renderFeed();renderMember();updatePublishBar();toast(msg);};
+  publishPost(p).then(function(){done('みんなに公開しました');}).catch(function(){
+    mine.unshift(p);
+    if(!LS.set('wearMine',mine)){mine.shift();$('#postErr').textContent='保存容量がいっぱいです。古い投稿を削除してください。';return;}
+    done('端末に保存しました（公開は準備中です）');
+  });
 });
 var todayIdx=26;
 function setToday(i){todayIdx=((i%POSTS.length)+POSTS.length)%POSTS.length;var p=POSTS[todayIdx];
@@ -689,7 +707,17 @@ function setToday(i){todayIdx=((i%POSTS.length)+POSTS.length)%POSTS.length;var p
 $('#todayShuffle').onclick=function(){setToday(todayIdx+1+Math.floor(Math.random()*7));};
 $('#todayOpen').onclick=function(){openDetail(POSTS[todayIdx].id);};
 setToday(new Date().getDate()+new Date().getMonth()*3);
-renderMember();renderFeed();
+$('#publishMine').onclick=function(){
+  var btn=this;btn.disabled=true;btn.textContent='公開中…';
+  var queue=mine.slice();
+  (function next(){
+    if(!queue.length){btn.disabled=false;btn.textContent='みんなに公開する';updatePublishBar();renderFeed();renderMember();toast('みんなに公開しました');return;}
+    var p=queue.shift();
+    publishPost(p).then(function(){mine=mine.filter(function(x){return x.id!==p.id;});LS.set('wearMine',mine);next();})
+    .catch(function(){btn.disabled=false;btn.textContent='みんなに公開する';toast('公開できませんでした。時間をおいて再度お試しください');});
+  })();
+};
+renderMember();renderFeed();loadShared();
 if(location.hash&&findPost(location.hash.slice(1)))openDetail(location.hash.slice(1));
 
 /* hero */
