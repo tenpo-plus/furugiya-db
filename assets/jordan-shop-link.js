@@ -35,6 +35,8 @@
     + '.jsl-btn.del{background:#fff;color:#b3352c;border-color:#b3352c;padding:6px 12px;font-size:.8em}'
     + '.jsl-empty{font-size:.92em;color:#5b5340;margin:0 0 14px}'
     + '.jsl-add{margin-top:16px}'
+    + '.jsl-auth{font-size:.85em;line-height:1.7;color:#5b5340;margin:10px 0 0}'
+    + '.jsl-auth a{color:#2d4f3e;font-weight:700}'
     + '.jsl-modal{position:fixed;inset:0;background:rgba(20,26,20,.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center}'
     + '.jsl-modal[hidden]{display:none}'
     + '.jsl-sheet{background:#fffdf6;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px 20px 28px;box-sizing:border-box}'
@@ -78,7 +80,8 @@
   section.innerHTML = '<h2>取扱い店</h2>'
     + '<p class="jsl-lead">' + esc(label) + 'を取り扱う古着屋として、店側から申告のあったお店です。在庫状況は変わるため、来店前に各店舗の最新情報をご確認ください。</p>'
     + '<div class="jsl-cards"><p class="jsl-empty">読み込み中…</p></div>'
-    + '<div class="jsl-add"><button type="button" class="jsl-btn" id="jsl-open">🏪 店側として紐づける</button></div>';
+    + '<div class="jsl-add"><button type="button" class="jsl-btn" id="jsl-open">🏪 店側として紐づける</button>'
+    + '<p class="jsl-auth">紐づけには会員登録（無料）が必要です。登録はニックネーム・男女・世代・メールアドレス・パスワードだけです。メールアドレスは公開されません。荒らし・なりすまし防止のため、ログインした会員だけが紐づけできます。<a href="../wear.html" target="_blank" rel="noopener">OOTDでログイン／登録する →</a></p></div>';
 
   function place() {
     var heads = document.querySelectorAll('article h2, main h2');
@@ -144,7 +147,8 @@
     selected = null;
     if (!token) {
       modal.innerHTML = '<div class="jsl-sheet"><h3>店側として紐づける</h3>'
-        + '<p>紐づけには会員ログインが必要です。OOTD（FURUGI TODAY\'S OOTD）の会員アカウントがそのまま使えます。</p>'
+        + '<p>紐づけには会員登録（無料）が必要です。OOTD（FURUGI TODAY\'S OOTD）の会員アカウントがそのまま使えます。</p>'
+        + '<p>登録はニックネーム・男女・世代・メールアドレス・パスワードだけです。メールアドレスは公開されません。荒らし・なりすまし防止のため、ログインした会員だけが紐づけできます。</p>'
         + '<p>ログイン／登録が終わったら、このページに戻ってきて、もう一度「店側として紐づける」を押してください。</p>'
         + '<div class="jsl-row"><a class="jsl-btn" href="../wear.html" target="_blank" rel="noopener">OOTDでログイン／登録する</a>'
         + '<button type="button" class="jsl-btn sub" id="jsl-close">閉じる</button></div></div>';
