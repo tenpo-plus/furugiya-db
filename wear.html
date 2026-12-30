@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FURUGI TODAY'S OOTD｜みんなの古着コーデ投稿・いいね・保存【古着屋データベース】</title>
-<meta name="description" content="FURUGI TODAY'S OOTDは、みんなの古着コーディネート投稿フィード。メンズ・レディース32コーデをスタイル・季節・アイテムで探して、いいね・保存・フォロー。簡単会員で自分の今日のコーデ（OOTD）も投稿できます。気になるアイテムから取り扱いのある古着屋へ進めます。">
+<meta name="description" content="FURUGI TODAY'S OOTDは、みんなの古着コーディネート投稿フィード。メンズ・レディースのコーデをスタイル・季節・アイテムで探して、いいね・保存・フォロー。簡単会員で自分の今日のコーデ（OOTD）も投稿できます。気になるアイテムから取り扱いのある古着屋へ進めます。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://furugiya-db.com/wear.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FURUGI TODAY'S OOTD｜古着屋データベース">
-<meta property="og:description" content="みんなの古着コーデ32件の投稿フィード。いいね・保存・自分の今日のコーデ投稿もできます。">
+<meta property="og:description" content="みんなの古着コーデ投稿フィード。いいね・保存・自分の今日のコーデ投稿もできます。">
 <meta property="og:url" content="https://furugiya-db.com/wear.html">
 <meta property="og:image" content="https://furugiya-db.com/img/coordinate-ladies-hero.svg">
 <meta property="og:site_name" content="古着屋データベース">
@@ -283,6 +283,133 @@ form.grid input:focus,form.grid select:focus,form.grid textarea:focus{outline:2p
 .today img{object-fit:contain;object-position:center;background:#26221c}
 .rank img{object-fit:contain;object-position:center;background:#efe8d8}
 #preview{width:auto;max-width:220px;height:auto;max-height:300px;object-fit:contain;background:#efe8d8}
+
+/* ===== WEAR-LIKE UI (wear-like-ui-20261230) 白基調ミニマル ===== */
+body{background:#fff;color:#222;padding-bottom:76px}
+a{color:#222}
+/* ヘッダー: 白・細い下線 */
+.topbar{background:rgba(255,255,255,.96);color:#222;border-bottom:1px solid #e8e8e8;box-shadow:none;backdrop-filter:blur(8px)}
+.topbar .logo{color:#111;font-weight:900}
+.topbar .logo small{color:#999}
+.topbar nav a,.topbar nav button{color:#333;border:none;background:none;padding:6px 8px;font-size:.82rem}
+.topbar nav .cta{background:#111;color:#fff;border-radius:999px;padding:7px 14px}
+/* ヒーロー→すっきりしたタイトルバー */
+.hero{background:#fff;color:#222;min-height:0;border-bottom:1px solid #eee}
+.hero-collage,.hero-shade,.hero-big,.hero-stamp,.hero-marquee,.hero-scroll{display:none!important}
+.hero::after{display:none}
+.hero-inner{padding:26px 18px 20px;justify-content:flex-start}
+.hero .en{color:#999;letter-spacing:.3em;font-size:.68rem}
+.hero h1{font-size:clamp(1.55rem,6vw,2.3rem);line-height:1.25;margin:6px 0 8px;text-shadow:none;color:#111}
+.hero h1 br{display:none}
+.hero h1 .accent{color:#111}
+.hero p{color:#666;font-size:.9rem;line-height:1.75;text-shadow:none}
+.hero-cta{margin-top:16px;gap:9px}
+.hero-cta button,.hero-cta a{min-height:44px;padding:11px 20px;font-size:.92rem;border-radius:999px;border:1.5px solid #111;transition:none}
+.hero-cta .gold{background:#111;color:#fff;box-shadow:none}
+.hero-cta .ghost{background:#fff;color:#111;border-color:#ccc;backdrop-filter:none}
+.hero .stats{margin-top:16px;gap:16px}
+.hero .stats span{background:none;border:none;backdrop-filter:none;padding:0;color:#888;font-size:.82rem}
+.hero .stats b{color:#111;font-size:.95rem}
+.hero-styles{margin-top:14px;gap:7px}
+.hero-styles .lab{color:#999}
+.hero-styles button{background:#f4f4f4;color:#333;border:none;backdrop-filter:none;padding:7px 14px;font-size:.84rem}
+.hero-styles button::before{content:"#";color:#aaa;margin-right:1px}
+.hero-styles button:hover{background:#111;color:#fff}
+/* 会員バー・今日の1コーデ: 白カード */
+.wrap{padding-top:16px}
+.memberbar{background:#fff;border:1px solid #e8e8e8;box-shadow:none;border-radius:14px}
+.memberbar .avatar{box-shadow:none;background:#111;color:#fff}
+.memberbar small{color:#888}
+.btn{background:#111;color:#fff}
+.btn.gold{background:#111;color:#fff}
+.btn.ghost{background:#fff;color:#222;border:1.5px solid #ccc}
+.today{background:#fff;color:#222;border:1px solid #e8e8e8;box-shadow:none;border-radius:14px}
+.today img{background:#f6f6f6}
+.today .en{color:#999}
+.today .en::after{background:#ddd}
+.today h2{color:#111}
+.today p{color:#888}
+.today .btn.ghost{background:#fff;color:#222;border:1.5px solid #ccc}
+/* 操作部: 下線タブ＋グレーのチップ＋検索 */
+.controls{background:rgba(255,255,255,.96);border-bottom:1px solid #eee;padding:6px 0 10px}
+.tabs{gap:18px;border-bottom:1px solid #eee;padding-right:18px}
+.tabs button{border:none;background:none;border-radius:0;padding:9px 2px;font-weight:700;color:#999;box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{background:none;color:#111;border-color:transparent;border-bottom:2px solid #111}
+.chips{margin-top:10px}
+.chip{background:#f4f4f4;border:none;color:#444;padding:7px 14px}
+.chip::before{content:"#";color:#aaa}
+.chip[data-style=""]::before{content:""}
+.chip.on{background:#111;color:#fff}
+.searchrow input[type=search],.searchrow select{background:#f6f6f6;border:none;box-shadow:none;border-radius:10px}
+.count{color:#999}
+/* フィード: 写真中心・枠なしカード */
+.feed{gap:22px 14px}
+.post{background:#fff;border:none;border-radius:0;box-shadow:none;transition:none}
+@media(hover:hover){.post:hover{transform:none;box-shadow:none}}
+.ph{background:#f6f6f6;border-radius:10px;overflow:hidden}
+.ph img{background:#f6f6f6}
+.badge{background:rgba(255,255,255,.92);color:#333;box-shadow:none;font-weight:700;border:1px solid #eee}
+.badge.new{background:#e5484d;color:#fff;border:none}
+.pbody{padding:9px 2px 0;gap:4px}
+.avatar{background:#eee;color:#666}
+button.avatar::after{background:#111;color:#fff;border-color:#fff}
+.aname{font-size:.86rem;color:#222}
+.follow{border:1px solid #ddd;background:#fff;color:#333;padding:3px 11px}
+.follow.on{background:#111;color:#fff;border-color:#111}
+.post h3{font-size:.9rem;font-weight:700;color:#222}
+.meta{color:#999}
+.tag{background:none;color:#888;padding:1px 2px;font-weight:400}
+.actions{gap:4px;padding-top:5px}
+.actions button{border:none;background:none;padding:6px 8px;color:#555;font-size:.85rem}
+.actions .like.on{background:none;color:#e5484d}
+.actions .save.on{background:none;color:#111;font-weight:900}
+.actions .detail{color:#888;font-size:.8rem}
+.empty{background:#fff;border:1px dashed #ddd;color:#999}
+/* ランキング・FAQ */
+.ranking,.faq{background:#fff;border:none;border-top:1px solid #eee;border-radius:0;padding:22px 2px}
+.ranking h2,.faq h2{font-size:1.05rem;color:#111}
+.rank{border:none;background:#fff;padding:8px 2px}
+.rank img{background:#f6f6f6;border-radius:8px}
+.rank .no{color:#111}
+.rank small{color:#999}
+.faq details{border-top:1px solid #f0f0f0}
+.faq p{color:#666}
+footer{color:#aaa}
+footer a{color:#888}
+/* モーダル・フォーム */
+.sheet{background:#fff;box-shadow:0 -8px 32px rgba(0,0,0,.18)}
+.close{background:#f4f4f4;color:#333}
+.dgrid img.main{background:#f6f6f6;border-radius:10px}
+.items a{border:1px solid #eee;border-radius:10px;color:#222}
+.items a span{color:#888}
+form.grid input,form.grid select,form.grid textarea{border:1px solid #ddd;border-radius:10px}
+form.grid input:focus,form.grid select:focus,form.grid textarea:focus{outline:2px solid #bbb;border-color:#999}
+.radios label{border:1px solid #ddd}
+.note{background:#f6f6f6;color:#666}
+#preview{background:#f6f6f6}
+.toast{background:#111;color:#fff;bottom:92px}
+/* 下部固定ナビ */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid #e8e8e8;backdrop-filter:blur(8px);display:flex;justify-content:space-around;align-items:flex-end;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bottomnav button{border:none;background:none;color:#999;font-size:.66rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;line-height:1.3}
+.bottomnav button .ic{font-size:1.25rem;line-height:1;font-weight:400}
+.bottomnav button.on{color:#111}
+.bottomnav button.postbtn{color:#111}
+.bottomnav button.postbtn .ic{width:46px;height:46px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-top:-20px;box-shadow:0 6px 16px rgba(0,0,0,.25);border:3px solid #fff}
+@media(max-width:640px){
+ .wrap{padding:14px 12px 40px}
+ .feed{grid-template-columns:repeat(2,1fr);gap:20px 10px}
+ .ph img{height:auto;aspect-ratio:3/4}
+ .post{border-radius:0}
+ .pbody{padding:8px 1px 0}
+ .avatar{width:24px;height:24px;font-size:.75rem}
+ .aname{font-size:.8rem}
+ .follow{padding:2px 8px;font-size:.7rem}
+ .post h3{font-size:.85rem}
+ .actions button{padding:6px 6px;font-size:.8rem}
+ .hero-inner{padding:22px 16px 18px}
+ .today img{width:34%}
+ .topbar .logo{font-size:.85rem}
+}
 </style>
 </head>
 <body>
@@ -938,6 +1065,41 @@ $$('[data-hero-style]').forEach(function(b){b.onclick=function(){
   hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
     hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
     hero.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
+})();
+</script>
+<nav class="bottomnav" aria-label="下部ナビ">
+<button type="button" data-bnav="home" class="on"><span class="ic" aria-hidden="true">⌂</span>ホーム</button>
+<button type="button" data-bnav="search"><span class="ic" aria-hidden="true">⌕</span>探す</button>
+<button type="button" data-bnav="post" class="postbtn"><span class="ic" aria-hidden="true">＋</span>投稿</button>
+<button type="button" data-bnav="saved"><span class="ic" aria-hidden="true">♡</span>保存</button>
+<button type="button" data-bnav="mypage"><span class="ic" aria-hidden="true">◉</span>マイページ</button>
+</nav>
+<script>
+(function(){
+  var btns=document.querySelectorAll('[data-bnav]');
+  function setOn(k){btns.forEach(function(b){b.classList.toggle('on',b.dataset.bnav===k);});}
+  function goTab(tab,key){
+    var t=document.querySelector('.tabs button[data-tab="'+tab+'"]');
+    if(t)t.click();
+    setOn(key);
+    var f=document.getElementById('feedTop');
+    if(f)f.scrollIntoView({behavior:'smooth'});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var k=b.dataset.bnav;
+    if(k==='home'){goTab('all','home');window.scrollTo({top:0,behavior:'smooth'});}
+    else if(k==='search'){setOn('search');var f=document.getElementById('feedTop');if(f)f.scrollIntoView({behavior:'smooth'});var q=document.getElementById('q');if(q)setTimeout(function(){q.focus({preventScroll:true});},450);}
+    else if(k==='post'){var p=document.getElementById('navPost');if(p)p.click();}
+    else if(k==='saved'){goTab('saved','saved');}
+    else if(k==='mypage'){setOn('mypage');var m=document.getElementById('navMember');if(m)m.click();}
+  });});
+  document.querySelectorAll('.tabs button').forEach(function(t){
+    t.addEventListener('click',function(){
+      if(t.dataset.tab==='all')setOn('home');
+      else if(t.dataset.tab==='saved')setOn('saved');
+      else setOn('');
+    });
+  });
 })();
 </script>
 </body>
