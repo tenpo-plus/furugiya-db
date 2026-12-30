@@ -579,6 +579,53 @@ form.grid input:focus,form.grid select:focus,form.grid textarea:focus{outline:2p
 @media(max-width:640px){
  .sl-btns a,.sl-btns button{flex:1;text-align:center;padding:9px 8px}
 }
+
+/* ===== MYPAGE (wear-mypage-20261230) ===== */
+.mypage{background:#fff;min-height:70vh;padding-bottom:96px}
+.mypage[hidden]{display:none}
+.my-head{background:linear-gradient(180deg,#1d3529,#14231b);color:#fff6de;text-align:center;
+ padding:18px 16px 26px;position:relative}
+.my-back{position:absolute;left:14px;top:14px;background:rgba(255,246,222,.14);color:#fff6de;
+ border:1px solid rgba(255,246,222,.35);border-radius:999px;padding:7px 14px;font:inherit;
+ font-size:.82rem;font-weight:800;cursor:pointer}
+.my-avatar{width:104px;height:104px;margin:14px auto 10px;border-radius:50%;
+ border:3px solid #fff6de;outline:2px solid rgba(242,193,78,.75);outline-offset:3px;
+ background:#f3e5c3;color:#2d4f3e;display:flex;align-items:center;justify-content:center;
+ font-size:2.6rem;font-weight:900;overflow:hidden}
+.my-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.my-name{margin:0;font-size:1.45rem;font-weight:900;letter-spacing:.04em;overflow-wrap:anywhere}
+.my-meta{margin:4px 0 0;color:#d8e2d4;font-size:.86rem;font-weight:700}
+.my-stats{display:flex;justify-content:center;gap:0;margin:16px auto 4px;max-width:520px}
+.my-stats span{flex:1;padding:0 6px}
+.my-stats span+span{border-left:1px solid rgba(255,246,222,.28)}
+.my-stats b{display:block;font-size:1.18rem;line-height:1.2}
+.my-stats small{color:#cfe0cb;font-size:.72rem;font-weight:800;letter-spacing:.06em}
+.my-edit{margin-top:16px;background:#5a5a5a;color:#fff;border:none;border-radius:999px;
+ padding:13px 34px;font:inherit;font-weight:900;font-size:.95rem;cursor:pointer;
+ box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.my-edit:active{transform:translateY(1px)}
+.my-logout{display:block;margin:12px auto 0;background:none;border:none;color:#cfe0cb;
+ font:inherit;font-size:.8rem;font-weight:800;text-decoration:underline;cursor:pointer}
+.my-tabs{display:flex;background:#fff;border-bottom:1px solid #e8e8e8;position:sticky;top:57px;z-index:30}
+.my-tabs button{flex:1;background:none;border:none;border-bottom:3px solid transparent;
+ padding:12px 4px 10px;font:inherit;font-weight:900;color:#9a958c;cursor:pointer;font-size:.86rem}
+.my-tabs button .ic{display:block;font-size:1.25rem;line-height:1.25}
+.my-tabs button.on{color:#26221c;border-bottom-color:#26221c}
+.my-body{width:min(1120px,100%);margin:0 auto;padding:18px 14px 8px;box-sizing:border-box}
+.my-empty{text-align:center;padding:44px 16px;color:#5b564c}
+.my-empty b{display:block;font-size:1.12rem;color:#26221c;margin-bottom:8px}
+.my-empty p{margin:0 0 18px;font-size:.9rem;line-height:1.8}
+.my-items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media(min-width:700px){.my-items{grid-template-columns:1fr 1fr}}
+.my-items li{display:flex;align-items:center;gap:12px;background:#fffdf6;
+ border:1.5px dashed #d9c48a;border-radius:14px;padding:12px 14px}
+.my-items .in{flex:1;min-width:0}
+.my-items b{display:block;overflow-wrap:anywhere}
+.my-items small{color:#7a7264;font-weight:700}
+.my-items a,.my-items button{flex:none;font:inherit;font-size:.8rem;font-weight:900;
+ border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none}
+.my-items a{background:#2d4f3e;color:#fff6de}
+.my-items button{background:#fff;color:#2d4f3e;border:1.5px solid #2d4f3e}
 </style>
 </head>
 <body>
@@ -595,6 +642,28 @@ form.grid input:focus,form.grid select:focus,form.grid textarea:focus{outline:2p
 <div class="hero-styles"><span class="lab">STYLE ▸</span><button type="button" data-hero-style="MIX">MIX</button><button type="button" data-hero-style="ユーロ">ユーロ</button><button type="button" data-hero-style="ミリタリー">ミリタリー</button><button type="button" data-hero-style="ストリート">ストリート</button><button type="button" data-hero-style="アメカジ">アメカジ</button><button type="button" data-hero-style="きれいめ">きれいめ</button><button type="button" data-hero-style="トラッド">トラッド</button><button type="button" data-hero-style="プレッピー">プレッピー</button></div></div>
 <svg class="hero-stamp" viewBox="0 0 120 120" aria-hidden="true"><circle class="core" cx="60" cy="60" r="56"/><defs><path id="heroStampPath" d="M60,14 a46,46 0 1,1 -0.01,0"/></defs><text><textPath href="#heroStampPath">FURUGI TODAY'S OOTD ★ WEAR YOUR VINTAGE ★ </textPath></text><text class="heart" x="60" y="72">♥</text></svg>
 <div class="hero-marquee" aria-hidden="true"><div class="hero-marquee-track"><span class="mq-en">FURUGI TODAY'S OOTD</span><i>★</i><span>みんなの古着コーデ</span><i>★</i><span>いいね・保存・フォロー</span><i>★</i><span>会員登録して投稿</span><i>★</i><span>自分のコーデも投稿できます</span><i>★</i><span class="mq-en">FURUGI TODAY'S OOTD</span><i>★</i><span>みんなの古着コーデ</span><i>★</i><span>いいね・保存・フォロー</span><i>★</i><span>会員登録して投稿</span><i>★</i><span>自分のコーデも投稿できます</span><i>★</i><span class="mq-en">FURUGI TODAY'S OOTD</span><i>★</i><span>みんなの古着コーデ</span><i>★</i><span>いいね・保存・フォロー</span><i>★</i><span>会員登録して投稿</span><i>★</i><span>自分のコーデも投稿できます</span><i>★</i><span class="mq-en">FURUGI TODAY'S OOTD</span><i>★</i><span>みんなの古着コーデ</span><i>★</i><span>いいね・保存・フォロー</span><i>★</i><span>会員登録して投稿</span><i>★</i><span>自分のコーデも投稿できます</span><i>★</i></div></div>
+</section>
+
+<section class="mypage" id="mypage" hidden aria-label="マイページ">
+<div class="my-head">
+<button type="button" class="my-back" id="myBack">← フィードへ</button>
+<div class="my-avatar" id="myAvatar">?</div>
+<h2 class="my-name" id="myName">マイページ</h2>
+<p class="my-meta" id="myMeta"></p>
+<div class="my-stats" id="myStats"></div>
+<button type="button" class="my-edit" id="myEdit">プロフィール編集</button>
+<button type="button" class="my-logout" id="myLogout">ログアウト</button>
+</div>
+<div class="my-tabs" role="tablist" aria-label="マイページ表示切替">
+<button type="button" class="on" data-mytab="posts"><span class="ic" aria-hidden="true">▣</span>投稿</button>
+<button type="button" data-mytab="fav"><span class="ic" aria-hidden="true">♡</span>お気に入り</button>
+<button type="button" data-mytab="items"><span class="ic" aria-hidden="true">⚓</span>お持ちのアイテム</button>
+</div>
+<div class="my-body">
+<div class="feed" id="myGrid"></div>
+<div id="myItems"></div>
+<div class="my-empty" id="myEmpty" hidden></div>
+</div>
 </section>
 <div class="wrap">
 <div class="memberbar" id="memberBar"></div>
@@ -940,6 +1009,7 @@ function renderFeed(){
   $('#statPosts').textContent=allPosts().length;
   $('#statLikes').textContent=likes.length;$('#statSaves').textContent=saves.length;
   renderRanking();
+  if(window.renderMyPage)window.renderMyPage();
 }
 function renderRanking(){
   var top=allPosts().slice().sort(function(a,b){return likeCount(b)-likeCount(a);}).slice(0,3);
@@ -965,6 +1035,7 @@ function renderMember(){
   var be=$('#barEdit');if(be)be.onclick=openMember;
   var bl=$('#barLogout');if(bl)bl.onclick=doLogout;
   var bj=$('#barJoin');if(bj)bj.onclick=openMember;
+  if(window.renderMyPage)window.renderMyPage();
 }
 function openModal(id){$(id).classList.add('open');}
 function closeModals(){$$('.modal').forEach(function(m){m.classList.remove('open');});}
@@ -1392,6 +1463,7 @@ $$('[data-hero-style]').forEach(function(b){b.onclick=function(){
   var btns=document.querySelectorAll('[data-bnav]');
   function setOn(k){btns.forEach(function(b){b.classList.toggle('on',b.dataset.bnav===k);});}
   function goTab(tab,key){
+    if(window.closeMyPage)window.closeMyPage();
     var t=document.querySelector('.tabs button[data-tab="'+tab+'"]');
     if(t)t.click();
     setOn(key);
@@ -1401,10 +1473,10 @@ $$('[data-hero-style]').forEach(function(b){b.onclick=function(){
   btns.forEach(function(b){b.addEventListener('click',function(){
     var k=b.dataset.bnav;
     if(k==='home'){goTab('all','home');window.scrollTo({top:0,behavior:'smooth'});}
-    else if(k==='search'){setOn('search');var f=document.getElementById('feedTop');if(f)f.scrollIntoView({behavior:'smooth'});var q=document.getElementById('q');if(q)setTimeout(function(){q.focus({preventScroll:true});},450);}
+    else if(k==='search'){if(window.closeMyPage)window.closeMyPage();setOn('search');var f=document.getElementById('feedTop');if(f)f.scrollIntoView({behavior:'smooth'});var q=document.getElementById('q');if(q)setTimeout(function(){q.focus({preventScroll:true});},450);}
     else if(k==='post'){var p=document.getElementById('navPost');if(p)p.click();}
     else if(k==='saved'){goTab('saved','saved');}
-    else if(k==='mypage'){setOn('mypage');var m=document.getElementById('navMember');if(m)m.click();}
+    else if(k==='mypage'){setOn('mypage');if(window.openMyPage)window.openMyPage();}
   });});
   document.querySelectorAll('.tabs button').forEach(function(t){
     t.addEventListener('click',function(){
@@ -1413,6 +1485,112 @@ $$('[data-hero-style]').forEach(function(b){b.onclick=function(){
       else setOn('');
     });
   });
+})();
+</script>
+
+<script>
+/* wear-mypage-20261230 */
+(function(){
+var myTab='posts';
+function myPosts(){
+  if(!member)return [];
+  return allPosts().filter(function(p){
+    return p.mine||(p.shared&&p.author===member.nickname);
+  });
+}
+function mySaved(){
+  return saves.map(function(id){return findPost(id);}).filter(Boolean);
+}
+function renderMyPage(){
+  var sec=document.getElementById('mypage');
+  if(!sec||sec.hidden||!member)return;
+  var av=document.getElementById('myAvatar');
+  if(member.avatar&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(member.avatar)){
+    av.innerHTML='<img src="'+member.avatar+'" alt="">';
+  }else{av.textContent=member.nickname.charAt(0);}
+  document.getElementById('myName').textContent=member.nickname;
+  document.getElementById('myMeta').textContent=
+    member.gender+'・'+member.generation+
+    (hasPassword()?'':'・パスワード未設定');
+  var posts=myPosts(),fav=mySaved();
+  document.getElementById('myStats').innerHTML=
+    '<span><b>'+posts.length+'</b><small>投稿</small></span>'
+    +'<span><b>'+follows.length+'</b><small>フォロー中</small></span>'
+    +'<span><b>'+likes.length+'</b><small>いいね</small></span>'
+    +'<span><b>'+fav.length+'</b><small>お気に入り</small></span>';
+  document.querySelectorAll('[data-mytab]').forEach(function(b){
+    b.classList.toggle('on',b.dataset.mytab===myTab);
+  });
+  var grid=document.getElementById('myGrid'),
+      itemsBox=document.getElementById('myItems'),
+      empty=document.getElementById('myEmpty');
+  grid.innerHTML='';itemsBox.innerHTML='';empty.hidden=true;empty.innerHTML='';
+  if(myTab==='items'){
+    var counts={},order=[],firstPost={};
+    posts.forEach(function(p){(p.items||[]).forEach(function(it){
+      if(!counts[it]){counts[it]=0;order.push(it);firstPost[it]=p.id;}
+      counts[it]++;
+    });});
+    if(!order.length){
+      empty.hidden=false;
+      empty.innerHTML='<b>お持ちのアイテムはまだありません</b>'
+        +'<p>コーデを投稿すると、着用アイテムがここに並びます。</p>'
+        +'<button type="button" class="btn gold" id="myEmptyPost">＋ コーデを投稿する</button>';
+    }else{
+      itemsBox.innerHTML='<ul class="my-items">'+order.map(function(it){
+        return '<li><div class="in"><b>'+esc(it)+'</b><small>'+counts[it]+'件のコーデで着用</small></div>'
+          +'<button type="button" data-open="'+firstPost[it]+'">コーデ</button>'
+          +'<a href="'+itemLink(it)+'">取扱い店を探す</a></li>';
+      }).join('')+'</ul>';
+    }
+  }else{
+    var list=(myTab==='fav')?fav:posts;
+    if(!list.length){
+      empty.hidden=false;
+      empty.innerHTML=(myTab==='fav')
+        ? '<b>お気に入りはまだありません</b><p>気になるコーデの「保存」を押すと、ここに並びます。</p>'
+          +'<button type="button" class="btn gold" id="myEmptyFeed">フィードを見る</button>'
+        : '<b>投稿はまだありません</b><p>自分の今日のコーデ（OOTD）を投稿してみませんか。</p>'
+          +'<button type="button" class="btn gold" id="myEmptyPost">＋ コーデを投稿する</button>';
+    }else{
+      grid.innerHTML=list.map(cardHTML).join('');
+    }
+  }
+  var ep=document.getElementById('myEmptyPost');
+  if(ep)ep.onclick=function(){openPost();};
+  var ef=document.getElementById('myEmptyFeed');
+  if(ef)ef.onclick=function(){closeMyPage();};
+}
+function openMyPage(){
+  if(!member){openMember();return;}
+  var sec=document.getElementById('mypage');
+  sec.hidden=false;
+  document.getElementById('hero').style.display='none';
+  document.querySelector('.wrap').style.display='none';
+  renderMyPage();
+  window.scrollTo({top:0});
+}
+function closeMyPage(){
+  var sec=document.getElementById('mypage');
+  if(!sec||sec.hidden)return;
+  sec.hidden=true;
+  document.getElementById('hero').style.display='';
+  document.querySelector('.wrap').style.display='';
+}
+window.openMyPage=openMyPage;
+window.closeMyPage=closeMyPage;
+window.renderMyPage=renderMyPage;
+document.getElementById('myBack').onclick=function(){
+  closeMyPage();window.scrollTo({top:0,behavior:'smooth'});
+};
+document.getElementById('myEdit').onclick=function(){openMember();};
+document.getElementById('myLogout').onclick=function(){
+  doLogout();
+  if(!member)closeMyPage();
+};
+document.querySelectorAll('[data-mytab]').forEach(function(b){
+  b.addEventListener('click',function(){myTab=b.dataset.mytab;renderMyPage();});
+});
 })();
 </script>
 </body>
