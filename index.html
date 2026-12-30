@@ -938,6 +938,14 @@ nav[aria-label="ジャンル別ページ"]>a:hover{background:var(--denim-soft,#
 #list>li[data-pref="東京都"][data-area="成増"]{--lc:#0F6CC6;--lf:#fff}
 #list>li[data-pref="東京都"][data-area="成増"] .meta::after{content:"東武東上線";background:#0F6CC6;color:#fff}
 </style>
+<style>
+/* ===== DECIDE BUTTON (top-decision-20261230) ===== */
+.decide-row{margin:16px 0 2px;display:flex}
+#decideBtn{flex:1;min-height:56px;padding:15px 30px;border-radius:999px;border:2px solid #2D4F3E;background:#2D4F3E;color:#fff;font:inherit;font-weight:900;font-size:1.1rem;cursor:pointer;box-shadow:0 6px 18px rgba(45,79,62,.35)}
+#decideBtn:hover,#decideBtn:focus-visible{background:#1f3a2d;outline:3px solid #F2C14E;outline-offset:2px}
+#decideBtn:active{transform:translateY(1px)}
+@media(max-width:640px){#decideBtn{padding:16px 18px;font-size:1.12rem}}
+</style>
 </head>
 <body>
 <main id="top">
@@ -959,11 +967,12 @@ nav[aria-label="ジャンル別ページ"]>a:hover{background:var(--denim-soft,#
     <div class="sheet-head"><strong>絞り込み</strong><button id="sheetClose" type="button" aria-label="絞り込みを閉じる">×</button></div>
     <div class="field"><label for="pref">都道府県</label><select id="pref" aria-label="都道府県"><option value="">すべての都道府県</option></select></div>
     <div class="field"><label for="area">エリア</label><select id="area" aria-label="エリア"><option value="">すべてのエリア</option></select></div>
-    <div class="sheet-actions"><button id="sheetClear" type="button">条件をクリア</button><button id="sheetApply" type="button">この条件で表示</button></div>
+    <div class="sheet-actions"><button id="sheetClear" type="button">条件をクリア</button><button id="sheetApply" type="button">決定（1,626店を見る）</button></div>
   </div>
 </div>
 <div class="popular-chips" aria-label="人気の検索条件"><span class="popular-label">人気:</span><button type="button" class="popular-chip" data-pref="東京都" data-area="下北沢">下北沢</button><button type="button" class="popular-chip" data-pref="東京都" data-area="高円寺">高円寺</button><button type="button" class="popular-chip" data-pref="大阪府" data-area="アメリカ村">アメ村</button><button type="button" class="popular-chip" data-pref="愛知県" data-area="大須">大須</button><span class="chip-sep" aria-hidden="true">/</span><button type="button" class="popular-chip" data-q="ヴィンテージ">ヴィンテージ</button><button type="button" class="popular-chip" data-q="ユーロ">ユーロ</button><button type="button" class="popular-chip" data-q="ミリタリー">ミリタリー</button><button type="button" class="popular-chip" data-q="レディース">レディース</button></div>
 <div class="geo-row"><button id="geoBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="currentColor" opacity=".28"/><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" fill="currentColor"/></svg>現在地から探す</button><span id="geoMsg" role="status"></span></div>
+<div class="decide-row"><button id="decideBtn" type="button">決定（1,626店を見る）</button></div>
 </div>
 <div id="sheetBackdrop" hidden></div>
 <div class="section-head"><h2>AREA SEARCH</h2><span>都道府県から探す</span></div><p class="mapcap">店舗数が多い県ほど濃いグリーン。タップで絞り込み、もう一度タップで解除できます。</p>
@@ -1474,7 +1483,7 @@ function render(){syncMap();
     return !k||d.join(" ").toLowerCase().indexOf(k)>=0;
   });
   list.textContent="";
-  count.textContent="該当 "+rows.length+"件";syncFilterUI();
+  count.textContent="該当 "+rows.length+"件";syncFilterUI();var _db=document.getElementById("decideBtn");if(_db)_db.textContent="決定（"+rows.length.toLocaleString()+"店を見る）";var _sa=document.getElementById("sheetApply");if(_sa)_sa.textContent="決定（"+rows.length.toLocaleString()+"店を見る）";
   if(!rows.length){var e=document.createElement("li");e.className="empty";e.textContent="該当する店舗がありません。条件を変えて探してください。";list.appendChild(e);var mb0=document.getElementById("moreBtn");if(mb0)mb0.hidden=true;var mn0=document.getElementById("moreNote");if(mn0)mn0.textContent="";return}
   var shown=Math.min(window.__showLimit||60,rows.length);
   rows.slice(0,shown).forEach(function(d){
@@ -1500,6 +1509,7 @@ q.addEventListener("input",function(){window.__showLimit=60;render()});
 area.addEventListener("change",function(){window.__showLimit=60;render()});
 pref.addEventListener("change",function(){window.__showLimit=60;refreshAreas();render()});
 document.getElementById("searchBtn").addEventListener("click",function(){render();scrollToResults()});
+document.getElementById("decideBtn").addEventListener("click",function(){render();scrollToResults()});
 q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();render();scrollToResults()}});
 document.querySelectorAll(".popular-chip").forEach(function(b){b.addEventListener("click",function(){
   if(b.getAttribute("data-q")){q.value=b.getAttribute("data-q")}
@@ -1578,7 +1588,7 @@ var STORECOORDS={"STRAY SHEEP 千駄ヶ谷": [35.67449, 139.70602], "KOMEHYO名�
     list.textContent="";
     sel.forEach(function(x){list.appendChild(card(x.d,x.km))});
     if(!sel.length){count.textContent="現在地から20km以内に店舗がありません";setMsg("現在地から20km以内に掲載店舗がありませんでした。都道府県やエリアから探してみてください。");btn.disabled=false;return}
-    count.textContent="現在地から近い順："+sel.length+"件の店舗";
+    count.textContent="現在地から近い順："+sel.length+"件の店舗";var _db2=document.getElementById("decideBtn");if(_db2)_db2.textContent="決定（"+sel.length.toLocaleString()+"店を見る）";
     var first=sel[0];
     setMsg("現在地"+(cityLabel?"（"+cityLabel+"）":"")+"から近い順に"+sel.length+"店を表示しました。"+(first?"一番近いのは「"+first.d[0]+"」（"+first.d[1]+"・"+first.d[2]+"、約"+fmtKm(first.km)+"km以上"+"）です。":"")+"距離はエリア中心からの目安です。");
     document.getElementById("count").scrollIntoView({behavior:"smooth",block:"start"});
