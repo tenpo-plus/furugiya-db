@@ -20,7 +20,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"FURUGI TODAY'S OOTD","url":"https://furugiya-db.com/wear.html","description":"古着コーディネートの投稿フィード","isPartOf":{"@type":"WebSite","name":"古着屋データベース","url":"https://furugiya-db.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"会員登録に何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存され、再発行はできないので忘れないようご注意ください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。"}},{"@type":"Question","name":"自分のコーデは投稿できますか？","acceptedAnswer":{"@type":"Answer","text":"会員登録後、写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。自分の投稿はいつでも削除できます。"}},{"@type":"Question","name":"気になるアイテムはどこで買えますか？","acceptedAnswer":{"@type":"Answer","text":"コーデ詳細のアイテムから、ジャンル別・お店紹介の絞り込みへ進んで取り扱いのある古着屋を探せます。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"会員登録に何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存され、再発行はできないので忘れないようご注意ください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。"}},{"@type":"Question","name":"自分のコーデは投稿できますか？","acceptedAnswer":{"@type":"Answer","text":"会員登録後、写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。新しい投稿は24時間限定でフィードの一番上に表示され、その後は通常の並びに戻ります。自分の投稿はいつでも削除できます。"}},{"@type":"Question","name":"気になるアイテムはどこで買えますか？","acceptedAnswer":{"@type":"Answer","text":"コーデ詳細のアイテムから、ジャンル別・お店紹介の絞り込みへ進んで取り扱いのある古着屋を探せます。"}}]}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf6ef;color:#26221c;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.7}
 a{color:#2d4f3e}button{font:inherit;cursor:pointer}
@@ -65,6 +65,7 @@ a{color:#2d4f3e}button{font:inherit;cursor:pointer}
 .ph{position:relative;border:none;padding:0;background:#eee;display:block;width:100%}
 .ph img{display:block;width:100%;height:330px;object-fit:cover;object-position:center 12%}
 .badge{position:absolute;left:10px;top:10px;background:#f2c14e;color:#26221c;font-weight:900;font-size:.75rem;border-radius:999px;padding:3px 12px}
+.badge.new{left:auto;right:10px;background:#d94f30;color:#fff;box-shadow:0 3px 10px rgba(38,34,28,.35)}
 .pbody{padding:13px 15px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
 .prow{display:flex;align-items:center;gap:8px}
 .avatar{width:34px;height:34px;border-radius:50%;background:#2d4f3e;color:#f2c14e;display:inline-flex;align-items:center;justify-content:center;font-weight:900;flex:none;overflow:hidden}
@@ -224,6 +225,7 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
  .actions{gap:5px}
  .actions button{padding:6px 9px;font-size:.78rem}
  .badge{left:8px;top:8px;font-size:.7rem;padding:2px 10px}
+ .badge.new{left:auto;right:8px}
  .memberbar{padding:12px 14px}
  .today{padding:13px;gap:12px}
  .today img{width:84px;height:112px}
@@ -463,7 +465,7 @@ form.grid input,form.grid select,form.grid textarea{padding:12px 14px;border:1.5
 <section class="ranking"><h2>いいねランキング TOP3</h2><div class="rankrow" id="ranking"></div></section>
 <section class="faq"><h2>よくある質問</h2>
 <details><summary>会員登録に何が必要ですか？</summary><p>ニックネーム・男女・世代・メールアドレスと、8文字以上のパスワードで登録します。メールアドレスはログイン用に保存され公開されません。パスワードは暗号化して保存され、再発行はできないので忘れないようご注意ください。投稿するとニックネームとコーデ写真がみんなのフィードに公開されます。プロフィール画像は会員情報からいつでも設定・変更でき、投稿カードにも表示されます。</p></details>
-<details><summary>自分のコーデは投稿できますか？</summary><p>会員登録後「＋ コーデ投稿」から写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。自分の投稿はいつでも削除できます。</p></details>
+<details><summary>自分のコーデは投稿できますか？</summary><p>会員登録後「＋ コーデ投稿」から写真とタイトル、アイテムを入れて投稿できます。投稿はみんなのフィードに公開され、他の人の端末でも表示されます。新しい投稿は24時間限定でフィードの一番上に表示され、その後は通常の並びに戻ります。自分の投稿はいつでも削除できます。</p></details>
 <details><summary>気になるアイテムはどこで買えますか？</summary><p>コーデ詳細のアイテムをタップすると、お店紹介の絞り込みやジャンル別ページへ進んで、取り扱いのある古着屋を探せます。</p></details>
 </section>
 </div>
@@ -529,6 +531,9 @@ function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');setT
 function allPosts(){return shared.concat(mine,POSTS);}
 function findPost(id){return allPosts().filter(function(p){return p.id===id;})[0];}
 function likeCount(p){return p.shared?p.likes:p.likes+(likes.indexOf(p.id)>=0?1:0);}
+var FRESH_MS=24*60*60*1000;
+function isFresh(p){return !!p.ts&&(Date.now()-p.ts)<FRESH_MS;}
+function freshLabel(p){var ms=FRESH_MS-(Date.now()-p.ts);if(ms>=60*60*1000)return 'NEW・あと'+Math.ceil(ms/(60*60*1000))+'時間';return 'NEW・あと'+Math.max(1,Math.ceil(ms/(60*1000)))+'分';}
 function itemLink(item){
   var g={'スニーカー':'genre/sneaker.html','白スニーカー':'genre/sneaker.html','デニムジャケット':'genre/denim.html','ジーンズ':'genre/denim.html','デニム':'genre/denim.html','ワイドデニム':'genre/denim.html','ミリタリージャケット':'genre/military.html','カーゴパンツ':'genre/military.html','柄シャツ':'genre/euro.html','花柄シャツ':'genre/euro.html','柄ブラウス':'genre/euro.html'}[item];
   if(g)return g;
@@ -538,7 +543,7 @@ function cardHTML(p){
   var liked=likes.indexOf(p.id)>=0,saved=saves.indexOf(p.id)>=0,fol=follows.indexOf(p.author)>=0;
   var search=[p.title,p.style,p.season,p.author].concat(p.items,p.tags).join(' ');
   return '<article class="post" data-id="'+p.id+'" data-gender="'+esc(p.gender)+'" data-style="'+esc(p.style)+'" data-season="'+esc(p.season)+'" data-author="'+esc(p.author)+'" data-likes="'+p.likes+'" data-search="'+esc(search)+'">'
-  +'<button type="button" class="ph" data-open="'+p.id+'"><img src="'+p.img+'" alt="'+esc(p.title)+'" loading="lazy"><span class="badge">'+esc(p.style)+'</span></button>'
+  +'<button type="button" class="ph" data-open="'+p.id+'"><img src="'+p.img+'" alt="'+esc(p.title)+'" loading="lazy"><span class="badge">'+esc(p.style)+'</span>'+(isFresh(p)?'<span class="badge new">'+freshLabel(p)+'</span>':'')+'</button>'
   +'<div class="pbody"><div class="prow">'+avatarHTML(p.author,postAvatar(p))+'<span class="aname">'+esc(p.author)+'</span>'
   +(p.mine?'<button type="button" class="follow" data-del="'+p.id+'">削除</button>':'<button type="button" class="follow'+(fol?' on':'')+'" data-follow="'+esc(p.author)+'">'+(fol?'フォロー中':'フォロー')+'</button>')
   +'</div><h3>'+esc(p.title)+'</h3><p class="meta">'+esc(p.gender)+'・'+esc(p.season)+'・'+esc(p.items.slice(0,3).join(' / '))+'</p>'
@@ -557,12 +562,21 @@ function renderFeed(){
     if(state.q&&([p.title,p.style,p.season,p.author].concat(p.items,p.tags).join(' ').indexOf(state.q)<0))return false;
     return true;
   });
-  if(state.sort==='likes')list.sort(function(a,b){return likeCount(b)-likeCount(a);});
-  else if(state.sort==='new')list.sort(function(a,b){return (b.ts||0)-(a.ts||0)||String(b.id).localeCompare(String(a.id));});
-  else list.sort(function(a,b){return (b.mine?1:0)-(a.mine?1:0)||likeCount(b)-likeCount(a);});
+  var baseSort;
+  if(state.sort==='likes')baseSort=function(a,b){return likeCount(b)-likeCount(a);};
+  else if(state.sort==='new')baseSort=function(a,b){return (b.ts||0)-(a.ts||0)||String(b.id).localeCompare(String(a.id));};
+  else baseSort=function(a,b){return (b.mine?1:0)-(a.mine?1:0)||likeCount(b)-likeCount(a);};
+  list.sort(function(a,b){
+    var fa=isFresh(a),fb=isFresh(b);
+    if(fa&&fb)return (b.ts||0)-(a.ts||0);
+    if(fa)return -1;
+    if(fb)return 1;
+    return baseSort(a,b);
+  });
   $('#feed').innerHTML=list.map(cardHTML).join('');
   $('#empty').hidden=list.length>0;
-  $('#count').textContent=list.length+'件のコーデを表示中';
+  var freshCount=list.filter(isFresh).length;
+  $('#count').textContent=list.length+'件のコーデを表示中'+(freshCount?'・新着'+freshCount+'件は24時間限定で一番上に表示中':'');
   $('#statPosts').textContent=allPosts().length;
   $('#statLikes').textContent=likes.length;$('#statSaves').textContent=saves.length;
   renderRanking();
