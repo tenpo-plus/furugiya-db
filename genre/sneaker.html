@@ -214,14 +214,23 @@ footer{background:#101010!important;border-top:4px solid var(--volt)}
 .ajdeck-dots i{width:8px;height:8px;border-radius:50%;background:#3a3a42}
 .ajdeck-dots i.on{background:var(--volt,#D8FF3E)}
 @media(max-width:560px){.ajdeck-in{padding:18px 16px}.ajdeck-thumb{width:118px}.ajdeck-num{opacity:.55}}
-@media(prefers-reduced-motion:reduce){.ajdeck-card{transition:none}}
+@keyframes ajdeck-num-pop{0%{transform:translateY(-54%) rotate(-14deg) scale(.6);opacity:0}60%{transform:translateY(-54%) rotate(2deg) scale(1.12);opacity:1}100%{transform:translateY(-54%) rotate(-4deg) scale(1)}}
+@keyframes ajdeck-float{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-.5deg) translateY(-9px)}}
+@keyframes ajdeck-shine{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes ajdeck-lines{from{background-position:0 0}to{background-position:280px 0}}
+.ajdeck-card::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-130%) skewX(-18deg);pointer-events:none}
+.ajdeck-card.is-top::before{animation:ajdeck-lines 2.6s linear infinite}
+.ajdeck-card.is-top::after{animation:ajdeck-shine 3.4s ease-in-out infinite}
+.ajdeck-card.is-top .ajdeck-num{animation:ajdeck-num-pop .65s cubic-bezier(.2,1.6,.4,1) both}
+.ajdeck-card.is-top .ajdeck-thumb{animation:ajdeck-float 3.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ajdeck-card{transition:none}.ajdeck-card.is-top::before,.ajdeck-card.is-top::after,.ajdeck-card.is-top .ajdeck-num,.ajdeck-card.is-top .ajdeck-thumb{animation:none}}
 </style>
 <section class="ajdeck" aria-label="エアジョーダンコラム">
 <div class="ajdeck-head"><b>JORDAN COLUMN DECK</b><span>左右にスワイプしてめくる</span></div>
 <div class="ajdeck-stage" id="ajdeck-stage" tabindex="0" aria-label="ジョーダンコラムのカード。左右キーでもめくれます"></div>
 <div class="ajdeck-ctrl">
 <button type="button" class="ajdeck-btn" id="ajdeck-prev" aria-label="前のカード">← 前へ</button>
-<span class="ajdeck-count" id="ajdeck-count" aria-live="polite">1／2</span>
+<span class="ajdeck-count" id="ajdeck-count" aria-live="polite">1／5</span>
 <button type="button" class="ajdeck-btn" id="ajdeck-next" aria-label="次のカード">次へ →</button>
 </div>
 <div class="ajdeck-dots" id="ajdeck-dots" aria-hidden="true"></div>
@@ -236,6 +245,18 @@ var AJ_DECK_CARDS=[
   desc:'1985年の1から2025年の40まで。時代ごとの流れと歴代モデル一覧表で、シリーズの全体像が分かります。',
   href:'../column/air-jordan-series.html',img:'../img/column/air-jordan-series.svg',
   alt:'古着屋の棚に並んだ白・黒・赤のハイカットスニーカーの列',label:'エアジョーダンシリーズ全体解説コラムを読む'},
+ {num:'1',theme:'red',kicker:'COLUMN｜コラム',title:'エアジョーダン<b>1</b>の選び方',
+  desc:'すべての始まり。1985年の伝説と、オリジナルとレトロの見分け方。',
+  href:'../column/air-jordan-1.html',img:'../img/column/air-jordan-1.svg',
+  alt:'アニメ風イラストで描かれた、白・黒・赤のハイカットバスケットボールスニーカー',label:'エアジョーダン1のコラムを読む'},
+ {num:'2',theme:'volt',kicker:'COLUMN｜コラム',title:'エアジョーダン<b>2</b>の選び方',
+  desc:'イタリア製レザーとスウッシュなし。1986年の異色作。',
+  href:'../column/air-jordan-2.html',img:'../img/column/air-jordan-2.svg',
+  alt:'アニメ風イラストで描かれた、白と赤の高級レザーのハイカットバスケットボールスニーカー',label:'エアジョーダン2のコラムを読む'},
+ {num:'3',theme:'red',kicker:'COLUMN｜コラム',title:'エアジョーダン<b>3</b>の選び方',
+  desc:'エレファント柄とジャンプマン誕生。1988年の名作。',
+  href:'../column/air-jordan-3.html',img:'../img/column/air-jordan-3.svg',
+  alt:'アニメ風イラストで描かれた、エレファント柄と見えるエアの白・黒・赤のバスケットボールスニーカー',label:'エアジョーダン3のコラムを読む'},
  {num:'23',theme:'red',kicker:'COLUMN｜コラム',title:'エアジョーダン<b>23</b>の選び方',
   desc:'指紋のソールと立体縫製。2008年の節目モデルを中古で買うときの状態チェックと合わせ方。',
   href:'../column/air-jordan-23.html',img:'../img/column/air-jordan-23.svg',
@@ -269,6 +290,7 @@ function layout(){
   el.style.opacity=pos>2?'0':'1';
   el.style.pointerEvents=pos===0?'auto':'none';
   el.setAttribute('aria-hidden',pos===0?'false':'true');
+  if(pos===0){el.classList.remove('is-top');void el.offsetWidth;el.classList.add('is-top');}else el.classList.remove('is-top');
   el.tabIndex=pos===0?0:-1;
   if(pos===0)el.style.transform='translate(0,0) rotate(0deg) scale(1)';
   else if(pos===1)el.style.transform='translate(0,12px) rotate(-1.6deg) scale(.965)';
