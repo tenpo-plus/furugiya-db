@@ -1447,7 +1447,7 @@ function render(){
   var sel=pick();
   grid.innerHTML=sel.map(function(n,pos){
     var c=COLUMNS[n];
-    var thumb=c[4]?'<div class="column3-thumb"><img src="'+esc(c[4])+'" alt="" loading="lazy"></div>'
+    var thumb=c[4]?'<div class="column3-thumb"><img src="'+esc(c[4])+'" alt="'+esc(c[1])+'" loading="lazy"></div>'
       :'<div class="column3-thumb" aria-hidden="true"><div class="column3-thumb-txt"><i>✦ ✦ ✦</i><b>'+esc(c[5])+'</b><i>— COLUMN —</i></div></div>';
     return '<article class="column3-card"><span class="column3-ring" aria-hidden="true"></span><span class="column3-no">No.0'+(pos+1)+'</span>'
       +thumb
