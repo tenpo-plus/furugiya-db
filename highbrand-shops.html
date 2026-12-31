@@ -20,37 +20,44 @@
 /* highbrand-dept 2026-12-31: independent department design (deep brown x gold, like sneaker dept) */
 :root{--hb-ink:#171008;--hb-brown:#2b1c0a;--hb-gold:#c9a227;--hb-gold-soft:#e8c87a;--hb-cream:#fff8e8}
 body{background:linear-gradient(180deg,#f7ecd2,#fbf9f5 420px)}
-.hb-hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#120b04 55%,#3a2410);color:var(--hb-cream);border-radius:20px;padding:32px 26px 26px;margin:6px 0 18px;box-shadow:0 14px 34px rgba(43,28,10,.35)}
-.hb-hero::before{content:"";position:absolute;right:-60px;top:-40px;width:280px;height:420px;background:repeating-linear-gradient(115deg,rgba(201,162,39,.5) 0 3px,transparent 3px 26px);transform:rotate(8deg)}
-.hb-hero::after{content:"HIGH-BRAND";position:absolute;right:10px;bottom:8px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(2.2rem,8vw,4.6rem);font-weight:900;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px rgba(232,200,122,.5);line-height:1;pointer-events:none}
-.hb-kicker{display:inline-block;background:var(--hb-gold);color:var(--hb-ink);font-weight:900;letter-spacing:.24em;font-size:.72rem;padding:4px 12px}
-.hb-hero h1{position:relative;z-index:1;color:#fff;border:none;margin:14px 0 8px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(1.6rem,5.6vw,2.5rem);line-height:1.35}
-.hb-hero h1 .gold{color:var(--hb-gold-soft)}
-.hb-sub{position:relative;z-index:1;color:#f0e2c4;max-width:34em;margin:0}
-.hb-stats{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.hb-stats span{border:1px solid rgba(232,200,122,.65);border-radius:999px;padding:5px 14px;font-weight:700;color:var(--hb-cream)}
-.hb-stats b{color:var(--hb-gold-soft);font-size:1.1rem;margin-right:2px}
-.hb-hero figure{position:relative;z-index:1;margin:18px 0 0}
-.hb-hero figure img{width:100%;height:auto;border-radius:14px;display:block;border:1px solid rgba(232,200,122,.5)}
+/* hero: ladies-mix mag-head reference */
+.hb-hero{box-sizing:border-box;min-height:min(108vw,920px);display:flex;flex-direction:column;justify-content:flex-end;padding:12vh 28px 7vh;margin:6px 0 0;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,rgba(23,16,8,.08) 0%,rgba(23,16,8,0) 30%,rgba(23,16,8,0) 52%,rgba(23,16,8,.62) 100%),linear-gradient(rgba(255,248,232,.05),rgba(255,248,232,.05)),url(img/highbrand-shops-hero.svg) center 38%/cover no-repeat #171008;border-bottom:3px solid var(--hb-gold);box-shadow:0 14px 34px rgba(43,28,10,.35)}
+.hb-eyebrow{font-size:.68rem;letter-spacing:.55em;color:var(--hb-gold-soft);text-transform:uppercase;margin:0 0 26px;text-shadow:0 1px 10px rgba(23,16,8,.9);animation:hbFade 1s .1s cubic-bezier(.2,.7,.2,1) both}
+.hb-mag-title{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.92;font-size:clamp(3.2rem,11vw,9.5rem);text-transform:uppercase;margin:0;color:#fff;text-shadow:0 2px 16px rgba(23,16,8,.75);animation:hbTitle 1.15s .18s cubic-bezier(.16,1,.3,1) both}
+.hb-mag-title span{display:block;color:transparent;-webkit-text-stroke:1.5px #fff;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(23,16,8,.65));animation:hbTitle2 1.15s .34s cubic-bezier(.16,1,.3,1) both}
+.hb-mag-sub{margin:30px 0 0;font-size:.78rem;letter-spacing:.38em;color:#fff;text-transform:uppercase;text-shadow:0 1px 10px rgba(23,16,8,.9);animation:hbFade 1s .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hbTitle{from{opacity:0;transform:translateY(70px);letter-spacing:.12em}to{opacity:1;transform:none}}
+@keyframes hbTitle2{from{opacity:0;transform:translateY(70px) translateX(40px)}to{opacity:1;transform:none}}
+@keyframes hbFade{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes hbMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hb-marquee{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(201,162,39,.55);border-bottom:1px solid rgba(201,162,39,.55);background:rgba(243,229,195,.45);padding:14px 0;margin:0 0 18px}
+.hb-marquee-track{display:inline-block;animation:hbMarquee 26s linear infinite;font-size:.78rem;letter-spacing:.42em;text-transform:uppercase;color:#8a6a1f}
+.hb-marquee-track b{color:var(--hb-brown);font-weight:800}
+.hb-lead h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--hb-brown);margin:0 0 8px;font-size:clamp(1.6rem,5.6vw,2.5rem);line-height:1.35}
+.hb-lead h1 .gold{color:#a07d14}
+.hb-sub{color:#4a3a20;max-width:38em;margin:0}
+.hb-stats{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 18px}
+.hb-stats span{border:1px solid rgba(201,162,39,.75);border-radius:999px;padding:5px 14px;font-weight:700;color:var(--hb-brown);background:#fffdf6}
+.hb-stats b{color:#a07d14;font-size:1.1rem;margin-right:2px}
+@media(max-width:640px){.hb-hero{min-height:min(118vw,760px);padding:10vh 22px 6vh;background-position:center 38%}}
 .hb-dept-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .hb-dept-nav a{padding:8px 15px;border:1.5px solid var(--hb-gold);border-radius:999px;background:#fffdf6;color:var(--hb-brown);font-weight:800;font-size:.9rem;text-decoration:none}
 .hb-dept-nav a:hover{background:#f3e5c3}
 .hb-dept-nav a[aria-current="page"]{background:var(--hb-brown);color:var(--hb-gold-soft);border-color:var(--hb-brown)}
 article.article h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--hb-brown);border-bottom:2px solid var(--hb-gold);padding-bottom:6px}
 footer{background:var(--hb-ink);border-top:3px solid var(--hb-gold)}
-@media(prefers-reduced-motion:reduce){.hb-hero::before{transform:none}}
+@media(prefers-reduced-motion:reduce){.hb-eyebrow,.hb-mag-title,.hb-mag-title span,.hb-mag-sub,.hb-marquee-track{animation:none}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <div class="breadcrumb"><a href="index.html">トップ</a> &gt; <a href="highbrand.html">ハイブランド部門</a> &gt; <span>ハイブランド専門古着屋リンク</span></div>
 <article class="article">
-<section class="hb-hero"><span class="hb-kicker">HIGH-BRAND VINTAGE SHOPS</span>
-<h1>✨ ハイブランド専門古着屋リンク<br><span class="gold">取扱い店舗26店</span></h1>
+<section class="hb-hero" role="img" aria-label="夕日の光が差すアンティークな店内に革バッグと腕時計が並ぶ、ハイブランド専門古着屋リンクのタイトル"><p class="hb-eyebrow">Furugiya Database — High-Brand Vintage Shops</p><p class="hb-mag-title" aria-hidden="true">High-Brand<span>Vintage Shops</span></p><p class="hb-mag-sub">Bags / Watches / Jewelry / Serial / 26 Shops / Japan</p></section>
+<div class="hb-marquee" aria-hidden="true"><div class="hb-marquee-track"><b>High-Brand Vintage Shops</b> &nbsp;—&nbsp; Bags &nbsp;·&nbsp; Watches &nbsp;·&nbsp; Jewelry &nbsp;·&nbsp; Serial &amp; Engraving &nbsp;·&nbsp; 26 Shops &nbsp;·&nbsp; Japan &nbsp;—&nbsp; <b>High-Brand Vintage Shops</b> &nbsp;—&nbsp; Bags &nbsp;·&nbsp; Watches &nbsp;·&nbsp; Jewelry &nbsp;·&nbsp; Serial &amp; Engraving &nbsp;·&nbsp; 26 Shops &nbsp;·&nbsp; Japan &nbsp;—&nbsp; </div></div>
+<div class="hb-lead"><h1>✨ ハイブランド専門古着屋リンク<br><span class="gold">取扱い店舗26店</span></h1>
 <p class="hb-sub">コラムとは別に、ハイブランドやブランドバッグの取扱いが店舗紹介文に明記された古着屋26店へのリンクだけを集めたページです。全国1,623店舗の中から、エルメス・シャネル・グッチ・プラダ・セリーヌなどの名前や「ハイブランド」「ブランド品」の取扱いが確認できる店を都道府県別に並べました。各カードから店舗ページへ進めます。</p>
-<div class="hb-stats"><span><b>26</b>店 取扱い明記</span><span><b>229</b>店 ブランド古着</span><span><b>1,623</b>店 全国掲載</span></div>
-<figure><img fetchpriority="high" decoding="async" src="img/highbrand-shops-hero.svg" alt="夕日の光が差すアンティークな店内に並ぶ革バッグと腕時計" width="1200" height="675" loading="eager"></figure>
-</section>
+<div class="hb-stats"><span><b>26</b>店 取扱い明記</span><span><b>229</b>店 ブランド古着</span><span><b>1,623</b>店 全国掲載</span></div></div>
 <nav class="hb-dept-nav" aria-label="ハイブランド部門内リンク"><a href="highbrand.html">👜 ハイブランド部門トップ</a><a href="highbrand-shops.html" aria-current="page">✨ 専門古着屋26店</a><a href="column/brand-bag-serial.html">シリアル・刻印の見方</a><a href="tag.html">ブランドタグ判別</a><a href="genre/brand.html">ブランド古着229店</a><a href="genre/sneaker.html">👟 スニーカー部門</a></nav>
 <p class="byline">著者：<a href="about.html">古着屋データベース運営者</a>｜最終更新日：2026年12月31日</p>
 <nav aria-label="都道府県" style="margin:0 0 18px"><a href="#pref-1" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">青森県 1店</a><a href="#pref-4" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">秋田県 1店</a><a href="#pref-5" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">山形県 1店</a><a href="#pref-8" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">栃木県 1店</a><a href="#pref-12" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">東京都 6店</a><a href="#pref-13" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">神奈川県 3店</a><a href="#pref-16" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">石川県 1店</a><a href="#pref-20" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">岐阜県 1店</a><a href="#pref-23" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">三重県 1店</a><a href="#pref-26" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">大阪府 1店</a><a href="#pref-27" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">兵庫県 1店</a><a href="#pref-28" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">奈良県 1店</a><a href="#pref-35" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">徳島県 3店</a><a href="#pref-37" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">愛媛県 1店</a><a href="#pref-44" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">宮崎県 2店</a><a href="#pref-47" style="display:inline-block;margin:3px;padding:7px 13px;border:1px dashed #C9A86A;border-radius:999px;background:#F3E5C3;color:#5B4322;font-weight:700;font-size:.88rem;text-decoration:none">全国 1店</a></nav>
