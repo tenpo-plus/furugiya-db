@@ -63,6 +63,14 @@ body{padding-bottom:96px}
 .hb-stats .hb-stat-num small{font-size:.62em;font-weight:800;color:#fff8e6;margin-left:2px}
 .hb-stats .hb-stat-arrow{color:#e8c87a;font-size:.8em;margin-left:6px}
 @media(max-width:640px){.hb-hero{padding:24px 18px 20px}.hb-stats{grid-template-columns:repeat(2,1fr)}.hb-stats a{padding:12px!important}}
+/* stats overflow fix 2026-12-31: minmax(0,1fr) so nowrap content cannot push right column off-screen */
+.hb-hero,.hb-stats,.hb-stats a,.hb-stats .hb-stat-label,.hb-stats .hb-stat-num{box-sizing:border-box;max-width:100%}
+.hb-stats{width:100%;min-width:0;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.hb-stats a{min-width:0;overflow:hidden}
+.hb-stats .hb-stat-label{font-size:min(.85rem,3vw)}
+.hb-stats .hb-stat-num{font-size:min(1.55rem,5.6vw)!important}
+.hb-stats .hb-stat-arrow{margin-left:4px}
+@media(max-width:640px){.hb-hero{padding:22px 14px 18px}.hb-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.hb-stats a{padding:12px 10px!important}}
 </style>
 </head>
 <body>
