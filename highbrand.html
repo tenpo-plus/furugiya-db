@@ -53,6 +53,16 @@ footer{background:var(--hb-ink);border-top:3px solid var(--hb-gold)}
 .hb-dept-nav a{min-height:48px;display:inline-flex;align-items:center;padding:10px 16px!important;font-size:1rem!important;font-weight:800}
 body{padding-bottom:96px}
 @media(max-width:640px){.hb-stats span,.hb-stats a{flex:1 1 46%;justify-content:center;text-align:center}}
+
+/* stats cards fix 2026-12-31: square 2-col cards, no pill, no mid-word wrap */
+.hb-stats{display:grid!important;grid-template-columns:repeat(4,1fr);gap:10px!important}
+.hb-stats a{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;box-sizing:border-box;min-height:78px;padding:12px 14px!important;border-radius:14px!important;border:2px solid #e8c87a!important;background:linear-gradient(160deg,#33200c,#1d1206)!important;color:#fff8e6!important;text-decoration:none;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.hb-stats a:hover,.hb-stats a:active{background:linear-gradient(160deg,#45300f,#2a1a08)!important}
+.hb-stats .hb-stat-label{font-size:min(.85rem,3.4vw);font-weight:800;letter-spacing:.04em;color:#f0e2c4;line-height:1.3}
+.hb-stats .hb-stat-num{font-size:min(1.55rem,6.4vw)!important;font-weight:900;color:#ffd977!important;line-height:1.15}
+.hb-stats .hb-stat-num small{font-size:.62em;font-weight:800;color:#fff8e6;margin-left:2px}
+.hb-stats .hb-stat-arrow{color:#e8c87a;font-size:.8em;margin-left:6px}
+@media(max-width:640px){.hb-hero{padding:24px 18px 20px}.hb-stats{grid-template-columns:repeat(2,1fr)}.hb-stats a{padding:12px!important}}
 </style>
 </head>
 <body>
@@ -72,7 +82,7 @@ body{padding-bottom:96px}
 <section class="hb-hero"><span class="hb-kicker">HIGH-BRAND DEPARTMENT</span>
 <h1>👜 ハイブランド部門<br><span class="gold">ブランドバッグの見方</span>と古着屋探し</h1>
 <p class="hb-sub">シャネル、エルメス、グッチ、クロエ、プラダ、ルイ・ヴィトンなど、ハイブランドの中古バッグや古着を探す人のための部門ページです。シリアル番号・刻印の見方をブランド別コラムにまとめ、ブランド古着を扱う店への導線もここに集めました。番号だけで真贋は決まらないため、確認の手順と合わせてご覧ください。</p>
-<div class="hb-stats"><a href="highbrand-shops.html"><b>36</b>店 専門ヴィンテージリンク →</a><a href="genre/brand.html"><b>239</b>店 ブランド古着 →</a><a href="column.html"><b>141</b>本 コラム →</a><a href="index.html"><b>1,633</b>店 全国掲載 →</a></div>
+<div class="hb-stats"><a href="highbrand-shops.html" aria-label="ハイブランド専門ヴィンテージリンク 36店"><span class="hb-stat-label">専門ヴィンテージ</span><b class="hb-stat-num">36<small>店</small><span class="hb-stat-arrow">→</span></b></a><a href="genre/brand.html" aria-label="ブランド古着 239店"><span class="hb-stat-label">ブランド古着</span><b class="hb-stat-num">239<small>店</small><span class="hb-stat-arrow">→</span></b></a><a href="column.html" aria-label="コラム 141本"><span class="hb-stat-label">コラム</span><b class="hb-stat-num">141<small>本</small><span class="hb-stat-arrow">→</span></b></a><a href="index.html" aria-label="全国掲載 1,633店"><span class="hb-stat-label">全国掲載</span><b class="hb-stat-num">1,633<small>店</small><span class="hb-stat-arrow">→</span></b></a></div>
 <figure><img fetchpriority="high" decoding="async" src="img/highbrand-hero.svg" alt="古着屋の木の棚に並んだハイブランド風バッグのイラスト" width="1200" height="675" loading="eager"></figure>
 </section>
 <nav class="hb-dept-nav" aria-label="ハイブランド部門内リンク"><a href="highbrand.html" aria-current="page">👜 ハイブランド部門トップ</a><a href="highbrand-shops.html">✨ 専門ヴィンテージ36店</a><a href="column/brand-bag-serial.html">シリアル・刻印の見方</a><a href="tag.html">ブランドタグ判別</a><a href="genre/brand.html">ブランド古着239店</a><a href="genre/sneaker.html">👟 スニーカー部門</a></nav>
