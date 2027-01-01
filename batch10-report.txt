@@ -3,4 +3,4 @@
 京都・河原町 area_cards=6 chosen=['LOWECO by JAM 京都店', "ROGER'S", 'BIG TIME 京都店', 'MILOU', 'フラミンゴ 京都店', 'RushOut 京都店']
 仙台・本町 area_cards=6 chosen=['Utah', 'elie', 'リアルモンキー 仙台', '古着屋ROI', '古着・雑貨の店「かるた」', 'SQUAT 仙台店']
 札幌・大通 area_cards=5 chosen=['Top of the Hill 札幌PARCO店', 'grenier', 'Ms.HABERDASHRY', 'Alter Vintage Suburbia Store', '古着屋SHARE 西18丁目本店']
-expanded_cards=38
+expanded_cards=0
