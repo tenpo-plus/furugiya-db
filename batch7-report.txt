@@ -1,0 +1,6 @@
+鳥取 area_cards=8 chosen=['めとね', '古着屋BuFff', 'Redrum', '古着屋flancesca', 'RiRY', 'Leif Erikson', 'いおり', '古着とカフェ YoHaKu']
+山口 area_cards=7 chosen=['Re birth used & vintage clothing', 'Vintage & American Selected Shop CAMEL', '古着屋313', '古着屋BEATS', 'MATATABI', 'DUB', 'LOCUS']
+三重・四日市 area_cards=7 chosen=['STAND!', 'VORTEX', 'アメリカ ボン', '古着と家具 PETWHAC 赤堀店', 'used clothing f_f_plus', 'K.B.S', 'FFFF vintage clothing']
+滋賀・近江八幡 area_cards=5 chosen=['すーちの古着屋', 'Cafe&Clothing 1610 HOME', 'リユース古着 Release Catch', '古着屋 暇つぶし', 'STAY Good OLD']
+長野・松本 area_cards=7 chosen=['古着屋 ChuPa 松本店', 'RAMONE', 'panagorias', 'BRIC USED CLOTHING STORE', 'FAONS', 'Dokka', 'Laune']
+expanded_cards=86
