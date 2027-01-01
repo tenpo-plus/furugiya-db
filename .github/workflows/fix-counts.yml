@@ -11,39 +11,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fix counts final
+      - name: Fix chips and DATA
         run: |
           python3 - <<'PY'
-          import re,glob,collections
-          log=[]
-          def rd(p):
-              try: return open(p,encoding='utf-8',errors='ignore').read()
-              except: return ''
-          files=glob.glob('**/*.html',recursive=True)+glob.glob('assets/*.js')
-          def sub(p,pat,repl,label):
-              s=rd(p); s2,n=re.subn(pat,repl,s)
-              if n and s2!=s:
-                  open(p,'w',encoding='utf-8').write(s2); log.append(f"FIX {label} {p} x{n}")
-          for p in files: sub(p,r'専門ヴィンテージ719店','専門ヴィンテージ36店','revert-highbrand')
-          sub('en/index.html',r'226 shops','242 shops','en-loop')
-          sub('data.html',r'東京都が361店','東京都が369店','data-tokyo')
-          sub('data.html',r'上位3都府県で591店','上位3都府県で599店','data-top3')
-          sub('data.html',r'(<a href="tokyo.html">東京都</a>.{0,200}?<strong>)361店',r'\\g<1>369店','data-tokyo-bar')
+          import re,collections,json,os
+          def rd(p): return open(p,encoding='utf-8',errors='ignore').read()
           col=rd('column.html')
-          log.append('COLCAT '+str(collections.Counter(re.findall(r'data-cat(?:egory)?="([^"]+)"',col))))
-          for kw in ['すべて','エリアガイド']:
-              for m in list(re.finditer(kw,col))[:4]:
-                  log.append(f"COLCTX {kw} "+re.sub(r'\s+',' ',col[max(0,m.start()-80):m.end()+80]))
-          sub('column.html',r'(すべて[^0-9]{0,30})21[0-9]',r'\\g<1>221','column-chip-all')
-          cards=len(set(re.findall(r'href="column/([a-z0-9-]+)\.html"',col)))
-          log.append(f"MEASURE column-cards={cards}")
-          open('audit-counts.txt','w',encoding='utf-8').write(chr(10).join(log))
-          print(chr(10).join(log))
+          cats=collections.Counter(re.findall(r'data-category="([^"]+)"',col))
+          total=len(set(re.findall(r'href="column/([a-z0-9-]+)\.html"',col)))
+          def chip(mm):
+              name=mm.group(1); n=total if name=='すべて' else cats.get(name)
+              return mm.group(0) if n is None else f'data-cat="{name}" aria-pressed="{mm.group(2)}">{name}（{n}）'
+          col2,c=re.subn(r'data-cat="([^"]+)" aria-pressed="(true|false)">[^<（]+（\d+）',chip,col)
+          open('column.html','w',encoding='utf-8').write(col2)
+          print('chips',c,'total',total,dict(cats))
+          idx=rd('index.html')
+          m=re.search(r'var DATA\s*=\s*(\[.*?\]);',idx,re.S)
+          data=json.loads(m.group(1))
+          names=set(r[0] for r in data)
+          add=[
+          ['BAZZSTORE 池袋西口店','東京都','池袋','池袋西口の大型古着店。常時6,000点超の品揃えで、買取も行います。住所：豊島区西池袋1-28-7 ニイミビル1F、12:00〜22:00 年中無休','東京都豊島区西池袋1-28-7 ニイミビル1F'],
+          ['3びきの子ねこ サンシャインシティALTA店','東京都','池袋','サンシャインシティALTA B1のレディースレトロ古着店。住所：豊島区東池袋3-1-3 サンシャインシティALTA B1','東京都豊島区東池袋3-1-3 サンシャインシティALTA B1'],
+          ['GRAPEFRUIT MOON サンシャインシティALTA店','東京都','池袋','60〜80年代の欧米古着とアンティーク雑貨を扱う店。住所：豊島区東池袋3-1-3 サンシャインシティALTA B1','東京都豊島区東池袋3-1-3 サンシャインシティALTA B1'],
+          ['TEKITOU CLOTHING','東京都','池袋','西池袋の古着店。住所：豊島区西池袋3-33-28 101、12:30〜20:30 不定休','東京都豊島区西池袋3-33-28 101'],
+          ['BIRD IKEBUKURO','東京都','池袋','西池袋の古着店。住所：豊島区西池袋5-12-12 MFビル102、12:00〜20:00 水曜定休','東京都豊島区西池袋5-12-12 MFビル102'],
+          ['SELFURUGI 池袋店','東京都','池袋','24時間営業の無人古着店。住所：豊島区目白2-4-8','東京都豊島区目白2-4-8'],
+          ['たんぽぽハウス 大塚店','東京都','池袋','大塚の古着店。住所：豊島区北大塚2-16-9、11:00〜20:00','東京都豊島区北大塚2-16-9'],
+          ["WEGO 池袋P'パルコ店",'東京都','池袋',"池袋P'パルコ4FのWEGO。古着・リメイクも扱います。住所：豊島区東池袋1-50-35 池袋P'パルコ4F","東京都豊島区東池袋1-50-35 池袋P'パルコ4F"],
+          ]
+          new=[r for r in add if r[0] not in names]
+          if new:
+              data2=data+new
+              idx=idx[:m.start(1)]+json.dumps(data2,ensure_ascii=False,separators=(',',':'))+idx[m.end(1):]
+              open('index.html','w',encoding='utf-8').write(idx)
+          print('DATA',len(data),'->',len(data)+len(new))
+          if os.path.exists('audit-counts.txt'): os.remove('audit-counts.txt')
           PY
       - name: Commit
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m "数字整合の仕上げ"
+          git diff --cached --quiet || git commit -m "コラム分類件数とトップ検索DATAを実測へ整合"
           git push
