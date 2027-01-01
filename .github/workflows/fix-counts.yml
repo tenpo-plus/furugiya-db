@@ -59,7 +59,7 @@ jobs:
               p=rd(f'{prefslug}.html')
               if colslug not in p:
                   p=p.replace('</main>',f'<p style="background:#fff;border:1px solid #d8dde5;border-radius:14px;padding:16px"><a href="column/{colslug}.html">▶ {title}</a></p></main>',1); wr(f'{prefslug}.html',p)
-              parsed=[c for c in parsed if any(k in c[0]+c[1] for k in ['梅田','HEP','中崎','角田町','茶屋町','豊崎','鶴野町'])] if city=='梅田' else parsed; cnt=len(parsed); chosen=[c for c in parsed if not any(b.lower() in c[0].lower() for b in BIG)][:10]
+              parsed=sorted([c for c in parsed if any(k in c[0]+c[1] for k in ['梅田','HEP','中崎','角田町','茶屋町','豊崎','鶴野町']) and not any(k in c[0] for k in ['アメリカ村','アメ村','心斎橋','南船場','堀江'])],key=lambda c:0 if any(k in c[0] for k in ['梅田','HEP']) else 1) if city=='梅田' else parsed; cnt=len(parsed); chosen=[c for c in parsed if not any(b.lower() in c[0].lower() for b in BIG)][:10]
               chosen=chosen[:10]; _old=title; title=title.replace('10選',f'{len(chosen)}選'); [wr(_f,rd(_f).replace(_old,title)) for _f in [areafile,f'{prefslug}.html']] if _old!=title else None
               report.append(f'{city} area_cards={cnt} chosen={[c[0] for c in chosen]}')
               if os.path.exists(f'column/{colslug}.html'): continue
