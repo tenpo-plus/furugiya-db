@@ -3,4 +3,4 @@
 千葉県 area_cards=27 chosen=['古着屋HODO', '松戸古着屋', 'GLEEFUL テラスモール松戸店', 'Vintage Shop Sleep', 'TESCO', 'AEUGO', 'gimmick', 'WASTEVILLE', 'Tsumiki', 'Glean']
 埼玉・大宮 area_cards=9 chosen=['White Head Eagle 大宮店', '古着屋DUFF', 'backyard omiya', 'Boo-Bee 大宮店', 'awPAL', 'train in vain', '古着屋森のくまさん', 'GATTY', 'haus']
 群馬・高崎 area_cards=9 chosen=['peace tree', 'Handle_6', 'Jantiques 内田商店', '古着屋OLD GREEN 高崎店', 'MIRAGE', 'GOODY', 'SUN CHILD', '古着屋SANGO 群馬店', "TIMES ARE CHANGIN' 高崎本店"]
-expanded_cards=36
+expanded_cards=0
