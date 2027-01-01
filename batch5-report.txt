@@ -1,0 +1,6 @@
+渋谷 area_cards=12 chosen=['VCM MARKET BOOTH', 'BOY', 'Hypnotique', 'NEW YORK JOE EXCHANGE 渋谷店', 'KOMEHYO SHIBUYA', 'Rinkan 渋谷店', 'カインドオル渋谷神南店', 'RAGTAG渋谷店', 'MODESCAPE渋谷店', 'BRING渋谷店']
+中野 area_cards=11 chosen=['LITTLE BIRD', 'Spank!', 'シティーボーイ', 'kaya', 'BASE CAMP', 'リサイクルブティックABC 中野店', 'LVMY LND', 'M.O.S BLUE', 'M.O.S GREEN', 'トレファクスタイル 中野南口店']
+金沢・竪町 area_cards=10 chosen=['古着屋 fuzz city', 'Titti Vintage', 'SPINNS VINTAGE 金沢店', '古着屋GROOVY', 'クジラ古服店', 'sui金沢店', 'DESIRE STORE KANAZAWA', '［JFK］kanazawa', 'wax clothing', 'FOREMOST金沢']
+盛岡 area_cards=10 chosen=['門屋商店', 'レトロブティック ことり', 'gee,jee 盛岡', 'one and only', 'kagelow', 'LAFUNQUE', 'cheapchic', 'TAO', 'Brownstone', 'LOVE LOCK']
+松江 area_cards=10 chosen=['USED STORE BUZZIN', 'SHAMROCK', 'MUMMY BROWN', 'EAD 松江店', 'JITOME', 'BHAVAN', "supbox and tiraxy's box 松江店", "L'AUBE USED&VINTAGE STORE", 'MAHARI', 'yosoiki']
+expanded_cards=41
