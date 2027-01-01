@@ -16,61 +16,91 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-      - name: Audit counts
+      - name: Audit phase2
         run: |
-          python3 - <<'PY' > AUDIT_COUNTS.txt 2>&1
+          python3 - <<'PY' > AUDIT2.txt 2>&1
           import os,re,collections,json,glob
+          def read(f):
+           return open(f,encoding='utf-8',errors='ignore').read() if os.path.exists(f) else ''
+          def vararr(t,name):
+           i=t.find('var '+name+'=')
+           if i<0: return None
+           j=t.find('[',i)
+           try: return json.JSONDecoder().raw_decode(t[j:])[0]
+           except Exception as e: print('PARSE_ERR',name,e); return None
+          idx=read('index.html')
+          for f in ['index.html','shops.html','meguri.html','en/shops.html','kami.html']:
+           t=read(f); d=vararr(t,'DATA')
+           print('DATAFILE',f,len(d) if d else None)
+           if d:
+            print(' PREF',dict(collections.Counter(x[1] for x in d)))
+            ac=collections.Counter(x[1]+'|'+x[2] for x in d)
+            print(' AREAS_TOP',ac.most_common(40))
+            print(' KEYAREAS',{k:ac.get(k) for k in ['東京都|高円寺','東京都|原宿','大阪府|アメリカ村','大阪府|アメ村','東京都|下北沢','東京都|渋谷','東京都|代官山','静岡県|静岡市','静岡県|浜松']})
+            print(' DUP_NAME_AREA',[k for k,v in collections.Counter(x[0]+'|'+x[2] for x in d).items() if v>1])
+          cols=vararr(idx,'COLUMNS'); print('INDEX_COLUMNS',len(cols) if cols else None)
+          colfiles=set(glob.glob('column/*.html'))
+          for f in ['column.html','links.html','zukan.html','index.html']:
+           hrefs=re.findall(r'href="(column/[^"]+\.html)"',read(f))
+           print('COLHREF',f,len(hrefs),len(set(hrefs)),'missing_files',sorted(set(hrefs)-colfiles)[:10],'not_listed',sorted(colfiles-set(hrefs))[:20])
+          if cols:
+           ch=[c[0] for c in cols]; print('COLUMNS_HREF',len(ch),len(set(ch)),'not_in_columns',sorted(colfiles-set(ch)),'missing',sorted(set(ch)-colfiles))
+          print('SHOP_FILES',len(glob.glob('shop/*.html')))
+          for f in ['genre/sneaker.html','highbrand-shops.html','highbrand.html']:
+           h=re.findall(r'href="(?:\.\./)?(shop/[^"]+\.html)"',read(f)); print('SHOPHREF',f,len(h),len(set(h)))
+          # prefecture article counts
+          prefs=['hokkaido','aomori','iwate','miyagi','akita','yamagata','fukushima','ibaraki','tochigi','gunma','saitama','chiba','tokyo','kanagawa','niigata','toyama','ishikawa','fukui','yamanashi','nagano','gifu','shizuoka','aichi','mie','shiga','kyoto','osaka','hyogo','nara','wakayama','tottori','shimane','okayama','hiroshima','yamaguchi','tokushima','kagawa','ehime','kochi','fukuoka','saga','nagasaki','kumamoto','oita','miyazaki','kagoshima','okinawa']
+          tot=0
+          for p in prefs:
+           t=read(p+'.html'); n=t.count('<article'); tot+=n; print('PREFPAGE',p,n,re.search(r'<title>(.*?)</title>',t).group(1)[:80])
+          print('PREFPAGE_SUM',tot)
+          for f in ['area/tokyo-koenji.html','area/tokyo-harajuku.html','area/osaka-americamura.html','area/tokyo-shimokitazawa.html','area/tokyo-shibuya.html','area/tokyo-daikanyama.html','tokyo.html','shizuoka.html']:
+           t=read(f); h=re.findall(r'href="(?:\.\./)?(shop/[^"]+\.html)"',t)
+           arts=re.findall(r'<article[^>]*class="([^"]*)"',t)
+           print('KEYPAGE',f,'articles',t.count('<article'),'shop_hrefs',len(h),'uniq',len(set(h)),'article_classes',collections.Counter(arts).most_common(5))
+           print(' HEADINGS',re.findall(r'<h[123][^>]*>(.*?)</h[123]>',t,re.S)[:25])
+          # context inventory for stale phrases
           files=[]
           for r,d,fs in os.walk('.'):
-           if '/.git' in r or r.startswith('./.git'): continue
-           d[:]=[x for x in d if x!='.git']
-           for f in fs: files.append(os.path.join(r,f)[2:])
-          print('TOTAL_FILES',len(files))
-          c=collections.Counter(f.split('/')[0] if '/' in f else '(root)' for f in files)
-          print('TOPDIRS',dict(c.most_common()))
-          for pat in ['*.html','column/*.html','area/*.html','shop/*.html','genre/*.html','en/*.html','en/**/*.html','assets/*','*.xml','*.txt','*.js','*.css']:
-           print('GLOB',pat,len(glob.glob(pat,recursive=True)),sorted(glob.glob(pat,recursive=True))[:20])
-          print('ROOT_HTML',sorted(glob.glob('*.html')))
-          print('COLUMN_FILES',sorted(glob.glob('column/*')))
-          print('AREA_FILES',sorted(glob.glob('area/*')))
-          print('GENRE_FILES',sorted(glob.glob('genre/*')))
-          print('EN_FILES',sorted(glob.glob('en/**/*',recursive=True)))
-          texts={}
-          for f in files:
-           if f.rsplit('.',1)[-1].lower() in ('html','txt','xml','js','css','json','md'):
-            try: texts[f]=open(f,encoding='utf-8',errors='ignore').read()
-            except: pass
-          idx=texts.get('index.html','')
-          print('INDEX_LEN',len(idx))
-          for kw in ['DATA','SHOPS','const ','let ','var ','fetch(','column','sneaker','スニーカー','ハイブランド']:
-           print('INDEX_KW',kw,idx.count(kw))
-          # lines in index mentioning data definitions / counts (truncated)
-          for i,line in enumerate(idx.splitlines(),1):
-           if re.search(r'(const|let|var)\s+[A-Za-z_$][\w$]*\s*=|DATA|fetch\(',line):
-            print('IDXDEF',i,line.strip()[:300])
-          # marker counts per root/area/genre page
-          for f in sorted(texts):
-           if '/' not in f or f.startswith(('area/','genre/')):
-            t=texts[f]
-            marks={m:len(re.findall(m,t)) for m in [r'class="[^"]*card',r'shop-card',r'class="shop',r'href="[^"]*shop/',r'href="\.\./shop/',r'<article',r'data-name',r'店舗詳細']}
-            title=re.search(r'<title>(.*?)</title>',t,re.S)
-            print('PAGE',f,'len',len(t),'title',(title.group(1).strip()[:120] if title else ''),'marks',marks)
-          # number contexts inventory
-          nums=['1,660','1660','1,563','1563','207','141','361','347','134','36','76','75','74','65','45','40','30','22','21','19','18','12','7','5','4']
-          for n in nums:
-           hits=[]
-           pat=re.compile(r'(?<![0-9])'+re.escape(n)+r'(?![0-9])')
-           for f,t in texts.items():
-            k=len(pat.findall(t))
-            if k: hits.append(f'{f}:{k}')
-           print('NUM',n,'files',len(hits),'total',sum(int(h.rsplit(':',1)[1]) for h in hits),hits[:80])
+           d[:]=[x for x in d if x not in ('.git',)]
+           for x in fs:
+            if x.rsplit('.',1)[-1] in ('html','txt','xml','js','css','json'): files.append(os.path.join(r,x)[2:])
+          pats=[r'141\s*本',r'全\s*141',r'207\s*本',r'コラム\s*207',r'347\s*(?:店|件|SHOPS)',r'東京都?[^<]{0,12}347',r'静岡[^<]{0,16}21\s*(?:店|件)',r'高円寺[^<]{0,24}(?:74|75|76)\s*(?:店|SHOPS)',r'(?:74|75|76)\s*(?:店|SHOPS)[^<]{0,24}高円寺',r'原宿[^<]{0,24}(?:30|40|45)\s*(?:店|SHOPS)',r'(?:アメ村|アメリカ村)[^<]{0,24}(?:18|19)\s*(?:店|SHOPS)',r'渋谷[^<]{0,24}(?:4|12)\s*(?:店|SHOPS)',r'代官山[^<]{0,24}(?:5|7)\s*(?:店|SHOPS)',r'Koenji[^<]{0,30}75',r'75\s*(?:shops|SHOPS)[^<]{0,30}Koenji',r'Harajuku[^<]{0,30}(?:30|40|45)',r'Americamura[^<]{0,30}(?:18|19)']
+          for pat in pats:
+           print('PAT',pat)
+           for f in files:
+            if f.startswith('shop/'): continue
+            t=read(f)
+            for m in re.finditer(pat,t):
+             s=t[max(0,m.start()-90):m.end()+90].replace('\n',' ')
+             print(' CTX',f,s[:220])
+          # index snippets
+          for kw in ['PREFECTURES','AREA GUIDE','meccaGrid','id="q"','placeholder','mapScroll','eventTicker','logo-lockup','回る順番マップ','文字 大','トップへ戻る','coord']:
+           for m in list(re.finditer(re.escape(kw),idx))[:4]:
+            print('IDXSNIP',kw,idx[max(0,m.start()-200):m.start()+500].replace('\n',' ')[:700])
+          for f in ['coordinate.html','coordinate-ladies.html','ladies-mix.html']:
+           t=read(f)
+           for kw in ['hero','label','FOR MEN','FOR LADIES']:
+            for m in list(re.finditer(kw,t))[:3]:
+             print('COORDSNIP',f,kw,t[max(0,m.start()-150):m.start()+400].replace('\n',' ')[:550])
+          # CSS rules of interest
+          css=read('assets/style.css')
+          styles='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',idx,re.S))
+          print('STYLE_CSS_LEN',len(css),'INDEX_STYLE_LEN',len(styles))
+          for label,txt in [('style.css',css),('index-style',styles)]:
+           for m in re.finditer(r'([^{}]+)\{([^{}]{0,500})\}',txt):
+            sel=m.group(1).strip()[-160:]
+            if re.search(r'map|tile|mecca|area|hero|logo|ticker|route|font|search|placeholder|card|grid|coord|label|fixed|bottom|overflow|white-space',sel+' '+m.group(2),re.I):
+             print('CSS',label,sel,'{',m.group(2).strip()[:400],'}')
+          sm=read('sitemap.xml'); print('SITEMAP_URLS',sm.count('<url>'),collections.Counter(re.findall(r'furugiya-db\.com/([a-z]+)/',sm)))
+          print('LINKS_HREFS',len(re.findall(r'href=',read('links.html'))))
           PY
-          cat AUDIT_COUNTS.txt
-      - name: Commit audit
+          wc -c AUDIT2.txt; head -c 2000 AUDIT2.txt
+      - name: Commit audit2
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
-          git add AUDIT_COUNTS.txt
-          git diff --cached --quiet || git commit -m 'audit: count inventory'
+          git add AUDIT2.txt
+          git diff --cached --quiet || git commit -m 'audit: phase2 counts and css'
           git pull --rebase origin main
           git push origin main
