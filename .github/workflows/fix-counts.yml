@@ -52,7 +52,7 @@ jobs:
           ('area/saga-takeo.html','saga','佐賀県','佐賀・武雄','saga-takeo-recommend','佐賀・武雄の古着屋10選｜武雄温泉駅前の名店を目的別に巡る','九州・沖縄'),
           ('area/saga-tosu.html','saga','佐賀県','佐賀・鳥栖','saga-tosu-recommend','佐賀・鳥栖の古着屋10選｜鳥栖駅前・本通の名店を目的別に巡る','九州・沖縄'),
           ('area/saitama-kawagoe.html','saitama','埼玉県','埼玉・川越','saitama-kawagoe-recommend','埼玉・川越の古着屋10選｜川越駅前・クレアモールの名店を目的別に巡る','関東'),
-          ('area/shiga-otsu.html','shiga','滋賀県','滋賀・大津','shiga-otsu-recommend','滋賀・大津の古着屋10選｜大津駅前・浜大津の名店を目的別に巡る','近畿'),
+          ('area/shiga-otsu.html','shiga','滋賀県','滋賀・大津','shiga-otsu-recommend','滋賀・大津の古着屋10選｜大津駅前・浜大津の名店を目的別に巡る','近畿')]
           expanded=0
           report=[]
           newcards=''
