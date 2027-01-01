@@ -1,0 +1,9 @@
+宮崎・都城 area_cards=4 chosen=['古着屋 WinK', '古着屋 South King', 'Used select shop シャンヴル', 'Vintage Clothing Store GOGO']
+宮崎・延岡 area_cards=4 chosen=['milume', '古着屋ハート', 'Bis！！（ビス）', '古着屋ジッカ']
+長野 area_cards=8 chosen=['NOTIME長野店', '古着屋Retro', '古着屋COMMA', 'COUNTER CULTUER', 'SOMEWHERE STORE', 'Nora', 'POUR ROOM', '"18"YARD\'s']
+新潟・万代 area_cards=2 chosen=['GRAPEFRUIT MOON 新潟', 'mixjuicestore']
+新潟・長岡 area_cards=4 chosen=['NAVY', 'Rock-A-Hula', 'VAMP', 'leave me alone']
+yamagata_cards=1
+area_total=144 area_no_recommend=['area/aichi-sakae.html', 'area/fukushima-fukushima.html', 'area/miyagi-chuo.html', 'area/miyagi-furukawa.html', 'area/osaka-horie.html', 'area/osaka-shinsaibashi.html', 'area/saga-karatsu.html', 'area/saga-takeo.html', 'area/saga-tosu.html', 'area/saitama-kawagoe.html', 'area/shiga-otsu.html', 'area/shiga-ritto.html', 'area/shizuoka-hamamatsu.html', 'area/tochigi-oyama.html', 'area/tottori-yonago-shi.html', 'area/yamagata-sakata.html', 'area/yamagata-tsuruoka.html', 'area/yamaguchi-iwakuni.html', 'area/yamaguchi-shimonoseki.html', 'area/yamaguchi-shunan.html', 'area/yamaguchi-ube.html']
+diff_total=127 diff_done=127
+expanded_cards=12

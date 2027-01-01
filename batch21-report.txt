@@ -1,9 +1,0 @@
-岩手・花巻 area_cards=3 chosen=['BLEND STORE', 'THE1989', 'COAL TAR']
-鎌倉・長谷 area_cards=3 chosen=['SEGAL 鎌倉店', 'Bent', '小舟古着商店']
-神奈川・逗子 area_cards=4 chosen=['The Coast General Store', 'LUCKY RECYCLE MARKET', 'TICKING STORE', 'British wax-jacket market ZUSHI headquarters']
-三重・鈴鹿 area_cards=3 chosen=['KICKBACK', 'chikusuto vintage', '古着屋PRESS 鈴鹿店']
-仙台・駅前 area_cards=3 chosen=['古着屋JAM 仙台店', 'Top of the Hill 仙台PARCO店', 'US JUNK MARKET']
-yamagata_cards=0
-area_total=144 area_no_recommend=['area/aichi-sakae.html', 'area/fukushima-fukushima.html', 'area/miyagi-chuo.html', 'area/miyagi-furukawa.html', 'area/miyazaki-miyakonojo.html', 'area/miyazaki-nobeoka.html', 'area/nagano-nagano.html', 'area/niigata-bandai.html', 'area/niigata-nagaoka.html', 'area/osaka-horie.html', 'area/osaka-shinsaibashi.html', 'area/saga-karatsu.html', 'area/saga-takeo.html', 'area/saga-tosu.html', 'area/saitama-kawagoe.html', 'area/shiga-otsu.html', 'area/shiga-ritto.html', 'area/shizuoka-hamamatsu.html', 'area/tochigi-oyama.html', 'area/tottori-yonago-shi.html', 'area/yamagata-sakata.html', 'area/yamagata-tsuruoka.html', 'area/yamaguchi-iwakuni.html', 'area/yamaguchi-shimonoseki.html', 'area/yamaguchi-shunan.html', 'area/yamaguchi-ube.html']
-diff_total=122 diff_done=122
-expanded_cards=4
