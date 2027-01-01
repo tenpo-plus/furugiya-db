@@ -1176,7 +1176,7 @@ function normShopQ(s){return String(s||'').toLowerCase().replace(/[\s　]+/g,'')
 function renderShopResults(q){
   var box=$('#slResults');q=normShopQ(q);
   if(!shopIndex){box.innerHTML='<p class="sl-empty">店舗データを読み込み中…</p>';return;}
-  if(!q){box.innerHTML='<p class="sl-empty">店名やエリアで検索して、自店を選んでください（掲載1,618店から選択）。</p>';return;}
+  if(!q){box.innerHTML='<p class="sl-empty">店名やエリアで検索して、自店を選んでください（掲載1,668店から選択）。</p>';return;}
   var hits=[];
   for(var i=0;i<shopIndex.length;i++){
     var r=shopIndex[i],name=normShopQ(r[0]),area=normShopQ(r[1]+r[2]);
