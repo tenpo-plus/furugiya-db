@@ -1,6 +1,0 @@
-梅田 area_cards=23 chosen=['Pigsty 梅田店', 'BIG TIME 梅田 NU茶屋町', 'KINJI 梅田HEPFIVE店', 'POPEYE', '古着屋olfe. 中崎町店', 'lila 中崎本店', 'pug 大阪本店', '古着屋 園', '古着屋 有色 本店', 'TAU']
-梅田 area_cards=23 chosen=['Pigsty 梅田店', 'BIG TIME 梅田 NU茶屋町', 'KINJI 梅田HEPFIVE店', 'POPEYE', '古着屋olfe. 中崎町店', 'lila 中崎本店', 'pug 大阪本店', '古着屋 園', '古着屋 有色 本店', 'TAU']
-梅田 area_cards=23 chosen=['Pigsty 梅田店', 'BIG TIME 梅田 NU茶屋町', 'KINJI 梅田HEPFIVE店', 'POPEYE', '古着屋olfe. 中崎町店', 'lila 中崎本店', 'pug 大阪本店', '古着屋 園', '古着屋 有色 本店', 'TAU']
-梅田 area_cards=23 chosen=['Pigsty 梅田店', 'BIG TIME 梅田 NU茶屋町', 'KINJI 梅田HEPFIVE店', 'POPEYE', '古着屋olfe. 中崎町店', 'lila 中崎本店', 'pug 大阪本店', '古着屋 園', '古着屋 有色 本店', 'TAU']
-梅田 area_cards=23 chosen=['Pigsty 梅田店', 'BIG TIME 梅田 NU茶屋町', 'KINJI 梅田HEPFIVE店', 'POPEYE', '古着屋olfe. 中崎町店', 'lila 中崎本店', 'pug 大阪本店', '古着屋 園', '古着屋 有色 本店', 'TAU']
-expanded_cards=0
