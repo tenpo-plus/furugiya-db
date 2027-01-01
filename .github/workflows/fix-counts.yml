@@ -92,7 +92,7 @@ jobs:
           for _f in glob.glob('column/*-recommend.html'):
                _t=rd(_f)
                if 'data-diff' in _t:
-               DIFFDONE+=1; continue
+                DIFFDONE+=1; continue
               _m=re.search(r'<h1[^>]*>([^<]+)</h1>',_t); _c=re.split(r'の古着屋',_m.group(1))[0] if _m else 'この街'
              _s=re.findall(r'<h3[^>]*>\d+\.\s*<a[^>]*>([^<]+)</a>',_t); _first=_s[0] if _s else '目的別早見表の1店目'
              _n=re.search(r'早見表（(\d+)店）',_t); _cnt=int(_n.group(1)) if _n else 10; _time='3〜4時間' if _cnt>=10 else '2時間前後' if _cnt>=7 else '1〜2時間'
