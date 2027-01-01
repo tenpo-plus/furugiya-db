@@ -1,8 +1,0 @@
-中崎町 area_cards=19 chosen=['POPEYE', '古着屋olfe. 中崎町店', 'lila 中崎本店', 'pug 大阪本店', '古着屋 園', '古着屋 有色 本店', 'TAU', 'green pepe', 'McCANDRESS', 'AURA 本店']
-中目黒 area_cards=25 chosen=['JANTIQUES 中目黒', "JUMPIN' JAP FLASH", 'mAnchies', 'olgou', 'barr vintage select store 中目黒店', 'CaNARi nakameguro', 'TOKYO LAMPOON', 'UN CINQ', 'Leah-K 中目黒店', 'H used&vintage clothing']
-祐天寺 area_cards=20 chosen=['Arms Clothing Store 祐天寺店', 'Gabber', 'tonari', 'Unsung Hero', 'HOLIDAY WORKS 祐天寺', 'ON THE HILL', 'Newport Vintage', 'archeologie', 'garden730', '古着屋RIVET yutenji']
-福井 area_cards=17 chosen=['NOTIME 福井店', 'Basement Circus', 'FAIRY', 'ONELOOM', '古着屋HOPPER', 'bud store', 'FEELS LIKE.', 'HANBUNKO', 'Hot Dawgs', 'Cultuart Hatch']
-高知 area_cards=17 chosen=['古着屋オーバーズ 高知店', 'BACK STAGE', '古着屋SPICE 帯屋町店', 'マルキンストア 高知', '古着屋 LOTUS', 'QUALIA vintage', 'Medium', '古着屋 HWG', 'eski.', '古着屋 Adio']
-FIXES
-area/kagawa-takamatsu.html title 16->20
-expanded_cards=201
