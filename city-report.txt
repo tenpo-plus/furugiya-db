@@ -1,8 +1,0 @@
-徳島県 cards=20 files=['tokushima.html', 'area/tokushima-tokushima.html']
-香川県 cards=23 files=['kagawa.html', 'area/kagawa-takamatsu.html']
-富山県 cards=21 files=['toyama.html', 'area/toyama-takaoka.html', 'area/toyama-toyama.html']
-column tokushima-recommend chosen=['無人古着屋SELFURUGI 徳島沖浜店', 'meet me Here', 'Francis', '魂の古着屋 RUDO', 'trade style', 'cymbidium vintage', 'RETRODOLL', 'TRAVERSE', 'Selfish Clothing Store', 'ours used clothing']
-column takamatsu-recommend chosen=['栗金商店', 'ROCK STEADY', 'dada', 'fog', 'FUZZ', '青い羊 for Vintage Lovers', 'MUZIN田町店', 'タマチスリフト', '裏風狸', 'GRIND']
-column toyama-recommend chosen=['FOREMOST TOYAMA', 'memy', '古着屋HAMA', 'BRIDGE', 'Shoobee Doobee', 'JENCO INSPIRED STYLE', '古着屋 Sei vintage', '古着屋十人十色', '無人古着屋SELFURUGI富山田中町店', '85-Store（ハコストア）']
-DATA total=1689 expanded=0
-expanded_cards=47 added=['MUZIN田町店', 'タマチスリフト', '裏風狸', 'GRIND', '85-Store（ハコストア）']
