@@ -1,0 +1,7 @@
+大阪・心斎橋 area_cards=16 chosen=['Pigsty', 'サントニブンノイチ 大阪店', '古着屋Fugs', 'CHAPPIE', '古着屋 KAKAVAKA 大阪本店', 'AURA LONDON VINTAGE', 'ASAGI', 'MAPPA used', 'MAMA LION', '古着屋サマンサ']
+大阪・堀江 area_cards=3 chosen=['frasco', 'LARA VINTAGE', 'CALICO']
+青森・弘前 area_cards=7 chosen=['SEESAW', 'Float', 'BUTTON UP CLOTHING', 'BELIEVER', 'THE FICTION', '古着屋B', 'Rep']
+仙台・本町 area_cards=6 chosen=['Utah', 'elie', '古着屋ROI', '古着・雑貨の店「かるた」', 'SQUAT 仙台店']
+福島・郡山 area_cards=9 chosen=['デザートスノー郡山', 'Pickle Used & Vintage', 'LITHIUM', 'sai', 'SLUT KORIYAMA', 'ALL MY LOVING', 'USED CLOTHING HOUSE A', 'Clover Over Dover', 'BEGGAR']
+大分・別府 area_cards=5 chosen=['古着屋 西海岸 別府店', '古着屋JINX', 'Re.all vintage', 'used clothes_a・part', 'Style別府店']
+expanded_cards=9
