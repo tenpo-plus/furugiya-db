@@ -1,0 +1,6 @@
+青森 area_cards=10 chosen=['KEY to the CITY BOUTIQUE', 'ESSENCE', 'SKUNK', 'Y.TRIP', 'PINUP MOM', 'SUN AND SEA', 'unfold', 'TOY SOLDIERS', '趣味屋', '古着屋 DIG TIME']
+秋田 area_cards=10 chosen=['SINUS.', 'iibe', 'Felis', 'Gallant-doo', 'BOROS', 'Safari', 'OLD SKOOL 秋田店', 'FANCYWALK', '古着屋Alright', 'セカンドストリート 茨島店']
+宮崎 area_cards=10 chosen=['NOTIME 宮崎店', 'BLUE TRUCK', 'Taffee', 'JOLT', '古着屋 FREEKS', 'Bintan Vintage', '古着&USA impact', '古着屋quip', 'ALL TONE VINTAGE', 'ヨーロッパ古着alconne']
+長崎 area_cards=6 chosen=['ジャムルゥ', '五鉄', '古着屋 GARAKUTA', 'PAT', 'marna vintage store', '古着屋 henka']
+佐賀 area_cards=7 chosen=['古着屋センヤイチバ南部バイパス店', '佐賀の古着屋Koichi', 'THE AFTER', '古着屋 CLOTHROAD佐賀', 'Snow & Merry', '古着屋55055', 'オフハウスイオン佐賀店']
+expanded_cards=35
