@@ -1,8 +1,0 @@
-fujisawa_cards=10
-kamakura_cards=11
-kanagawa_cards=156
-shopfiles=1710
-index_new=[1, 1, 1]
-shops_new=[1, 1, 1]
-sitemap_new=[1, 1, 1]
-column_items=10
