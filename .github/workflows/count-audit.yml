@@ -141,8 +141,8 @@ jobs:
           fav=texts.get('assets/favorites.js','')
           if 'mobile-fix-20270101' not in fav:
            texts['assets/favorites.js']=fav+"\n;(function(){var s=document.createElement('style');s.id='mobile-fix-20270101';s.textContent="+json.dumps(GLOBAL)+";document.head.appendChild(s);})();\n"
-          for f,css in [('index.html',INDEX),('coordinate.html',COORD),('coordinate-ladies.html',COORD),('ladies-mix.html',COORD)]:
-           if 'mobile-fix-20270101' not in texts[f] and '</head>' in texts[f]: texts[f]=texts[f].replace('</head>',css+'</head>',1); print('CSS_INJECT',f)
+          for f,css in [('index.html',INDEX),('coordinate.html',COORD),('coordinate-ladies.html',COORD),('ladies-mix.html',COORD),('coordinate-kids.html',COORD)]:
+           if f in texts and 'mobile-fix-20270101' not in texts[f] and '</head>' in texts[f]: texts[f]=texts[f].replace('</head>',css+'</head>',1); print('CSS_INJECT',f)
           # write changed
           changed=[]
           for f in texts:
@@ -171,4 +171,4 @@ jobs:
           git diff --cached --stat
           git diff --cached --quiet || git commit -m 'fix: unify shop/column counts and mobile overflow'
           git pull --rebase origin main
-          git push origin main
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin main && break || sleep 5; done
