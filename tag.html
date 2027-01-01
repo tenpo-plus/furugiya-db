@@ -42,4 +42,4 @@
 </main>
 <script>(function(){var b=document.getElementById('brand'),k=document.getElementById('kw'),cards=[].slice.call(document.querySelectorAll('.card'));function f(){var n=0;cards.forEach(function(c){var ok=(!b.value||c.dataset.brand===b.value)&&(!k.value||c.dataset.search.indexOf(k.value)>-1);c.style.display=ok?'':'none';if(ok)n++;});document.getElementById('count').textContent=n+'件表示中';document.getElementById('none').hidden=n>0;}b.addEventListener('change',f);k.addEventListener('input',f);f();})();</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script>
-<script src="assets/favorites.js" defer></script></body></html>
+<script src="assets/favorites.js?v=20270101" defer></script></body></html>

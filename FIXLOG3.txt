@@ -1,0 +1,22 @@
+MODE fix
+ACCARD tokyo.html 代官山 5 -> 7
+ACCARD tokyo.html 原宿 30 -> 45
+ACCARD tokyo.html 高円寺 74 -> 76
+ACCARD tokyo.html 渋谷 4 -> 12
+ACCARD osaka.html アメリカ村 18 -> 19
+ACCARD miyagi.html 仙台駅前 4 -> 3
+ACCARD miyagi.html 本町 6 -> 5
+ACCARD kanagawa.html 元町 5 -> 15
+ACCARD kanagawa.html 川崎 6 -> 7
+ACCARD kanagawa.html 本厚木 3 -> 4
+ACCARD kyoto.html 御幸町 5 -> 6
+TOKYO334 tokyo.html 1
+TOKYO334 highbrand.html 1
+TOKYO334 column/furugiya-map-guide.html 1
+CSS3
+FAV3
+CHANGED 2107 ['gunma.html', 'okayama.html', 'kumamoto.html', 'guide.html', 'index.html', 'kochi.html', 'iwate.html', 'fukui.html', 'aomori.html', 'tottori.html', 'highbrand-shops.html', 'yamanashi.html', 'ibaraki.html', 'coordinate.html', 'size.html', 'hokkaido.html', 'nagasaki.html', 'ishikawa.html', 'tokyo.html', 'fukuoka.html', 'shizuoka.html', 'yamagata.html', 'column.html', 'fukushima.html', 'mie.html', 'yamaguchi.html', 'privacy.html', 'toyama.html', 'shiga.html', 'osaka.html', 'hyogo.html', 'links.html', 'tochigi.html', 'shimane.html', 'kagawa.html', 'kagoshima.html', 'about.html', 'nagano.html', 'okinawa.html', 'saitama.html']
+REMAIN ac-note">(?:74|30|4|5|18)店 ['hokkaido.html', 'tokyo.html', 'osaka.html', 'aichi.html', 'kyoto.html', 'miyagi.html', 'kanagawa.html']
+REMAIN 141\s*本 []
+REMAIN 207\s*本 []
+REMAIN 東京都は(?:334|347)店 []
