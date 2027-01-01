@@ -172,7 +172,7 @@ jobs:
               done+=1
           if os.path.exists('batch11-report.txt'):
               os.remove('batch11-report.txt')
-          report.append('diff_total='+str(total)+' diff_done='+str(done))
+          [wr('column/'+s+'.html',re.sub(r'(data-diff="1"><h2>.*?</h2>)',r'\1<h3>目的別のおすすめの回り方</h3><p>安く掘りたい日は大型店・無人店・均一価格の店、一点物を狙う日は専門店、レディースやユーロを探す日は目的別早見表の特徴欄で系統が合う店から回るのが近道です。目的を1つに絞ると店ごとの違いが見えやすくなります。</p>',rd('column/'+s+'.html'),count=1)) if '目的別のおすすめの回り方' not in rd('column/'+s+'.html') else None for s in ['ikebukuro-recommend','shimokitazawa-recommend','koenji-recommend','harajuku-recommend','amerikamura-recommend','osu-recommend','kobe-motomachi-recommend','daimyo-recommend','sendai-recommend','kyoto-recommend']];report.append('diff_total='+str(total)+' diff_done='+str(done))
           wr('batch12-report.txt','\n'.join(report)+'\nexpanded_cards='+str(expanded)+'\n')
           print(report)
           PY
