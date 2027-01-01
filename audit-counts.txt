@@ -1,29 +1,18 @@
-MEASURE shopfiles=1683 column=221 area=144 genre=9
-MEASURE preftitlesum=1666
-COUNTS {'北海道': 41, '青森県': 21, '岩手県': 21, '宮城県': 36, '秋田県': 20, '山形県': 20, '福島県': 20, '茨城県': 21, '栃木県': 21, '群馬県': 21, '埼玉県': 31, '千葉県': 27, '東京都': 369, '神奈川県': 147, '新潟県': 26, '富山県': 20, '石川県': 22, '福井県': 21, '山梨県': 25, '長野県': 21, '岐阜県': 21, '静岡県': 22, '愛知県': 58, '三重県': 20, '滋賀県': 22, '京都府': 31, '大阪府': 83, '兵庫県': 40, '奈良県': 20, '和歌山県': 20, '鳥取県': 20, '島根県': 20, '岡山県': 20, '広島県': 23, '山口県': 23, '徳島県': 20, '香川県': 19, '愛媛県': 20, '高知県': 19, '福岡県': 43, '佐賀県': 19, '長崎県': 21, '熊本県': 27, '大分県': 20, '宮崎県': 21, '鹿児島県': 20, '沖縄県': 23, '大須': 24, '鶴舞': 5, '矢場町': 3, '秋田': 10, '青森': 10, '八戸': 4, '弘前': 7, '船橋': 2, '木更津': 3, '松戸': 3, '今治': 4, '松山': 13, '新居浜': 3, '福井': 17, '大名': 14, '今泉': 6, '福島': 4, 'いわき': 6, '郡山': 9, '岐阜': 12, '桐生': 4, '前橋': 4, '高崎': 9, '袋町': 5, '尾道': 3, '旭川': 3, '函館': 3, '大通': 5, 'すすきの': 3, '狸小路': 12, '神戸トアウエスト': 4, '水戸': 12, 'つくば': 6, '片町': 4, '里見町': 3, '竪町': 10, '花巻': 3, '盛岡': 10, '奥州': 5, '高松': 16, '鹿児島市': 5, '霧島市': 4, '天文館': 8, '藤沢': 7, '白楽': 4, '平塚': 8, '本厚木': 4, '石川町': 7, '鎌倉(長谷)': 3, '鎌倉': 9, '川崎': 7, '元住吉': 6, '小田原': 5, '鶴見': 4, '横須賀': 6, '逗子': 4, '高知': 17, '御幸町': 6, '河原町': 6, '寺町': 4, '鈴鹿': 3, '四日市': 7, '中央': 9, '古川': 3, '本町': 6, '一番町': 9, '仙台駅前': 3, '都城市': 4, '宮崎市': 10, '延岡市': 4, '松本': 7, '長野': 8, '長崎市': 6, '佐世保': 6, '思案橋': 6, '奈良': 13, '万代': 2, '古町': 14, '長岡': 4, '別府市': 5, '大分市': 13, '表町': 3, '津山': 3, '那覇': 9, 'アメリカ村': 19, '堀江': 4, '中崎町': 19, '南船場': 4, '唐津': 3, '佐賀市': 7, '武雄': 3, '鳥栖': 3, '川越': 4, '川口': 5, '大宮': 9, '近江八幡': 5, '大津': 4, '栗東': 3, '出雲市': 8, '松江市': 10, '浜松': 6, '静岡市': 11, '小山': 4, '宇都宮': 12, '徳島': 18, '阿佐ヶ谷': 9, '浅草': 4, '代官山': 7, '学芸大学': 3, '八王子': 4, '原宿': 45, '池袋': 12, '北千住': 3, '清澄白河': 4, '高円寺': 76, '町田': 15, '中目黒': 25, '中野': 11, '三軒茶屋': 3, '渋谷': 12, '下北沢': 65, '新宿': 3, '立川': 3, '祐天寺': 20, '鳥取市': 8, '米子市': 7, '米子市四日市町': 3, '高岡': 4, '富山': 10, '和歌山市': 13, '酒田': 4, '鶴岡': 5, '山形': 8, '岩国市': 3, '下関市': 3, '周南市': 5, '宇部市': 4, '山口市': 7, '甲府': 13, 'アメカジ': 459, 'ブランド': 248, 'デニム': 120, 'ヨーロッパ': 215, 'レディース': 270, 'ミリタリー': 197, 'スニーカー': 134, 'ストリート': 144, 'ヴィンテージ': 719}
-FIX genre9 index.html x1
-FIX genre9 links.html x2
-FIX en-shops en/shops.html x5
-FIX en-koenji en/koenji.html x3
-FIX column-itemlist column.html x1
-MEASURE areaguide-columns=132
-FIX shops-pages shops.html x1
-FIX shops-column shops.html x1
-MEASURE wear-data=1668
-FIX wear-count wear.html x1
-FIX index-breakdown index.html x1
-FIX index-breakdown2 index.html x1
-FIX data-breakdown data.html x1
-FIX name-count ヴィンテージ=719 index.html
-FIX name-count ヴィンテージ=719 highbrand-shops.html
-FIX name-count ヴィンテージ=719 highbrand.html
-FIX name-count ヨーロッパ=215 area/fukushima-fukushima.html
-FIX name-count 高松=16 index.html
-FIX name-count 高松=16 column.html
-FIX name-count 高松=16 kagawa.html
-FIX name-count 本町=6 miyagi.html
-FIX name-count 川越=4 saitama.html
-ENINDEX shops-nums ['226 shops', '65 shops', '76 shops', '45 shops', '11 shops', '25 shops', '20 shops', '668 shops', '668 shops', '668 shops']
-ENINDEX ctx class="no">T1–T6</span><h2>Tokyo Vintage Loop</h2></div> <p class="sub">Six Tokyo vintage neighborhoods on one circle — 226 shops. Tap a station, use the arrows, or swipe the circle.</p> <div class="loop-stage" role="navigation" aria-label="Tokyo vi
-MEASURE highbrand-shop-links=36
-CHANGED {'genre9': 3, 'en-shops': 5, 'en-koenji': 3, 'column-itemlist': 1, 'shops-pages': 1, 'shops-column': 1, 'wear-count': 1, 'index-breakdown': 1, 'index-breakdown2': 1, 'data-breakdown': 1, 'name-count': 9}
+FIX revert-highbrand index.html x2
+FIX revert-highbrand highbrand-shops.html x1
+FIX revert-highbrand highbrand.html x3
+FIX en-loop en/index.html x1
+FIX data-tokyo data.html x1
+FIX data-top3 data.html x1
+FIX data-tokyo-bar data.html x1
+COLCAT Counter({'エリアガイド': 42, 'アイテム選び': 29, '買い方入門': 24, 'ブランド知識': 24, 'バッグ鑑定': 22, 'モデルコース': 16, '時計・ジュエリー鑑定': 15, '古着の知識': 15, 'スニーカー': 12, '予算・価格': 12, 'ケア・お手入れ': 9, '売り方・買取': 8, 'サイズ・試着': 6, 'すべて': 1})
+COLCTX すべて （全221本）</h2><div class="chips"><button type="button" class="col-chip" data-cat="すべて" aria-pressed="true">すべて（217）</button><button type="button" class="col-chip" da
+COLCTX すべて hips"><button type="button" class="col-chip" data-cat="すべて" aria-pressed="true">すべて（217）</button><button type="button" class="col-chip" data-cat="買い方入門" aria-press
+COLCTX すべて ia-live="polite"></p><p id="columnNone" hidden>条件に合うコラムがありません。キーワードを短くするか、カテゴリを「すべて」に戻してみてください。</p></section><style>.col-chip{padding:5px 11px;font-size:.86rem;bor
+COLCTX すべて ><a href="column/air-jordan-1.html">エアジョーダン1の選び方｜中古で買うときの状態チェックと合わせ方</a></h3><p>すべての始まり、1985年の1。禁止の伝説の真相から、オリジナルとレトロの見分け方、中古チェックまでまとめました。</p></article><article cla
+COLCTX エリアガイド ssed="false">買い方入門（23）</button><button type="button" class="col-chip" data-cat="エリアガイド" aria-pressed="false">エリアガイド（40）</button><button type="button" class="col-chip"
+COLCTX エリアガイド n><button type="button" class="col-chip" data-cat="エリアガイド" aria-pressed="false">エリアガイド（40）</button><button type="button" class="col-chip" data-cat="モデルコース" aria-press
+COLCTX エリアガイド :var(--accent2)}</style><div class="cards"><article class="card" data-category="エリアガイド"><h3><a href="column/hiroshima-recommend.html">広島の古着屋10選｜袋町・本通・八丁堀を目的別に</a></h3
+COLCTX エリアガイド からブランド古着まで店ごとの違いと回る順番をまとめました。</p></article><article class="card" data-category="エリアガイド"><h3><a href="column/kyoto-recommend.html">京都の古着屋10選｜河原町・寺町・御幸町を目的別に</a></h3><p
+FIX column-chip-all column.html x1
+MEASURE column-cards=221
