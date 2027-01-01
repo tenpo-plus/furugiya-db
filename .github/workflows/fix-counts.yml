@@ -1,0 +1,24 @@
+name: fix-counts
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-counts.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace old counts
+        run: |
+          grep -rlE '1,660|コラム21[01]本' --include='*.html' --include='*.txt' --include='*.js' --include='*.xml' . | grep -v '^./.git/' | while read -r f; do sed -i -e 's/1,660店舗/1,668店舗/g' -e 's/1,660店/1,668店/g' -e 's/1,660 verified/1,668 verified/g' -e 's/1,660 shops/1,668 shops/g' -e 's/>1,660</>1,668</g' -e 's/data-count="1660"/data-count="1668"/g' -e 's/コラム210本/コラム221本/g' -e 's/コラム211本/コラム221本/g' "$f"; done
+          git diff --stat
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m '旧店舗数1,660表記を実測1,668店へ整合（コラム221本含む）'
+          git push
