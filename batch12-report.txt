@@ -1,7 +1,0 @@
-福島・いわき area_cards=6 chosen=['ALAYA', 'no.vel vintage used clothing', '辿う', '古着屋デテルミナシオン', '無人古着屋NOTIME いわき店', '古着屋NANA いわき店']
-埼玉・川口 area_cards=5 chosen=["JUNK SHOP SHELLY'S", 'JENNYS', '大東京', 'FLYING FARMER', 'BUS STOP']
-名古屋・鶴舞 area_cards=5 chosen=['pollen vintage', 'The Second Vintage Store', 'CLOVER', 'The 2nd closet', 'COMPASS']
-鳥取・米子 area_cards=3 chosen=['SPOT', 'FRANK CHUCK', '古着屋 百歩']
-島根・出雲 area_cards=8 chosen=['TACT', '古着屋En 出雲店', 'AGreat. USED CLOTHING STORE', 'STORE', '明日咲ク', 'chouettes', 'nil2', '古着屋LOG 大津店']
-diff_total=77 diff_done=77
-expanded_cards=0
