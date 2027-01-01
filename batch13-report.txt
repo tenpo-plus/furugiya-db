@@ -1,7 +1,0 @@
-岩手・奥州 area_cards=5 chosen=['笑店', '古着天国 OLD ROCKET', 'VILLAGE IMPORT', 'ユルク.', '服屋 TAKEGAHARA']
-神奈川・小田原 area_cards=5 chosen=['OFRECO', '350ml', '古着屋脳天気', '小市民商店', 'Hi Lo']
-横須賀 area_cards=6 chosen=['さいてい屋 衣笠店', 'スリフトショップ ディスコンチ', 'Vintage & Used PAST', '柿田商店', 'MOSS VINTAGE', 'SPEC☆01']
-京都・御幸町 area_cards=6 chosen=['PASTIME', 'BMC 本店', 'goat', 'ACHU', 'Haole', 'KINJI 京都店']
-長崎・佐世保 area_cards=6 chosen=['Instinkt', 'strike', 'torute', 'SOKO', '古着屋LUCY', 'Redlight']
-diff_total=82 diff_done=82
-expanded_cards=6
