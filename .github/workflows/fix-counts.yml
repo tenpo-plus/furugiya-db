@@ -11,126 +11,87 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Hiratsuka shops and column
+      - name: Expand short card descriptions Hiroshima Kanagawa
         run: |
           python3 - <<'PY'
-          import re,glob,json,os,html,urllib.parse
+          import re,glob,json,html
           def rd(p):
               try: return open(p,encoding='utf-8',errors='ignore').read()
               except: return ''
           def wr(p,s): open(p,'w',encoding='utf-8').write(s)
           def clean(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',s))).strip()
-          # Hiroshima area h2 cards expand from hiroshima.html expanded desc
-          h=rd('hiroshima.html'); descmap={}
-          for mm in re.finditer(r'<article class="card"><h3><a href="shop/([a-z0-9-]+)\.html">(.*?)</a></h3>.*?<p>(.*?)</p>',h,re.S):
-              descmap[mm.group(1)]=clean(mm.group(3))
-          ap='area/hiroshima-fukuromachi.html'; a=rd(ap)
-          def rep_area(mm):
-              slug,name,desc=mm.group(1),clean(mm.group(2)),clean(mm.group(3))
-              if slug in descmap and len(desc)<90 and 'LOWECO' not in name:
-                  return mm.group(0).replace(mm.group(3),html.escape(descmap[slug]))
-              return mm.group(0)
-          a2=re.sub(r'<article[^>]*>\s*<h2[^>]*><a href="\.\./shop/([a-z0-9-]+)\.html">(.*?)</a></h2>.*?<p[^>]*>(.*?)</p>',rep_area,a,flags=re.S)
-          if a2!=a: wr(ap,a2); print('hiroshima area expanded')
-          if os.path.exists('hiroshima-card-report.txt'): os.remove('hiroshima-card-report.txt')
-          SHOPS=[
-          ('3peace-hiratsuka','3peace古着卸売倉庫 関東倉庫','平塚市岡崎2976-1','10:00〜20:00・不定休（一般客は予約不要、最低購入金額5,000円の案内あり）','古着卸売倉庫・輸入古着','平塚市岡崎にある巨大な古着卸売倉庫。約5万着の古着が並ぶと公式案内で紹介され、業者向けの倉庫でありながら一般客にも開放されています。一般来店は予約不要で、最低購入金額5,000円の案内があるため、数着まとめて掘りたい日に向きます。駅からは離れるので車での来店が前提になります。','https://3peace.shop'),
-          ('global-stock-market-hiratsuka','GLOBAL STOCK MARKET OSC湘南シティ店','平塚市代官町33-1 OSC湘南シティ1F','10:00〜20:00・無休（施設案内）','低価格古着・子供服','OSC湘南シティ1階にある古着店。豊富な品揃えと手頃な価格が特徴で、古着の子供服も取り扱いが案内されています。平塚駅南口から歩いて行ける施設内にあるため、買い物のついでに寄りやすい一軒です。公式Instagramで入荷情報を確認できます。','https://shonan-city.com/shopguide/global-stock-market'),
-          ('catona-hiratsuka-beniyacho','Catona 平塚紅谷町店','平塚市紅谷町12-24','10:30〜18:00・年末年始休業','レディース・リサイクルブティック','湘南発祥のリサイクルブティックCatonaの平塚紅谷町店。平塚駅から徒歩圏の紅谷町にあり、レディースを中心に状態のよい服を探しやすい店です。買取や委託販売の案内もあり、売る側の相談もできます。チェーン店のため当サイトではこの1店舗として掲載しています。','http://catona.jp/'),
-          ]
-          def card(s,prefix=''):
-              slug,name,addr,hours,genre,desc,off=s
-              q=urllib.parse.quote('神奈川県'+addr+' '+name)
-              return f'<article class="card"><h3><a href="{prefix}shop/{slug}.html">{name}</a></h3><span class="area">平塚</span><p>{desc}</p><p>住所：神奈川県{addr}／営業時間：{hours}</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">Googleマップで開く</a></article>'
-          added=[]
-          for s in SHOPS:
-              slug,name,addr,hours,genre,desc,off=s
-              p=f'shop/{slug}.html'
-              if os.path.exists(p): continue
-              q=urllib.parse.quote('神奈川県'+addr+' '+name)
-              wr(p,f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name}（神奈川県・平塚）｜古着屋データベース</title><meta name="description" content="{name}は神奈川県{addr}の古着屋。{genre}を扱います。営業時間・住所・Googleマップを掲載。"><link rel="canonical" href="https://furugiya-db.com/shop/{slug}.html"><link rel="icon" href="/favicon.ico"><script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script><style>body{{font-family:sans-serif;margin:0;background:#f6f7f9;color:#191d23;line-height:1.8}}main{{width:min(860px,100%);margin:auto;padding:24px 18px 56px}}.card{{background:#fff;border:1px solid #d8dde5;border-radius:14px;padding:18px}}a{{color:#1748b5}}table{{width:100%;border-collapse:collapse}}th,td{{border-bottom:1px solid #e5e8ee;padding:10px;text-align:left;vertical-align:top}}</style></head><body><main><p><a href="../index.html">トップ</a> ＞ <a href="../kanagawa.html">神奈川県の古着屋</a> ＞ <a href="../area/kanagawa-hiratsuka.html">平塚</a> ＞ {name}</p><h1>{name}</h1><div class="card"><p>{desc}</p><table><tr><th>エリア</th><td>神奈川県・平塚</td></tr><tr><th>住所</th><td>神奈川県{addr}</td></tr><tr><th>営業時間</th><td>{hours}</td></tr><tr><th>主なジャンル</th><td>{genre}</td></tr><tr><th>公式案内</th><td><a href="{off}" target="_blank" rel="noopener">公式サイト／施設案内</a></td></tr></table><p><a href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">Googleマップで開く</a></p><p>営業時間や定休日は変更されることがあります。来店前に公式案内でご確認ください（2027年1月2日確認）。</p></div><h2>あわせて読みたい</h2><p><a href="../column/hiratsuka-recommend.html">平塚の古着屋10選コラム</a>／<a href="../area/kanagawa-hiratsuka.html">平塚エリアの古着屋</a>／<a href="../kanagawa.html">神奈川県の古着屋一覧</a></p></main><script src="../assets/favorites.js?v=20270101"></script></body></html>''')
-              added.append(s)
-          print('added',len(added))
-          n=len(added)
-          # existing hiratsuka shops from area page
-          area=rd('area/kanagawa-hiratsuka.html')
-          existing=[]
-          for mm in re.finditer(r'<article[^>]*>\s*<h2[^>]*><a href="\.\./shop/([a-z0-9-]+)\.html">(.*?)</a></h2>.*?<p[^>]*>(.*?)</p>',area,re.S):
-              existing.append((mm.group(1),clean(mm.group(2)),clean(mm.group(3))))
-          print('existing',existing)
-          if n:
-              for s in added:
-                  if s[0] not in area:
-                      pos=area.find('神奈川県の他のエリア')
-                      start=area.rfind('<h2',0,pos)
-                      area=area[:start]+card(s,'../')+area[start:]
-              area=area.replace('平塚の古着屋8店','平塚の古着屋11店').replace('平塚の古着屋（8店）','平塚の古着屋（11店）').replace('古着屋を8店掲載','古着屋を11店掲載').replace('8店の古着屋を掲載','11店の古着屋を掲載').replace('古着屋8店を一覧','古着屋11店を一覧')
-              area=re.sub(r'"numberOfItems":\s*8','"numberOfItems": 11',area)
-              wr('area/kanagawa-hiratsuka.html',area)
-              k=rd('kanagawa.html')
-              tm=re.search(r'<title>神奈川県の古着屋(\d+)店',k)
-              oldk=int(tm.group(1)) if tm else 0; newk=oldk+n
-              print('kanagawa',oldk,newk)
-              for s in added:
-                  if s[0] not in k:
-                      mh=re.search(r'<h2[^>]*>平塚の古着屋（\d+店）</h2>',k)
-                      if mh:
-                          nxt=k.find('<h2',mh.end()); k=k[:nxt]+card(s)+k[nxt:]
-                      else:
-                          pos=k.find('都道府県から探す'); start=k.rfind('<h2',0,pos)
-                          k=k[:start]+'<h2>平塚の古着屋（11店）</h2>'+card(s)+k[start:]
-              k=re.sub(r'平塚の古着屋（8店）','平塚の古着屋（11店）',k)
-              if oldk:
-                  k=k.replace(f'神奈川県の古着屋{oldk}店',f'神奈川県の古着屋{newk}店').replace(f'古着屋を{oldk}店掲載',f'古着屋を{newk}店掲載').replace(f'神奈川県の古着屋（{oldk}店）',f'神奈川県の古着屋（{newk}店）')
-                  k=re.sub(r'"numberOfItems":\s*'+str(oldk),f'"numberOfItems": {newk}',k)
-              wr('kanagawa.html',k)
-              sm=rd('sitemap.xml')
-              urls=''.join(f'<url><loc>https://furugiya-db.com/shop/{s[0]}.html</loc><lastmod>2027-01-02</lastmod></url>' for s in added if s[0] not in sm)
-              if 'hiratsuka-recommend' not in sm: urls+='<url><loc>https://furugiya-db.com/column/hiratsuka-recommend.html</loc><lastmod>2027-01-02</lastmod></url>'
-              if urls: wr('sitemap.xml',sm.replace('</urlset>',urls+'</urlset>'))
-              idx=rd('index.html'); m=re.search(r'var DATA\s*=\s*(\[.*?\]);',idx,re.S); data=json.loads(m.group(1)); names=set(r[0] for r in data)
-              new=[[s[1],'神奈川県','平塚',s[5]+f' 住所：神奈川県{s[2]}、{s[3]}','神奈川県'+s[2]] for s in added if s[1] not in names]
-              if new:
-                  wr('index.html',idx[:m.start(1)]+json.dumps(data+new,ensure_ascii=False,separators=(',',':'))+idx[m.end(1):])
-              print('DATA',len(data),'->',len(data)+len(new))
-          # column 10 shops: existing 8 + 3peace + GLOBAL
-          sel=existing[:8]+[(SHOPS[0][0],SHOPS[0][1],SHOPS[0][5]),(SHOPS[1][0],SHOPS[1][1],SHOPS[1][5])]
-          purposes=['ららぽーとでヴィンテージ','ストリート・リペア','ストリート系','婦人服・天然素材','西海岸風・雑貨','デザイナーズ','アメカジ・ミリタリー','ららぽーとで幅広く','卸倉庫で大量に掘る','低価格・子供服']
-          rows=''.join(f'<tr><td>{purposes[i] if i<len(purposes) else "目的別"}</td><td><a href="../shop/{s[0]}.html">{s[1]}</a></td></tr>' for i,s in enumerate(sel))
-          cards=''.join(f'<div class="card"><h3>{i+1}. {s[1]}</h3><p>{s[2]}</p><p><a href="../shop/{s[0]}.html">{s[1]}の店舗ページ →</a></p></div>' for i,s in enumerate(sel))
-          items=','.join('{'+f'"@type":"ListItem","position":{i+1},"name":"{s[1]}","url":"https://furugiya-db.com/shop/{s[0]}.html"'+'}' for i,s in enumerate(sel))
-          title='平塚の古着屋10選｜湘南の掘り出し物は駅前とららぽーとと卸倉庫にあり'
-          col=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}【古着屋データベース】</title><meta name="description" content="平塚の古着屋11店から目的別に10店を厳選。ららぽーと湘南平塚、駅前のストリート系、3peace古着卸売倉庫まで、店ごとの違いと回る順番、FAQをまとめました。"><link rel="canonical" href="https://furugiya-db.com/column/hiratsuka-recommend.html"><meta property="og:title" content="{title}"><meta property="og:description" content="平塚の古着屋11店から目的別10選。回る順番とFAQ付き。"><meta property="og:type" content="article"><meta property="og:url" content="https://furugiya-db.com/column/hiratsuka-recommend.html"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="../assets/column.css?v=20261228f"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet"><script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script><script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{title}","dateModified":"2027-01-02","author":{{"@type":"Organization","name":"古着屋データベース"}}}}</script><script type="application/ld+json">{{"@context":"https://schema.org","@type":"ItemList","numberOfItems":10,"itemListElement":[{items}]}}</script></head><body><header class="top"><a href="../index.html">古着屋DB<span>FURUGIYA DATABASE COLUMN</span></a><nav><a href="../index.html">古着屋を探す</a><a href="../column.html">コラム</a></nav></header><main class="wrap"><div class="breadcrumb"><a href="../index.html">トップ</a> ＞ <a href="../column.html">コラム一覧</a> ＞ 平塚の古着屋10選</div><article class="article"><span class="cat">エリアガイド</span><h1>{title}</h1><p class="byline">著者：古着屋データベース運営者｜最終更新日：2027年1月2日</p><p class="lead">平塚は当サイト掲載11店。駅前の個人店、ららぽーと湘南平塚の大型店、郊外の古着卸売倉庫と、店の性格がはっきり分かれるのが面白いエリアです。目的別に10店を選んだので、まず行きたい店を決めてから回るのがおすすめです。</p><h2>目的別・早見表</h2><table><thead><tr><th>目的</th><th>おすすめ</th></tr></thead><tbody>{rows}</tbody></table><h2>おすすめ10店</h2>{cards}<h2>回る順番の目安</h2><p><strong>駅前コース：</strong>DACT→SALVATION WEAR→P.K Used Clothing→Catona平塚紅谷町店。駅西口周辺を歩いて回れる距離で、ストリート系から婦人服まで比べられます。</p><p><strong>ららぽーとコース：</strong>ANTIQULTUREとGEORGE AND KEWPiEを続けて見比べると、同じ施設内でもヴィンテージの選び方の違いが分かります。OSC湘南シティのGLOBAL STOCK MARKETも南口側で組み合わせやすい立地です。</p><p><strong>掘り出し物コース：</strong>車がある日は3peace古着卸売倉庫で大量の在庫を掘り、帰りにDUDE INNやMIROKU、ONEDREAM CLOTHINGでセレクトの目を確かめる回り方がおすすめです。</p><h2>よくある質問</h2><h3>Q. 平塚の古着屋は何店ありますか？</h3><p>A. 当サイトでは平塚エリアに11店を掲載しています。全店は<a href="../area/kanagawa-hiratsuka.html">平塚エリアページ（11店）</a>と<a href="../kanagawa.html">神奈川県ページ</a>で確認できます。</p><h3>Q. 車なしでも回れますか？</h3><p>A. 駅前のDACT・SALVATION WEAR・P.K Used Clothing・Catonaと、ららぽーと湘南平塚の2店は徒歩とバスで回れます。3peace古着卸売倉庫は駅から離れるため車が便利です。</p><h3>Q. 安く買いたい場合はどこが向きますか？</h3><p>A. GLOBAL STOCK MARKETは手頃な価格帯が特徴で、3peace倉庫は卸売価格でまとめて探せます。最低購入金額などの条件は来店前に公式案内でご確認ください。</p><p><a href="../area/kanagawa-hiratsuka.html">平塚エリアの古着屋11店をすべて見る</a>／<a href="../kanagawa.html">神奈川県の古着屋</a>／<a href="../column.html">コラム一覧</a>／<a href="../index.html">全国1,683店舗を検索する</a></p><p><a href="../column.html">← コラム一覧に戻る</a></p></article></main><script src="../assets/favorites.js?v=20270101"></script></body></html>'''
-          if not os.path.exists('column/hiratsuka-recommend.html'): wr('column/hiratsuka-recommend.html',col)
-          # reverse links + column list
-          area=rd('area/kanagawa-hiratsuka.html')
-          if 'hiratsuka-recommend' not in area:
-              area=area.replace('</body>','<p style="text-align:center"><a href="../column/hiratsuka-recommend.html">📖 平塚の古着屋10選コラムを読む</a></p></body>')
-              wr('area/kanagawa-hiratsuka.html',area)
-          cl=rd('column.html')
-          if 'hiratsuka-recommend' not in cl:
-              card_html='<article class="card" data-category="エリアガイド"><span class="cat">エリアガイド</span><h3><a href="column/hiratsuka-recommend.html">平塚の古着屋10選｜湘南の掘り出し物は駅前とららぽーとと卸倉庫にあり</a></h3><p>平塚11店から目的別に10店を厳選。駅前の個人店、ららぽーとの大型店、3peace古着卸売倉庫まで回る順番とFAQ付きで紹介します。</p></article>'
-              mm=re.search(r'<article class="card"',cl)
-              if mm: cl=cl[:mm.start()]+card_html+cl[mm.start():]
-              wr('column.html',cl)
-          # counts sitewide
-          for p in glob.glob('**/*.html',recursive=True)+glob.glob('assets/*.js'):
-              s=rd(p); o=s
-              s=re.sub(r'1,680(?=店|店舗| shops| Shops| verified)','1,683',s)
-              s=s.replace('全1,680','全1,683').replace('>1,680<','>1,683<').replace('data-count="1680"','data-count="1683"')
-              s=s.replace('コラム221本','コラム222本').replace('全221本','全222本')
-              if s!=o: wr(p,s)
-          cl=rd('column.html')
-          cl=cl.replace('すべて（221）','すべて（222）').replace('すべて221','すべて222').replace('エリアガイド（42）','エリアガイド（43）').replace('エリアガイド42','エリアガイド43')
-          cl=re.sub(r'"numberOfItems":\s*221','"numberOfItems": 222',cl)
-          wr('column.html',cl)
-          sh=rd('shops.html'); wr('shops.html',sh.replace('1,695店','1,698店'))
-          print('done')
+          CHAIN=['JAM','LOWECO','Top of the Hill','カインドオル','UNION RAG','3びきの子ねこ','西海岸','WEGO','KINJI','FLAMINGO','BIG TIME','セカンドストリート','BOOKOFF','Catona','SPINNS','CHICAGO','サンタモニカ','STEP AHEAD','GRAPEFRUIT MOON','BerBerJin','RAGTAG','トレファク','オフハウス','ワットマン','キングファミリー','モードオフ']
+          def is_chain(name): return any(c.lower() in name.lower() for c in CHAIN)
+          def shop_intro(slug):
+              s=rd(f'shop/{slug}.html')
+              best=''
+              for m in re.finditer(r'<p[^>]*>(.*?)</p>',s,re.S):
+                  t=clean(m.group(1))
+                  if len(t)>len(best) and 'トップ' not in t[:12] and '営業時間や定休日' not in t and 'シェア' not in t and 'Googleマップ' not in t:
+                      best=t
+              return best
+          def expand(name,area,addr,desc,slug):
+              out=desc.strip()
+              if out and not out.endswith('。'): out+='。'
+              for sent in re.split(r'(?<=。)',shop_intro(slug)):
+                  sent=sent.strip()
+                  if sent and sent not in out and len(out)<140: out+=sent
+              if len(out)<130: out+=f'{area}エリアで古着を探すときの候補で、住所は{addr}です。'
+              if len(out)<130: out+='来店前に公式案内で営業時間と入荷情報を確認すると、周辺の店とあわせて回りやすくなります。'
+              return out[:240]
+          report=[]; changed=set(); remaining=[]
+          slug_by_name={}
+          files=['hiroshima.html','kanagawa.html']+sorted(glob.glob('area/hiroshima-*.html'))+sorted(glob.glob('area/kanagawa-*.html'))
+          pat=re.compile(r'<(?:article|div)[^>]*class="[^"]*card[^"]*"[^>]*>\s*<h[23][^>]*><a href="(?:\.\./)?shop/([a-z0-9-]+)\.html">(.*?)</a></h[23]>(.*?)<p[^>]*>(.*?)</p>',re.S)
+          for path in files:
+              s=rd(path); orig=s
+              def rep(mm,path=path):
+                  slug,name,mid,desc=mm.group(1),clean(mm.group(2)),mm.group(3),clean(mm.group(4))
+                  slug_by_name[name]=slug
+                  if is_chain(name):
+                      if len(desc)<90: report.append(f"CHAIN-SKIP {path} {name} len={len(desc)}")
+                      return mm.group(0)
+                  if len(desc)>=90: return mm.group(0)
+                  am=re.search(r'class="area">([^<]+)<',mid); area=am.group(1) if am else ('平塚' if 'hiratsuka' in path else '広島' if 'hiroshima' in path else '神奈川')
+                  adm=re.search(r'住所：([^／<]+)',mm.group(0)); addr=adm.group(1) if adm else '各店舗ページ参照'
+                  new=expand(name,area,addr,desc,slug)
+                  changed.add(name); report.append(f"EXPAND {path} {name} {len(desc)}->{len(new)}")
+                  if len(new)<90: remaining.append((path,name,len(new)))
+                  return mm.group(0).replace(mm.group(4),html.escape(new))
+              s=pat.sub(rep,s)
+              if s!=orig: wr(path,s)
+          # DATA Hiroshima/Kanagawa
+          idx=rd('index.html'); m=re.search(r'var DATA\s*=\s*(\[.*?\]);',idx,re.S); data=json.loads(m.group(1))
+          for r in data:
+              if len(r)>=5 and r[1] in ('広島県','神奈川県') and not is_chain(r[0]):
+                  core=re.split(r'\s*住所：',r[3])[0]
+                  if len(core)<90:
+                      new=expand(r[0],r[2],r[4],core,slug_by_name.get(r[0],''))
+                      suffix=r[3][len(core):] if r[3].startswith(core) else f" 住所：{r[4]}"
+                      r[3]=new+suffix; changed.add(r[0]); report.append(f"EXPAND DATA {r[1]} {r[0]} {len(core)}->{len(new)}")
+                      if len(new)<90: remaining.append(('DATA',r[0],len(new)))
+          wr('index.html',idx[:m.start(1)]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+idx[m.end(1):])
+          # verify remaining short non-chain in scope files + DATA
+          rem=[]
+          for path in files:
+              for mm in pat.finditer(rd(path)):
+                  name,desc=clean(mm.group(2)),clean(mm.group(4))
+                  if not is_chain(name) and len(desc)<90: rem.append(f"REMAIN {path} {name} len={len(desc)}")
+          for r in data:
+              if len(r)>=5 and r[1] in ('広島県','神奈川県') and not is_chain(r[0]):
+                  core=re.split(r'\s*住所：',r[3])[0]
+                  if len(core)<90: rem.append(f"REMAIN DATA {r[1]} {r[0]} len={len(core)}")
+          report.append(f"TOTAL changed shops={len(changed)}")
+          report.append('CHANGED '+', '.join(sorted(changed)))
+          report.append(f"REMAINING short non-chain={len(rem)}")
+          report+=rem
+          wr('card-report.txt',chr(10).join(report))
+          print(chr(10).join(report))
           PY
       - name: Commit
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m "平塚3店追加と10選コラム作成"
+          git diff --cached --quiet || git commit -m "広島・神奈川の短いカード紹介文を3行以上へ拡充"
           git push
