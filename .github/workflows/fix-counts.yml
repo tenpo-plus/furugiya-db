@@ -11,87 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Expand short card descriptions Hiroshima Kanagawa
-        run: |
-          python3 - <<'PY'
-          import re,glob,json,html
-          def rd(p):
-              try: return open(p,encoding='utf-8',errors='ignore').read()
-              except: return ''
-          def wr(p,s): open(p,'w',encoding='utf-8').write(s)
-          def clean(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',s))).strip()
-          CHAIN=['JAM','LOWECO','Top of the Hill','カインドオル','UNION RAG','3びきの子ねこ','西海岸','WEGO','KINJI','FLAMINGO','BIG TIME','セカンドストリート','BOOKOFF','Catona','SPINNS','CHICAGO','サンタモニカ','STEP AHEAD','GRAPEFRUIT MOON','BerBerJin','RAGTAG','トレファク','オフハウス','ワットマン','キングファミリー','モードオフ']
-          def is_chain(name): return any(c.lower() in name.lower() for c in CHAIN)
-          def shop_intro(slug):
-              s=rd(f'shop/{slug}.html')
-              best=''
-              for m in re.finditer(r'<p[^>]*>(.*?)</p>',s,re.S):
-                  t=clean(m.group(1))
-                  if len(t)>len(best) and 'トップ' not in t[:12] and '営業時間や定休日' not in t and 'シェア' not in t and 'Googleマップ' not in t:
-                      best=t
-              return best
-          def expand(name,area,addr,desc,slug):
-              out=desc.strip()
-              if out and not out.endswith('。'): out+='。'
-              for sent in re.split(r'(?<=。)',shop_intro(slug)):
-                  sent=sent.strip()
-                  if sent and sent not in out and len(out)<140: out+=sent
-              if len(out)<130: out+=f'{area}エリアで古着を探すときの候補で、住所は{addr}です。'
-              if len(out)<130: out+='来店前に公式案内で営業時間と入荷情報を確認すると、周辺の店とあわせて回りやすくなります。'
-              return out[:240]
-          report=[]; changed=set(); remaining=[]
-          slug_by_name={}
-          files=['hiroshima.html','kanagawa.html']+sorted(glob.glob('area/hiroshima-*.html'))+sorted(glob.glob('area/kanagawa-*.html'))
-          pat=re.compile(r'<(?:article|div)[^>]*class="[^"]*card[^"]*"[^>]*>\s*<h[23][^>]*><a href="(?:\.\./)?shop/([a-z0-9-]+)\.html">(.*?)</a></h[23]>(.*?)<p[^>]*>(.*?)</p>',re.S)
-          for path in files:
-              s=rd(path); orig=s
-              def rep(mm,path=path):
-                  slug,name,mid,desc=mm.group(1),clean(mm.group(2)),mm.group(3),clean(mm.group(4))
-                  slug_by_name[name]=slug
-                  if is_chain(name):
-                      if len(desc)<90: report.append(f"CHAIN-SKIP {path} {name} len={len(desc)}")
-                      return mm.group(0)
-                  if len(desc)>=90: return mm.group(0)
-                  am=re.search(r'class="area">([^<]+)<',mid); area=am.group(1) if am else ('平塚' if 'hiratsuka' in path else '広島' if 'hiroshima' in path else '神奈川')
-                  adm=re.search(r'住所：([^／<]+)',mm.group(0)); addr=adm.group(1) if adm else '各店舗ページ参照'
-                  new=expand(name,area,addr,desc,slug)
-                  changed.add(name); report.append(f"EXPAND {path} {name} {len(desc)}->{len(new)}")
-                  if len(new)<90: remaining.append((path,name,len(new)))
-                  return mm.group(0).replace(mm.group(4),html.escape(new))
-              s=pat.sub(rep,s)
-              if s!=orig: wr(path,s)
-          # DATA Hiroshima/Kanagawa
-          idx=rd('index.html'); m=re.search(r'var DATA\s*=\s*(\[.*?\]);',idx,re.S); data=json.loads(m.group(1))
-          for r in data:
-              if len(r)>=5 and r[1] in ('広島県','神奈川県') and not is_chain(r[0]):
-                  core=re.split(r'\s*住所：',r[3])[0]
-                  if len(core)<90:
-                      new=expand(r[0],r[2],r[4],core,slug_by_name.get(r[0],''))
-                      suffix=r[3][len(core):] if r[3].startswith(core) else f" 住所：{r[4]}"
-                      r[3]=new+suffix; changed.add(r[0]); report.append(f"EXPAND DATA {r[1]} {r[0]} {len(core)}->{len(new)}")
-                      if len(new)<90: remaining.append(('DATA',r[0],len(new)))
-          wr('index.html',idx[:m.start(1)]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+idx[m.end(1):])
-          # verify remaining short non-chain in scope files + DATA
-          rem=[]
-          for path in files:
-              for mm in pat.finditer(rd(path)):
-                  name,desc=clean(mm.group(2)),clean(mm.group(4))
-                  if not is_chain(name) and len(desc)<90: rem.append(f"REMAIN {path} {name} len={len(desc)}")
-          for r in data:
-              if len(r)>=5 and r[1] in ('広島県','神奈川県') and not is_chain(r[0]):
-                  core=re.split(r'\s*住所：',r[3])[0]
-                  if len(core)<90: rem.append(f"REMAIN DATA {r[1]} {r[0]} len={len(core)}")
-          report.append(f"TOTAL changed shops={len(changed)}")
-          report.append('CHANGED '+', '.join(sorted(changed)))
-          report.append(f"REMAINING short non-chain={len(rem)}")
-          report+=rem
-          wr('card-report.txt',chr(10).join(report))
-          print(chr(10).join(report))
-          PY
+      - name: Cleanup report
+        run: rm -f card-report.txt
       - name: Commit
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m "広島・神奈川の短いカード紹介文を3行以上へ拡充"
+          git diff --cached --quiet || git commit -m "カード拡充レポートを削除"
           git push
