@@ -11,60 +11,100 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Audit counts 2
+      - name: Fix counts sitewide
         run: |
           python3 - <<'PY'
           import re,glob,collections,json
-          out=[]
+          log=[]
           def rd(p):
               try: return open(p,encoding='utf-8',errors='ignore').read()
               except: return ''
-          idx=rd('index.html')
-          m=re.search(r'var DATA\s*=\s*(\[.*?\]);',idx,re.S)
-          data=[]
-          if m:
-              try: data=json.loads(m.group(1))
-              except Exception as e: out.append('DATAERR '+str(e))
-          out.append(f"DATA total={len(data)} cols={len(data[0]) if data else 0}")
-          if data:
-              out.append('DATA sample '+str(data[0])[:200])
-              c=collections.Counter(r[1] for r in data if len(r)>1)
-              out.append('DATAPREF '+str(dict(c)))
-              names=[r[0] for r in data]
-              dup=[k for k,v in collections.Counter(names).items() if v>1]
-              out.append('DATADUP '+str(dup[:30]))
-              for kw in ['キッズ','子供服','ベビー','kids','スニーカー','ハイブランド']:
-                  out.append(f"DATAKW {kw} {sum(1 for r in data if kw in str(r))}")
+          def title(p):
+              m=re.search(r'<title>(.*?)</title>',rd(p),re.S)
+              return m.group(1) if m else ''
+          shopfiles=len(glob.glob('shop/*.html')); colfiles=len(glob.glob('column/*.html'))
+          areafiles=len(glob.glob('area/*.html')); genrefiles=len(glob.glob('genre/*.html'))
+          log.append(f"MEASURE shopfiles={shopfiles} column={colfiles} area={areafiles} genre={genrefiles}")
+          prefs='hokkaido aomori iwate miyagi akita yamagata fukushima ibaraki tochigi gunma saitama chiba tokyo kanagawa niigata toyama ishikawa fukui yamanashi nagano gifu shizuoka aichi mie shiga kyoto osaka hyogo nara wakayama tottori shimane okayama hiroshima yamaguchi tokushima kagawa ehime kochi fukuoka saga nagasaki kumamoto oita miyazaki kagoshima okinawa'.split()
+          prefname={'hokkaido':'北海道','aomori':'青森県','iwate':'岩手県','miyagi':'宮城県','akita':'秋田県','yamagata':'山形県','fukushima':'福島県','ibaraki':'茨城県','tochigi':'栃木県','gunma':'群馬県','saitama':'埼玉県','chiba':'千葉県','tokyo':'東京都','kanagawa':'神奈川県','niigata':'新潟県','toyama':'富山県','ishikawa':'石川県','fukui':'福井県','yamanashi':'山梨県','nagano':'長野県','gifu':'岐阜県','shizuoka':'静岡県','aichi':'愛知県','mie':'三重県','shiga':'滋賀県','kyoto':'京都府','osaka':'大阪府','hyogo':'兵庫県','nara':'奈良県','wakayama':'和歌山県','tottori':'鳥取県','shimane':'島根県','okayama':'岡山県','hiroshima':'広島県','yamaguchi':'山口県','tokushima':'徳島県','kagawa':'香川県','ehime':'愛媛県','kochi':'高知県','fukuoka':'福岡県','saga':'佐賀県','nagasaki':'長崎県','kumamoto':'熊本県','oita':'大分県','miyazaki':'宮崎県','kagoshima':'鹿児島県','okinawa':'沖縄県'}
+          counts={}; preftotal=0
+          for pf in prefs:
+              m=re.search(r'(\d[\d,]*)店',title(pf+'.html'))
+              if m:
+                  n=int(m.group(1).replace(',','')); counts[prefname[pf]]=n; preftotal+=n
+          log.append(f"MEASURE preftitlesum={preftotal}")
+          for p in sorted(glob.glob('area/*.html')):
+              m=re.match(r'(.+?)の古着屋(\d+)店',title(p))
+              if m:
+                  name=m.group(1).split('・')[-1]
+                  if len(name)>=2:
+                      if name in counts and counts[name]!=int(m.group(2)): counts[name]=-1
+                      else: counts[name]=int(m.group(2))
+          genre={'amekaji':'アメカジ','brand':'ブランド','denim':'デニム','euro':'ヨーロッパ','ladies':'レディース','military':'ミリタリー','sneaker':'スニーカー','street':'ストリート','vintage':'ヴィンテージ'}
+          for slug,name in genre.items():
+              m=re.search(r'(\d+)店',title(f'genre/{slug}.html'))
+              if m: counts[name]=int(m.group(1))
+          counts={k:v for k,v in counts.items() if v>0}
+          log.append('COUNTS '+str(counts))
           files=glob.glob('**/*.html',recursive=True)+glob.glob('assets/*.js')
-          def ctx(pat,label,limit=40):
-              n=0
+          changed=collections.Counter()
+          def sub_file(p,pat,repl,label):
+              s=rd(p); s2,n=re.subn(pat,repl,s)
+              if n and s2!=s:
+                  open(p,'w',encoding='utf-8').write(s2); changed[label]+=n; log.append(f"FIX {label} {p} x{n}")
+              return n
+          def sub_all(pat,repl,label,only=None):
+              for p in files:
+                  if only and p not in only: continue
+                  sub_file(p,pat,repl,label)
+          sub_all(r'1,66[0-79]店','1,668店','national-ten')
+          sub_all(r'1,66[0-79]店舗','1,668店舗','national-tenpo')
+          sub_all(r'コラム2(?:0\d|1\d|20)本','コラム221本','column-hon')
+          sub_all(r'全2(?:0\d|1\d|20)本','全221本','column-zen')
+          sub_all(r'ジャンル8(?![0-9])','ジャンル9','genre9')
+          sub_file('en/shops.html',r'1,660','1,668','en-shops')
+          sub_file('en/koenji.html',r'\b75 (verified|shops)','76 \\1','en-koenji')
+          sub_file('column.html',r'"numberOfItems":220','"numberOfItems":221','column-itemlist')
+          sub_file('column.html',r'すべて\s*21[0-9]','すべて221','column-chip-all')
+          areaguide=sum(1 for p in glob.glob('column/*.html') if 'エリアガイド' in rd(p))
+          log.append(f"MEASURE areaguide-columns={areaguide}")
+          sub_file('column.html',r'エリアガイド\s*\d+',f'エリアガイド{areaguide}','column-chip-area')
+          sub_file('shops.html',r'1,658店',f'{shopfiles:,}店','shops-pages')
+          sub_file('shops.html',r'210本','221本','shops-column')
+          wear=rd('wear.html'); wm=re.search(r'var DATA\s*=\s*(\[.*?\]);',wear,re.S); wearn=1668
+          if wm:
+              try: wearn=len(json.loads(wm.group(1)))
+              except: pass
+          log.append(f"MEASURE wear-data={wearn}")
+          sub_file('wear.html',r'掲載1,618店',f'掲載{wearn:,}店','wear-count')
+          sub_file('index.html',r'（都道府県計1,659店＋全国チェーン1店＝1,668店）','（全国1,668店）','index-breakdown')
+          sub_file('index.html',r'（47都道府県・計1,659店＋全国チェーン1店＝1,668店）','（47都道府県・全国1,668店）','index-breakdown2')
+          sub_file('data.html',r'都道府県別合計は1,659店です。全国展開の1店は都道府県別集計に含めていません',f'都道府県ページの合計は{preftotal:,}店です。全国チェーン1店などは都道府県別集計に含めていません（全国では1,668店）','data-breakdown')
+          sub_all(r'子供服取扱い\d+店','子供服取扱い30店','kids30')
+          for name in sorted(counts,key=len,reverse=True):
+              n=counts[name]
+              pat=re.escape(name)+r'(?:の古着屋|エリア|古着)?(\d+)店'
               for p in files:
                   s=rd(p)
-                  for mm in re.finditer(pat,s):
-                      a=max(0,mm.start()-50); b=mm.end()+50
-                      out.append(f"{label} {p} ...{re.sub(chr(92)+'s+',' ',s[a:b])}...")
-                      n+=1
-                      if n>=limit: return
-          ctx(r'1,659店','C1659')
-          ctx(r'1,61[0-9]店|1,65[0-9]店','COLD')
-          ctx(r'1,660','C1660')
-          ctx(r'\b75 (?:shops|verified|Shops)','C75')
-          ctx(r'\b226 shops','C226')
-          ctx(r'ジャンル8','CGENRE8')
-          ctx(r'numberOfItems"?\s*:\s*2[0-9][0-9]','CITEM')
-          for p in ['column.html','links.html','index.html','highbrand.html','highbrand-shops.html']:
-              s=rd(p)
-              chips=re.findall(r'[^<>]{0,20}(?:すべて|エリアガイド|子供服|スニーカー|ハイブランド)[^<>]{0,30}',s)
-              out.append(f"CHIP {p} "+' | '.join(chips[:25]))
-              t=re.search(r'<title>(.*?)</title>',s,re.S)
-              out.append(f"TITLE {p} {t.group(1) if t else ''}")
-          open('audit-counts.txt','w',encoding='utf-8').write(chr(10).join(out))
-          print(chr(10).join(out[:30]))
+                  def rep(mm):
+                      return mm.group(0).replace(mm.group(1)+'店',str(n)+'店') if int(mm.group(1))!=n else mm.group(0)
+                  s2,c=re.subn(pat,rep,s)
+                  if s2!=s:
+                      open(p,'w',encoding='utf-8').write(s2); changed['name-count']+=1; log.append(f"FIX name-count {name}={n} {p}")
+          en=rd('en/index.html')
+          log.append('ENINDEX shops-nums '+str(re.findall(r'\d+ shops',en)))
+          mm=re.search(r'.{0,120}226 shops.{0,120}',en,re.S)
+          log.append('ENINDEX ctx '+(re.sub(r'\s+',' ',mm.group(0)) if mm else 'none'))
+          hb=len(set(re.findall(r'shop/([a-z0-9-]+)\.html',rd('highbrand-shops.html'))))
+          log.append(f"MEASURE highbrand-shop-links={hb}")
+          log.append('CHANGED '+str(dict(changed)))
+          open('audit-counts.txt','w',encoding='utf-8').write(chr(10).join(log))
+          print(chr(10).join(log[-20:]))
           PY
       - name: Commit
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m "Audit site counts 2"
+          git diff --cached --quiet || git commit -m "サイト全体の数字整合"
           git push
