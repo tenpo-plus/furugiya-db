@@ -1,0 +1,9 @@
+佐賀・唐津 area_cards=3 chosen=['SMiFE VINTAGE', '古着屋JinJin', 'HOT DAWG']
+佐賀・武雄 area_cards=3 chosen=['SMILE used&vintage', 'SUKE69×AGEMAKI', 'FUNCTION']
+佐賀・鳥栖 area_cards=3 chosen=['ブロンドスマイル', '古着屋Shalect', 'RIKU used clothing store']
+埼玉・川越 area_cards=4 chosen=['ROOTS', '古着屋 縁', 'LowJack', 'SUNNY SIDE UP kawagoe']
+滋賀・大津 area_cards=4 chosen=['East Dogs -Used & Vintage Clothing-', '古着屋 極楽家', "MAR'S", 'kimono tento']
+yamagata_cards=1
+area_total=144 area_no_recommend=['area/aichi-sakae.html', 'area/fukushima-fukushima.html', 'area/miyagi-chuo.html', 'area/miyagi-furukawa.html', 'area/osaka-horie.html', 'area/osaka-shinsaibashi.html', 'area/shiga-ritto.html', 'area/shizuoka-hamamatsu.html', 'area/tochigi-oyama.html', 'area/tottori-yonago-shi.html', 'area/yamagata-sakata.html', 'area/yamagata-tsuruoka.html', 'area/yamaguchi-iwakuni.html', 'area/yamaguchi-shimonoseki.html', 'area/yamaguchi-shunan.html', 'area/yamaguchi-ube.html']
+diff_total=132 diff_done=132
+expanded_cards=6
