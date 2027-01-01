@@ -11,32 +11,55 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Add hero images
+      - name: Audit counts
         run: |
           python3 - <<'PY'
-          import re
-          items=[('shimokitazawa','img/1000001624_0_40ej.png','下北沢古着屋めぐり'),('koenji','img/1000001625_0_tovl.png','高円寺のおすすめ古着屋10選')]
-          for slug,img,alt in items:
-              url='https://furugiya-db.com/'+img
-              p=f'column/{slug}-recommend.html'
-              s=open(p,encoding='utf-8').read(); o=s
-              if 'og:image' not in s:
-                  s=s.replace(f'<meta property="og:url" content="https://furugiya-db.com/column/{slug}-recommend.html">',f'<meta property="og:url" content="https://furugiya-db.com/column/{slug}-recommend.html"><meta property="og:image" content="{url}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{url}">',1)
-              if '<figure' not in s:
-                  fig=f'<figure style="margin:18px 0 22px"><img fetchpriority="high" decoding="async" src="../{img}" alt="{alt}" style="width:100%;height:auto;object-fit:contain;border-radius:14px;display:block;background:#f4eee1"></figure>'
-                  s=re.sub(r'(<p class="byline">.*?</p>)',r'\1'+fig,s,count=1,flags=re.S)
-              if s!=o: open(p,'w',encoding='utf-8').write(s); print(p)
-              s=open('column.html',encoding='utf-8').read(); o=s
-              if img not in s:
-                  thumb=f'<a href="column/{slug}-recommend.html"><img class="thumb" src="{img}" alt="{alt}" loading="lazy" style="object-fit:contain;background:#f4eee1"></a>'
-                  s=s.replace(f'<h3><a href="column/{slug}-recommend.html">',thumb+f'<h3><a href="column/{slug}-recommend.html">',1)
-              if s!=o: open('column.html','w',encoding='utf-8').write(s); print('column.html',slug)
+          import re,glob,collections,os
+          out=[]
+          def rd(p):
+              try: return open(p,encoding='utf-8',errors='ignore').read()
+              except: return ''
+          for d in ['shop','column','area','genre','en','sneakers','brand']:
+              out.append(f"DIR {d} {len(glob.glob(d+'/*.html'))}")
+          out.append('ROOT '+ ' '.join(sorted(glob.glob('*.html'))))
+          idx=rd('index.html')
+          for pat in [r'"name"\s*:',r"name:\s*['\"]",r'"pref"',r'pref:',r'"area"',r'const DATA',r'var DATA',r'DATA=']:
+              out.append(f"INDEX {pat} {len(re.findall(pat,idx))}")
+          m=re.search(r'(?:const|var|let) DATA\s*=\s*(.{0,300})',idx,re.S)
+          out.append('DATAHEAD '+(m.group(1).replace(chr(10),' ')[:300] if m else 'none'))
+          def title(p):
+              m=re.search(r'<title>(.*?)</title>',rd(p),re.S)
+              return re.sub(r'\s+',' ',m.group(1)).strip() if m else ''
+          for d in ['area','genre','en']:
+              for p in sorted(glob.glob(d+'/*.html')):
+                  out.append(f"TITLE {p} {title(p)}")
+          prefs='hokkaido aomori iwate miyagi akita yamagata fukushima ibaraki tochigi gunma saitama chiba tokyo kanagawa niigata toyama ishikawa fukui yamanashi nagano gifu shizuoka aichi mie shiga kyoto osaka hyogo nara wakayama tottori shimane okayama hiroshima yamaguchi tokushima kagawa ehime kochi fukuoka saga nagasaki kumamoto oita miyazaki kagoshima okinawa'.split()
+          tot=0
+          for pf in prefs:
+              p=pf+'.html'; t=title(p)
+              mm=re.search(r'(\d[\d,]*)店',t)
+              n=int(mm.group(1).replace(',','')) if mm else 0; tot+=n
+              cards=len(set(re.findall(r'shop/([a-z0-9-]+)\.html',rd(p))))
+              out.append(f"PREF {p} titlecount={n} uniqshop={cards} {t}")
+          out.append(f"PREFSUM {tot}")
+          files=[p for p in glob.glob('**/*.html',recursive=True)]+[p for p in glob.glob('assets/*.js')]
+          pats=[r'1,6\d\d店',r'1,6\d\d店舗',r'166\d',r'コラム\d+本',r'全\d+本',r'\d+ shops',r'\d+ Shops',r'\d+ verified']
+          for pat in pats:
+              c=collections.Counter()
+              for p in files:
+                  for x in re.findall(pat,rd(p)): c[x]+=1
+              out.append(f"PAT {pat} {dict(c.most_common(20))}")
+          for p in ['column.html','links.html','zukan.html','index.html']:
+              s=rd(p)
+              nums=re.findall(r'[^<>]{0,30}\d[\d,]*\s*(?:店|店舗|本)[^<>]{0,10}',s)
+              out.append(f"NUMS {p} "+' | '.join(nums[:120]))
+          open('audit-counts.txt','w',encoding='utf-8').write(chr(10).join(out))
+          print(chr(10).join(out[:40]))
           PY
-          git diff --stat
       - name: Commit
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name github-actions
+          git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '下北沢・高円寺10選コラムに見出し画像・サムネイル・OGP設定'
+          git diff --cached --quiet || git commit -m "Audit site counts"
           git push
