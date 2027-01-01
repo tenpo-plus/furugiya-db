@@ -11,26 +11,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Add ikebukuro hero image
+      - name: Add hero images
         run: |
           python3 - <<'PY'
           import re
-          img='img/1000001623_0_n553.png'
-          url='https://furugiya-db.com/'+img
-          p='column/ikebukuro-recommend.html'
-          s=open(p,encoding='utf-8').read(); o=s
-          if 'og:image' not in s:
-              s=s.replace('<meta property="og:url" content="https://furugiya-db.com/column/ikebukuro-recommend.html">','<meta property="og:url" content="https://furugiya-db.com/column/ikebukuro-recommend.html"><meta property="og:image" content="'+url+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+url+'">',1)
-          if img not in s.split('og:image')[0] or '<figure' not in s:
-              fig='<figure style="margin:18px 0 22px"><img fetchpriority="high" decoding="async" src="../'+img+'" alt="池袋のおすすめ古着屋10選" style="width:100%;height:auto;object-fit:contain;border-radius:14px;display:block;background:#f4eee1"></figure>'
-              s=re.sub(r'(<p class="byline">.*?</p>)',r'\1'+fig,s,count=1,flags=re.S)
-          if s!=o: open(p,'w',encoding='utf-8').write(s); print(p)
-          p='column.html'
-          s=open(p,encoding='utf-8').read(); o=s
-          if img not in s:
-              thumb='<a href="column/ikebukuro-recommend.html"><img class="thumb" src="'+img+'" alt="池袋のおすすめ古着屋10選" loading="lazy" style="object-fit:contain;background:#f4eee1"></a>'
-              s=s.replace('<h3><a href="column/ikebukuro-recommend.html">',thumb+'<h3><a href="column/ikebukuro-recommend.html">',1)
-          if s!=o: open(p,'w',encoding='utf-8').write(s); print(p)
+          items=[('shimokitazawa','img/1000001624_0_40ej.png','下北沢古着屋めぐり'),('koenji','img/1000001625_0_tovl.png','高円寺のおすすめ古着屋10選')]
+          for slug,img,alt in items:
+              url='https://furugiya-db.com/'+img
+              p=f'column/{slug}-recommend.html'
+              s=open(p,encoding='utf-8').read(); o=s
+              if 'og:image' not in s:
+                  s=s.replace(f'<meta property="og:url" content="https://furugiya-db.com/column/{slug}-recommend.html">',f'<meta property="og:url" content="https://furugiya-db.com/column/{slug}-recommend.html"><meta property="og:image" content="{url}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{url}">',1)
+              if '<figure' not in s:
+                  fig=f'<figure style="margin:18px 0 22px"><img fetchpriority="high" decoding="async" src="../{img}" alt="{alt}" style="width:100%;height:auto;object-fit:contain;border-radius:14px;display:block;background:#f4eee1"></figure>'
+                  s=re.sub(r'(<p class="byline">.*?</p>)',r'\1'+fig,s,count=1,flags=re.S)
+              if s!=o: open(p,'w',encoding='utf-8').write(s); print(p)
+              s=open('column.html',encoding='utf-8').read(); o=s
+              if img not in s:
+                  thumb=f'<a href="column/{slug}-recommend.html"><img class="thumb" src="{img}" alt="{alt}" loading="lazy" style="object-fit:contain;background:#f4eee1"></a>'
+                  s=s.replace(f'<h3><a href="column/{slug}-recommend.html">',thumb+f'<h3><a href="column/{slug}-recommend.html">',1)
+              if s!=o: open('column.html','w',encoding='utf-8').write(s); print('column.html',slug)
           PY
           git diff --stat
       - name: Commit
@@ -38,5 +38,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet || git commit -m '池袋10選コラムに見出し画像・サムネイル・OGP設定'
+          git diff --cached --quiet || git commit -m '下北沢・高円寺10選コラムに見出し画像・サムネイル・OGP設定'
           git push
