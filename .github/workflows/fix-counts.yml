@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Batch20 columns
+      - name: Batch21 columns
         run: |
           python3 - <<'PY'
           import re,glob,json,os,html
@@ -48,11 +48,11 @@ jobs:
               s+='<h3>初心者向けの1軒目</h3><p>初めて'+city+'を回るなら、まず'+first+'から入るのがおすすめです。品揃えの幅を見て価格帯の感覚をつかんでから、専門店や個人店へ進むと比べやすくなります。</p></section>'
               return s
           AREAS=[
-          ('area/aichi-yabacho.html','aichi','愛知県','名古屋・矢場町','nagoya-yabacho-recommend','名古屋・矢場町の古着屋10選｜矢場町・大須近くの名店を目的別に巡る','中部'),
-          ('area/chiba-kisarazu.html','chiba','千葉県','千葉・木更津','chiba-kisarazu-recommend','千葉・木更津の古着屋10選｜木更津駅前・中央の名店を目的別に巡る','関東'),
-          ('area/gunma-kiryu.html','gunma','群馬県','群馬・桐生','gunma-kiryu-recommend','群馬・桐生の古着屋10選｜本町・駅前の名店を目的別に巡る','関東'),
-          ('area/hyogo-tor-west.html','hyogo','兵庫県','神戸・トアウエスト','kobe-tor-west-recommend','神戸・トアウエストの古着屋10選｜栄町通・海岸通近くの名店を目的別に巡る','近畿'),
-          ('area/ishikawa-satomimachi.html','ishikawa','石川県','金沢・里見町','kanazawa-satomimachi-recommend','金沢・里見町の古着屋10選｜里見町・片町近くの名店を目的別に巡る','中部')]
+          ('area/iwate-hanamaki.html','iwate','岩手県','岩手・花巻','iwate-hanamaki-recommend','岩手・花巻の古着屋10選｜花巻駅前・上町の名店を目的別に巡る','北海道・東北'),
+          ('area/kanagawa-kamakura-hase.html','kanagawa','神奈川県','鎌倉・長谷','kamakura-hase-recommend','鎌倉・長谷の古着屋10選｜長谷・由比ガ浜の名店を目的別に巡る','関東'),
+          ('area/kanagawa-zushi.html','kanagawa','神奈川県','神奈川・逗子','kanagawa-zushi-recommend','神奈川・逗子の古着屋10選｜逗子駅前・銀座通りの名店を目的別に巡る','関東'),
+          ('area/mie-suzuka.html','mie','三重県','三重・鈴鹿','mie-suzuka-recommend','三重・鈴鹿の古着屋10選｜白子・平田町の名店を目的別に巡る','近畿'),
+          ('area/miyagi-sendai-ekimae.html','miyagi','宮城県','仙台・駅前','sendai-ekimae-recommend','仙台・駅前の古着屋10選｜中央・一番町近くの名店を目的別に巡る','北海道・東北')]
           expanded=0
           report=[]
           newcards=''
@@ -140,7 +140,7 @@ jobs:
           for f in glob.glob('**/*.html',recursive=True):
               t=rd(f)
               o=t
-              t=t.replace('322本','327本').replace('"numberOfItems":322','"numberOfItems":327').replace('"numberOfItems": 322','"numberOfItems": 327')
+              t=t.replace('327本','332本').replace('"numberOfItems":327','"numberOfItems":332').replace('"numberOfItems": 327','"numberOfItems": 332')
               if t!=o:
                   wr(f,t)
           DIFF={'hiroshima-recommend':('広島','Grab','3時間前後'),'hiratsuka-recommend':('平塚','ANTIQULTURE 平塚店','2〜3時間'),'machida-recommend':('町田','JAM CLOTHING 町田店','3時間前後'),'tokushima-recommend':('徳島','無人古着屋SELFURUGI 徳島沖浜店','2〜3時間'),'takamatsu-recommend':('高松','栗金商店','2〜3時間'),'toyama-recommend':('富山','FOREMOST TOYAMA','2〜3時間'),'okayama-recommend':('岡山','Scratch','2〜3時間'),'matsuyama-recommend':('松山','HYDEOUT STORE','2〜3時間'),'kumamoto-recommend':('熊本','GASLIGHT','2〜3時間'),'kagoshima-recommend':('鹿児島','alconne 鹿児島店','2〜3時間'),'ikebukuro-recommend':('池袋','HUNDRED BUYERS','2〜3時間'),'shimokitazawa-recommend':('下北沢','スティックアウト','3〜4時間'),'koenji-recommend':('高円寺','SAFARI','3〜4時間'),'harajuku-recommend':('原宿','BerBerJin','2〜3時間'),'amerikamura-recommend':('アメリカ村','Pigsty','2〜3時間'),'osu-recommend':('大須','KOMEHYO エングラム','2〜3時間'),'kobe-motomachi-recommend':('神戸・元町','FILTER','2時間前後'),'daimyo-recommend':('福岡・大名','RAGTAG 福岡店','2〜3時間'),'sendai-recommend':('仙台','TRUE VINTAGE.','2〜3時間'),'kyoto-recommend':('京都','LOWECO by JAM 京都店','3時間前後')}
@@ -170,10 +170,10 @@ jobs:
               t=re.sub(r'最終更新日[:：]\s*\d+年\d+月\d+日','最終更新日: 2027年1月2日',t)
               wr(f,t.replace('</main>',diff_section(city,first,tm,cnt)+'</main>',1))
               done+=1
-          if os.path.exists('batch19-report.txt'):
-              os.remove('batch19-report.txt')
+          if os.path.exists('batch20-report.txt'):
+              os.remove('batch20-report.txt')
           [wr('column/'+s+'.html',re.sub(r'(data-diff="1"><h2>.*?</h2>)',r'\1<h3>目的別のおすすめの回り方</h3><p>安く掘りたい日は大型店・無人店・均一価格の店、一点物を狙う日は専門店、レディースやユーロを探す日は目的別早見表の特徴欄で系統が合う店から回るのが近道です。目的を1つに絞ると店ごとの違いが見えやすくなります。</p>',rd('column/'+s+'.html'),count=1)) if '目的別のおすすめの回り方' not in rd('column/'+s+'.html') else None for s in ['ikebukuro-recommend','shimokitazawa-recommend','koenji-recommend','harajuku-recommend','amerikamura-recommend','osu-recommend','kobe-motomachi-recommend','daimyo-recommend','sendai-recommend','kyoto-recommend']];cl=rd('column.html');cl=re.sub(r'<article class="card" data-category="エリアガイド" data-region="北海道・東北"><h3><a href="column/yamagata-recommend\.html">山形の古着屋7選</a></h3><p>山形エリア掲載8店から目的別に7店厳選[^<]*</p></article>','',cl,count=1);cl=cl.replace('山形の古着屋8選','山形の古着屋7選').replace('山形エリア掲載8店から目的別に8店厳選','山形エリア掲載8店から目的別に7店厳選');wr('column.html',cl);[wr(f,rd(f).replace('山形の古着屋8選','山形の古着屋7選')) for f in ['area/yamagata-yamagata.html','yamagata.html']];cl=rd('column.html');cl=re.sub(r'<article class="card" data-category="エリアガイド" data-region="北海道・東北"><h3><a href="column/yamagata-recommend\.html">山形の古着屋7選[^<]*</a></h3><p>[^<]*</p></article>','',cl,count=1);wr('column.html',cl);report.append('yamagata_cards='+str(cl.count('column/yamagata-recommend.html')));report.append('area_total='+str(len(glob.glob('area/*.html')))+' area_no_recommend='+str([f for f in sorted(glob.glob('area/*.html')) if '-recommend.html' not in rd(f)]));report.append('diff_total='+str(total)+' diff_done='+str(done))
-          wr('batch20-report.txt','\n'.join(report)+'\nexpanded_cards='+str(expanded)+'\n')
+          wr('batch21-report.txt','\n'.join(report)+'\nexpanded_cards='+str(expanded)+'\n')
           print(report)
           PY
       - name: Commit
@@ -181,5 +181,5 @@ jobs:
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '第20弾5エリアコラムと山形重複除去'
+          git diff --cached --quiet || git commit -m '第21弾5エリアコラム'
           git push
