@@ -1,0 +1,6 @@
+梅田 area_cards=25 chosen=['magnets vintage clothing 大阪アメリカ村店', '古着屋フロリダ アメリカ村店', 'POPEYE', '古着屋olfe. 中崎町店', 'lila 中崎本店', 'pug 大阪本店', '古着屋 園', '古着屋 有色 本店', 'TAU', 'green pepe']
+梅田 area_cards=25 chosen=['magnets vintage clothing 大阪アメリカ村店', '古着屋フロリダ アメリカ村店', 'POPEYE', '古着屋olfe. 中崎町店', 'lila 中崎本店', 'pug 大阪本店', '古着屋 園', '古着屋 有色 本店', 'TAU', 'green pepe']
+梅田 area_cards=25 chosen=['magnets vintage clothing 大阪アメリカ村店', '古着屋フロリダ アメリカ村店', 'POPEYE', '古着屋olfe. 中崎町店', 'lila 中崎本店', 'pug 大阪本店', '古着屋 園', '古着屋 有色 本店', 'TAU', 'green pepe']
+梅田 area_cards=25 chosen=['magnets vintage clothing 大阪アメリカ村店', '古着屋フロリダ アメリカ村店', 'POPEYE', '古着屋olfe. 中崎町店', 'lila 中崎本店', 'pug 大阪本店', '古着屋 園', '古着屋 有色 本店', 'TAU', 'green pepe']
+梅田 area_cards=25 chosen=['magnets vintage clothing 大阪アメリカ村店', '古着屋フロリダ アメリカ村店', 'POPEYE', '古着屋olfe. 中崎町店', 'lila 中崎本店', 'pug 大阪本店', '古着屋 園', '古着屋 有色 本店', 'TAU', 'green pepe']
+expanded_cards=0
