@@ -11,55 +11,60 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Audit counts
+      - name: Audit counts 2
         run: |
           python3 - <<'PY'
-          import re,glob,collections,os
+          import re,glob,collections,json
           out=[]
           def rd(p):
               try: return open(p,encoding='utf-8',errors='ignore').read()
               except: return ''
-          for d in ['shop','column','area','genre','en','sneakers','brand']:
-              out.append(f"DIR {d} {len(glob.glob(d+'/*.html'))}")
-          out.append('ROOT '+ ' '.join(sorted(glob.glob('*.html'))))
           idx=rd('index.html')
-          for pat in [r'"name"\s*:',r"name:\s*['\"]",r'"pref"',r'pref:',r'"area"',r'const DATA',r'var DATA',r'DATA=']:
-              out.append(f"INDEX {pat} {len(re.findall(pat,idx))}")
-          m=re.search(r'(?:const|var|let) DATA\s*=\s*(.{0,300})',idx,re.S)
-          out.append('DATAHEAD '+(m.group(1).replace(chr(10),' ')[:300] if m else 'none'))
-          def title(p):
-              m=re.search(r'<title>(.*?)</title>',rd(p),re.S)
-              return re.sub(r'\s+',' ',m.group(1)).strip() if m else ''
-          for d in ['area','genre','en']:
-              for p in sorted(glob.glob(d+'/*.html')):
-                  out.append(f"TITLE {p} {title(p)}")
-          prefs='hokkaido aomori iwate miyagi akita yamagata fukushima ibaraki tochigi gunma saitama chiba tokyo kanagawa niigata toyama ishikawa fukui yamanashi nagano gifu shizuoka aichi mie shiga kyoto osaka hyogo nara wakayama tottori shimane okayama hiroshima yamaguchi tokushima kagawa ehime kochi fukuoka saga nagasaki kumamoto oita miyazaki kagoshima okinawa'.split()
-          tot=0
-          for pf in prefs:
-              p=pf+'.html'; t=title(p)
-              mm=re.search(r'(\d[\d,]*)店',t)
-              n=int(mm.group(1).replace(',','')) if mm else 0; tot+=n
-              cards=len(set(re.findall(r'shop/([a-z0-9-]+)\.html',rd(p))))
-              out.append(f"PREF {p} titlecount={n} uniqshop={cards} {t}")
-          out.append(f"PREFSUM {tot}")
-          files=[p for p in glob.glob('**/*.html',recursive=True)]+[p for p in glob.glob('assets/*.js')]
-          pats=[r'1,6\d\d店',r'1,6\d\d店舗',r'166\d',r'コラム\d+本',r'全\d+本',r'\d+ shops',r'\d+ Shops',r'\d+ verified']
-          for pat in pats:
-              c=collections.Counter()
+          m=re.search(r'var DATA\s*=\s*(\[.*?\]);',idx,re.S)
+          data=[]
+          if m:
+              try: data=json.loads(m.group(1))
+              except Exception as e: out.append('DATAERR '+str(e))
+          out.append(f"DATA total={len(data)} cols={len(data[0]) if data else 0}")
+          if data:
+              out.append('DATA sample '+str(data[0])[:200])
+              c=collections.Counter(r[1] for r in data if len(r)>1)
+              out.append('DATAPREF '+str(dict(c)))
+              names=[r[0] for r in data]
+              dup=[k for k,v in collections.Counter(names).items() if v>1]
+              out.append('DATADUP '+str(dup[:30]))
+              for kw in ['キッズ','子供服','ベビー','kids','スニーカー','ハイブランド']:
+                  out.append(f"DATAKW {kw} {sum(1 for r in data if kw in str(r))}")
+          files=glob.glob('**/*.html',recursive=True)+glob.glob('assets/*.js')
+          def ctx(pat,label,limit=40):
+              n=0
               for p in files:
-                  for x in re.findall(pat,rd(p)): c[x]+=1
-              out.append(f"PAT {pat} {dict(c.most_common(20))}")
-          for p in ['column.html','links.html','zukan.html','index.html']:
+                  s=rd(p)
+                  for mm in re.finditer(pat,s):
+                      a=max(0,mm.start()-50); b=mm.end()+50
+                      out.append(f"{label} {p} ...{re.sub(chr(92)+'s+',' ',s[a:b])}...")
+                      n+=1
+                      if n>=limit: return
+          ctx(r'1,659店','C1659')
+          ctx(r'1,61[0-9]店|1,65[0-9]店','COLD')
+          ctx(r'1,660','C1660')
+          ctx(r'\b75 (?:shops|verified|Shops)','C75')
+          ctx(r'\b226 shops','C226')
+          ctx(r'ジャンル8','CGENRE8')
+          ctx(r'numberOfItems"?\s*:\s*2[0-9][0-9]','CITEM')
+          for p in ['column.html','links.html','index.html','highbrand.html','highbrand-shops.html']:
               s=rd(p)
-              nums=re.findall(r'[^<>]{0,30}\d[\d,]*\s*(?:店|店舗|本)[^<>]{0,10}',s)
-              out.append(f"NUMS {p} "+' | '.join(nums[:120]))
+              chips=re.findall(r'[^<>]{0,20}(?:すべて|エリアガイド|子供服|スニーカー|ハイブランド)[^<>]{0,30}',s)
+              out.append(f"CHIP {p} "+' | '.join(chips[:25]))
+              t=re.search(r'<title>(.*?)</title>',s,re.S)
+              out.append(f"TITLE {p} {t.group(1) if t else ''}")
           open('audit-counts.txt','w',encoding='utf-8').write(chr(10).join(out))
-          print(chr(10).join(out[:40]))
+          print(chr(10).join(out[:30]))
           PY
       - name: Commit
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m "Audit site counts"
+          git diff --cached --quiet || git commit -m "Audit site counts 2"
           git push
