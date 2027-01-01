@@ -1,9 +1,0 @@
-千葉・柏 area_cards=3 chosen=['AEUGO', 'gimmick', 'WASTEVILLE']
-千葉・松戸 area_cards=3 chosen=['古着屋HODO', '松戸古着屋', 'Gleeful テラスモール松戸店']
-群馬・前橋 area_cards=4 chosen=['THE ENTRANCE', 'fundropfudgefab.fade', 'encounter', 'BEGGARS BANQUET']
-広島・尾道 area_cards=3 chosen=['ベティ', '古着屋 MINT', '古着屋ミミズク']
-金沢・片町 area_cards=4 chosen=['BIG TIME 金沢店', 'GENT', 'NEW HAVEN kanazawa', 'HONEY']
-山形 area_cards=8 chosen=['USAGI', 'SQUAT', 'Sunny Collection', 'antique store LIFE', 'MUNDO NOVO', 'Pass down', '無人古着屋NOTIME 山形店']
-area_total=144 area_no_recommend=['area/aichi-sakae.html', 'area/aichi-yabacho.html', 'area/chiba-kisarazu.html', 'area/fukushima-fukushima.html', 'area/gunma-kiryu.html', 'area/hyogo-tor-west.html', 'area/ishikawa-satomimachi.html', 'area/iwate-hanamaki.html', 'area/kanagawa-hakuraku.html', 'area/kanagawa-honatsugi.html', 'area/kanagawa-kamakura-hase.html', 'area/kanagawa-motomachi.html', 'area/kanagawa-tsurumi.html', 'area/kanagawa-zushi.html', 'area/kyoto-teramachi.html', 'area/mie-suzuka.html', 'area/miyagi-chuo.html', 'area/miyagi-furukawa.html', 'area/miyagi-sendai-ekimae.html', 'area/miyazaki-miyakonojo.html', 'area/miyazaki-nobeoka.html', 'area/nagano-nagano.html', 'area/niigata-bandai.html', 'area/niigata-nagaoka.html', 'area/osaka-horie.html', 'area/osaka-shinsaibashi.html', 'area/saga-karatsu.html', 'area/saga-takeo.html', 'area/saga-tosu.html', 'area/saitama-kawagoe.html', 'area/shiga-otsu.html', 'area/shiga-ritto.html', 'area/shizuoka-hamamatsu.html', 'area/tochigi-oyama.html', 'area/tottori-yonago-shi.html', 'area/yamagata-sakata.html', 'area/yamagata-tsuruoka.html', 'area/yamaguchi-iwakuni.html', 'area/yamaguchi-shimonoseki.html', 'area/yamaguchi-shunan.html', 'area/yamaguchi-ube.html']
-diff_total=107 diff_done=107
-expanded_cards=13
