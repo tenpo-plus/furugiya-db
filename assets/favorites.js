@@ -171,7 +171,7 @@ function init(){
   if(foot&&!foot.querySelector(".all-links-nav")&&location.pathname!=="/links.html"){
     var al=document.createElement("nav");al.className="all-links-nav";al.setAttribute("aria-label","全リンク");
     al.innerHTML='<h2>全リンク</h2>'
-      +'<p><b>探す</b><a href="/links.html">全リンク一覧</a><a href="/shops.html">お店紹介（全1,680店舗）</a><a href="/index.html#prefectures">都道府県から探す</a><a href="/index.html#guide">エリアガイド</a><a href="/column.html">コラム一覧（全221本）</a></p>'
+      +'<p><b>探す</b><a href="/links.html">全リンク一覧</a><a href="/shops.html">お店紹介（全1,683店舗）</a><a href="/index.html#prefectures">都道府県から探す</a><a href="/index.html#guide">エリアガイド</a><a href="/column.html">コラム一覧（全222本）</a></p>'
       +'<p><b>ジャンル</b><a href="/genre/amekaji.html">アメカジ</a><a href="/genre/euro.html">ヨーロッパ</a><a href="/genre/ladies.html">レディース</a><a href="/genre/military.html">ミリタリー・ワーク</a><a href="/genre/vintage.html">ヴィンテージ</a><a href="/genre/denim.html">デニム</a><a href="/genre/brand.html">ブランド</a><a href="/genre/street.html">ストリート</a><a href="/genre/sneaker.html">スニーカー部門</a></p>'
       +'<p><b>便利機能</b><a href="/meguri.html">巡りプランナー</a><a href="/shindan.html">古着屋巡り診断</a><a href="/guide.html">はじめてガイド</a><a href="/glossary.html">古着用語集</a><a href="/tag.html">ブランドタグ判別</a><a href="/size.html">サイズ換算表</a><a href="/listing.html">掲載・修正ガイド</a></p>'
       +'<p><b>コーデ・英語</b><a href="/coordinate.html">メンズコーディネート</a><a href="/coordinate-ladies.html">レディースコーディネート</a><a href="/coordinate-kids.html">子供服コーディネート</a><a href="/ladies-mix.html">古着女子のMIXコーデ図鑑</a><a href="/en/index.html">English Guide</a></p>';
