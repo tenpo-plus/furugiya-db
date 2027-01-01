@@ -1,6 +1,0 @@
-姫路 area_cards=14 chosen=['JUNK SHOP', 'BLAZE TOR WEST', 'Haberdashery', 'spacemoth', '古着屋 宵待', 'SHIRO VINTAGE 姫路', 'BRANCH', 'MIKI', 'Bronco', 'BOMBER']
-福岡・今泉 area_cards=6 chosen=['TideMark', 'RAGMACHINE', 'UNDERLAND', 'poupee de son', 'きまぐれや', '古着屋SHIGEKI']
-名古屋・栄 area_cards=30 chosen=['Archaic', 'CLOVER', 'The 2nd closet', 'COMPASS', 'VIKING', 'SIGLAR POINT', 'SHEEP VINTAGE', '新華', 'NEXTPHASE', '古着屋Key-Rise 金山店']
-横浜 area_cards=41 chosen=['sheol', 'Blue Lawn', 'キャトル・ヴォン', 'Restairs used&vintage', 'チングルベル', 'HOWIE clothing.', 'Mark & Collars', 'Butter Vintage', 'AnchoR Vintage', 'AFFECT']
-鎌倉 area_cards=9 chosen=['Butter Vintage KAMAKURA', 'レッドライトヨコハマ', 'LOTUS vintage', 'LUCKY KAMAKURA', 'ARZACH KAMAKURA', 'Chapter vintage', 'Hundreds & Thousands', 'LiNGLiNG WORLDPORT 鎌倉', 'ZAIMOKUZA HARRYS']
-expanded_cards=1
