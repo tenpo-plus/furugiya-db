@@ -1,6 +1,11 @@
-name: count-audit
+name: count-fix
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [fix, cleanup]
+        default: fix
   push:
     paths: ['.github/workflows/count-audit.yml']
 permissions:
@@ -9,81 +14,161 @@ concurrency:
   group: count-fix
   cancel-in-progress: false
 jobs:
-  audit:
+  fix:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 1
-      - name: Audit phase3
+      - name: Fix counts and mobile
+        env:
+          MODE: ${{ inputs.mode || 'fix' }}
         run: |
-          python3 - <<'PY' > AUDIT3.txt 2>&1
+          python3 - <<'PY' > FIXLOG.txt 2>&1
           import os,re,collections,json,glob,html
+          MODE=os.environ.get('MODE','fix')
+          print('MODE',MODE)
+          if MODE=='cleanup':
+           for f in ['AUDIT_COUNTS.txt','AUDIT2.txt','AUDIT3.txt','FIXLOG.txt','.github/workflows/count-audit.yml']:
+            if os.path.exists(f): os.remove(f); print('removed',f)
+           raise SystemExit
           def read(f): return open(f,encoding='utf-8',errors='ignore').read() if os.path.exists(f) else ''
           def vararr(t,name):
            i=t.find('var '+name+'='); j=t.find('[',i)
-           return json.JSONDecoder().raw_decode(t[j:])[0] if i>=0 else None
-          idx=read('index.html'); data=vararr(idx,'DATA')
-          print('NATIONWIDE',[x for x in data if x[1]=='全国'])
-          print('PREF_SUM_EXCL_NATION',sum(1 for x in data if x[1]!='全国'))
-          # card names in area pages: h2/h3 inside article
-          def cardnames(f):
-           t=read(f); out=[]
-           for a in re.findall(r'<article.*?</article>',t,re.S):
-            m=re.search(r'<h[23][^>]*>(.*?)</h[23]>',a,re.S)
-            if m: out.append(re.sub(r'<[^>]+>','',m.group(1)).strip())
-           return out
-          for area,f in [('高円寺','area/tokyo-koenji.html'),('原宿','area/tokyo-harajuku.html'),('アメリカ村','area/osaka-americamura.html'),('下北沢','area/tokyo-shimokitazawa.html'),('渋谷','area/tokyo-shibuya.html'),('代官山','area/tokyo-daikanyama.html')]:
-           dn=[x[0] for x in data if x[2]==area]; cn=cardnames(f)
-           print('AREA_DIFF',area,'data',len(dn),'cards',len(cn),'in_data_not_card',[x for x in dn if x not in cn],'in_card_not_data',[x for x in cn if x not in dn])
-          # stale contexts, non-shop/column first, then column counts
+           v,e=json.JSONDecoder().raw_decode(t[j:]); return v,j,j+e
+          idx=read('index.html'); data,_,_=vararr(idx,'DATA')
+          pref=collections.Counter(x[1] for x in data); area=collections.Counter(x[2] for x in data)
+          coln=len(glob.glob('column/*.html'))
+          print('COUNTS total',len(data),'pref_excl_nation',len(data)-pref['全国'],'nation',pref['全国'],'tokyo',pref['東京都'],'shizuoka',pref['静岡県'],'koenji',area['高円寺'],'harajuku',area['原宿'],'americamura',area['アメリカ村'],'shimokita',area['下北沢'],'shibuya',area['渋谷'],'daikanyama',area['代官山'],'columns',coln)
+          assert len(data)==1660 and pref['東京都']==361 and area['高円寺']==76 and area['原宿']==45 and area['アメリカ村']==19 and coln==210
           files=[]
           for r,d,fs in os.walk('.'):
-           d[:]=[x for x in d if x!='.git']
+           d[:]=[x for x in d if x not in ('.git','.github')]
            for x in fs:
-            if x.rsplit('.',1)[-1] in ('html','txt','xml','js','css','json'): files.append(os.path.join(r,x)[2:])
-          pats=[r'141\s*本',r'207\s*本',r'コラム\s*207',r'347\s*(?:店|件)',r'静岡県?[^<]{0,14}21\s*(?:店|件)',r'高円寺[^<]{0,20}(?:74|75)\s*(?:店|SHOPS)',r'(?:74|75)\s*(?:店|SHOPS)[^<]{0,20}高円寺',r'原宿[^<]{0,20}(?:30|40)\s*(?:店|SHOPS)',r'(?:アメ村|アメリカ村)[^<]{0,20}18\s*(?:店|SHOPS)',r'渋谷[^<]{0,20}4\s*(?:店|SHOPS)',r'代官山[^<]{0,20}5\s*(?:店|SHOPS)',r'1,563',r'Koenji[^<]{0,40}75',r'75[^<]{0,40}Koenji',r'Harajuku[^<]{0,40}(?:30|40)',r'Americamura[^<]{0,40}18',r'210\s*本']
-          for pat in pats:
+            if x.rsplit('.',1)[-1] in ('html','txt','xml','js','css','json') and not x.startswith('AUDIT') and x!='FIXLOG.txt': files.append(os.path.join(r,x)[2:])
+          texts={f:read(f) for f in files}
+          orig=dict(texts); log=collections.Counter()
+          def sub(pat,repl,label,only=None):
+           for f in list(texts):
+            if only and not only(f): continue
+            texts[f],n=re.subn(pat,repl,texts[f])
+            if n: log[label]+=n; print('SUB',label,f,n)
+          # column totals
+          sub(r'141\s*本','210本','col141')
+          sub(r'207\s*本','210本','col207')
+          sub(r'コラム\s*207','コラム210','col207b')
+          sub(r'1,563','1,660','readme1563')
+          # area totals contextual
+          sub(r'(高円寺[^<]{0,30}?)(?:74|75)店',r'\g<1>76店','koenji75')
+          sub(r'(原宿[^<]{0,30}?)(?:30|40)店',r'\g<1>45店','harajuku30')
+          sub(r'((?:アメ村|アメリカ村)[^<]{0,30}?)18店',r'\g<1>19店','amemura18')
+          sub(r'(渋谷[^<]{0,30}?)4店',r'\g<1>12店','shibuya4')
+          sub(r'(代官山[^<]{0,30}?)5店',r'\g<1>7店','daikanyama5')
+          sub(r'掲載75店','掲載76店','keisai75')
+          sub(r'掲載30店','掲載45店','keisai30')
+          sub(r'掲載18店','掲載19店','keisai18')
+          # column files for those areas: titles/meta/body
+          sub(r'75店','76店','koenji-file',lambda f:'koenji' in f)
+          sub(r'30店','45店','harajuku-file',lambda f:'harajuku' in f and f.startswith('column/'))
+          sub(r'18店','19店','amerikamura-file',lambda f:'amerikamura' in f or 'americamura' in f)
+          # index main-area tags / aria
+          for old,new in [('75','76'),('40','45'),('18','19')]:
+           t=texts['index.html']; texts['index.html'],n=re.subn(r'>'+old+r'店<','>'+new+'店<',t); log['index-tag'+old]+=n; print('SUB index-tag',old,n)
+          # prefecture / area href counts
+          hrefmap={'tokyo.html':('347','361'),'shizuoka.html':('21','22'),'area/tokyo-koenji.html':('74','76'),'area/tokyo-harajuku.html':('30','45'),'area/tokyo-shibuya.html':('4','12'),'area/tokyo-daikanyama.html':('5','7'),'area/osaka-americamura.html':('18','19')}
+          for href,(old,new) in hrefmap.items():
+           sub(r'(href="(?:\.\./|/)?'+re.escape(href)+r'"[^>]*>[^<]{0,40}?)'+old+r'(店|件|<|\s)',r'\g<1>'+new+r'\g<2>','href-'+href)
+           sub(r'(href="(?:\.\./|/)?'+re.escape(href)+r'"[^>]*>[^<]{0,40}?\()'+old+r'(店\))',r'\g<1>'+new+r'\g<2>','hrefp-'+href)
+          sub(r'(東京都[^<]{0,24}?)347(?![0-9])',r'\g<1>361','tokyo347')
+          sub(r'(静岡県[^<]{0,24}?)21(?![0-9])',r'\g<1>22','shizuoka21')
+          sub(r'(東京[^<]{0,16}?)347\s*店',r'\g<1>361店','tokyo347b')
+          # english
+          sub(r'(Koenji[^<]{0,60}?)75(?![0-9])',r'\g<1>76','en-koenji')
+          sub(r'(75)([^<]{0,40}?Koenji)',r'76\g<2>','en-koenji2')
+          sub(r'(Harajuku[^<]{0,60}?)30(?![0-9])',r'\g<1>45','en-harajuku')
+          sub(r'(Americamura[^<]{0,60}?)18(?![0-9])',r'\g<1>19','en-amemura')
+          sub(r'data-name="Koenji" data-shops="75"','data-name="Koenji" data-shops="76"','en-data-koenji')
+          sub(r'data-name="Harajuku" data-shops="30"','data-name="Harajuku" data-shops="45"','en-data-harajuku')
+          # nationwide explanation on map foot + prefectures
+          t=texts['index.html']
+          if '全国チェーン1店' not in t:
+           t=t.replace('県をタップすると、その県の店舗だけを表示します','県をタップすると、その県の店舗だけを表示します（都道府県計1,659店＋全国チェーン1店＝1,660店）',1)
+           texts['index.html']=t; print('NOTE nationwide added')
+          # --- add missing column registrations (merge, preserve existing/photo) ---
+          colhtml=texts['column.html']; cards=[]
+          for a in re.findall(r'<article class="card" data-category="([^"]*)"[^>]*>(.*?)</article>',colhtml,re.S):
+           cat,body=a; m=re.search(r'href="(column/[^"]+\.html)"',body); h=re.search(r'<h3><a[^>]*>(.*?)</a></h3>',body,re.S); p=re.search(r'<p>(.*?)</p>',body,re.S); im=re.search(r'<img[^>]*src="([^"]*)"',body)
+           if m and h: cards.append((m.group(1),html.unescape(re.sub(r'<[^>]+>','',h.group(1))).strip(),html.unescape(re.sub(r'<[^>]+>','',p.group(1))).strip() if p else '',cat,im.group(1) if im else ''))
+          print('COLUMN_CARDS',len(cards))
+          t=texts['index.html']; cols,s,e=vararr(t,'COLUMNS'); have={c[0] for c in cols}
+          add=[c for c in cards if c[0] not in have]
+          print('COLUMNS_ADD',len(add),[c[0] for c in add])
+          if add:
+           entries=','.join(json.dumps([c[0],c[1],c[2],c[3],c[4],c[0][7:-5].upper()],ensure_ascii=False) for c in add)
+           texts['index.html']=t[:e-1]+','+entries+t[e-1:]
+          # links.html chips
+          t=texts['links.html']; have=set(re.findall(r'href="(column/[^"]+\.html)"',t)); add=[c for c in cards if c[0] not in have]
+          print('LINKS_ADD',len(add))
+          if add:
+           chips=''.join('<a class="chip col" href="'+c[0]+'">'+html.escape(c[1])+'</a>' for c in add)
+           ms=list(re.finditer(r'<a class="chip col" href="column/[^"]+">.*?</a>',t,re.S))
+           if ms: texts['links.html']=t[:ms[-1].end()]+chips+t[ms[-1].end():]
+          # zukan.html cards
+          t=texts['zukan.html']; have=set(re.findall(r'href="(column/[^"]+\.html)"',t)); add=[c for c in cards if c[0] not in have]
+          print('ZUKAN_ADD',len(add))
+          if add:
+           cs=''.join('<a class="card" href="'+c[0]+'">'+html.escape(c[1])+'【古着屋データベース】</a>' for c in add)
+           ms=list(re.finditer(r'<a class="card" href="column/[^"]+">.*?</a>',t,re.S))
+           if ms: texts['zukan.html']=t[:ms[-1].end()]+cs+t[ms[-1].end():]
+          # sitemap missing urls
+          t=texts['sitemap.xml']; have=set(re.findall(r'<loc>https://furugiya-db\.com/([^<]*)</loc>',t))
+          want=[]
+          for pat in ['*.html','area/*.html','column/*.html','en/*.html','genre/*.html','shop/*.html']:
+           for f in sorted(glob.glob(pat)):
+            if f in ('404.html',) or f.startswith('google'): continue
+            if f not in have: want.append(f)
+          print('SITEMAP_ADD',len(want),want[:20])
+          if want:
+           urls=''.join('<url><loc>https://furugiya-db.com/'+f+'</loc></url>' for f in want)
+           texts['sitemap.xml']=t.replace('</urlset>',urls+'</urlset>')
+          # --- mobile CSS ---
+          GLOBAL='''@media(max-width:640px){*,*::before,*::after{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{padding-bottom:88px}main,.wrap,.container{max-width:100%!important}img,svg,video{max-width:100%}table{display:block;overflow-x:auto}.cards,.grid,.area-cards{grid-template-columns:1fr!important}.card,article{min-width:0;max-width:100%}a[href="/route-map.html"],a[href$="route-map.html"]{left:10px!important;bottom:10px!important;padding:9px 13px!important;font-size:13px!important;max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+'''
+          INDEX='''<style id="mobile-fix-20270101">@media(max-width:640px){.hero{overflow:hidden;padding:26px 18px!important}.hero::after{right:5px!important;top:12px!important;font-size:.52rem!important;letter-spacing:.16em!important;opacity:.65}.logo-lockup{gap:10px!important;min-width:0}.logo-mark{width:54px!important;flex:0 0 54px!important}.logo-type{min-width:0}.logo-type .lt-main{font-size:2.05rem!important;letter-spacing:.02em!important;white-space:nowrap}.logo-type .lt-sub{font-size:.82rem!important;letter-spacing:.17em!important;gap:6px!important;white-space:nowrap}.logo-type .lt-sub::after{max-width:34px!important}.logo-type .lt-en{font-size:.58rem!important;letter-spacing:.17em!important;white-space:nowrap}.event-ticker{margin-bottom:18px!important}.search-box{flex-wrap:wrap!important}.search-box input,#q{flex:1 1 100%!important;min-width:0!important;font-size:16px!important}#searchBtn,.filter-btn{flex:1 1 0!important;padding:0 10px!important}.map-scroll{overflow-x:hidden!important;padding:8px 2px!important}.map{max-width:100%!important;width:100%!important;padding:4px!important;gap:3px!important;grid-template-columns:repeat(12,minmax(0,1fr))!important}.map button{font-size:.52rem!important;border-radius:6px!important;letter-spacing:0!important}.map button small{font-size:.5rem!important;padding:0 3px!important}.map-swipe{display:none!important}.map-head{padding:2px 2px 6px!important}.map-legend{margin-left:0!important}.map-legend i{width:64px!important}.mecca-grid{grid-template-columns:1fr 1fr!important}.mecca-card{min-width:0!important;padding:12px!important}.mecca-card .mecca-name{font-size:1rem!important}.ag-stack{max-width:100%!important}.area-guide-sec.ag-js .ag-stack{width:min(340px,92vw)!important}.ag-card{padding:16px!important}.ag-top{gap:8px!important}.ag-tee{width:52px!important}.ag-romaji{font-size:.68rem!important;letter-spacing:.08em!important;overflow-wrap:anywhere}.ag-count{font-size:.8rem!important;padding:6px 8px!important}.ag-stamp{font-size:.85rem!important;top:8px!important}.ag-no{right:10px!important;bottom:10px!important}}</style>'''
+          COORD='''<style id="mobile-fix-20270101">@media(max-width:640px){.mag-head{min-height:0!important;padding:12vh 18px 6vh!important;background-size:100% auto!important;background-position:center 30%!important}.mag-eyebrow{font-size:.58rem!important;letter-spacing:.2em!important;line-height:1.9}.mag-title{font-size:2.55rem!important;line-height:.98!important}.mag-sub{font-size:.66rem!important;letter-spacing:.16em!important;line-height:2}.mag-eyebrow,.mag-sub{display:inline-block;background:rgba(10,20,35,.55);padding:2px 8px;border-radius:6px}.coord-hero figcaption{letter-spacing:.14em!important;padding:12px 14px 0!important;line-height:1.9}.coord-links a,.style-chips a{letter-spacing:.14em!important;padding:14px 18px!important;max-width:100%}.coord-grid{padding:0 16px!important}}</style>'''
+          if 'mobile-fix-20270101' not in texts['assets/style.css']: texts['assets/style.css']+=GLOBAL
+          fav=texts.get('assets/favorites.js','')
+          if 'mobile-fix-20270101' not in fav:
+           texts['assets/favorites.js']=fav+"\n;(function(){var s=document.createElement('style');s.id='mobile-fix-20270101';s.textContent="+json.dumps(GLOBAL)+";document.head.appendChild(s);})();\n"
+          for f,css in [('index.html',INDEX),('coordinate.html',COORD),('coordinate-ladies.html',COORD),('ladies-mix.html',COORD)]:
+           if 'mobile-fix-20270101' not in texts[f] and '</head>' in texts[f]: texts[f]=texts[f].replace('</head>',css+'</head>',1); print('CSS_INJECT',f)
+          # write changed
+          changed=[]
+          for f in texts:
+           if texts[f]!=orig[f]: open(f,'w',encoding='utf-8').write(texts[f]); changed.append(f)
+          print('CHANGED_FILES',len(changed),changed)
+          print('SUB_TOTALS',dict(log))
+          # remaining stale scan
+          for pat in [r'141\s*本',r'207\s*本',r'高円寺[^<]{0,30}?(?:74|75)店',r'原宿[^<]{0,30}?(?:30|40)店',r'(?:アメ村|アメリカ村)[^<]{0,30}?18店',r'掲載(?:75|30|18)店']:
            hits=[]
            for f in files:
-            if f.startswith(('shop/','AUDIT')): continue
-            t=read(f)
-            for m in re.finditer(pat,t): hits.append((f,t[max(0,m.start()-70):m.end()+70].replace('\n',' ')))
-           print('PAT',pat,'n',len(hits),'files',collections.Counter(f for f,_ in hits).most_common(12))
-           for f,s in hits[:25]: print(' CTX',f,s[:180])
-          # snippets with class names
-          def snip(f,kw,n=3,w=650):
-           t=read(f)
-           for m in list(re.finditer(kw,t))[:n]: print('SNIP',f,kw,t[max(0,m.start()-180):m.start()+w].replace('\n',' ')[:w+180])
-          for kw in [r'class="hero',r'logo-lockup',r'id="q"',r'placeholder=',r'id="mapScroll"',r'id="map"',r'mecca',r'PREFECTURES',r'AREA GUIDE',r'event-ticker',r'回る順番マップ',r'文字 大',r'toTop|topBtn|back-to-top']:
-           snip('index.html',kw,2)
-          for f in ['coordinate.html','coordinate-ladies.html','ladies-mix.html']:
-           for kw in [r'FURUGIYA DATABASE',r'SIX STYLES',r'class="[^"]*hero',r'VINTAGE COORDINATE']:
-            snip(f,kw,1,450)
-          for f in ['tokyo.html','area/tokyo-koenji.html']:
-           for kw in [r'<article',r'class="[^"]*grid',r'class="[^"]*card']:
-            snip(f,kw,2,450)
-          # column.html card structure sample + links/zukan list structure
-          snip('column.html',r'<article',2,700); snip('links.html',r'column/',2,500); snip('zukan.html',r'column/',2,500)
-          # css: rules whose selector contains extracted key classes
-          keys=['hero','logo','eyebrow','search','map','tile','mecca','area-guide','ag-','event-ticker','ticker','card','grid','coord','fixed','font-size-btn','to-top','top-btn','route']
-          for f in ['assets/style.css','index.html','coordinate.html','coordinate-ladies.html','tokyo.html','area/tokyo-koenji.html']:
-           t=read(f); styles='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',t,re.S)) if f.endswith('.html') else t
-           print('CSSFILE',f,len(styles))
-           for m in re.finditer(r'([^{}]{1,180})\{([^{}]{0,420})\}',styles):
-            sel=m.group(1).strip()
-            if any(k in sel for k in keys): print(' CSS',f,sel[-140:],'{',m.group(2).strip()[:380],'}')
-          sm=read('sitemap.xml'); print('SITEMAP',sm.count('<url>'),collections.Counter(re.findall(r'furugiya-db\.com/([a-z]+)/',sm)),'column',sm.count('/column/'),'shop',sm.count('/shop/'))
-          print('GITLOG')
+            if f.startswith('shop/'): continue
+            for m in re.finditer(pat,texts[f]): hits.append((f,texts[f][max(0,m.start()-60):m.end()+60].replace('\n',' ')))
+           print('REMAIN',pat,len(hits),hits[:10])
+          for kw in ['347','静岡県']:
+           hits=[]
+           for f in ['index.html','tokyo.html','data.html','links.html','shops.html']:
+            for m in re.finditer(kw,texts[f]): hits.append((f,texts[f][max(0,m.start()-60):m.end()+60].replace('\n',' ')))
+           print('CHECK',kw,hits[:12])
           PY
-          git log --oneline -15 >> AUDIT3.txt
-          wc -c AUDIT3.txt
-      - name: Commit audit3
+          cat FIXLOG.txt
+      - name: Commit fix
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
-          git add AUDIT3.txt
-          git diff --cached --quiet || git commit -m 'audit: phase3 diffs contexts css'
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m 'fix: unify shop/column counts and mobile overflow'
           git pull --rebase origin main
           git push origin main
