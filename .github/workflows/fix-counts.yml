@@ -11,12 +11,94 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Cleanup report
-        run: rm -f card-report.txt
+      - name: Machida shop and column
+        run: |
+          python3 - <<'PY'
+          import re,glob,json,os,html,urllib.parse
+          def rd(p):
+              try: return open(p,encoding='utf-8',errors='ignore').read()
+              except: return ''
+          def wr(p,s): open(p,'w',encoding='utf-8').write(s)
+          def clean(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',s))).strip()
+          S=('jolly-good-clothing-machida','Jolly Good Clothing','町田市原町田2-2-1 アムール町田1F','14:00〜19:00・火曜水曜木曜定休','英国ヴィンテージ・雑貨','町田の原町田にある英国ヴィンテージ専門の古着店。公式サイトでは、良いものを大切に長く使い続ける英国流のライフスタイルやテーラード文化を、衣類と雑貨を通して紹介すると案内されています。営業時間は14時から19時で火曜・水曜・木曜が定休のため、週末に町田を回る日の午後に組み込むのがおすすめです。アメリカ古着中心の店が多い町田で、英国ものに絞って探せる貴重な一軒です。','https://jollygoodclothing.com/abouts/')
+          slug,name,addr,hours,genre,desc,off=S
+          def card(prefix=''):
+              q=urllib.parse.quote('東京都'+addr+' '+name)
+              return f'<article class="card"><h3><a href="{prefix}shop/{slug}.html">{name}</a></h3><span class="area">町田</span><p>{desc}</p><p>住所：東京都{addr}／営業時間：{hours}</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">Googleマップで開く</a></article>'
+          added=0
+          if not os.path.exists(f'shop/{slug}.html'):
+              q=urllib.parse.quote('東京都'+addr+' '+name)
+              wr(f'shop/{slug}.html',f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name}（東京都・町田）｜古着屋データベース</title><meta name="description" content="{name}は東京都{addr}の古着屋。{genre}を扱います。営業時間・住所・Googleマップを掲載。"><link rel="canonical" href="https://furugiya-db.com/shop/{slug}.html"><link rel="icon" href="/favicon.ico"><script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script><style>body{{font-family:sans-serif;margin:0;background:#f6f7f9;color:#191d23;line-height:1.8}}main{{width:min(860px,100%);margin:auto;padding:24px 18px 56px}}.card{{background:#fff;border:1px solid #d8dde5;border-radius:14px;padding:18px}}a{{color:#1748b5}}table{{width:100%;border-collapse:collapse}}th,td{{border-bottom:1px solid #e5e8ee;padding:10px;text-align:left;vertical-align:top}}</style></head><body><main><p><a href="../index.html">トップ</a> ＞ <a href="../tokyo.html">東京都の古着屋</a> ＞ <a href="../area/tokyo-machida.html">町田</a> ＞ {name}</p><h1>{name}</h1><div class="card"><p>{desc}</p><table><tr><th>エリア</th><td>東京都・町田</td></tr><tr><th>住所</th><td>東京都{addr}</td></tr><tr><th>営業時間</th><td>{hours}</td></tr><tr><th>主なジャンル</th><td>{genre}</td></tr><tr><th>公式案内</th><td><a href="{off}" target="_blank" rel="noopener">公式サイト</a></td></tr></table><p><a href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">Googleマップで開く</a></p><p>営業時間や定休日は変更されることがあります。来店前に公式案内でご確認ください（2027年1月2日確認）。</p></div><h2>あわせて読みたい</h2><p><a href="../column/machida-recommend.html">町田の古着屋10選コラム</a>／<a href="../area/tokyo-machida.html">町田エリアの古着屋</a>／<a href="../tokyo.html">東京都の古着屋一覧</a></p></main><script src="../assets/favorites.js?v=20270101"></script></body></html>''')
+              added=1
+          print('added',added)
+          area=rd('area/tokyo-machida.html')
+          existing=[]
+          for mm in re.finditer(r'<article[^>]*>\s*<h2[^>]*><a href="\.\./shop/([a-z0-9-]+)\.html">(.*?)</a></h2>.*?<p[^>]*>(.*?)</p>',area,re.S):
+              existing.append((mm.group(1),clean(mm.group(2)),clean(mm.group(3))))
+          print('existing',len(existing),[e[1] for e in existing])
+          if added:
+              if slug not in area:
+                  pos=area.find('東京都の他のエリア'); start=area.rfind('<h2',0,pos)
+                  area=area[:start]+card('../')+area[start:]
+              area=area.replace('町田の古着屋15店','町田の古着屋16店').replace('町田の古着屋（15店）','町田の古着屋（16店）').replace('古着屋を15店掲載','古着屋を16店掲載').replace('15店の古着屋を掲載','16店の古着屋を掲載').replace('古着屋15店を一覧','古着屋16店を一覧')
+              area=re.sub(r'"numberOfItems":\s*15','"numberOfItems": 16',area)
+              wr('area/tokyo-machida.html',area)
+              t=rd('tokyo.html')
+              tm=re.search(r'<title>東京都の古着屋(\d+)店',t); old=int(tm.group(1)) if tm else 369; new=old+1
+              print('tokyo',old,new)
+              if slug not in t:
+                  mh=re.search(r'<h2[^>]*>町田の古着屋（\d+店）</h2>',t)
+                  if mh:
+                      nxt=t.find('<h2',mh.end()); t=t[:nxt]+card()+t[nxt:]
+              t=re.sub(r'町田の古着屋（15店）','町田の古着屋（16店）',t)
+              t=t.replace(f'東京都の古着屋{old}店',f'東京都の古着屋{new}店').replace(f'古着屋を{old}店掲載',f'古着屋を{new}店掲載').replace(f'東京都の古着屋（{old}店）',f'東京都の古着屋（{new}店）').replace(f'東京都{old}店',f'東京都{new}店')
+              t=re.sub(r'"numberOfItems":\s*'+str(old),f'"numberOfItems": {new}',t)
+              wr('tokyo.html',t)
+              sm=rd('sitemap.xml'); urls=''
+              if slug not in sm: urls+=f'<url><loc>https://furugiya-db.com/shop/{slug}.html</loc><lastmod>2027-01-02</lastmod></url>'
+              if 'machida-recommend' not in sm: urls+='<url><loc>https://furugiya-db.com/column/machida-recommend.html</loc><lastmod>2027-01-02</lastmod></url>'
+              if urls: wr('sitemap.xml',sm.replace('</urlset>',urls+'</urlset>'))
+              idx=rd('index.html'); m=re.search(r'var DATA\s*=\s*(\[.*?\]);',idx,re.S); data=json.loads(m.group(1))
+              if name not in set(r[0] for r in data):
+                  data.append([name,'東京都','町田',desc+f' 住所：東京都{addr}、{hours}','東京都'+addr])
+                  wr('index.html',idx[:m.start(1)]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+idx[m.end(1):])
+              print('DATA',len(data))
+          want=['JAM CLOTHING','ANTIQULTURE 町田','DANJIL','Cosmic Jumper','DAMAGE DONE','DESERT SNOW 町田本店','TREDICI','ULTRABO','MONKEY vintage clothing store']
+          sel=[e for w in want for e in existing if e[1]==w]+[(slug,name,desc)]
+          purposes=['ユーロヴィンテージ','2フロアで幅広く','90年代アメリカ・ストリート','大人の定番アメリカ古着','老舗アメリカ古着・リメイク','大量のヴィンテージ','上質なアメリカ古着','トラッド・革靴','アメカジ王道','英国ヴィンテージ専門']
+          rows=''.join(f'<tr><td>{purposes[i]}</td><td><a href="../shop/{s[0]}.html">{s[1]}</a></td></tr>' for i,s in enumerate(sel))
+          cards=''.join(f'<div class="card"><h3>{i+1}. {s[1]}</h3><p>{s[2]}</p><p><a href="../shop/{s[0]}.html">{s[1]}の店舗ページ →</a></p></div>' for i,s in enumerate(sel))
+          items=','.join('{'+f'"@type":"ListItem","position":{i+1},"name":"{s[1]}","url":"https://furugiya-db.com/shop/{s[0]}.html"'+'}' for i,s in enumerate(sel))
+          title='町田の古着屋10選｜聖地の名店は駅前徒歩圏にぎゅっと集まる'
+          col=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}【古着屋データベース】</title><meta name="description" content="町田の古着屋16店から目的別に10店を厳選。ユーロヴィンテージのJAM CLOTHING、英国専門のJolly Good Clothing、老舗DESERT SNOWまで回る順番とFAQをまとめました。"><link rel="canonical" href="https://furugiya-db.com/column/machida-recommend.html"><meta property="og:title" content="{title}"><meta property="og:description" content="町田の古着屋16店から目的別10選。回る順番とFAQ付き。"><meta property="og:type" content="article"><meta property="og:url" content="https://furugiya-db.com/column/machida-recommend.html"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="../assets/column.css?v=20261228f"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet"><script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script><script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{title}","dateModified":"2027-01-02","author":{{"@type":"Organization","name":"古着屋データベース"}}}}</script><script type="application/ld+json">{{"@context":"https://schema.org","@type":"ItemList","numberOfItems":10,"itemListElement":[{items}]}}</script></head><body><header class="top"><a href="../index.html">古着屋DB<span>FURUGIYA DATABASE COLUMN</span></a><nav><a href="../index.html">古着屋を探す</a><a href="../column.html">コラム</a></nav></header><main class="wrap"><div class="breadcrumb"><a href="../index.html">トップ</a> ＞ <a href="../column.html">コラム一覧</a> ＞ 町田の古着屋10選</div><article class="article"><span class="cat">エリアガイド</span><h1>{title}</h1><p class="byline">著者：古着屋データベース運営者｜最終更新日：2027年1月2日</p><p class="lead">町田は当サイト掲載16店。駅周辺の徒歩圏に老舗から個人店までが集まり、アメリカ古着、ユーロヴィンテージ、英国ものまで店ごとの個性がはっきりしています。目的別に10店を選んだので、まず行きたい店を決めてから回るのがおすすめです。</p><h2>目的別・早見表</h2><table><thead><tr><th>目的</th><th>おすすめ</th></tr></thead><tbody>{rows}</tbody></table><h2>おすすめ10店</h2>{cards}<h2>回る順番の目安</h2><p><strong>王道コース：</strong>ANTIQULTURE町田→DANJIL→DESERT SNOW町田本店→DAMAGE DONE。駅前で物量と価格帯の基準をつかめます。</p><p><strong>ヴィンテージ深掘りコース：</strong>JAM CLOTHING→TREDICI→ULTRABO→Cosmic Jumper→Jolly Good Clothing。ユーロ、トラッド、英国と国ごとの違いを見比べられます。Jolly Good Clothingは火曜・水曜・木曜定休のため週末に組み込みましょう。</p><p><strong>アメカジコース：</strong>MONKEY vintage clothing store→DANJIL→DESERT SNOW町田本店。王道ブランドの意外な一着から大量のヴィンテージまで比べられます。</p><h2>よくある質問</h2><h3>Q. 町田の古着屋は何店ありますか？</h3><p>A. 当サイトでは町田エリアに16店を掲載しています。全店は<a href="../area/tokyo-machida.html">町田エリアページ（16店）</a>と<a href="../tokyo.html">東京都ページ</a>で確認できます。</p><h3>Q. 町田は歩いて回れますか？</h3><p>A. 掲載店の多くが町田駅周辺に集まっているため、徒歩で複数店を回れます。定休日が店ごとに違うため、来店前に各店舗ページの公式案内で確認してください。</p><h3>Q. 英国古着やユーロヴィンテージはどこが向きますか？</h3><p>A. 英国専門ならJolly Good Clothing、ユーロヴィンテージならJAM CLOTHINGが候補です。アメリカ古着中心の店が多い町田の中で、国ごとの違いを楽しめます。</p><p><a href="../area/tokyo-machida.html">町田エリアの古着屋16店をすべて見る</a>／<a href="../tokyo.html">東京都の古着屋</a>／<a href="../column.html">コラム一覧</a>／<a href="../index.html">全国1,684店舗を検索する</a></p><p><a href="../column.html">← コラム一覧に戻る</a></p></article></main><script src="../assets/favorites.js?v=20270101"></script></body></html>'''
+          if not os.path.exists('column/machida-recommend.html'): wr('column/machida-recommend.html',col)
+          area=rd('area/tokyo-machida.html')
+          if 'machida-recommend' not in area:
+              wr('area/tokyo-machida.html',area.replace('</body>','<p style="text-align:center"><a href="../column/machida-recommend.html">📖 町田の古着屋10選コラムを読む</a></p></body>'))
+          cl=rd('column.html')
+          if 'machida-recommend' not in cl:
+              card_html='<article class="card" data-category="エリアガイド"><span class="cat">エリアガイド</span><h3><a href="column/machida-recommend.html">町田の古着屋10選｜聖地の名店は駅前徒歩圏にぎゅっと集まる</a></h3><p>町田16店から目的別に10店を厳選。ユーロ、英国、アメカジの名店を回る順番とFAQ付きで紹介します。</p></article>'
+              mm=re.search(r'<article class="card"',cl)
+              if mm: cl=cl[:mm.start()]+card_html+cl[mm.start():]
+              wr('column.html',cl)
+          for p in glob.glob('**/*.html',recursive=True)+glob.glob('assets/*.js'):
+              s=rd(p); o=s
+              s=re.sub(r'1,683(?=店|店舗| shops| Shops| verified)','1,684',s)
+              s=s.replace('全1,683','全1,684').replace('>1,683<','>1,684<').replace('data-count="1683"','data-count="1684"')
+              s=s.replace('コラム222本','コラム223本').replace('全222本','全223本')
+              s=s.replace('町田（15店）','町田（16店）')
+              if s!=o: wr(p,s)
+          cl=rd('column.html')
+          cl=cl.replace('すべて（222）','すべて（223）').replace('すべて222','すべて223').replace('エリアガイド（43）','エリアガイド（44）').replace('エリアガイド43','エリアガイド44')
+          cl=re.sub(r'"numberOfItems":\s*222','"numberOfItems": 223',cl)
+          wr('column.html',cl)
+          sh=rd('shops.html'); wr('shops.html',sh.replace('1,698店','1,699店'))
+          print('done')
+          PY
       - name: Commit
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m "カード拡充レポートを削除"
+          git diff --cached --quiet || git commit -m "町田1店追加と10選コラム作成"
           git push
