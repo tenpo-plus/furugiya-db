@@ -171,7 +171,7 @@ function init(){
   if(foot&&!foot.querySelector(".all-links-nav")&&location.pathname!=="/links.html"){
     var al=document.createElement("nav");al.className="all-links-nav";al.setAttribute("aria-label","全リンク");
     al.innerHTML='<h2>全リンク</h2>'
-      +'<p><b>探す</b><a href="/links.html">全リンク一覧</a><a href="/shops.html">お店紹介（全1,660店舗）</a><a href="/index.html#prefectures">都道府県から探す</a><a href="/index.html#guide">エリアガイド</a><a href="/column.html">コラム一覧（全141本）</a></p>'
+      +'<p><b>探す</b><a href="/links.html">全リンク一覧</a><a href="/shops.html">お店紹介（全1,660店舗）</a><a href="/index.html#prefectures">都道府県から探す</a><a href="/index.html#guide">エリアガイド</a><a href="/column.html">コラム一覧（全210本）</a></p>'
       +'<p><b>ジャンル</b><a href="/genre/amekaji.html">アメカジ</a><a href="/genre/euro.html">ヨーロッパ</a><a href="/genre/ladies.html">レディース</a><a href="/genre/military.html">ミリタリー・ワーク</a><a href="/genre/vintage.html">ヴィンテージ</a><a href="/genre/denim.html">デニム</a><a href="/genre/brand.html">ブランド</a><a href="/genre/street.html">ストリート</a><a href="/genre/sneaker.html">スニーカー部門</a></p>'
       +'<p><b>便利機能</b><a href="/meguri.html">巡りプランナー</a><a href="/shindan.html">古着屋巡り診断</a><a href="/guide.html">はじめてガイド</a><a href="/glossary.html">古着用語集</a><a href="/tag.html">ブランドタグ判別</a><a href="/size.html">サイズ換算表</a><a href="/listing.html">掲載・修正ガイド</a></p>'
       +'<p><b>コーデ・英語</b><a href="/coordinate.html">メンズコーディネート</a><a href="/coordinate-ladies.html">レディースコーディネート</a><a href="/coordinate-kids.html">子供服コーディネート</a><a href="/ladies-mix.html">古着女子のMIXコーデ図鑑</a><a href="/en/index.html">English Guide</a></p>';
@@ -262,3 +262,5 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+;(function(){var s=document.createElement('style');s.id='mobile-fix-20270101';s.textContent="@media(max-width:640px){*,*::before,*::after{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{padding-bottom:88px}main,.wrap,.container{max-width:100%!important}img,svg,video{max-width:100%}table{display:block;overflow-x:auto}.cards,.grid,.area-cards{grid-template-columns:1fr!important}.card,article{min-width:0;max-width:100%}a[href=\"/route-map.html\"],a[href$=\"route-map.html\"]{left:10px!important;bottom:10px!important;padding:9px 13px!important;font-size:13px!important;max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}\n";document.head.appendChild(s);})();
