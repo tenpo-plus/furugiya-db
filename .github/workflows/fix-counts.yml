@@ -11,14 +11,52 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Replace old counts
+      - name: Sync counts from actual pages
         run: |
-          grep -rlE '1,660|コラム21[01]本' --include='*.html' --include='*.txt' --include='*.js' --include='*.xml' . | grep -v '^./.git/' | while read -r f; do sed -i -e 's/1,660店舗/1,668店舗/g' -e 's/1,660店/1,668店/g' -e 's/1,660 verified/1,668 verified/g' -e 's/1,660 shops/1,668 shops/g' -e 's/1,660 Shops/1,668 Shops/g' -e 's/>1,660</>1,668</g' -e 's/data-count="1660"/data-count="1668"/g' -e 's/コラム210本/コラム221本/g' -e 's/コラム211本/コラム221本/g' "$f"; done
+          python3 - <<'PY'
+          import os, re, glob
+          counts={}
+          for f in glob.glob('*.html'):
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              m=re.search(r'<title>([^<]*?)の古着屋(\d+)店',s)
+              if m and (m.group(1).endswith(('都','道','府','県'))):
+                  counts[m.group(1)]=int(m.group(2))
+          areas=['下北沢','高円寺','原宿','中目黒','祐天寺','大須','アメリカ村','中崎町','池袋','町田','渋谷','中野','阿佐ヶ谷','代官山','浅草','新宿','三軒茶屋','立川','八王子','北千住','学芸大学','清澄白河','大名','河原町','寺町','御幸町']
+          for f in glob.glob('area/*.html'):
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              m=re.search(r'<title>([^<]*?)の古着屋(\d+)店',s)
+              if m and m.group(1) in areas:
+                  counts[m.group(1)]=int(m.group(2))
+          for f in glob.glob('genre/*.html'):
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              m=re.search(r'<title>([^<]*?)の古着屋(\d+)店',s)
+              if m:
+                  counts[m.group(1)]=int(m.group(2))
+          print(counts)
+          changed=0
+          for root,dirs,files in os.walk('.'):
+              if '.git' in root or '.github' in root: continue
+              dirs[:]=[d for d in dirs if d not in ('.git','.github')]
+              for fn in files:
+                  if not fn.endswith(('.html','.txt','.js','.xml')): continue
+                  p=os.path.join(root,fn)
+                  s=open(p,encoding='utf-8',errors='ignore').read(); o=s
+                  s=re.sub(r'コラム21[01]本','コラム221本',s)
+                  s=re.sub(r'全21[01]本','全221本',s)
+                  for name,cnt in sorted(counts.items(),key=lambda x:-len(x[0])):
+                      pat=re.compile(re.escape(name)+r'(の古着屋|エリア)?([ 　（(]|<[^>]+>\s*|\s*<[^>]+>)?(\d+)店')
+                      def rep(m,cnt=cnt):
+                          return m.group(0).replace(m.group(3)+'店',str(cnt)+'店') if int(m.group(3))!=cnt else m.group(0)
+                      s=pat.sub(rep,s)
+                  if s!=o:
+                      open(p,'w',encoding='utf-8').write(s); changed+=1; print(p)
+          print('changed',changed)
+          PY
           git diff --stat
       - name: Commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet || git commit -m '旧店舗数1,660表記を実測1,668店へ整合（コラム221本含む）'
+          git diff --cached --quiet || git commit -m '都道府県・主要エリア・ジャンル件数を実測へ整合'
           git push
