@@ -11,96 +11,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fujisawa add 3 shops
+      - name: counts cleanup
         run: |
           python3 - <<'PY'
-          import re,glob,os,json,urllib.parse
-          def rd(p):
-              try:return open(p,encoding='utf-8',errors='ignore').read()
-              except Exception:return ''
-          def wr(p,s):open(p,'w',encoding='utf-8').write(s)
-          def q(s):return urllib.parse.quote(s)
-          SHOPS=[
-          dict(slug='resacca-buy-sell-fujisawa',name='RESACCA BUY＆SELL',area='藤沢',addr='神奈川県藤沢市南藤沢9-1 1F',short='藤沢市南藤沢9-1 1F',genres=['ブランド古着','ヴィンテージ','デニム'],desc='藤沢駅南口から徒歩約8分、南藤沢9-1の1階にあるReSaccaの買取・販売専門店です。公式サイトでは住所・電話0466-20-4321・13:00〜20:00営業が案内され、US古着やヨーロッパ古着、Levi’sなどのヴィンテージ、革靴、ストリートやデザイナーズブランドまで幅広く買取対象としています。南藤沢6-12のReSacca USED&VINTAGEと続けて回り、売る相談と買う楽しみを一度に済ませたい人に向く一軒です。（2027-01-02確認）',paras=['RESACCA BUY＆SELLは、神奈川県藤沢市南藤沢9-1の1階にある、ReSaccaの買取と販売を担う店舗です。公式サイトの買取案内では、住所と電話番号0466-20-4321、営業時間13:00〜20:00が明記されています。藤沢駅南口から南藤沢の古着屋が集まる通りへ歩く流れの中にあり、南藤沢6-12のReSacca USED&VINTAGEとは近距離で、2店を見比べながら回れます。','買取対象は公式案内で幅広く示されています。US古着やヨーロッパ古着、ヴィンテージ全般に加え、Levi’s・Lee・Wranglerなどのデニム、AldenやJohn Lobb、WESCOといった革靴、Supremeなどのストリートブランド、COMME des GARÇONSなどのデザイナーズまで対象です。ノーブランド品やファストファッションのアイテムも買取可能と案内されているため、ブランド物だけに絞らず持ち込んで相談しやすい窓口です。','買取の流れも公式サイトで確認できます。品物を店舗へ持ち込み、専門スタッフが査定し、その場で買取金額を現金で支払う形です。品数によっては時間がかかる場合や後日の精算になる場合もあると案内されています。買取受付は店頭のみのため、宅配で済ませるのではなく、藤沢へ出かける日に合わせて持ち込む計画が向いています。','販売面では、買取で集まる国内外ブランドやヴィンテージの一点物との出会いが楽しみです。買取強化ブランドとしてRalph Lauren、RRL、Carhartt、Stussy、Supreme、patagonia、THE NORTH FACE、NIKE、NEW BALANCE、Yohji Yamamoto、COMME des GARÇONSなどが挙げられており、店の軸が読み取りやすいのも特徴です。13時開店のため、午前は駅近くの店を回し、午後に南藤沢の奥へ進む順番が無理がありません。'],rows=[('店名','RESACCA BUY＆SELL'),('住所','〒251-0055 神奈川県藤沢市南藤沢9-1 1F'),('営業時間','13:00〜20:00'),('定休日','公式情報でご確認ください'),('最寄り駅','藤沢駅南口から徒歩約8分'),('電話','0466-20-4321'),('価格帯','公式情報でご確認ください'),('公式サイト','<a href="https://resacca.com/pages/buy-sell" target="_blank" rel="noopener">resacca.com/pages/buy-sell</a>'),('公式SNS','<a href="https://www.instagram.com/resacca_trading_co/" target="_blank" rel="noopener">Instagram @resacca_trading_co</a>')]),
-          dict(slug='ace-general-store-enoshima',name='ACE GENERAL STORE',area='藤沢',addr='神奈川県藤沢市片瀬海岸1-13-8',short='藤沢市片瀬海岸1-13-8',genres=['ヴィンテージ','古着'],desc='江ノ島の商店街から一本入った片瀬海岸1-13-8にある、古着とレコード、工芸や天然染めまで混ざるジェネラルストアです。祖父の代から受け継いだ建物で営まれ、60〜70年代の文化を軸に一点物の古着や現行品が並びます。営業は12:00〜20:00、火曜定休と案内され、片瀬江ノ島駅や江ノ電江ノ島駅から歩いて寄れるため、江ノ島観光と古着巡りを同じ日に組み合わせたい人に向きます。（2027-01-02確認）',paras=['ACE GENERAL STOREは、神奈川県藤沢市片瀬海岸1-13-8、江ノ島へ続く商店街の路地裏にある古着を中心としたジェネラルストアです。片瀬江ノ島駅や江ノ電の江ノ島駅から徒歩圏で、すばな通りの賑わいから少し入った場所にあります。公式サイトでは「daily log」として日々の発信やInstagramのフィードが置かれ、単なる販売店ではなく活動の拠点として店が使われていることが分かります。','店内には60〜70年代の文化を軸に、古着やレコード、工芸、その背景を感じる現行品が並ぶと紹介されています。リペイントが施された古着やデニム、陶器などの雑貨も扱われ、卸を通さずオーナーが買い付けたものを中心に置く姿勢が店の個性です。量産のレギュラー古着を安く掘る店ではなく、デザインや背景に惹かれる一点物を時間をかけて眺める店として訪ねるのが合います。','建物そのものにも物語があります。祖父や父が営んだ旅館の建物を受け継ぎ、オーナーの伊藤洋太さんが24歳で古着屋を開いたと紹介されており、同じ建物には美容室や飲食、スタジオなども入ります。パートナーが染めを担い、天然染めやクラフト、音楽まで店の世界観に混ざるため、服だけを見てすぐ出るよりも、空間全体を味わうつもりで立ち寄りたい一軒です。','営業時間は12:00〜20:00、火曜定休と案内されています。公式Instagramでは年末年始の休業案内なども投稿されており、イベント出店や臨時休業の確認先として欠かせません。藤沢駅前の南口・北口を回ったあと小田急で片瀬江ノ島へ出る、あるいは江ノ島観光の帰りに寄るなど、海側へ足を延ばす日の締めに置くと、藤沢の古着巡りの幅が広がります。'],rows=[('店名','ACE GENERAL STORE'),('住所','〒251-0035 神奈川県藤沢市片瀬海岸1-13-8'),('営業時間','12:00〜20:00'),('定休日','火曜日'),('最寄り駅','片瀬江ノ島駅・江ノ島駅から徒歩約3〜4分'),('電話','0466-60-3331'),('価格帯','公式情報でご確認ください'),('公式サイト','<a href="https://www.ace-generalstore.com/" target="_blank" rel="noopener">ace-generalstore.com</a>'),('公式SNS','<a href="https://www.instagram.com/ace_general_store/" target="_blank" rel="noopener">Instagram @ace_general_store</a>')]),
-          dict(slug='pick-and-go-fujisawa',name='PICK&GO（無人古着屋）',area='藤沢',addr='神奈川県藤沢市南藤沢8-3 プレジデント藤沢111号',short='藤沢市南藤沢8-3 プレジデント藤沢111号',genres=['無人古着屋','古着'],desc='藤沢駅南口の南藤沢に3店舗を構える、セルフペイの無人古着屋です。公式Instagramでは1号店・南藤沢8-3、2号店・南藤沢8-1日の出ビルA205、3号店・南藤沢6-9の住所と、店内全品1,000円、11:00〜20:00、定休日なしが案内されています。会計はPayPayまたは現金の自動販売機型で、店員の目を気にせず自分のペースで掘りたい人や、予算を決めて数着まとめたい人に向く一軒です。（2027-01-02確認）',paras=['PICK&GOは、藤沢駅南口の南藤沢エリアに3店舗を展開するセルフペイの無人古着屋です。公式Instagramのプロフィールでは、1号店が藤沢市南藤沢8-3、2号店が南藤沢8-1日の出ビルA205、3号店が南藤沢6-9と案内されています。いずれも駅南口の古着屋が集まる一帯にあり、SEGALやReSaccaなどを回る途中に、価格の基準を変えて掘り直す場所として組み込めます。','最大の特徴は店内全品1,000円という均一価格です。公式Instagramでは毎日大量入荷と案内され、新着アイテムの写真が投稿されています。投稿例にはスウェットやシャツ、ジャケット、ベスト、ショーツなど男女の日常着が並び、ブランド物が混ざることもあります。年代物のヴィンテージを狙う店ではありませんが、1,000円で試せる気軽さは、古着初心者や予算を決めてまとめ買いしたい人に強く響きます。','無人店のため、会計はPayPayまたは現金を使う自動販売機型の仕組みと案内されています。店員がいない分、試着やサイズ確認は自分のペースで進められますが、支払い方法や入店の手順は店内の案内と公式Instagramで事前に確かめておくと安心です。営業時間は11:00〜20:00、定休日なしとされており、13時開店の個人店が多い南藤沢では、午前中から回り始められる貴重な選択肢です。','3店舗は近距離に点在するため、このページでは1店舗扱いとしてまとめて紹介します。まずは1号店の南藤沢8-3プレジデント藤沢111号を目印にし、品揃えを見てから2号店・3号店へ回ると、同じ均一価格でも入荷の違いを比べられます。入荷は日替わりで動くため、気になる系統がある日は公式Instagramの新着投稿を見てから向かうのがおすすめです。'],rows=[('店名','PICK&GO（セルフペイの無人古着屋）'),('住所','1号店：〒251-0055 神奈川県藤沢市南藤沢8-3 プレジデント藤沢111号／2号店：南藤沢8-1 日の出ビルA205／3号店：南藤沢6-9'),('営業時間','11:00〜20:00'),('定休日','なし（公式Instagramで要確認）'),('最寄り駅','藤沢駅南口から徒歩約6分'),('価格帯','店内全品1,000円（公式Instagram案内）'),('公式SNS','<a href="https://www.instagram.com/pick_and_go_fujisawa/" target="_blank" rel="noopener">Instagram @pick_and_go_fujisawa</a>')])]
-          tpl=rd('shop/forest-vintage-yuigahama.html')
-          head0=tpl.split('</head>')[0];header=tpl.split('<body class="shop-page">')[1].split('<main>')[0];footer='<footer'+tpl.split('<footer',1)[1]
-          for s in SHOPS:
-              url='https://furugiya-db.com/shop/'+s['slug']+'.html';head=head0
-              head=re.sub(r'<title>.*?</title>','<title>'+s['name']+'｜藤沢の古着屋｜古着屋データベース</title>',head)
-              head=re.sub(r'(<meta name="description" content=")[^"]*',r'\g<1>'+s['desc'][:150],head)
-              head=re.sub(r'(<link rel="canonical" href=")[^"]*',r'\g<1>'+url,head)
-              head=re.sub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>'+s['name']+'｜藤沢の古着屋｜古着屋データベース',head)
-              head=re.sub(r'(<meta property="og:description" content=")[^"]*',r'\g<1>'+s['desc'][:150],head)
-              head=re.sub(r'(<meta property="og:url" content=")[^"]*',r'\g<1>'+url,head)
-              head=re.sub(r'"name":"Forest vintage"','"name":"'+s['name']+'"',head).replace('https://furugiya-db.com/shop/forest-vintage-yuigahama.html',url)
-              head=re.sub(r'"description":"[^"]*"','"description":"'+s['desc'][:150]+'"',head,count=1)
-              head=re.sub(r'"streetAddress":"[^"]*"','"streetAddress":"'+s['short']+'"',head)
-              main='<main>\n<nav><a href="../index.html">トップ</a> ＞ <a href="../kanagawa.html">神奈川県の古着屋</a> ＞ <a href="../area/kanagawa-fujisawa.html">藤沢の古着屋</a> ＞ '+s['name']+'</nav>\n<h1>'+s['name']+'</h1>\n<p>'+s['desc']+'</p>\n<div>'+''.join('<a class="genre-btn" href="../index.html?q='+q(g)+'">'+g+'</a>' for g in s['genres'])+'</div>\n<h2>'+s['name']+'について</h2>\n'+''.join('<p>'+p+'</p>\n' for p in s['paras'])+'<h2>店舗情報</h2>\n<table>'+''.join('<tr><th>'+k+'</th><td>'+v+'</td></tr>' for k,v in s['rows'])+'<tr><th>地図</th><td><a href="https://www.google.com/maps/search/?api=1&query='+q(s['name']+' '+s['addr'])+'" target="_blank" rel="noopener">Googleマップで見る</a></td></tr></table>\n<p>※営業時間・定休日などは変更される場合があります。来店前に公式サイト・公式SNSで最新情報をご確認ください。（2027-01-02確認）</p>\n<h2>あわせて読みたい</h2>\n<div class="rel">\n<a href="../area/kanagawa-fujisawa.html">藤沢の古着屋一覧</a>\n<a href="../kanagawa.html">神奈川県の古着屋一覧</a>\n<a href="../column/fujisawa-recommend.html">藤沢の古着屋10選｜目的別に巡る</a>\n<a href="../column/kamakura-recommend.html">鎌倉の古着屋11選</a>\n<a href="../index.html">全国の古着屋を検索する</a>\n</div>\n</main>\n'
-              wr('shop/'+s['slug']+'.html',head+'</head><body class="shop-page">'+header+main+footer)
-          def clone_card(t,slug,s):
-              if s['slug'] in t:return t
-              m=re.search(r'<article class="card">(?:(?!</article>).)*?'+slug+r'(?:(?!</article>).)*?</article>',t,re.S)
-              if not m:return t
-              c=m.group(0).replace(slug,s['slug'])
-              c=re.sub(r'(<a href="[^"]*'+s['slug']+r'\.html">)[^<]*',r'\g<1>'+s['name'],c)
-              c=re.sub(r'<span class="area">[^<]*</span>','<span class="area">藤沢</span>',c)
-              c=re.sub(r'<p[^>]*>.*?</p>','<p>'+s['desc']+'</p>',c,count=1,flags=re.S)
-              c=re.sub(r'href="https://www\.google\.com/maps/search/\?api=1&query=[^"]*"','href="https://www.google.com/maps/search/?api=1&query='+q(s['name']+' '+s['addr'])+'"',c)
-              return t[:m.end()]+c+t[m.end():]
-          for f in ['area/kanagawa-fujisawa.html','kanagawa.html']:
-              t=rd(f)
-              for s in SHOPS:t=clone_card(t,'resacca-fujisawa',s)
-              wr(f,t)
-          for f in ['index.html','shops.html']:
-              t=rd(f)
-              for s in SHOPS:
-                  if s['name'] not in t:
-                      entry=json.dumps([s['name'],'神奈川県','藤沢',s['desc'],s['short']],ensure_ascii=False)
-                      m=re.search(r'\["ReSacca USED&VINTAGE"[^\]]*\],?',t)
-                      if m:t=t[:m.end()]+entry+','+t[m.end():]
-              wr(f,t)
-          def add_items(f,news,old):
-              t=rd(f);items=','.join(json.dumps({'@type':'ListItem','position':old+j+1,'name':x['name'],'url':'https://furugiya-db.com/shop/'+x['slug']+'.html'},ensure_ascii=False) for j,x in enumerate(news) if x['slug'] not in t.split('</head>')[0])
-              if items and ']} </script>' not in t:t=t.replace(']} </script>',','+items+']}</script>',1) if False else t.replace(']}'+'</script>',','+items+']}</script>',1)
-              wr(f,t)
-          t=rd('column/fujisawa-recommend.html')
-          for i,s in enumerate(SHOPS):
-              if s['slug'] not in t:
-                  n=8+i
-                  t=t.replace('</table>','<tr><td>'+str(n)+'</td><td><a href="../shop/'+s['slug']+'.html">'+s['name']+'</a></td><td>'+s['desc'][:80]+'…</td></tr></table>',1)
-                  t=t.replace('<h2>回る順番の目安</h2>','<div class="card"><h3>'+str(n)+'. <a href="../shop/'+s['slug']+'.html">'+s['name']+'</a></h3><p>'+s['desc']+'</p><p><a href="../shop/'+s['slug']+'.html">'+s['name']+'の店舗ページへ</a></p></div><h2>回る順番の目安</h2>',1)
-          for a,b in [('7選','10選'),('掲載7店から7店','掲載10店から10店'),('早見表（7店）','早見表（10店）'),('7店すべて','10店すべて'),('この記事の7店','この記事の10店'),('一覧（7店）','一覧（10店）'),('"numberOfItems":7','"numberOfItems":10'),('"numberOfItems": 7','"numberOfItems": 10')]:t=t.replace(a,b)
-          if 'data-fujisawa-extra' not in t:
-              extra='<section data-fujisawa-extra="1"><h2>あわせて回りたい近隣エリア</h2><p>藤沢駅前を回ったあとは、辻堂の商業施設型の店や、江ノ島側の<a href="../shop/ace-general-store-enoshima.html">ACE GENERAL STORE</a>へ足を延ばすと、海沿いらしい一点物に出会えます。さらに東へ進む日は<a href="kamakura-recommend.html">鎌倉の古着屋11選</a>と<a href="kamakura-hase-recommend.html">鎌倉・長谷の古着屋4選</a>をあわせて確認し、藤沢・鎌倉を江ノ電でつなぐ一日を組み立ててください。</p></section>'
-              t=t.replace('</article>',extra+'</article>',1)
-          wr('column/fujisawa-recommend.html',t);add_items('column/fujisawa-recommend.html',SHOPS,7)
-          add_items('column/kamakura-recommend.html',[dict(slug='lien-kamakura',name='リサイクルショップLIEN 鎌倉店'),dict(slug='auf-kamakura',name='auf')],9)
-          add_items('column/kamakura-hase-recommend.html',[dict(slug='palette-kamakura-hase',name='palette_kamakura')],3)
-          sm=rd('sitemap.xml')
-          for s in SHOPS:
-              if s['slug'] not in sm:sm=sm.replace('</urlset>','<url><loc>https://furugiya-db.com/shop/'+s['slug']+'.html</loc><lastmod>2027-01-02</lastmod></url></urlset>')
-          wr('sitemap.xml',sm)
-          for f in glob.glob('**/*.html',recursive=True)+glob.glob('img/column/*.svg'):
-              t=rd(f);o=t
-              t=t.replace('1,692','1,695').replace('藤沢の古着屋7選','藤沢の古着屋10選').replace('藤沢（7店）','藤沢（10店）').replace('藤沢 7店','藤沢 10店')
-              if f=='kanagawa.html':t=t.replace('153店','156店').replace('神奈川県（153）','神奈川県（156）').replace('藤沢の古着屋（7店）','藤沢の古着屋（10店）').replace('"numberOfItems": 153','"numberOfItems": 156')
-              if f=='area/kanagawa-fujisawa.html':t=t.replace('7店','10店').replace('"numberOfItems": 7','"numberOfItems": 10')
-              if f in ('index.html','shops.html'):t=t.replace('1692','1695').replace('1,707店','1,710店').replace('1,692 SHOPS','1,695 SHOPS')
-              if f.endswith('fujisawa-recommend.svg'):t=t.replace('7店','10店')
-              if f.endswith('kamakura-recommend.svg'):t=t.replace('9店','11店')
-              if f.endswith('kamakura-hase-recommend.svg'):t=t.replace('3店','4店')
-              if t!=o:wr(f,t)
-          for p in ['kamakura-report.txt']:
-              if os.path.exists(p):os.remove(p)
-          rep=['fujisawa_cards='+str(rd('area/kanagawa-fujisawa.html').count('class="card"')),'kamakura_cards='+str(rd('area/kanagawa-kamakura.html').count('class="card"')),'kanagawa_cards='+str(rd('kanagawa.html').count('class="card"')),'shopfiles='+str(len(glob.glob('shop/*.html'))),'index_new='+str([rd('index.html').count(s['name']) for s in SHOPS]),'shops_new='+str([rd('shops.html').count(s['name']) for s in SHOPS]),'sitemap_new='+str([rd('sitemap.xml').count(s['slug']) for s in SHOPS]),'column_items='+str(rd('column/fujisawa-recommend.html').count('ListItem'))]
-          wr('fujisawa-report.txt',chr(10).join(rep)+chr(10));print(rep)
+          import glob,os
+          for f in glob.glob('**/*.html',recursive=True):
+              t=open(f,encoding='utf-8',errors='ignore').read();o=t
+              t=t.replace('全1,684店舗','全1,695店舗').replace('1,684店舗','1,695店舗')
+              if t!=o:open(f,'w',encoding='utf-8').write(t)
+          for f,old,new in [('img/column/fujisawa-recommend.svg','7','10'),('img/column/kamakura-recommend.svg','9','11'),('img/column/kamakura-hase-recommend.svg','3','4')]:
+              if os.path.exists(f):
+                  t=open(f,encoding='utf-8',errors='ignore').read()
+                  t=t.replace('目的別'+old+'店','目的別'+new+'店').replace(old+'店を厳選',new+'店を厳選')
+                  open(f,'w',encoding='utf-8').write(t)
+          if os.path.exists('fujisawa-report.txt'):os.remove('fujisawa-report.txt')
           PY
       - name: Commit
         run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '藤沢エリア強化 RESACCA BUY&SELL・ACE・PICK&GO追加'
+          git diff --cached --quiet || git commit -m '件数表記の残りを実測値へ修正'
           git push
