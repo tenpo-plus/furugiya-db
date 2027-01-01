@@ -11,24 +11,126 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fix en cards and stamp
+      - name: Add Hiroshima shops and enrich column
         run: |
           python3 - <<'PY'
-          import re,glob
-          for p in glob.glob('en/*.html'):
-              s=open(p,encoding='utf-8',errors='ignore').read(); o=s
-              s=s.replace('75 SHOPS','76 SHOPS')
-              s=re.sub(r'(HARAJUKU.{0,300}?)30 SHOPS',r'\g<1>45 SHOPS',s,flags=re.S)
-              s=re.sub(r'(AMERICAMURA.{0,300}?)18 SHOPS',r'\g<1>19 SHOPS',s,flags=re.S)
-              if s!=o: open(p,'w',encoding='utf-8').write(s); print(p)
-          s=open('column.html',encoding='utf-8').read()
-          s=s.replace('207本中','221本中').replace('あと198本','あと212本')
-          open('column.html','w',encoding='utf-8').write(s)
+          import re,glob,json,os,urllib.parse
+          def rd(p):
+              try: return open(p,encoding='utf-8',errors='ignore').read()
+              except: return ''
+          def wr(p,s): open(p,'w',encoding='utf-8').write(s)
+          # slug,name,section,area,address,hours,genre,desc,official
+          SHOPS=[
+          ('prein-hiroshima','PREIN','本通','本通','広島市中区本通7-12 石田ビル2F','13:00〜19:00・水曜定休','ヨーロッパ古着・レディース','本通アーケード沿いの石田ビル2階にあるヨーロッパ古着の店。2017年オープンで、日本人の体型に合うサイズ感のユーロ古着を中心に、レディースとメンズの両方を扱います。公式オンラインストアでも実店舗の商品を販売しており、来店前に在庫の雰囲気を確認しやすいのが特徴です。calmeと続けて回ると、同じ本通でもユーロの選び方の違いが見比べられます。','https://prein.fashionstore.jp/'),
+          ('nishikaigan-anchor-hiroshima','西海岸ANCHOR 広島店','本通','立町','広島市中区立町2-4 サンタックビル1F','11:00〜20:00','アメリカ古着・ストリート','立町電停すぐのサンタックビル1階にある古着屋西海岸グループの広島店。広い店内にアメリカ古着とストリート系のアイテムが並び、価格も手に取りやすい水準が中心です。中心部でまず物量を見たいときや、古着に慣れていない人の入門店として使いやすい一軒です。チェーン店のため当サイトではこの1店舗として掲載しています。','https://nisikaigan.com/'),
+          ('sanbiki-no-koneko-hiroshima','3びきの子ねこ 広島店','紙屋町','紙屋町','広島市中区紙屋町2-2-18 広島サンモール5F','10:30〜20:00（サンモールの休みに準ずる）','メンズ・レディース・小物','紙屋町の広島サンモール5階にある商業施設内の古着店。メンズ・レディースの定番アイテムと小物がそろい、昭和レトロな雰囲気の服を探す人にも向きます。同じフロアのUNION RAGと合わせて見比べられ、雨の日でも施設内で回りやすいのが強みです。10時30分開店と中心部の店の中では早めに回り始められます。','https://www.instagram.com/3neko_hiroshima/'),
+          ('inity-hiroshima','古着屋 Inity','本川町','本川町','広島市中区本川町2-6-18 成広ビル2F','営業日・時間は公式Instagramで案内（火曜定休の案内あり）','60〜80年代アメリカ古着','紙屋町から川を渡った本川町のビル2階にあるアメリカ古着専門店。60〜80年代のMade in USAを中心に、レギュラーからヴィンテージまで幅広く扱います。公式Instagramでは年末年始の営業案内や入荷情報が発信されており、営業日は来店前に確認するのが確実です。本通の密集地から少し離れるぶん、落ち着いて棚を見られます。','https://inity.buyshop.jp/'),
+          ('nizzak-hiroshima','nizzak','袋町','袋町','広島市中区袋町1-30 第2森田ビル101','12:00〜20:00・金曜定休（表記が分かれるため公式Instagramで確認）','アメリカ古着・レギュラー','袋町の第2森田ビル101にあるアメリカ古着の店。ラルフローレンやアウトドアブランドなど人気ブランドのレギュラー古着を手頃な価格で並べています。GrabやMANOAなど袋町の店とはしごしやすく、ブランド古着を気軽に試したいときの候補になります。営業時間は案内により表記が分かれるため、公式Instagramの確認がおすすめです。','https://www.instagram.com/nizzak_hiroshima/'),
+          ('pennet-hiroshima','Pennet.','袋町','袋町','広島市中区袋町2-2-201','13:00〜19:00（18:00閉店の日あり）・火曜水曜定休','レディース・小物・アクセサリー','袋町のビルの2階にあるレディース中心のセレクト古着店。レトロな女性向けアイテムや小物、アクセサリーがそろい、日本製の古着に出会えることもあります。公式Instagramでは月ごとの営業日カレンダーが案内されています。火曜・水曜が定休のため、袋町巡りは木曜以降に組むと回りやすくなります。','https://www.instagram.com/pennet___/'),
+          ('honey-trap-hiroshima','HONEY TRAP','中町','中町','広島市中区中町2-24 KUBビル2F','営業時間は公式Instagramで確認','レディース・Y2K・トレンド','中町のKUBビル2階にあるレディース古着の店。Y2Kやトレンド系のアイテムを学生にも手の届く価格で展開し、10代から20代前半の客層が多いと紹介されています。公式Instagramではコーディネート写真とともに住所が案内されています。STUDYやKAZZINのある中町エリアで、トレンド寄りの選択肢として加えたい一軒です。','https://www.instagram.com/honeytrap.__/'),
+          ('furugi-no-silver-hiroshima','ふるぎのシルバー','千田町','千田町','広島市中区千田町1-14-2','13:00〜18:00（12:00開店の案内もあり、公式Instagramで確認）','70年代レトロ古着','千田町にある70年代のレトロ古着を扱う個性派の店。カラフルで派手なデザインの服やヴィンテージスカーフなど、他店では見かけにくい色柄が持ち味です。公式Instagramでは入荷案内が発信されています。営業時間が短めのため、中心部を回る日の午後の早い時間に組み込むと安心です。','https://www.instagram.com/furugi_no_silver50/'),
+          ('no-bad-hiroshima','no bad','八丁堀','新天地','広島市中区新天地2-7 広島ゼロゲート1F','11:00〜20:00（イベント時は変更あり）','レギュラー古着・ヴィンテージ','新天地の広島ゼロゲート1階にある古着店。普段着に取り入れやすいレギュラー古着からヴィンテージまでを扱い、公式オンラインストアの商品は実店舗でも販売されています。公式Instagramではポップアップイベントの案内も多く、2026年12月にもイベント開催が告知されていました。八丁堀から歩いて回れる立地です。','https://nobad.base.shop/'),
+          ('lead-hiroshima','LEAD -street front store-','八丁堀','三川町','広島市中区三川町6-11-101','営業時間は公式Instagramで確認','アメリカヴィンテージ・デニム','三川町でアメリカヴィンテージとデニムを扱うLEADの路面店。2026年3月1日に三川町6-11-101でオープンが公式Instagramで告知されました。リーバイスなどのデニムを軸に、年代や質にこだわる一着を探す人に向きます。旧住所（三川町10-23-203）で案内する情報も残っているため、来店時は新しい住所を確認してください。','https://www.instagram.com/lead_sfs/'),
+          ('merci-hiroshima','select shop Merci.','広島駅','荒神町','広島市南区荒神町5-15 フジタニュー荒神ビル103','月曜〜土曜12:00〜19:00・不定休（日曜は公式Instagramで確認）','ヨーロッパ古着・雑貨','広島駅南口から徒歩圏の荒神町にあるセレクトショップ。フランスをはじめとするヨーロッパ古着やアメリカ古着、服飾雑貨、アンティーク、食器までを扱います。公式サイトでは月曜から土曜12時から19時の営業が案内されています。新幹線や在来線の発着前後に寄れる距離で、中区中心部とは違う落ち着いた買い物ができます。','https://taikai080707.wixsite.com/selectshopmerci'),
+          ('charmant-hiroshima','Charmant','横川','横川','広島市西区三篠町1-8-4 山藤ビル1F','11:00〜20:00・火曜定休','ヨーロッパ古着・ミリタリー・雑貨','横川エリアの三篠町にあるヨーロッパ古着の店。レディース・メンズ・キッズのヨーロッパ古着に加え、アンティーク雑貨やハンドメイドアイテムも扱います。公式サイトがあり、状態のよい綺麗めのアイテムを探す人に向きます。横川駅から歩いて行けるため、広島駅から中区へ向かう途中の寄り道にも組み込めます。','https://www.charmant-euro.com/'),
+          ]
+          def card(s,prefix=''):
+              slug,name,sec,area,addr,hours,genre,desc,off=s
+              q=urllib.parse.quote('広島県'+addr+' '+name)
+              return f'<article class="card"><h3><a href="{prefix}shop/{slug}.html">{name}</a></h3><span class="area">{area}</span><p>{desc}</p><p>住所：広島県{addr}／営業時間：{hours}</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">Googleマップで開く</a></article>'
+          added=[]
+          for s in SHOPS:
+              slug,name,sec,area,addr,hours,genre,desc,off=s
+              p=f'shop/{slug}.html'
+              if os.path.exists(p): continue
+              q=urllib.parse.quote('広島県'+addr+' '+name)
+              html=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name}（広島県・{area}）｜古着屋データベース</title><meta name="description" content="{name}は広島県{addr}の古着屋。{genre}を扱います。営業時間・住所・Googleマップを掲載。"><link rel="canonical" href="https://furugiya-db.com/shop/{slug}.html"><link rel="icon" href="/favicon.ico"><script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script><style>body{{font-family:sans-serif;margin:0;background:#f6f7f9;color:#191d23;line-height:1.8}}main{{width:min(860px,100%);margin:auto;padding:24px 18px 56px}}.card{{background:#fff;border:1px solid #d8dde5;border-radius:14px;padding:18px}}a{{color:#1748b5}}table{{width:100%;border-collapse:collapse}}th,td{{border-bottom:1px solid #e5e8ee;padding:10px;text-align:left;vertical-align:top}}</style></head><body><main><p><a href="../index.html">トップ</a> ＞ <a href="../hiroshima.html">広島県の古着屋</a> ＞ {name}</p><h1>{name}</h1><div class="card"><p>{desc}</p><table><tr><th>エリア</th><td>広島県・{area}</td></tr><tr><th>住所</th><td>広島県{addr}</td></tr><tr><th>営業時間</th><td>{hours}</td></tr><tr><th>主なジャンル</th><td>{genre}</td></tr><tr><th>公式案内</th><td><a href="{off}" target="_blank" rel="noopener">公式サイト／公式SNS</a></td></tr></table><p><a href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">Googleマップで開く</a></p><p>営業時間や定休日は変更されることがあります。来店前に公式案内でご確認ください（2027年1月2日確認）。</p></div><h2>あわせて読みたい</h2><p><a href="../column/hiroshima-recommend.html">広島の古着屋10選コラム</a>／<a href="../area/hiroshima-fukuromachi.html">袋町エリアの古着屋</a>／<a href="../hiroshima.html">広島県の古着屋一覧</a></p></main><script src="../assets/favorites.js?v=20270101"></script></body></html>'''
+              wr(p,html); added.append(s)
+          print('added',len(added),[s[0] for s in added])
+          n=len(added)
+          if n:
+              # prefecture page
+              h=rd('hiroshima.html')
+              for s in added:
+                  sec=s[2]
+                  pat=re.compile(r'(<h2[^>]*>'+re.escape(sec)+r'の古着屋（\d+店）</h2>)')
+                  m=pat.search(h)
+                  if m:
+                      nxt=h.find('<h2',m.end())
+                      h=h[:nxt]+card(s)+h[nxt:]
+                  else:
+                      anchor=h.find('都道府県から探す')
+                      start=h.rfind('<h2',0,anchor)
+                      h=h[:start]+f'<h2>{sec}の古着屋（1店）</h2><div class="cards">'+card(s)+'</div>'+h[start:]
+              for a,b in [('袋町の古着屋（5店）','袋町の古着屋（7店）'),('袋町（5店）','袋町（7店）'),('本通の古着屋（2店）','本通の古着屋（4店）'),('紙屋町の古着屋（1店）','紙屋町の古着屋（2店）'),('中町の古着屋（1店）','中町の古着屋（2店）'),('八丁堀の古着屋（3店）','八丁堀の古着屋（5店）')]:
+                  h=h.replace(a,b)
+              h=h.replace('中心エリアは袋町（5店）、尾道（3店）、本通（2店）','中心エリアは袋町（7店）、八丁堀（5店）、本通（4店）')
+              h=re.sub(r'"numberOfItems":\s*23','"numberOfItems": 35',h)
+              items=','.join('{'+f'"@type": "ListItem", "position": {24+i}, "name": "{s[1]}"' +'}' for i,s in enumerate(added))
+              h=h.replace('"name": "古着屋puzzle"}]}','"name": "古着屋puzzle"},'+items+']}')
+              h=h.replace('広島県の古着屋23店','広島県の古着屋35店').replace('古着屋を23店掲載','古着屋を35店掲載').replace('広島県の古着屋（23店）','広島県の古着屋（35店）').replace('古着屋23店をエリア別','古着屋35店をエリア別')
+              wr('hiroshima.html',h)
+              # area page fukuromachi
+              ap='area/hiroshima-fukuromachi.html'
+              if os.path.exists(ap):
+                  a=rd(ap)
+                  for s in added:
+                      if s[2]=='袋町' and s[0] not in a:
+                          pos=a.rfind('</main>')
+                          a=a[:pos]+card(s,'../')+a[pos:]
+                  a=re.sub(r'(袋町[^<]{0,20}?)5店',r'\g<1>7店',a)
+                  a=re.sub(r'"numberOfItems":\s*5','"numberOfItems": 7',a)
+                  wr(ap,a)
+              # sitemap
+              sm=rd('sitemap.xml')
+              urls=''.join(f'<url><loc>https://furugiya-db.com/shop/{s[0]}.html</loc><lastmod>2027-01-02</lastmod></url>' for s in added if s[0] not in sm)
+              if urls: wr('sitemap.xml',sm.replace('</urlset>',urls+'</urlset>'))
+              # DATA
+              idx=rd('index.html')
+              m=re.search(r'var DATA\s*=\s*(\[.*?\]);',idx,re.S)
+              data=json.loads(m.group(1)); names=set(r[0] for r in data)
+              new=[[s[1],'広島県',s[3],s[7]+f' 住所：広島県{s[4]}、{s[5]}','広島県'+s[4]] for s in added if s[1] not in names]
+              if new:
+                  idx=idx[:m.start(1)]+json.dumps(data+new,ensure_ascii=False,separators=(',',':'))+idx[m.end(1):]
+                  wr('index.html',idx)
+              print('DATA',len(data),'->',len(data)+len(new))
+          # counts sitewide 1668->1680, hiroshima 23->35, shop files 1683->1695
+          files=glob.glob('**/*.html',recursive=True)+glob.glob('assets/*.js')
+          prefcounts={}
+          prefs={'hokkaido':'北海道','aomori':'青森県','iwate':'岩手県','miyagi':'宮城県','akita':'秋田県','yamagata':'山形県','fukushima':'福島県','ibaraki':'茨城県','tochigi':'栃木県','gunma':'群馬県','saitama':'埼玉県','chiba':'千葉県','tokyo':'東京都','kanagawa':'神奈川県','niigata':'新潟県','toyama':'富山県','ishikawa':'石川県','fukui':'福井県','yamanashi':'山梨県','nagano':'長野県','gifu':'岐阜県','shizuoka':'静岡県','aichi':'愛知県','mie':'三重県','shiga':'滋賀県','kyoto':'京都府','osaka':'大阪府','hyogo':'兵庫県','nara':'奈良県','wakayama':'和歌山県','tottori':'鳥取県','shimane':'島根県','okayama':'岡山県','hiroshima':'広島県','yamaguchi':'山口県','tokushima':'徳島県','kagawa':'香川県','ehime':'愛媛県','kochi':'高知県','fukuoka':'福岡県','saga':'佐賀県','nagasaki':'長崎県','kumamoto':'熊本県','oita':'大分県','miyazaki':'宮崎県','kagoshima':'鹿児島県','okinawa':'沖縄県'}
+          for slug,name in prefs.items():
+              t=re.search(r'<title>(.*?)</title>',rd(slug+'.html'),re.S)
+              mm=re.search(r'(\d[\d,]*)店',t.group(1)) if t else None
+              if mm: prefcounts[name]=int(mm.group(1).replace(',',''))
+          print('prefcounts hiroshima',prefcounts.get('広島県'))
+          for p in files:
+              s=rd(p); o=s
+              s=re.sub(r'1,668(?=店|店舗| shops| Shops| verified)', '1,680', s)
+              s=s.replace('全1,668','全1,680').replace('>1,668<','>1,680<').replace('data-count="1668"','data-count="1680"')
+              s=s.replace('広島県23店','広島県35店').replace('広島県の古着屋23','広島県の古着屋35')
+              for name,c in prefcounts.items():
+                  s=re.sub(re.escape(name)+r'（\d+）',f'{name}（{c}）',s)
+              if s!=o: wr(p,s)
+          sh=rd('shops.html'); wr('shops.html',sh.replace('1,683店','1,695店'))
+          # enrich column
+          col=rd('column/hiroshima-recommend.html')
+          col=col.replace('広島県23店','広島県35店').replace('広島23店','広島35店')
+          if '新規追加12店' not in col:
+              rows=''.join(f'<tr><td><a href="../shop/{s[0]}.html">{s[1]}</a></td><td>{s[3]}</td><td>{s[6]}</td><td>{s[5]}</td></tr>' for s in SHOPS)
+              sec=f'''<h2>新規追加12店で広がる選択肢（広島県35店）</h2><p>2027年1月2日に公式サイト・公式Instagramで営業を確認できた12店を追加し、広島県の掲載は35店になりました。ユーロ古着のPREIN・Merci.・Charmant、施設内で回りやすい3びきの子ねこ広島店、学生向けトレンドのHONEY TRAP、70年代レトロのふるぎのシルバーなど、目的別の幅が広がっています。</p><table><thead><tr><th>店名</th><th>エリア</th><th>主なジャンル</th><th>営業時間の目安</th></tr></thead><tbody>{rows}</tbody></table><h2>目的別・回る順番の組み立て方</h2><p><strong>安く掘りたい日：</strong>LOWECO by JAM広島とHONEY TRAPを軸に、袋町・中町のnizzak、STUDY、KAZZINを回ると価格帯の比較がしやすくなります。</p><p><strong>ユーロ・きれいめの日：</strong>本通のcalmeとPREINを続けて見比べ、時間があれば広島駅前のMerci.や横川のCharmantまで足を延ばすと、ヨーロッパ古着の店ごとの選び方の違いが分かります。</p><p><strong>ヴィンテージ・アメカジの日：</strong>袋町のGrab・StokedBase・MANOAから中町のKAZZINへ進み、三川町の古着屋JAM広島店とLEAD -street front store-、本川町のInityを組み合わせると年代物の厚みを比べられます。</p><p><strong>初心者・雨の日：</strong>広島パルコのTop of the Hillとカインドオル、サンモールの3びきの子ねことUNION RAGなど施設内の店から始めると、相場観をつかみながら回れます。</p><h2>追加のFAQ</h2><h3>Q. 広島駅の近くで古着屋はありますか？</h3><p>A. 広島駅南口から徒歩圏の荒神町にselect shop Merci.があります。ヨーロッパ古着や雑貨を扱い、発着前後の寄り道に向きます。横川のCharmantも駅から移動しやすい位置です。</p><h3>Q. レディースやトレンド古着はどこが探しやすいですか？</h3><p>A. HONEY TRAPはY2K・トレンド系、Pennet.はレトロな女性向けセレクト、Rat used clothingはストリート系レディースが持ち味です。テイストが分かれるため、公式Instagramで在庫の雰囲気を確認してから回ると効率的です。</p><h3>Q. 営業時間はどう確認すればいいですか？</h3><p>A. 個人店は定休日や営業時間が変わることがあります。InityやPennet.のように公式Instagramで営業日カレンダーを案内する店もあるため、来店前に各店舗ページの公式案内リンクから最新情報をご確認ください。</p>'''
+              anchor=col.find('コラム一覧に戻る')
+              if anchor>0:
+                  start=col.rfind('<p',0,anchor)
+                  col=col[:start]+sec+col[start:]
+              else:
+                  col=col.replace('</article>',sec+'</article>')
+          wr('column/hiroshima-recommend.html',col)
+          print('done')
           PY
       - name: Commit
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m "英語エリアカードと読了スタンプ件数を整合"
+          git diff --cached --quiet || git commit -m "広島の古着屋12店追加とコラム肉付け"
           git push
