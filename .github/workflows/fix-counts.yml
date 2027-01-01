@@ -11,19 +11,84 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fix Hiroshima counts leftover
+      - name: Expand Hiroshima card descriptions
         run: |
           python3 - <<'PY'
-          for p in ['column/hiroshima-recommend.html','hiroshima.html','area/hiroshima-fukuromachi.html']:
-              try: s=open(p,encoding='utf-8').read()
-              except: continue
-              s=s.replace('掲載23店','掲載35店').replace('（23店）','（35店）').replace('古着屋23店をすべて','古着屋35店をすべて').replace('広島県の古着屋23店','広島県の古着屋35店')
-              open(p,'w',encoding='utf-8').write(s); print(p)
+          import re,json,os,html
+          def rd(p):
+              try: return open(p,encoding='utf-8',errors='ignore').read()
+              except: return ''
+          def wr(p,s): open(p,'w',encoding='utf-8').write(s)
+          def clean(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',s))).strip()
+          CHAIN=['JAM','LOWECO','Top of the Hill','カインドオル','UNION RAG','3びきの子ねこ','西海岸','WEGO','KINJI','FLAMINGO','BIG TIME']
+          def is_chain(name): return any(c in name for c in CHAIN)
+          def shop_intro(slug):
+              s=rd(f'shop/{slug}.html')
+              for m in re.finditer(r'<p[^>]*>(.*?)</p>',s,re.S):
+                  t=clean(m.group(1))
+                  if len(t)>=40 and 'トップ' not in t[:10] and '営業時間や定休日' not in t and 'シェア' not in t:
+                      return t
+              return ''
+          def expand(name,area,addr,desc,slug):
+              out=desc.strip()
+              if out and not out.endswith('。'): out+='。'
+              intro=shop_intro(slug)
+              for sent in re.split(r'(?<=。)',intro):
+                  sent=sent.strip()
+                  if sent and sent not in out and len(out)<130:
+                      out+=sent
+              if len(out)<120:
+                  out+=f'{area}エリアで古着を探すときの候補で、住所は{addr}です。'
+              if len(out)<120:
+                  out+='来店前に公式案内で営業時間と入荷情報を確認すると、周辺の店とあわせて回りやすくなります。'
+              return out[:220]
+          report=[]; changed=set()
+          # DATA
+          idx=rd('index.html')
+          m=re.search(r'var DATA\s*=\s*(\[.*?\]);',idx,re.S)
+          data=json.loads(m.group(1))
+          slug_by_name={}
+          # prefecture + area cards
+          for path in ['hiroshima.html','area/hiroshima-fukuromachi.html']:
+              s=rd(path); orig=s
+              def rep_card(mm):
+                  whole,slug,name,mid,desc=mm.group(0),mm.group(1),clean(mm.group(2)),mm.group(3),clean(mm.group(4))
+                  slug_by_name[name]=slug
+                  if is_chain(name) or len(desc)>=90:
+                      report.append(f"SKIP {path} {name} len={len(desc)} chain={is_chain(name)}")
+                      return whole
+                  area_m=re.search(r'class="area">([^<]+)<',mid)
+                  area=area_m.group(1) if area_m else '広島'
+                  addr_m=re.search(r'住所：([^／<]+)',whole)
+                  addr=addr_m.group(1) if addr_m else '広島県内'
+                  new=expand(name,area,addr,desc,slug)
+                  changed.add(name)
+                  report.append(f"EXPAND {path} {name} {len(desc)}->{len(new)}")
+                  return whole.replace(mm.group(4),html.escape(new))
+              s=re.sub(r'<article class="card"><h3><a href="(?:\.\./)?shop/([a-z0-9-]+)\.html">(.*?)</a></h3>(.*?)<p>(.*?)</p>',rep_card,s,flags=re.S)
+              if s!=orig: wr(path,s)
+          # DATA desc for Hiroshima non-chain short
+          for r in data:
+              if len(r)>=5 and r[1]=='広島県' and not is_chain(r[0]):
+                  desc=r[3]
+                  core=re.split(r'\s*住所：',desc)[0]
+                  if len(core)<90:
+                      slug=slug_by_name.get(r[0],'')
+                      new=expand(r[0],r[2],r[4],core,slug)
+                      suffix=desc[len(core):] if desc.startswith(core) else f" 住所：{r[4]}"
+                      r[3]=new+suffix
+                      changed.add(r[0])
+                      report.append(f"EXPAND DATA {r[0]} {len(core)}->{len(new)}")
+          idx2=idx[:m.start(1)]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+idx[m.end(1):]
+          if idx2!=idx: wr('index.html',idx2)
+          report.append(f"TOTAL changed shops={len(changed)} {sorted(changed)}")
+          wr('hiroshima-card-report.txt',chr(10).join(report))
+          print(chr(10).join(report))
           PY
       - name: Commit
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m "広島件数の残存表記を35店へ整合"
+          git diff --cached --quiet || git commit -m "広島カード紹介文を3行以上へ拡充"
           git push
