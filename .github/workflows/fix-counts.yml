@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Replace old counts
         run: |
-          grep -rlE '1,660|コラム21[01]本' --include='*.html' --include='*.txt' --include='*.js' --include='*.xml' . | grep -v '^./.git/' | while read -r f; do sed -i -e 's/1,660店舗/1,668店舗/g' -e 's/1,660店/1,668店/g' -e 's/1,660 verified/1,668 verified/g' -e 's/1,660 shops/1,668 shops/g' -e 's/>1,660</>1,668</g' -e 's/data-count="1660"/data-count="1668"/g' -e 's/コラム210本/コラム221本/g' -e 's/コラム211本/コラム221本/g' "$f"; done
+          grep -rlE '1,660|コラム21[01]本' --include='*.html' --include='*.txt' --include='*.js' --include='*.xml' . | grep -v '^./.git/' | while read -r f; do sed -i -e 's/1,660店舗/1,668店舗/g' -e 's/1,660店/1,668店/g' -e 's/1,660 verified/1,668 verified/g' -e 's/1,660 shops/1,668 shops/g' -e 's/1,660 Shops/1,668 Shops/g' -e 's/>1,660</>1,668</g' -e 's/data-count="1660"/data-count="1668"/g' -e 's/コラム210本/コラム221本/g' -e 's/コラム211本/コラム221本/g' "$f"; done
           git diff --stat
       - name: Commit
         run: |
