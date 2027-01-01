@@ -1,6 +1,0 @@
-新潟・古町 area_cards=14 chosen=['&MOTEL', 'THIS MAN', 'ONE DAY STORE', 'TIME', 'FALL vintage', 'snoob', '古着屋RE:LATE 古町店', 'piiiiece furumachi', 'Coalmind', 'SHRAPNEL']
-奈良 area_cards=13 chosen=['Caramel biscuit 奈良本店', 'Used Clothing SEED', 'deerlet', '古着屋レセルバ(RESERVA)', 'SLOW JAM ならまち店', 'ZONOCO', 'unaware', 'warm and fuzzy', '古着屋Donuts Country', 'カムトゥギャザー']
-甲府 area_cards=13 chosen=['古着屋 NEVERMIND', '古着屋BEAM', '古着屋 Sunflower', '古着屋 Pine', '古着屋 ChuPa', '古着屋 GIRAFFE', '古着屋 KOLDS', 'hacobe', 'LIFT', 'POST JUNK + Atelier']
-和歌山 area_cards=13 chosen=['Baby doll -by OLD SAW MILLS-', 'LILAS', 'Lucido Bell', 'Liliputiense', 'DIG DOCK', '古着屋Oldboy', '古着屋BAGBAG', '古着屋 21garage', 'ストスト', 'Borough Shop']
-大分 area_cards=13 chosen=['NOTIME 大分店', 'OHANA', 'gogo clothing store', '古着屋yutori 大分店', '無人古着屋 あうる', '古着屋 ee', '古着屋 西海岸 大分店', 'STANCE', '西大分 古着屋On the Line', 'E tWo']
-expanded_cards=96

@@ -1,0 +1,6 @@
+札幌・狸小路 area_cards=12 chosen=['HIGH POSITION', 'REAL MONKEY 札幌店', '古着屋JAM 札幌店', 'om', 'アイラブストア 狸小路店', 'neuf', 'VINTAGE STORE LEAF', 'ARCH SAPPORO', 'BACK IN THE DAYZ.', 'SAPPORO-BASE CLOTHING STORE']
+岐阜 area_cards=12 chosen=['bubble studio', 'GARAMP', 'parkLiFE', 'LOOP', 'pand', 'palette', 'megriko used & vintage', 'FELIZ vintage&used clothing', 'Prism', '古着屋 Link']
+水戸 area_cards=12 chosen=['VERS Vintage & Remake', '古着屋WELL', 'glows', 'STRAYSHEEP 水戸', '古着屋 マジカルミステリーツアー', 'シャイボーイ', 'Ash archive＆vintage', 'CLOUD SPARROWS', '古着屋 POSITIVE THINKING', '古着屋 スマイリー']
+宇都宮 area_cards=12 chosen=['Swallow vintage', 'NiLS VINTAGE', 'MOOD', 'naname', 'ATR STORE', '古着屋ぞんび', 'VINTAGE&USED OWEYOU 宇都宮', 'GRAIZ 宇都宮店', 'GARAGE HUNT UTSUNOMIYA BASE', 'SONAR']
+静岡 area_cards=11 chosen=['古着屋NOTIME 静岡店', 'BERBERJIN SHIZUOKA', 'Epic. used clothing', 'JACO', 'terra', 'OLD GOLD', 'LODGE', 'Dew', 'PIGPEN', 'PRAYER ARROW']
+expanded_cards=73
