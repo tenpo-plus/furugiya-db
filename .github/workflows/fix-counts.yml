@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Area audit and batch1 columns
+      - name: Batch2 columns and area counts
         run: |
           python3 - <<'PY'
           import re,glob,json,os,html
@@ -26,7 +26,6 @@ jobs:
           def expand_text(name,desc,area):
               if len(desc)>=90 or any(c.lower() in name.lower() for c in CHAIN): return desc,0
               return desc+TPL[sum(map(ord,name))%3].format(a=area or 'この街'),1
-          PREFS='hokkaido aomori iwate miyagi akita yamagata fukushima ibaraki tochigi gunma saitama chiba tokyo kanagawa niigata toyama ishikawa fukui yamanashi nagano gifu shizuoka aichi mie shiga kyoto osaka hyogo nara wakayama tottori shimane okayama hiroshima yamaguchi tokushima kagawa ehime kochi fukuoka saga nagasaki kumamoto oita miyazaki kagoshima okinawa'.split()
           def cards_of(t):
               out=[]
               for m in re.finditer(r'<article[^>]*>\s*<h[23][^>]*>(.*?)</h[23]>(.*?)</article>',t,re.S):
@@ -34,23 +33,27 @@ jobs:
                   lm=re.search(r'href="(?:\.\./)?(shop/[a-z0-9-]+\.html)"',m.group(0))
                   out.append((name,clean(pm.group(1)) if pm else '',lm.group(1) if lm else ''))
               return out
-          audit=[]
-          audit.append('EXISTING_RECOMMEND '+','.join(sorted(os.path.basename(f) for f in glob.glob('column/*-recommend.html'))))
-          for p in PREFS:
-              t=rd(p+'.html'); audit.append(f'PREF {p} cards={len(cards_of(t))}')
+          # area count fix all
+          fixes=[]
           for f in sorted(glob.glob('area/*.html')):
-              t=rd(f); tm=re.search(r'<title>(.*?)</title>',t,re.S)
-              audit.append(f'AREA {f} cards={len(cards_of(t))} title={clean(tm.group(1))[:60] if tm else ""}')
-          CITIES=[
-          ('okayama','岡山県','岡山','okayama-recommend','岡山の古着屋10選｜表町・奉還町の名店を目的別に、瀬戸内の掘り出し物'),
-          ('ehime','愛媛県','松山','matsuyama-recommend','松山の古着屋10選｜大街道・銀天街から道後まで、四国の名店巡り'),
-          ('kumamoto','熊本県','熊本','kumamoto-recommend','熊本の古着屋10選｜上通・下通の名店を目的別に、九州のヴィンテージ巡り'),
-          ('kagoshima','鹿児島県','鹿児島','kagoshima-recommend','鹿児島の古着屋10選｜天文館の名店を目的別に、南九州の掘り出し物'),
-          ('okinawa','沖縄県','那覇','naha-recommend','那覇の古着屋10選｜国際通り・牧志の名店を目的別に、南国のヴィンテージ巡り')]
+              t=rd(f); cnt=len(cards_of(t))
+              if cnt==0: continue
+              o=t
+              tm=re.search(r'<title>([^<]*?)の古着屋(\d+)店',t)
+              if tm and int(tm.group(2))!=cnt: fixes.append(f'{f} title {tm.group(2)}->{cnt}')
+              t=re.sub(r'(<title>[^<]*?の古着屋)\d+(店)',rf'\g<1>{cnt}\g<2>',t,count=1)
+              t=re.sub(r'(おすすめ古着屋)\d+(店)',rf'\g<1>{cnt}\g<2>',t)
+              t=re.sub(r'"numberOfItems":\s*\d+',f'"numberOfItems": {cnt}',t,count=1)
+              if t!=o: wr(f,t)
+          AREAS=[
+          ('area/osaka-nakazakicho.html','osaka','大阪府','中崎町','nakazakicho-recommend','中崎町の古着屋10選｜梅田から歩ける路地裏で、ユーロと一点物を掘る'),
+          ('area/tokyo-nakameguro.html','tokyo','東京都','中目黒','nakameguro-recommend','中目黒の古着屋10選｜目黒川沿いの名店を目的別に、大人のヴィンテージ巡り'),
+          ('area/tokyo-yutenji.html','tokyo','東京都','祐天寺','yutenji-recommend','祐天寺の古着屋10選｜東横線の穴場で見つける、個性派ヴィンテージ'),
+          ('area/fukui-fukui.html','fukui','福井県','福井','fukui-recommend','福井の古着屋10選｜駅前・中央の名店を目的別に、北陸の掘り出し物'),
+          ('area/kochi-kochi.html','kochi','高知県','高知','kochi-recommend','高知の古着屋10選｜帯屋町・はりまや橋の名店を目的別に、四国の掘り出し物')]
           expanded=0; report=[]
-          for prefslug,pref,city,colslug,title in CITIES:
-              files=[f'{prefslug}.html']+sorted(glob.glob(f'area/{prefslug}-*.html'))
-              for f in files:
+          for areafile,prefslug,pref,city,colslug,title in AREAS:
+              for f in [areafile,f'{prefslug}.html']:
                   t=rd(f)
                   if not t: continue
                   def repl2(m):
@@ -58,57 +61,51 @@ jobs:
                       name=clean(m.group(1)); desc=clean(m.group(2))
                       nd,ch=expand_text(name,desc,city)
                       if ch:
-                          expanded+=1
-                          return m.group(0).replace(m.group(2),nd,1)
+                          expanded+=1; return m.group(0).replace(m.group(2),nd,1)
                       return m.group(0)
                   t=re.sub(r'<article[^>]*>\s*<h[23][^>]*>(.*?)</h[23]>(?:(?!</article>).)*?<p[^>]*>(.*?)</p>',repl2,t,flags=re.S)
                   wr(f,t)
-              t=rd(f'{prefslug}.html'); parsed=cards_of(t); cnt=len(parsed)
-              t=re.sub(rf'{pref}の古着屋\d+店',f'{pref}の古着屋{cnt}店',t)
-              t=re.sub(r'おすすめ古着屋\d+店',f'おすすめ古着屋{cnt}店',t)
-              t=re.sub(r'"numberOfItems":\s*\d+',f'"numberOfItems": {cnt}',t,count=1)
+              t=rd(areafile); parsed=cards_of(t); cnt=len(parsed)
               if colslug not in t:
-                  t=t.replace('</main>',f'<p style="background:#fff;border:1px solid #d8dde5;border-radius:14px;padding:16px"><a href="column/{colslug}.html">▶ {title}</a></p></main>',1)
-              wr(f'{prefslug}.html',t)
-              for af in sorted(glob.glob(f'area/{prefslug}-*.html')):
-                  a=rd(af)
-                  if colslug not in a:
-                      a=a.replace('</main>',f'<p><a href="../column/{colslug}.html">▶ {title}</a></p></main>',1); wr(af,a)
+                  t=t.replace('</main>',f'<p><a href="../column/{colslug}.html">▶ {title}</a></p></main>',1); wr(areafile,t)
+              p=rd(f'{prefslug}.html')
+              if colslug not in p:
+                  p=p.replace('</main>',f'<p style="background:#fff;border:1px solid #d8dde5;border-radius:14px;padding:16px"><a href="column/{colslug}.html">▶ {title}</a></p></main>',1); wr(f'{prefslug}.html',p)
               chosen=[c for c in parsed if not any(b.lower() in c[0].lower() for b in BIG)][:10]
               if len(chosen)<10: chosen=(chosen+[c for c in parsed if c not in chosen])[:10]
-              report.append(f'{pref} cards={cnt} chosen={[c[0] for c in chosen]}')
+              report.append(f'{city} area_cards={cnt} chosen={[c[0] for c in chosen]}')
               if os.path.exists(f'column/{colslug}.html'): continue
-              rows=''.join(f'<tr><td>{i+1}</td><td><a href="../{link or prefslug+".html"}">{name}</a></td><td>{desc[:60]}…</td></tr>' for i,(name,desc,link) in enumerate(chosen))
-              cards=''.join(f'<div class="card"><h3>{i+1}. <a href="../{link or prefslug+".html"}">{name}</a></h3><p>{desc}</p><p><a href="../{link or prefslug+".html"}">{name}の店舗ページへ</a></p></div>' for i,(name,desc,link) in enumerate(chosen))
-              items=','.join(json.dumps({'@type':'ListItem','position':i+1,'name':name,'url':'https://furugiya-db.com/'+(link or prefslug+'.html')},ensure_ascii=False) for i,(name,desc,link) in enumerate(chosen))
-              lead=f'{city}で古着屋を回るなら、目的に合わせて店を選ぶのが近道です。{pref}の掲載{cnt}店から10店を厳選し、店ごとの違いと回る順番の目安をまとめました。大手チェーンは除き、店ごとの個性が見える店を中心に選んでいます。営業時間や定休日は変わることがあるため、来店前に各店の公式案内をご確認ください。'
-              col=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}【古着屋データベース】</title><meta name="description" content="{lead[:120]}"><link rel="canonical" href="https://furugiya-db.com/column/{colslug}.html"><link rel="icon" href="/favicon.ico"><meta property="og:title" content="{title}"><meta property="og:description" content="{lead[:120]}"><meta property="og:url" content="https://furugiya-db.com/column/{colslug}.html"><meta property="og:type" content="article"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/column.css?v=20261228f"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{title}","dateModified":"2027-01-02"}}</script><script type="application/ld+json">{{"@context":"https://schema.org","@type":"ItemList","numberOfItems":{len(chosen)},"itemListElement":[{items}]}}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","G-BFT1VB5WE1");</script><style>table{{width:100%;border-collapse:collapse;background:#fffdf4}}th,td{{border:1px dashed #c9a227;padding:10px;text-align:left}}@media(max-width:640px){{table{{font-size:.85rem}}}}</style></head><body><header class="top"><a href="../index.html">古着屋DB</a><span>FURUGIYA DATABASE COLUMN</span><nav><a href="../column.html">コラム一覧</a> <a href="../shops.html">店舗一覧</a></nav></header><main class="wrap"><div class="breadcrumb"><a href="../index.html">トップ</a> ＞ <a href="../column.html">コラム</a> ＞ {city}のおすすめ古着屋10選</div><article class="article"><span class="cat">エリアガイド</span><h1>{title}</h1><p class="byline">著者：古着屋データベース運営者｜最終更新日：2027年1月2日</p><p class="lead">{lead}</p><h2>目的別早見表（10店）</h2><table><tr><th>#</th><th>店名</th><th>特徴</th></tr>{rows}</table><h2>店ごとの違い・おすすめ理由</h2>{cards}<h2>回る順番の目安</h2><p>まずは中心部の店から回り、営業時間の長い店や無人店を後半に置くと時間を有効に使えます。郊外の店は車移動と合わせて計画し、定休日が重ならないよう公式案内を確認してから出かけるのがおすすめです。安く掘りたい日は大型店・無人店、一点物を狙う日は専門性の高い店を中心に組み立てましょう。</p><h2>よくある質問</h2><h3>Q. {city}の古着屋は1日で回れますか？</h3><p>A. 中心部の店は徒歩と公共交通で回れますが、郊外の店まで含める場合は車があると効率的です。10店すべてを1日で回るより、目的に合わせて5〜6店に絞るのがおすすめです。</p><h3>Q. 初心者におすすめの回り方は？</h3><p>A. 価格表示が分かりやすい店から始め、慣れてきたら専門店で一点物を探す順番が入りやすいです。</p><h3>Q. 営業時間はどこで確認できますか？</h3><p>A. 各店舗ページと公式SNSで最新案内を確認してください。臨時休業や営業時間変更がある場合があります。</p><p><a href="../{prefslug}.html">{pref}の古着屋一覧（{cnt}店）へ</a>／<a href="../shops.html">全国の店舗一覧（全1,689店舗）へ</a></p><p><a href="../column.html">← コラム一覧に戻る</a></p></article></main><script src="../assets/favorites.js?v=20270101"></script></body></html>'''
+              rows=''.join(f'<tr><td>{i+1}</td><td><a href="../{link or areafile}">{name}</a></td><td>{desc[:60]}…</td></tr>' for i,(name,desc,link) in enumerate(chosen))
+              cards=''.join(f'<div class="card"><h3>{i+1}. <a href="../{link or areafile}">{name}</a></h3><p>{desc}</p><p><a href="../{link or areafile}">{name}の店舗ページへ</a></p></div>' for i,(name,desc,link) in enumerate(chosen))
+              items=','.join(json.dumps({'@type':'ListItem','position':i+1,'name':name,'url':'https://furugiya-db.com/'+(link or areafile)},ensure_ascii=False) for i,(name,desc,link) in enumerate(chosen))
+              lead=f'{city}で古着屋を回るなら、目的に合わせて店を選ぶのが近道です。{city}エリアの掲載{cnt}店から10店を厳選し、店ごとの違いと回る順番の目安をまとめました。大手チェーンは除き、店ごとの個性が見える店を中心に選んでいます。営業時間や定休日は変わることがあるため、来店前に各店の公式案内をご確認ください。'
+              col=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}【古着屋データベース】</title><meta name="description" content="{lead[:120]}"><link rel="canonical" href="https://furugiya-db.com/column/{colslug}.html"><link rel="icon" href="/favicon.ico"><meta property="og:title" content="{title}"><meta property="og:description" content="{lead[:120]}"><meta property="og:url" content="https://furugiya-db.com/column/{colslug}.html"><meta property="og:type" content="article"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/column.css?v=20261228f"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{title}","dateModified":"2027-01-02"}}</script><script type="application/ld+json">{{"@context":"https://schema.org","@type":"ItemList","numberOfItems":{len(chosen)},"itemListElement":[{items}]}}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","G-BFT1VB5WE1");</script><style>table{{width:100%;border-collapse:collapse;background:#fffdf4}}th,td{{border:1px dashed #c9a227;padding:10px;text-align:left}}@media(max-width:640px){{table{{font-size:.85rem}}}}</style></head><body><header class="top"><a href="../index.html">古着屋DB</a><span>FURUGIYA DATABASE COLUMN</span><nav><a href="../column.html">コラム一覧</a> <a href="../shops.html">店舗一覧</a></nav></header><main class="wrap"><div class="breadcrumb"><a href="../index.html">トップ</a> ＞ <a href="../column.html">コラム</a> ＞ {city}のおすすめ古着屋10選</div><article class="article"><span class="cat">エリアガイド</span><h1>{title}</h1><p class="byline">著者：古着屋データベース運営者｜最終更新日：2027年1月2日</p><p class="lead">{lead}</p><h2>目的別早見表（10店）</h2><table><tr><th>#</th><th>店名</th><th>特徴</th></tr>{rows}</table><h2>店ごとの違い・おすすめ理由</h2>{cards}<h2>回る順番の目安</h2><p>まずは中心部の店から回り、営業時間の長い店や無人店を後半に置くと時間を有効に使えます。定休日が重ならないよう公式案内を確認してから出かけるのがおすすめです。安く掘りたい日は大型店・無人店、一点物を狙う日は専門性の高い店を中心に組み立てましょう。</p><h2>よくある質問</h2><h3>Q. {city}の古着屋は1日で回れますか？</h3><p>A. 中心部の店は徒歩で回れます。10店すべてを1日で回るより、目的に合わせて5〜6店に絞るのがおすすめです。</p><h3>Q. 初心者におすすめの回り方は？</h3><p>A. 価格表示が分かりやすい店から始め、慣れてきたら専門店で一点物を探す順番が入りやすいです。</p><h3>Q. 営業時間はどこで確認できますか？</h3><p>A. 各店舗ページと公式SNSで最新案内を確認してください。臨時休業や営業時間変更がある場合があります。</p><p><a href="../{areafile}">{city}エリアの古着屋一覧（{cnt}店）へ</a>／<a href="../{prefslug}.html">{pref}の古着屋一覧へ</a>／<a href="../shops.html">全国の店舗一覧（全1,689店舗）へ</a></p><p><a href="../column.html">← コラム一覧に戻る</a></p></article></main><script src="../assets/favorites.js?v=20270101"></script></body></html>'''
               wr(f'column/{colslug}.html',col)
           sm=rd('sitemap.xml'); urls=''
-          for _,_,_,colslug,_ in CITIES:
+          for _,_,_,_,colslug,_ in AREAS:
               if colslug not in sm: urls+=f'<url><loc>https://furugiya-db.com/column/{colslug}.html</loc><lastmod>2027-01-02</lastmod></url>'
           if urls: wr('sitemap.xml',sm.replace('</urlset>',urls+'</urlset>'))
           cl=rd('column.html')
-          for prefslug,pref,city,colslug,title in CITIES:
+          for areafile,prefslug,pref,city,colslug,title in AREAS:
               if colslug not in cl:
                   cardhtml=f'<article class="card"><span class="cat">エリアガイド</span><h3><a href="column/{colslug}.html">{title}</a></h3><p>{city}の古着屋を目的別に10店厳選。店ごとの違いと回る順番をまとめました。</p></article>'
-                  pos=cl.find('tokushima-recommend'); ins=cl.rfind('<article',0,pos) if pos>0 else cl.find('</main>')
+                  pos=cl.find('okayama-recommend'); ins=cl.rfind('<article',0,pos) if pos>0 else cl.find('</main>')
                   if ins<0: ins=cl.find('</main>')
                   cl=cl[:ins]+cardhtml+cl[ins:]
-          cl=cl.replace('すべて226','すべて231').replace('エリアガイド47','エリアガイド52')
-          cl=re.sub(r'"numberOfItems":\s*226','"numberOfItems": 231',cl)
+          cl=cl.replace('すべて231','すべて236').replace('エリアガイド52','エリアガイド57')
+          cl=re.sub(r'"numberOfItems":\s*231','"numberOfItems": 236',cl)
           wr('column.html',cl)
           for f in glob.glob('**/*.html',recursive=True):
-              t=rd(f); o=t; t=t.replace('226本','231本')
+              t=rd(f); o=t; t=t.replace('231本','236本')
               if t!=o: wr(f,t)
-          if os.path.exists('city-report.txt'): os.remove('city-report.txt')
-          wr('area-audit.txt','\n'.join(audit+report)+f'\nexpanded_cards={expanded}')
-          print(report)
+          if os.path.exists('area-audit.txt'): os.remove('area-audit.txt')
+          wr('batch2-report.txt','\n'.join(report+['FIXES']+fixes)+f'\nexpanded_cards={expanded}')
+          print(report,fixes)
           PY
       - name: Commit
         run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '全エリア棚卸しと第1弾5都市コラム'
+          git diff --cached --quiet || git commit -m '第2弾5エリアコラムとエリア件数整合'
           git push
