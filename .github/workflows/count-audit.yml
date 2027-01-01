@@ -1,4 +1,4 @@
-name: count-fix2
+name: count-fix3
 on:
   workflow_dispatch:
     inputs:
@@ -21,76 +21,68 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-      - name: Fix phase2
+      - name: Fix phase3
         env:
           MODE: ${{ inputs.mode || 'fix' }}
         run: |
-          python3 - <<'PY' > FIXLOG2.txt 2>&1
+          python3 - <<'PY' > FIXLOG3.txt 2>&1
           import os,re,collections,json,glob
           MODE=os.environ.get('MODE','fix'); print('MODE',MODE)
           if MODE=='cleanup':
-           for f in ['AUDIT_COUNTS.txt','AUDIT2.txt','AUDIT3.txt','FIXLOG.txt','FIXLOG2.txt','.github/workflows/count-audit.yml']:
+           for f in ['AUDIT_COUNTS.txt','AUDIT2.txt','AUDIT3.txt','FIXLOG.txt','FIXLOG2.txt','FIXLOG3.txt','.github/workflows/count-audit.yml']:
             if os.path.exists(f): os.remove(f); print('removed',f)
            raise SystemExit
           def read(f): return open(f,encoding='utf-8',errors='ignore').read() if os.path.exists(f) else ''
           idx=read('index.html'); i=idx.find('var DATA='); j=idx.find('[',i); data=json.JSONDecoder().raw_decode(idx[j:])[0]
-          area=collections.Counter(x[2] for x in data); pref=collections.Counter(x[1] for x in data)
-          print('COUNTS',len(data),pref['東京都'],area['高円寺'],area['原宿'],area['アメリカ村'],area['渋谷'],area['代官山'],pref['静岡県'],len(glob.glob('column/*.html')))
+          area=collections.Counter(x[2] for x in data)
           files=[]
           for r,d,fs in os.walk('.'):
            d[:]=[x for x in d if x not in ('.git','.github')]
            for x in fs:
             if x.rsplit('.',1)[-1] in ('html','txt','xml','js','css') and not x.startswith(('AUDIT','FIXLOG')): files.append(os.path.join(r,x)[2:])
           texts={f:read(f) for f in files}; orig=dict(texts)
-          # prefecture-page area links: 東京都 高円寺 74店 (tags may intervene)
+          # ac-name/ac-note area cards in any root page
           for name,count in area.items():
            if len(name)<2: continue
-           pat=re.compile(r'((?:東京都|大阪府|愛知県|福岡県|京都府|兵庫県|宮城県|北海道|沖縄県|神奈川県|静岡県)\s*(?:<[^>]+>\s*)?'+re.escape(name)+r'\s*(?:<[^>]+>\s*)?)(\d+)(\s*(?:<[^>]+>\s*)?店)')
+           pat=re.compile(r'(<span class="ac-name">'+re.escape(name)+r'</span><span class="ac-note">)(\d+)(店</span>)')
            for f in texts:
             if '/' in f: continue
             def rep(m):
-             if int(m.group(2))!=count: print('AREALINK',f,name,m.group(2),'->',count)
+             if int(m.group(2))!=count: print('ACCARD',f,name,m.group(2),'->',count)
              return m.group(1)+str(count)+m.group(3)
             texts[f]=pat.sub(rep,texts[f])
-          # explicit stale in any file with tag tolerance
-          for name,olds,new in [('高円寺',['74','75'],'76'),('原宿',['30','40'],'45'),('渋谷',['4'],'12'),('代官山',['5'],'7'),('アメリカ村',['18'],'19'),('アメ村',['18'],'19')]:
-           for old in olds:
-            pat=re.compile(r'('+re.escape(name)+r'\s*(?:<[^>]+>\s*)?)'+old+r'(\s*(?:<[^>]+>\s*)?店)')
-            for f in texts:
-             if f.startswith('shop/'): continue
-             texts[f],n=pat.subn(r'\g<1>'+new+r'\g<2>',texts[f])
-             if n: print('SUB',name,old,f,n)
-          # column files remaining old totals
-          for kw,old,new in [('koenji','75店','76店'),('harajuku','30店','45店'),('amerikamura','18店','19店'),('americamura','18店','19店')]:
-           for f in texts:
-            if kw in f and f.startswith('column/') and old in texts[f]:
-             print('COLFILE',f,texts[f].count(old)); texts[f]=texts[f].replace(old,new)
-          # nationwide note visible in PREFECTURES summary area
+          for f in texts:
+           if f.startswith('shop/'): continue
+           texts[f],n=re.subn(r'東京都は\d+店','東京都は361店',texts[f])
+           if n: print('TOKYO334',f,n)
+           texts[f],n=re.subn(r'東京都\s*(?:<[^>]+>\s*)*(?:334|347)店','東京都361店',texts[f])
+           if n: print('TOKYOOLD',f,n)
           t=texts['index.html']
-          if '都道府県計1,659店' not in t.split('PREFECTURES')[1][:2000] if 'PREFECTURES' in t else True:
-           t=t.replace('都道府県から探す（47都道府県）','都道府県から探す（47都道府県・計1,659店＋全国チェーン1店＝1,660店）',1); texts['index.html']=t; print('NOTE pref')
-          CSS2='''<style id="mobile-fix2-20270101">@media(max-width:640px){.logo-type .lt-main,.logo-type .lt-sub,.logo-type .lt-en{text-shadow:none!important}.logo-type .lt-sub::before,.logo-type .lt-en::before{content:none!important}.event-ticker{margin-top:72px!important}.map-scroll{overflow-x:hidden!important}.map{width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:2px!important;padding:2px!important}.map button{min-width:0!important;width:auto!important;padding:5px 0!important;font-size:.5rem!important}.map button small{font-size:.48rem!important;padding:0 2px!important}.mecca-card .mecca-en,.mecca-card [class*="en"]{font-size:.62rem!important;letter-spacing:.04em!important}.mecca-card [class*="tag"],.mecca-card [class*="count"]{transform:rotate(-6deg) translate(14px,12px)!important}.mecca-card [class*="shops"]{opacity:1!important;color:#17301f!important;background:#fff!important}.mecca-card [class*="picked"]{bottom:2px!important}.mag-head img{object-fit:contain!important;width:100%!important;height:auto!important}.mag-head{min-height:0!important}.mag-eyebrow,.mag-sub{max-width:92%!important}.coord-links a,.style-chips a,nav a{letter-spacing:.08em!important}.style-chips,.coord-links{grid-template-columns:1fr 1fr!important}.style-chips a,.coord-links a{font-size:.78rem!important;padding:12px 6px!important;text-align:center}}</style>'''
-          for f in ['index.html','coordinate.html','coordinate-ladies.html','coordinate-kids.html','ladies-mix.html']:
-           if f in texts and 'mobile-fix2-20270101' not in texts[f]: texts[f]=texts[f].replace('</head>',CSS2+'</head>',1); print('CSS2',f)
-          # fixed buttons shrink via favorites.js (inline important)
+          if '計1,659店＋全国チェーン1店' not in t:
+           t=t.replace('（47都道府県）','（47都道府県・計1,659店＋全国チェーン1店）'); texts['index.html']=t; print('NOTE47')
+          CSS3='''<style id="mobile-fix3-20270101">@media(max-width:640px){.logo-type .lt-main::before,.logo-type .lt-main::after,.logo-type .lt-sub::before,.logo-type .lt-en::before,.logo-type .lt-en::after{content:none!important;display:none!important}.map-panel{overflow:hidden!important}.map-panel [role="group"],.map-panel [class*="grid"],.map-scroll>*{width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:2px!important}.map-panel button{min-width:0!important;width:auto!important;padding:5px 0!important;font-size:.5rem!important}.map-scroll{overflow-x:hidden!important}[class*="event-ticker"],[class*="ticker"]{margin-top:72px!important}}</style>'''
+          if 'mobile-fix3-20270101' not in texts['index.html']:
+           texts['index.html']=texts['index.html'].replace('</head>',CSS3+'</head>',1); print('CSS3')
           fav=texts.get('assets/favorites.js','')
-          if 'mobile-fix2' not in fav:
-           js="""\n;(function(){function f(){if(innerWidth>640)return;document.querySelectorAll('a,button').forEach(function(e){var t=e.textContent||'';if(t.indexOf('回る順番マップ')>=0){e.style.setProperty('padding','8px 12px','important');e.style.setProperty('font-size','13px','important');e.style.setProperty('bottom','10px','important');e.style.setProperty('left','10px','important')}if(t.indexOf('文字')>=0&&t.length<8){e.style.setProperty('padding','6px 12px','important');e.style.setProperty('font-size','13px','important')}if(t.indexOf('トップ')>=0&&t.length<8){e.style.setProperty('padding','8px 14px','important');e.style.setProperty('font-size','13px','important');e.style.setProperty('bottom','10px','important');e.style.setProperty('right','10px','important')}})}addEventListener('load',f);setTimeout(f,800)})();/*mobile-fix2*/\n"""
-           texts['assets/favorites.js']=fav+js; print('FAVJS')
+          if 'mobile-fix3' not in fav:
+           texts['assets/favorites.js']=fav+"\n;(function(){function f(){document.querySelectorAll('.map-scroll').forEach(function(e){e.scrollLeft=0})}addEventListener('load',f);setTimeout(f,300);setTimeout(f,1200)})();/*mobile-fix3*/\n"; print('FAV3')
+          # cache-bust shared assets so mobile fixes reach returning visitors
+          for f in texts:
+           if f.endswith('.html'):
+            texts[f]=texts[f].replace('assets/favorites.js"','assets/favorites.js?v=20270101"').replace('assets/style.css"','assets/style.css?v=20270101"')
           changed=[]
           for f in texts:
            if texts[f]!=orig[f]: open(f,'w',encoding='utf-8').write(texts[f]); changed.append(f)
-          print('CHANGED',len(changed),changed)
-          for pat in [r'141\s*本',r'207\s*本',r'高円寺\s*(?:<[^>]+>\s*)?(?:74|75)店',r'原宿\s*(?:<[^>]+>\s*)?(?:30|40)店',r'渋谷\s*(?:<[^>]+>\s*)?4店',r'代官山\s*(?:<[^>]+>\s*)?5店']:
-           hits=[f for f in files if not f.startswith('shop/') and re.search(pat,texts[f])]
-           print('REMAIN',pat,hits)
+          print('CHANGED',len(changed),changed[:40])
+          for pat in [r'ac-note">(?:74|30|4|5|18)店',r'141\s*本',r'207\s*本',r'東京都は(?:334|347)店']:
+           print('REMAIN',pat,[f for f in files if re.search(pat,texts[f])])
           PY
-          cat FIXLOG2.txt
-      - name: Commit fix2
+          cat FIXLOG3.txt
+      - name: Commit fix3
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git diff --cached --stat
-          git diff --cached --quiet || git commit -m 'fix2: area links and mobile map/rack/hero'
+          git diff --cached --stat | tail -5
+          git diff --cached --quiet || git commit -m 'fix3: ac-note counts, tokyo 361, map fit'
           for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin main && break || sleep 5; done
