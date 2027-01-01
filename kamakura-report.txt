@@ -1,0 +1,7 @@
+kamakura_cards=11
+hase_cards=4
+kanagawa_cards=153
+shopfiles=1707
+index_new=[1, 1, 1]
+shops_new=[1, 1, 1]
+sitemap_new=[1, 1, 1]

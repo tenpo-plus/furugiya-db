@@ -1,4 +1,0 @@
-yamagata_cards=2
-area_total=144 area_no_recommend=[]
-diff_total=144 diff_done=144
-expanded_cards=0
