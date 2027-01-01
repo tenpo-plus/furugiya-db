@@ -1,0 +1,20 @@
+MODE fix
+COUNTS 1660 361 76 45 19 12 7 22 210
+SUB 高円寺 75 links.html 1
+SUB 高円寺 75 shops.html 2
+SUB アメリカ村 18 links.html 1
+SUB アメリカ村 18 shops.html 2
+NOTE pref
+CSS2 index.html
+CSS2 coordinate.html
+CSS2 coordinate-ladies.html
+CSS2 coordinate-kids.html
+CSS2 ladies-mix.html
+FAVJS
+CHANGED 8 ['index.html', 'coordinate.html', 'links.html', 'coordinate-ladies.html', 'ladies-mix.html', 'shops.html', 'coordinate-kids.html', 'assets/favorites.js']
+REMAIN 141\s*本 []
+REMAIN 207\s*本 []
+REMAIN 高円寺\s*(?:<[^>]+>\s*)?(?:74|75)店 []
+REMAIN 原宿\s*(?:<[^>]+>\s*)?(?:30|40)店 []
+REMAIN 渋谷\s*(?:<[^>]+>\s*)?4店 []
+REMAIN 代官山\s*(?:<[^>]+>\s*)?5店 []
