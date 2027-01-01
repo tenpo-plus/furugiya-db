@@ -1,0 +1,76 @@
+name: count-audit
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/count-audit.yml']
+permissions:
+  contents: write
+concurrency:
+  group: count-fix
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Audit counts
+        run: |
+          python3 - <<'PY' > AUDIT_COUNTS.txt 2>&1
+          import os,re,collections,json,glob
+          files=[]
+          for r,d,fs in os.walk('.'):
+           if '/.git' in r or r.startswith('./.git'): continue
+           d[:]=[x for x in d if x!='.git']
+           for f in fs: files.append(os.path.join(r,f)[2:])
+          print('TOTAL_FILES',len(files))
+          c=collections.Counter(f.split('/')[0] if '/' in f else '(root)' for f in files)
+          print('TOPDIRS',dict(c.most_common()))
+          for pat in ['*.html','column/*.html','area/*.html','shop/*.html','genre/*.html','en/*.html','en/**/*.html','assets/*','*.xml','*.txt','*.js','*.css']:
+           print('GLOB',pat,len(glob.glob(pat,recursive=True)),sorted(glob.glob(pat,recursive=True))[:20])
+          print('ROOT_HTML',sorted(glob.glob('*.html')))
+          print('COLUMN_FILES',sorted(glob.glob('column/*')))
+          print('AREA_FILES',sorted(glob.glob('area/*')))
+          print('GENRE_FILES',sorted(glob.glob('genre/*')))
+          print('EN_FILES',sorted(glob.glob('en/**/*',recursive=True)))
+          texts={}
+          for f in files:
+           if f.rsplit('.',1)[-1].lower() in ('html','txt','xml','js','css','json','md'):
+            try: texts[f]=open(f,encoding='utf-8',errors='ignore').read()
+            except: pass
+          idx=texts.get('index.html','')
+          print('INDEX_LEN',len(idx))
+          for kw in ['DATA','SHOPS','const ','let ','var ','fetch(','column','sneaker','スニーカー','ハイブランド']:
+           print('INDEX_KW',kw,idx.count(kw))
+          # lines in index mentioning data definitions / counts (truncated)
+          for i,line in enumerate(idx.splitlines(),1):
+           if re.search(r'(const|let|var)\s+[A-Za-z_$][\w$]*\s*=|DATA|fetch\(',line):
+            print('IDXDEF',i,line.strip()[:300])
+          # marker counts per root/area/genre page
+          for f in sorted(texts):
+           if '/' not in f or f.startswith(('area/','genre/')):
+            t=texts[f]
+            marks={m:len(re.findall(m,t)) for m in [r'class="[^"]*card',r'shop-card',r'class="shop',r'href="[^"]*shop/',r'href="\.\./shop/',r'<article',r'data-name',r'店舗詳細']}
+            title=re.search(r'<title>(.*?)</title>',t,re.S)
+            print('PAGE',f,'len',len(t),'title',(title.group(1).strip()[:120] if title else ''),'marks',marks)
+          # number contexts inventory
+          nums=['1,660','1660','1,563','1563','207','141','361','347','134','36','76','75','74','65','45','40','30','22','21','19','18','12','7','5','4']
+          for n in nums:
+           hits=[]
+           pat=re.compile(r'(?<![0-9])'+re.escape(n)+r'(?![0-9])')
+           for f,t in texts.items():
+            k=len(pat.findall(t))
+            if k: hits.append(f'{f}:{k}')
+           print('NUM',n,'files',len(hits),'total',sum(int(h.rsplit(':',1)[1]) for h in hits),hits[:80])
+          PY
+          cat AUDIT_COUNTS.txt
+      - name: Commit audit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add AUDIT_COUNTS.txt
+          git diff --cached --quiet || git commit -m 'audit: count inventory'
+          git pull --rebase origin main
+          git push origin main
