@@ -1,8 +1,0 @@
-横浜・白楽 area_cards=4 chosen=['古着屋ワインダーク', 'VONTAGE', '無人古着屋ぎるふ 白楽本店', 'Dandees']
-神奈川・本厚木 area_cards=4 chosen=['TwoFace', '酒と古着サクライ', 'THE BEST', 'KINJI 本厚木店']
-横浜・元町 area_cards=5 chosen=['Butter Vintage', 'AnchoR Vintage', 'AFFECT', 'SYMPATHIQUE', 'JUNKY CLASSICS']
-横浜・鶴見 area_cards=4 chosen=['HIDEOUT', '古着屋マロンズ', '町の古着屋 フクオウル', '古着屋 used store with…']
-京都・寺町 area_cards=4 chosen=['Little Trip to Heaven', '進化型古着屋 森', 'morale', '原宿シカゴ 京都店']
-area_total=144 area_no_recommend=['area/aichi-sakae.html', 'area/aichi-yabacho.html', 'area/chiba-kisarazu.html', 'area/fukushima-fukushima.html', 'area/gunma-kiryu.html', 'area/hyogo-tor-west.html', 'area/ishikawa-satomimachi.html', 'area/iwate-hanamaki.html', 'area/kanagawa-kamakura-hase.html', 'area/kanagawa-zushi.html', 'area/mie-suzuka.html', 'area/miyagi-chuo.html', 'area/miyagi-furukawa.html', 'area/miyagi-sendai-ekimae.html', 'area/miyazaki-miyakonojo.html', 'area/miyazaki-nobeoka.html', 'area/nagano-nagano.html', 'area/niigata-bandai.html', 'area/niigata-nagaoka.html', 'area/osaka-horie.html', 'area/osaka-shinsaibashi.html', 'area/saga-karatsu.html', 'area/saga-takeo.html', 'area/saga-tosu.html', 'area/saitama-kawagoe.html', 'area/shiga-otsu.html', 'area/shiga-ritto.html', 'area/shizuoka-hamamatsu.html', 'area/tochigi-oyama.html', 'area/tottori-yonago-shi.html', 'area/yamagata-sakata.html', 'area/yamagata-tsuruoka.html', 'area/yamaguchi-iwakuni.html', 'area/yamaguchi-shimonoseki.html', 'area/yamaguchi-shunan.html', 'area/yamaguchi-ube.html']
-diff_total=112 diff_done=112
-expanded_cards=4

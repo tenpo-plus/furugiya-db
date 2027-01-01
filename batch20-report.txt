@@ -1,0 +1,9 @@
+名古屋・矢場町 area_cards=3 chosen=['SHEEP VINTAGE', '新華', 'NEXTPHASE']
+千葉・木更津 area_cards=3 chosen=['Tsumiki', 'Glean', 'FRANK']
+群馬・桐生 area_cards=4 chosen=['USED CLOTHING VOID', 'Anone', 'PUREHELL', 'North Moon']
+神戸・トアウエスト area_cards=4 chosen=['RiceBowl 神戸トアウエスト店', 'JUNK SHOP', 'magnets 神戸トアウエスト店', 'BLAZE TOR WEST']
+金沢・里見町 area_cards=3 chosen=['古着屋 リリーローズ', 'ATTIC MIRROR', 'STOCK ORIGINALS KANAZAWA']
+yamagata_cards=1
+area_total=144 area_no_recommend=['area/aichi-sakae.html', 'area/fukushima-fukushima.html', 'area/iwate-hanamaki.html', 'area/kanagawa-kamakura-hase.html', 'area/kanagawa-zushi.html', 'area/mie-suzuka.html', 'area/miyagi-chuo.html', 'area/miyagi-furukawa.html', 'area/miyagi-sendai-ekimae.html', 'area/miyazaki-miyakonojo.html', 'area/miyazaki-nobeoka.html', 'area/nagano-nagano.html', 'area/niigata-bandai.html', 'area/niigata-nagaoka.html', 'area/osaka-horie.html', 'area/osaka-shinsaibashi.html', 'area/saga-karatsu.html', 'area/saga-takeo.html', 'area/saga-tosu.html', 'area/saitama-kawagoe.html', 'area/shiga-otsu.html', 'area/shiga-ritto.html', 'area/shizuoka-hamamatsu.html', 'area/tochigi-oyama.html', 'area/tottori-yonago-shi.html', 'area/yamagata-sakata.html', 'area/yamagata-tsuruoka.html', 'area/yamaguchi-iwakuni.html', 'area/yamaguchi-shimonoseki.html', 'area/yamaguchi-shunan.html', 'area/yamaguchi-ube.html']
+diff_total=117 diff_done=117
+expanded_cards=14
