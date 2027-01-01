@@ -52,7 +52,7 @@ jobs:
           ('area/shizuoka-hamamatsu.html','shizuoka','静岡県','静岡・浜松','shizuoka-hamamatsu-recommend','静岡・浜松の古着屋10選｜浜松駅前・肴町の名店を目的別に巡る','中部'),
           ('area/miyagi-chuo.html','miyagi','宮城県','宮城・中央','miyagi-chuo-recommend','宮城・中央の古着屋10選｜仙台中央・一番町の名店を目的別に巡る','北海道・東北'),
           ('area/miyagi-furukawa.html','miyagi','宮城県','宮城・古川','miyagi-furukawa-recommend','宮城・古川の古着屋10選｜古川駅前・大崎の名店を目的別に巡る','北海道・東北'),
-          ('area/yamaguchi-iwakuni.html','yamaguchi','山口県','山口・岩国','yamaguchi-iwakuni-recommend','山口・岩国の古着屋10選｜岩国駅前・麻里布町の名店を目的別に巡る','中国・四国'),
+          ('area/yamaguchi-iwakuni.html','yamaguchi','山口県','山口・岩国','yamaguchi-iwakuni-recommend','山口・岩国の古着屋10選｜岩国駅前・麻里布町の名店を目的別に巡る','中国・四国'),('area/yamaguchi-shimonoseki.html','yamaguchi','山口県','山口・下関','yamaguchi-shimonoseki-recommend','山口・下関の古着屋10選｜下関駅前・唐戸の名店を目的別に巡る','中国・四国')]
           expanded=0
           report=[]
           newcards=''
