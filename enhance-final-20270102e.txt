@@ -1,0 +1,51 @@
+COL total=363 lt1500=85 boiler30=27
+SHOP total=1745 boiler20=105 boiler40=0 hours_missing=153
+sitemap_today=1327
+COL_SHORTEST15
+column/spring-summer.html c=897 b=0.0
+column/furugi-travel.html c=898 b=0.0
+column/furugiya-chikaku.html c=916 b=0.0
+column/student-budget.html c=925 b=0.0
+column/mens-furugi.html c=969 b=0.0
+column/furugi-yasui.html c=1088 b=0.0
+column/route-daimyo.html c=1154 b=9.2
+column/brand-bag-serial.html c=1172 b=0.0
+column/sizing.html c=1181 b=0.0
+column/tshirt-print.html c=1199 b=0.0
+column/furugiya-osusume.html c=1221 b=2.9
+column/route-nakazakicho.html c=1223 b=6.3
+column/sendai-ekimae-recommend.html c=1251 b=29.8
+column/vintage-brand-value.html c=1252 b=10.5
+column/vintage-sale-timing.html c=1284 b=0.0
+COL_BOILER_TOP15
+column/harajuku-beginner.html c=1636 b=41.1
+column/koenji-beginner.html c=1553 b=38.4
+column/shimokitazawa-beginner.html c=1580 b=34.9
+column/amerikamura-beginner.html c=1557 b=34.0
+column/kanazawa-satomimachi-recommend.html c=1521 b=33.5
+column/kyoto-teramachi-recommend.html c=1753 b=33.2
+column/mie-tsu-recommend.html c=2012 b=33.2
+column/kanazawa-katamachi-recommend.html c=1660 b=33.1
+column/aomori-hachinohe-recommend.html c=1671 b=33.0
+column/chiba-kisarazu-recommend.html c=1455 b=32.2
+column/kobe-tor-west-recommend.html c=1805 b=32.2
+column/hokkaido-hakodate-recommend.html c=1448 b=32.1
+column/nagasaki-sasebo-recommend.html c=2109 b=31.9
+column/nagasaki-shianbashi-recommend.html c=2129 b=31.8
+column/chiba-kashiwa-recommend.html c=1470 b=31.7
+SHOP_BOILER_TOP15
+shop/frank-kisarazu.html c=732 b=33.7
+shop/cof-yokote.html c=736 b=33.6
+shop/ragtag-shinjuku.html c=652 b=33.6
+shop/leon-shinjuku.html c=654 b=33.5
+shop/bup-daisen.html c=741 b=33.3
+shop/kindal-shinjuku.html c=660 b=33.2
+shop/trefacstyle-sagamiono.html c=766 b=33.2
+shop/2ndstreet-sagamihara-hikarigaoka.html c=769 b=33.0
+shop/komehyo-shinjuku.html c=664 b=33.0
+shop/kinji-sayama.html c=958 b=32.9
+shop/kinji-uriwari.html c=956 b=32.9
+shop/acidhouse-kitakami.html c=755 b=32.7
+shop/nope-motoyawata.html c=755 b=32.7
+shop/kinji-kishiwada.html c=968 b=32.5
+shop/furugiya107-akashi.html c=763 b=32.4
