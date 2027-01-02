@@ -1,0 +1,31 @@
+name: next30-fix-20270102
+on:
+  push:
+    paths: ['.github/workflows/next30-fix-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import glob
+          reps=[('取扱ジャンルという軸','掲載ジャンル'),('取扱ジャンルを手がかりに','掲載ジャンルを手がかりに'),('取扱ジャンルという掲載ジャンル','掲載ジャンル'),('・取扱ジャンル・営業時間','・掲載ジャンル・営業時間'),('取扱ジャンルを軸に','掲載ジャンルを軸に'),('取扱ジャンルを探しているか','掲載ジャンルを探しているか'),('コラム一覧（全356本）','コラム一覧（全363本）'),('ヴィンテージ古着の古着屋一覧（719店）','ヴィンテージ古着の古着屋一覧（721店）')]
+          counts={a:0 for a,b in reps}; files=0
+          for f in glob.glob('shop/*.html'):
+              s=open(f,encoding='utf-8').read(); o=s
+              for a,b in reps:
+                  counts[a]+=s.count(a); s=s.replace(a,b)
+              if s!=o:
+                  files+=1; open(f,'w',encoding='utf-8').write(s)
+          open('next30-fix-report.txt','w',encoding='utf-8').write(f'files={files} counts={counts}\n')
+          print(files,counts)
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add shop next30-fix-report.txt
+          git commit -m "next30文面と店舗ページ数字を修正" || echo nochange
+          git push
