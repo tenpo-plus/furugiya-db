@@ -1,0 +1,93 @@
+name: next25-audit-20270102
+on:
+  push:
+    paths: ['.github/workflows/next25-audit-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: audit next25 and sitemap
+        run: |
+          python3 - <<'PY'
+          import re,glob,html,collections,statistics,subprocess,datetime,os
+          def strip(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+              return html.unescape(re.sub(r'<[^>]+>',' ',s)).strip()
+          def paras(s):
+              cut=len(s)
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  m=re.search(pat,s)
+                  if m: cut=min(cut,m.start())
+              return [strip(p) for p in re.findall(r'<p[^>]*>(.*?)</p>',s[:cut],flags=re.S) if strip(p)]
+          def fields(s):
+              d={}
+              for th,td in re.findall(r'<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>',s,flags=re.S):
+                  d[strip(th)]=strip(td)
+              return d
+          shops=[]
+          for f in sorted(glob.glob('shop/*.html')):
+              s=open(f,encoding='utf-8',errors='ignore').read(); ps=paras(s); text=''.join(ps)
+              h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,flags=re.S)
+              marker=any(x in s for x in ['thin20-20270102','priority3-20270102','next30-20270102','next25-20270102'])
+              shops.append(dict(file=f,html=s,paras=ps,chars=len(text),name=strip(h1.group(1)) if h1 else f,fields=fields(s),marker=marker))
+          cnt=collections.Counter()
+          for sh in shops:
+              for sent in set(x.strip() for p in sh['paras'] for x in p.split('。') if len(x.strip())>8): cnt[sent]+=1
+          for sh in shops:
+              dup=sum(len(x.strip())+1 for p in sh['paras'] for x in p.split('。') if cnt[x.strip()]>=10)
+              sh['rate']=dup/sh['chars'] if sh['chars'] else 0
+          cand=[x for x in shops if not x['marker']]
+          sel=sorted([x for x in cand if x['chars']<250],key=lambda x:(x['chars'],-x['rate'],x['file']))[:15]
+          sel+=sorted([x for x in cand if x not in sel],key=lambda x:(-x['rate'],x['chars'],x['file']))[:10]
+          lines=[]
+          lines.append(f"SHOPS total={len(shops)} lt250={sum(x['chars']<250 for x in shops)} rate20={sum(x['rate']>=.2 for x in shops)} rate40={sum(x['rate']>=.4 for x in shops)} median={int(statistics.median([x['chars'] for x in shops]))} selected={len(sel)}")
+          for i,sh in enumerate(sel,1):
+              ext=sorted(set(re.findall(r'href=["\'](https?://[^"\']+)',sh['html'])))
+              ext=[u for u in ext if 'furugiya-db.com' not in u]
+              lines.append(f"\n== {i} {sh['file']} {sh['name']} chars={sh['chars']} rate={sh['rate']:.2f}")
+              lines.append('FIELDS '+' | '.join(f"{k}={v}" for k,v in sh['fields'].items()))
+              lines.append('PARAS '+' / '.join(sh['paras']))
+              lines.append('EXT '+' '.join(ext))
+          # sitemap audit by JST committer date
+          out=subprocess.check_output(['git','log','--pretty=format:COMMIT\t%H\t%cI','--name-only'],text=True)
+          jst=datetime.timezone(datetime.timedelta(hours=9)); today='2027-01-02'
+          changed=set(); nonhtml=set(); last_before={}; commits_today=0; cur=None
+          for line in out.splitlines():
+              if line.startswith('COMMIT\t'):
+                  _,sha,iso=line.split('\t'); d=datetime.datetime.fromisoformat(iso).astimezone(jst).date().isoformat(); cur=d
+                  if d==today: commits_today+=1
+              elif line.strip() and cur:
+                  f=line.strip()
+                  if cur==today:
+                      (changed if f.endswith('.html') else nonhtml).add(f)
+                  elif f not in last_before:
+                      last_before[f]=cur
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          entries=re.findall(r'<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>',sm)
+          def tofile(loc):
+              p=loc.replace('https://furugiya-db.com','')
+              return 'index.html' if p in ('','/') else p.lstrip('/')
+          smap={tofile(loc):lm for loc,lm in entries}
+          changed_in=sorted(f for f in changed if f in smap)
+          not_today=[f for f in changed_in if smap[f]!=today]
+          false_today=sorted(f for f,lm in smap.items() if lm==today and f not in changed)
+          lines.append(f"\nSITEMAP total={len(entries)} today_lastmod={sum(lm==today for _,lm in entries)} commits_today_before_this={commits_today} changed_html_today={len(changed)} changed_in_sitemap={len(changed_in)} changed_but_not_today={len(not_today)} today_but_not_changed={len(false_today)}")
+          lines.append('CHANGED_BUT_NOT_TODAY '+' '.join(f"{f}:{smap[f]}" for f in not_today))
+          lines.append('TODAY_BUT_NOT_CHANGED '+' '.join(f"{f}:last_before={last_before.get(f,'none')}" for f in false_today))
+          lines.append('NONHTML_CHANGED_TODAY '+' '.join(sorted(nonhtml)))
+          lines.append('CHANGED_NOT_IN_SITEMAP '+' '.join(sorted(f for f in changed if f not in smap)))
+          open('next25-audit-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines[:2]))
+          PY
+      - name: commit report
+        run: |
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add next25-audit-report.txt
+          git diff --cached --quiet || git commit -m 'next25候補とsitemap監査 2027-01-02'
+          git push
