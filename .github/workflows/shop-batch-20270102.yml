@@ -1,0 +1,71 @@
+name: shop-batch-20270102
+on: {push: {paths: ['.github/workflows/shop-batch-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,glob,json
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read()
+          wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          T=[
+          ('tekitou-clothing-ikebukuro','TEKITOU CLOTHING','池袋','tokyo.html','80〜90年代のアメリカ古着を軸に、ミリタリーやワーク系、カレッジ風スウェットや音楽Tまで掘れる西池袋の個人店。量販型の池袋では珍しく、年代とサイズ感を見て選ぶ楽しみがあります。','立教大学に近い西池袋側にあり、駅前の大型店とは客層も品揃えも別物です。定休日は不定休とされるため、公式案内で当日の営業を確認してから、池袋西口の買い物と組み合わせるのがおすすめです。'),
+          ('bird-ikebukuro','BIRD IKEBUKURO','池袋','tokyo.html','ユーロヴィンテージ、ミリタリー、ワーク、アメカジ定番をバランスよく並べる西池袋の古着店。米国製リーバイスや80〜90年代のグッドレギュラー、欧州ワークコートのような一点物まで幅があります。','価格帯は日常着に取り入れやすい帯からヴィンテージ帯まで段階があり、初心者でも比較しながら選べます。要町・池袋のどちらからも歩ける立地で、TEKITOU CLOTHINGと合わせて西池袋を回ると対比が楽しめます。'),
+          ('tanpopo-house-otsuka','たんぽぽハウス 大塚店','池袋','tokyo.html','大塚・北大塚にある地域密着型の古着店。駅前の商業施設型とは違い、日常着として着回せる服を落ち着いて探したい人に向きます。取扱ジャンルの詳細は公式情報で要確認です。','大塚駅から歩いて回れるため、池袋の大型店で物足りなかった日の寄り道にも便利です。営業時間は11:00〜20:00と掲載されますが、来店前に公式案内で最新情報を確認してください。'),
+          ('prein-hiroshima','PREIN','本通','hiroshima.html','2017年オープン、本通アーケード沿い石田ビル2階のヨーロッパ古着店。日本人の体型に合うサイズ感のユーロ古着を中心に、レディースとメンズの両方を見られるのが強みです。','本通の中心部にあるため、紙屋町・袋町・三川町の古着店と徒歩でつなげやすい立地です。ユーロのシャツやジャケットを探す日は、まずここで基準のサイズ感をつかむと他店でも選びやすくなります。'),
+          ('inity-hiroshima','古着屋 Inity','本川町','hiroshima.html','紙屋町から川を渡った本川町のビル2階にあるアメリカ古着専門店。60〜80年代のMade in USAを中心に、レギュラーからヴィンテージまで年代の厚みを楽しめます。','中心部から少し離れる分、目的を持って訪れる客が多い隠れ家的な一軒です。本通・紙屋町を回ったあとに足を延ばし、アメリカ古着の年代物に絞って掘る巡り方が合います。'),
+          ('nizzak-hiroshima','nizzak','袋町','hiroshima.html','袋町の第2森田ビル101にあるアメリカ古着の店。ラルフローレンやアウトドアブランドなど人気ブランドのレギュラー古着を手頃な価格で並べ、普段着として選びやすい品揃えです。','袋町は広島の古着店が集まるエリアで、近隣店と価格やブランドの顔ぶれを比べながら回れます。まず定番ブランドのシャツやニットを見て、サイズが合う一点を探すのがおすすめです。'),
+          ('pennet-hiroshima','Pennet.','袋町','hiroshima.html','袋町のビル2階にあるレディース中心のセレクト古着店。レトロな女性向けアイテムや小物、アクセサリーがそろい、日本製の古着に出会えることもある点が個性です。','メンズ中心の店が多い袋町で、レディースの視点で回れる貴重な一軒です。ワンピースやブラウスだけでなく小物まで見ると、コーディネート全体の雰囲気をつかみやすくなります。'),
+          ('honey-trap-hiroshima','HONEY TRAP','中町','hiroshima.html','中町のKUBビル2階にあるレディース古着の店。Y2Kやトレンド系のアイテムを学生にも手の届く価格で展開し、10代から20代前半の客層に寄せた品揃えが特徴です。','ヴィンテージの年代物よりも、今の着こなしにすぐ使える一点を探す日に向きます。中町・袋町・三川町を回る際、トレンド寄りの店として組み込むと他の店との違いがはっきりします。'),
+          ('furugi-no-silver-hiroshima','ふるぎのシルバー','千田町','hiroshima.html','千田町にある70年代のレトロ古着を扱う個性派の店。カラフルで派手なデザインの服やヴィンテージスカーフなど、他店では見かけにくい色柄が持ち味です。','無難な定番ではなく、柄や色で主役になる一点を探す人に向きます。中心部から少し離れるため、営業日を公式案内で確認し、千田町方面へ目的を持って訪れるのがおすすめです。'),
+          ('no-bad-hiroshima','no bad','新天地','hiroshima.html','新天地の広島ゼロゲート1階にある古着店。普段着に取り入れやすいレギュラー古着からヴィンテージまでを扱い、商業施設の中で気軽に立ち寄れるのが魅力です。','公式オンラインストアの商品は実店舗でも見られるとされるため、気になる一点は来店前に確認できます。新天地・三川町エリアの巡りの起点として使いやすい立地です。'),
+          ('lead-hiroshima','LEAD -street front store-','三川町','hiroshima.html','三川町でアメリカヴィンテージとデニムを扱うLEADの路面店。2026年3月1日に三川町6-11-10へ移転してオープンしたと案内される、デニム好きが軸にしやすい一軒です。','三川町は広島の古着巡りの中心で、近隣店と合わせて回りやすい立地です。ヴィンテージデニムの色落ちやサイズを比べる日は、ここを基準に他店を見る巡り方がおすすめです。'),
+          ('merci-hiroshima','select shop Merci.','荒神町','hiroshima.html','広島駅南口から徒歩圏の荒神町にあるセレクトショップ。フランスをはじめとするヨーロッパ古着やアメリカ古着、服飾雑貨を扱い、古着と雑貨を合わせて見られるのが特徴です。','広島駅から中心部へ向かう途中で寄れるため、到着日や帰り際の短時間巡りにも組み込めます。ユーロ古着の雰囲気が好きな人は、雑貨まで含めて一点ずつ見るのがおすすめです。'),
+          ('charmant-hiroshima','Charmant','横川','hiroshima.html','横川エリアの三篠町にあるヨーロッパ古着の店。レディース・メンズ・キッズのヨーロッパ古着に加え、アンティーク雑貨やハンドメイドアイテムも扱う複合的な品揃えです。','家族で回れる古着店は中心部でも貴重で、キッズまで見られる点が差別化になります。横川駅周辺の散策と合わせて、営業日を公式案内で確認して訪れるのがおすすめです。'),
+          ('jolly-good-clothing-machida','Jolly Good Clothing','町田','tokyo.html','町田の原町田にある英国ヴィンテージ専門の古着店。公式サイトでは、良いものを大切に長く使い続ける英国流のライフスタイルを提案すると案内されます。','アメリカ古着中心の店が多い中で、英国ヴィンテージに絞れる専門性が魅力です。ジャケットやニットなど英国らしい素材感の一点を探す日に、町田巡りの目玉として組み込めます。'),
+          ('muzin-takamatsu','MUZIN田町店','高松','kagawa.html','高松・田町商店街にある無人古着屋。店員を置かない分価格を抑え、夜23時まで営業する長い営業時間が強みで、国内外の古着やデッドストックを人の目を気にせず掘れます。','同じ田町のタマチスリフトと合わせて回れば、無人店同士の品揃えと価格の違いを比べられます。夜遅くまで開くため、夕食後の短時間巡りにも組み込みやすい一軒です。'),
+          ('tamachi-thrift-takamatsu','タマチスリフト','高松','kagawa.html','高松市田町の商店街にある無人の古着屋で、券売機で会計する仕組みが話題になった店です。価格表示が分かりやすく、店員に気を遣わず短時間で掘れるのが魅力です。','同じ田町のMUZINと合わせて回れば、無人店同士の品揃えの違いを比べながら安く掘る楽しみを味わえます。会計方法は店内案内を確認し、支払い手段を事前に用意しておくと安心です。'),
+          ('urafuuri-takamatsu','裏風狸','高松','kagawa.html','高松・塩上町、瓦町エリアにあるブリトーと古着の複合店。食事と買い物をまとめて楽しめる寄り道スポットで、ヴィンテージからストリートまでカジュアルで個性的な品揃えです。','瓦町周辺を回る日の休憩と買い物を一度に済ませられるのが強みです。古着だけを目的にするより、食事のついでに掘る感覚で訪れると、この店らしい楽しみ方ができます。'),
+          ('grind-takamatsu','GRIND','高松','kagawa.html','高松南部・仏生山町にあるアメカジとストリート中心の古着屋。日常に取り入れやすいカジュアルなアイテムがそろい、中心部から少し離れた郊外立地で車で回る巡りに向きます。','仏生山は温泉や寺社と合わせて訪れる人も多いエリアです。中心部の田町・瓦町とは客層も品揃えも違うため、高松を一日かけて回る日の郊外枠として組み込めます。'),
+          ('85-store-nanto','85-Store（ハコストア）','南砺','toyama.html','富山県南砺市井波にある古着と新品のセレクトショップ。公式サイトではオーセンティックな古着とニューアイテムを提案する店と案内され、古着と新品を混ぜた着こなしを考えられます。','井波は木彫の町として知られ、観光と合わせて訪れる巡りに向きます。中心都市から離れるため、営業日と営業時間を公式案内で確認してから目的を持って訪れるのがおすすめです。'),
+          ('vintage-eucalyptus','ヴィンテージユーカリ','ユーカリが丘','chiba.html','佐倉市ユーカリが丘1丁目にある古着店で、既存紹介ではデニムの品揃えに定評があるとされます。婦人服や小物も扱う店舗として掲載され、デニムを軸に日常着を探せる一軒です。','営業時間は11時から18時との情報がありますが、定休日は公式情報で要確認です。ユーカリが丘駅周辺の買い物と合わせて、デニムのサイズと色落ちをじっくり比べる巡り方が合います。'),
+          ]
+          dec=json.JSONDecoder()
+          def spcount(idx):
+           m=re.search(r'var SHOP_PAGES\s*=\s*',idx);v,j=dec.raw_decode(idx[m.end():]);return len(v),v
+          idx=rd('index.html');before,sp=spcount(idx);rep=[f'SHOP_PAGES before={before}']
+          sm=rd('sitemap.xml');rep.append(f"sitemap_shop_before={len(re.findall(r'/shop/',sm))}")
+          for slug,name,area,pref,p1,p2 in T:
+           f=f'shop/{slug}.html';t=rd(f);o=t
+           if '見どころ・巡り方メモ' not in t:
+            sec=f'<h2>見どころ・巡り方メモ</h2><p>{p1}</p><p>{p2}</p><p>価格帯・定休日・最寄り駅などの詳細は、店舗情報表と公式案内をあわせてご確認ください。確認できない項目は公式情報で要確認としています。</p>'
+            t=t.replace('<table',sec+'<table',1) if '<table' in t else t.replace('</main>',sec+'</main>',1)
+           for label in ['定休日','最寄り駅','価格帯']:
+            if label not in t and '</table>' in t:t=t.replace('</table>',f'<tr><th>{label}</th><td>公式情報で要確認</td></tr></table>',1)
+           if '関連リンク' not in t:
+            links=f'<h2>関連リンク</h2><p><a href="../{pref}">都道府県の古着屋一覧</a>／<a href="../column.html">コラム一覧</a>／<a href="../index.html">トップで店舗検索</a></p>'
+            t=t.replace('</main>',links+'</main>',1) if '</main>' in t else t+links
+           if t!=o:wr(f,t)
+           key=name+'|'+area
+           if key not in sp:
+            ins=','+json.dumps(key,ensure_ascii=False)+':'+json.dumps(f'shop/{slug}.html')
+            assert '};window.SHOP_PAGES' in idx,idx[idx.find('window.SHOP_PAGES')-50:idx.find('window.SHOP_PAGES')+50]
+            idx=idx.replace('};window.SHOP_PAGES',ins+'};window.SHOP_PAGES',1);sp[key]=f'shop/{slug}.html'
+           if f'/shop/{slug}.html' not in sm:sm=sm.replace('</urlset>',f'<url><loc>https://furugiya-db.com/shop/{slug}.html</loc></url></urlset>',1)
+           linked=[g for g in glob.glob('*.html')+glob.glob('area/*.html') if g!='index.html' and f'shop/{slug}.html' in rd(g)]
+           rep.append(f'{slug} expanded={t!=o} linked_from={linked}')
+          wr('index.html',idx);wr('sitemap.xml',sm)
+          after,sp2=spcount(rd('index.html'))
+          rep.append(f'SHOP_PAGES after={after} window_ok={"window.SHOP_PAGES=SHOP_PAGES" in idx} sp_def={"var sp=" in idx} full_alias={"FULL_SHOP_PAGES" in idx}')
+          rep.append(f"sitemap_shop_after={len(re.findall(r'/shop/',rd('sitemap.xml')))}")
+          assert after>=before and after-before<=20
+          wr('shop-batch-20270102-report.txt',chr(10).join(rep));print(chr(10).join(rep))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add shop index.html sitemap.xml shop-batch-20270102-report.txt
+          git diff --cached --quiet || git commit -m '店舗ページ20店増補・SHOP_PAGES登録 2027-01-02'
+          git pull --rebase origin main || true;git push
