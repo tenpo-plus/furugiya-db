@@ -1,0 +1,95 @@
+name: fix-shops-area-20270102
+on: {push: {paths: ['.github/workflows/fix-shops-area-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,glob,json,html
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read()
+          wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          dec=json.JSONDecoder();rep=[]
+          def parse_var(t,name):
+           m=re.search(r'(?:var|let|const)\s+'+name+r'\s*=\s*',t) or re.search(r'(?<![\w.])'+name+r'\s*=\s*(?=[\[\{])',t)
+           if not m:return None,None,None
+           v,j=dec.raw_decode(t[m.end():]);return v,m.end(),m.end()+j
+          def set_var(t,name,v):
+           old,s,e=parse_var(t,name);assert old is not None,name
+           return t[:s]+json.dumps(v,ensure_ascii=False,separators=(',',':'))+t[e:]
+          def clean(s):return html.unescape(re.sub(r'<[^>]+>','',s)).strip()
+          # existing shop pages by h1/title/link text
+          byname={}
+          for f in sorted(glob.glob('shop/*.html')):
+           t=rd(f)
+           for pat in [r'<h1[^>]*>(.*?)</h1>',r'<title>(.*?)</title>']:
+            m=re.search(pat,t,re.S)
+            if m:
+             n=clean(m.group(1)).split('｜')[0].strip();byname.setdefault(n,[]).append(f)
+          for f in sorted(glob.glob('*.html')+glob.glob('area/*.html')):
+           if f in ('shops.html','index.html'):continue
+           for href,txt in re.findall(r'<a[^>]+href="(?:\.\./)?(shop/[^"]+\.html)"[^>]*>(.*?)</a>',rd(f),re.S):
+            n=clean(txt)
+            if n and os.path.exists(href):byname.setdefault(n,[]).append(href)
+          for fn in ['shops.html','index.html']:
+           t=rd(fn);data,_,_=parse_var(t,'DATA');sp,_,_=parse_var(t,'SHOP_PAGES')
+           rep.append(f'{fn} DATA={len(data) if data else None} SHOP_PAGES={len(sp) if sp else None}')
+           if not data or sp is None:continue
+           miss=[d for d in data if (d[0]+'|'+d[2]) not in sp]
+           rep.append(f'{fn} no_page_before={len(miss)}')
+           for d in miss:
+            name,area=d[0],d[2];cands=sorted(set(byname.get(name,[])))
+            rep.append(f'MISS {fn} {name}|{area} cands={cands} desc_len={len(d[3]) if len(d)>3 else 0} data={d!r}')
+            if cands:
+             sp[name+'|'+area]=cands[0];rep.append(f'REGISTER {fn} {name}|{area} -> {cands[0]}')
+           t=set_var(t,'SHOP_PAGES',sp)
+           remain=[d for d in data if (d[0]+'|'+d[2]) not in sp]
+           rep.append(f'{fn} no_page_after={len(remain)} remain={[d[0] for d in remain]}')
+           if fn=='shops.html':
+            cnt=len(data)-len(remain)
+            t2=re.sub(r'[\d,]+店(</[^>]+>\s*<[^>]+>個別ページあり)',f'{cnt:,}店\\1',t,count=1)
+            rep.append(f'shops stat with_page={cnt} replaced={t2!=t}');t=t2
+           wr(fn,t)
+          # sitemap for all shop files referenced in shops SHOP_PAGES
+          sm=rd('sitemap.xml');sp,_,_=parse_var(rd('shops.html'),'SHOP_PAGES')
+          for url in sorted(set(sp.values())):
+           if '/'+url not in sm:sm=sm.replace('</urlset>',f'<url><loc>https://furugiya-db.com/{url}</loc><lastmod>2027-01-02</lastmod></url></urlset>',1);rep.append(f'sitemap add {url}')
+          wr('sitemap.xml',sm)
+          # prefecture -> area page links
+          from collections import defaultdict
+          missing=defaultdict(list)
+          for af in sorted(glob.glob('area/*.html')):
+           base=os.path.basename(af);pref=base.split('-')[0]+'.html'
+           if not os.path.exists(pref):rep.append(f'AREA no_pref {af} {pref}');continue
+           if f'area/{base}' in rd(pref):continue
+           t=rd(af);m=re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S);h=clean(m.group(1)) if m else base
+           mm=re.match(r'(.+?)の古着屋(?:（(\d+)店）)?',h);an=mm.group(1) if mm else h;cnt=mm.group(2) if mm and mm.group(2) else ''
+           missing[pref].append((af,an,cnt))
+          rep.append(f'AREA missing_total={sum(len(v) for v in missing.values())} prefs={ {k:[x[0] for x in v] for k,v in missing.items()} }')
+          for pref,items in missing.items():
+           t=rd(pref);m=re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S);h=clean(m.group(1)) if m else pref
+           pn=re.match(r'(.+?)の古着屋',h);pn=pn.group(1) if pn else ''
+           links=' '.join(f'<a href="{af}">{pn} {an} {cnt+"店" if cnt else ""}</a>' for af,an,cnt in items)
+           ins=f'<p class="area-guide-links">{links}</p>'
+           body=t.find('<body');head,rest=(t[:body],t[body:]) if body>=0 else ('',t)
+           m2=re.search(r'エリアから探す.*?</h2>',rest,re.S)
+           if m2:rest=rest[:m2.end()]+ins+rest[m2.end():]
+           else:
+            m3=re.search(r'</h1>',rest);rest=rest[:m3.end()]+ins+rest[m3.end():] if m3 else ins+rest
+           wr(pref,head+rest);rep.append(f'AREA add {pref}: {[x[0] for x in items]}')
+          # Kanagawa intro explicit Sagamihara link
+          t=rd('kanagawa.html');body=t.find('<body');head,rest=t[:body],t[body:]
+          if '相模原（13店）' not in rest:
+           rest2=rest.replace('川崎（7店）など','川崎（7店）、<a href="area/kanagawa-sagamihara.html">相模原（13店）</a>など',1)
+           rep.append(f'kanagawa intro link added={rest2!=rest}');rest=rest2
+          rep.append(f"kanagawa sagamihara links={rest.count('area/kanagawa-sagamihara.html')}")
+          wr('kanagawa.html',head+rest)
+          wr('fix-shops-area-report.txt',chr(10).join(rep));print(chr(10).join(rep))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'shops個別ページ対応表登録・都道府県からエリアページへのリンク追加 2027-01-02'
+          git pull --rebase origin main || true;git push
