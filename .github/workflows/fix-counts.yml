@@ -12,151 +12,37 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,os,glob,json,html,urllib.parse,collections
+          import re,glob,json,collections,os
           def rd(p):return open(p,encoding='utf-8',errors='ignore').read()
-          def wr(p,t):open(p,'w',encoding='utf-8').write(t)
-          R=[]
-          shops=[
-          dict(name='古着屋LIBERTY',slug='liberty-hashimoto',genre='vintage',glabel='ヴィンテージ',addr='神奈川県相模原市緑区橋本3-19-20 303',hours='13:00〜19:00',holiday='公式SNSで確認',station='橋本駅',official='https://www.instagram.com/vintage_clothing_liberty/',card='橋本駅近くのビル3階にあるヴィンテージ古着店。アメリカ製のTシャツやスウェット、シャツ、パーカーなどを中心に、プリントの個性で選ぶ楽しさがある。駅前の大型店と組み合わせやすく、相模原で個性派の一着を探すなら外せない。営業日は公式SNSで確認してから訪れたい。',feature='アメリカのヴィンテージTシャツやスウェット、ワークシャツなど、プリントや色落ちの表情で選ぶアイテムが中心です。量販型のリユース店とは違い、一着ごとの年代感やグラフィックの癖を比べながら掘る時間がこの店の魅力です。'),
-          dict(name='古着屋meme',slug='meme-nishihashimoto',genre='vintage',glabel='ヴィンテージ',addr='神奈川県相模原市緑区西橋本1-25-13',hours='平日15:00〜19:00／土日13:00〜19:00',holiday='公式SNSで確認',station='橋本駅',official='https://www.instagram.com/meme.vintage2023/',card='西橋本にある小さなヴィンテージ古着店。夕方から開く平日営業のため、橋本駅周辺の店を回ったあとの締めに寄りやすい。大量生産の古着ではなく、店主の目利きで集めた一着と出会うタイプで、掘り出し物探しが好きな人に向く。来店前に公式SNSで営業日を確認したい。',feature='小規模な店内だからこそ、ラックの一着一着に店主の好みがにじむセレクト型の古着屋です。流行のブランド名だけで選ぶのではなく、素材の質感やシルエット、色の組み合わせを見ながら自分のワードローブに合う一点を探す楽しみがあります。'),
-          dict(name='トレファクスタイル橋本店',slug='trefacstyle-hashimoto',genre='brand',glabel='ブランド',addr='神奈川県相模原市緑区橋本3-13 パークスクエア1F',hours='10:00〜21:00',holiday='休まず営業（年末年始を除く）',station='橋本駅',official='https://www.tf-style.pro/shop/58',card='橋本駅前パークスクエア1階のファッションリユース店。ブランド古着から日常使いのカジュアルまで幅広く、買取受付も行うためサイズや状態を比べながら選びやすい。初心者が相模原で最初に入る一軒としても安心感があり、近くのLIBERTYやmemeと同日に回れる立地も強み。',feature='トレジャーファクトリーのファッション専門業態で、ブランド品と古着の両方を扱います。価格帯とサイズ展開が広く、初めて古着を買う人でも試着しながら相場感をつかみやすいのが利点です。買取も行うため、売る側の視点で状態の良い品が集まる傾向も期待できます。'),
-          dict(name='セカンドストリート相模原橋本店',slug='2ndstreet-sagamihara-hashimoto',genre='street',glabel='ストリート',addr='神奈川県相模原市緑区橋本8-3-1',hours='10:00〜21:00',holiday='年中無休（年末年始を除く）',station='橋本駅（車・バスが便利）',official='https://www.2ndstreet.jp/shop/details?shopsId=30965',card='橋本エリアの大型リユース店で、衣類だけでなく服飾雑貨まで幅広く扱う。駐車場があり車での来店に向き、家族でまとめて掘るのにも便利。ブランドやストリート系の入荷をチェックしながら、橋本駅前の専門店とは違う量の多さで勝負する一軒。買取受付は20:30まで。',feature='全国チェーンの大型店らしく、メンズ・レディース・キッズからバッグや靴まで一通りそろいます。専門店のような年代の深さよりも、回転の速さと量で掘り出し物に出会うタイプです。駐車場20台分があり、車で相模原を回る日の起点にしやすいのも特徴です。'),
-          dict(name='セカンドストリート相模原光が丘店',slug='2ndstreet-sagamihara-hikarigaoka',genre='street',glabel='ストリート',addr='神奈川県相模原市中央区光が丘1-15-1',hours='10:00〜21:00',holiday='年中無休（年末年始を除く）',station='相模原駅・淵野辺駅（車・バスが便利）',official='https://www.2ndstreet.jp/shop/details?shopsId=30899',card='中央区光が丘の大型リユース店。衣類・服飾雑貨に加えて家電や楽器、アウトドア用品まで扱うトータルリユースで、服以外の掘り出し物も見つかる。駐車場22台分があり車移動の相模原巡りに組み込みやすい。淵野辺のdriftersやセカンドストリート淵野辺店と同日に回るのがおすすめ。',feature='衣類専門ではなく総合リユースのため、古着のラックと並んで家具や家電、楽器まで並ぶ店内です。目的の服が決まっていない日でも、ジャンルを横断して掘れるのが面白さです。価格帯は日常使い中心で、初心者が古着のサイズ感や状態の見方を覚える練習にも向きます。'),
-          dict(name='セカンドストリート相模原淵野辺店',slug='2ndstreet-sagamihara-fuchinobe',genre='street',glabel='ストリート',addr='神奈川県相模原市中央区淵野辺4-32-13',hours='10:00〜21:00',holiday='年中無休（年末年始を除く）',station='淵野辺駅',official='https://www.2ndstreet.jp/',card='淵野辺駅近くの大型リユース店で、古着屋driftersと同じ淵野辺エリアで回れるのが最大の魅力。専門店で個性派を掘ったあと、こちらで日常使いのアイテムや服飾雑貨を補う組み合わせがしやすい。駐車場もあり、電車でも車でも訪れやすい相模原巡りの要所になる一軒。',feature='淵野辺という立地が強みで、近くの古着屋driftersと性格の違う品ぞろえを同日に比べられます。チェーン店らしい量と回転の速さで、ブランドやストリート系の掘り出し物を狙う人に向きます。買取受付も行うため、地元からの入荷でラックが入れ替わる点も見逃せません。'),
-          dict(name='トレファクスタイル相模大野店',slug='trefacstyle-sagamiono',genre='brand',glabel='ブランド',addr='神奈川県相模原市南区相模大野4-5-5 相模大野ロビーファイブD棟1F',hours='10:00〜20:00',holiday='休まず営業（年末年始を除く）',station='相模大野駅',official='https://www.tf-style.pro/shop/371',card='相模大野ロビーファイブD棟1階のファッションリユース店。ブランド古着を中心に、駅近で試着しながら選びやすい安心感がある。近くの無人古着屋BLUE PEANUTSやLaughFieldと組み合わせれば、相模大野だけで性格の違う3店を回れる。初心者の一軒目としても入りやすい店。',feature='相模大野駅から歩ける立地で、ブランド古着とカジュアル古着をバランスよく扱います。専用駐車場95台分と案内されており、車でも訪れやすいのが強みです。無人店やセレクトショップと同日に回ることで、価格帯とテイストの違いを比べながら買い物できます。')]
-          # templates
-          shop_tpl=rd('shop/laughfield-sagamiono.html')
-          def split_tpl(t):
-           m=re.search(r'<main[^>]*>',t);head=t[:m.end()] if m else t[:2000]
-           i=t.find('あわせて読みたい')
-           if i<0:i=t.find('<footer')
-           foot=t[i-20:] if i>0 else '</main></body></html>'
-           if '</main>' not in foot:foot='</main>'+foot
-           return head,foot
-          def set_head(head,title,desc,url):
-           head=re.sub(r'<title>.*?</title>','<title>'+title+'</title>',head,flags=re.S)
-           head=re.sub(r'(<meta name="description" content=")[^"]*(")',r'\g<1>'+desc+r'\g<2>',head)
-           head=re.sub(r'(<link rel="canonical" href=")[^"]*(")',r'\g<1>'+url+r'\g<2>',head)
-           head=re.sub(r'(property="og:title" content=")[^"]*(")',r'\g<1>'+title+r'\g<2>',head)
-           head=re.sub(r'(property="og:description" content=")[^"]*(")',r'\g<1>'+desc+r'\g<2>',head)
-           head=re.sub(r'(property="og:url" content=")[^"]*(")',r'\g<1>'+url+r'\g<2>',head)
-           return head
-          shead,sfoot=split_tpl(shop_tpl)
-          for s in shops:
-           if os.path.exists('shop/'+s['slug']+'.html'):R.append('exists '+s['slug']);continue
-           paras=[s['card'],s['feature'],f"住所は{s['addr']}で、最寄りは{s['station']}です。営業時間は{s['hours']}、定休日は{s['holiday']}と案内されています。相模原市内は橋本・淵野辺・相模大野など駅ごとに店の性格が分かれるため、この店を目的に置きつつ、同じ駅圏の店と組み合わせると移動の無駄が少なくなります。",'古着は一点物で在庫の入れ替わりが速いため、気になるアイテムはサイズ表記だけでなく実寸と状態を確認してから決めるのがおすすめです。営業時間や定休日、買取条件は変更される場合があるので、来店前に公式サイト・公式SNSで最新情報を確認してください。']
-           body=f"<nav><a href='../index.html'>トップ</a> ＞ <a href='../kanagawa.html'>神奈川県の古着屋</a> ＞ <a href='../area/kanagawa-sagamihara.html'>相模原の古着屋</a> ＞ {s['name']}</nav><h1>{s['name']}</h1><p>{s['card']}</p><p><a href='../genre/{s['genre']}.html'>{s['glabel']}</a> <a href='../area/kanagawa-sagamihara.html'>相模原</a></p><h2>{s['name']}について</h2>"+''.join('<p>'+p+'</p>' for p in paras)
-           q=urllib.parse.quote(s['name']+' '+s['addr'])
-           body+=f"<h2>店舗情報</h2><table><tr><th>店名</th><td>{s['name']}</td></tr><tr><th>住所</th><td>{s['addr']}</td></tr><tr><th>営業時間</th><td>{s['hours']}</td></tr><tr><th>定休日</th><td>{s['holiday']}</td></tr><tr><th>最寄り駅</th><td>{s['station']}</td></tr><tr><th>公式</th><td><a href='{s['official']}' target='_blank' rel='noopener'>公式サイト・公式SNS</a></td></tr><tr><th>地図</th><td><a href='https://www.google.com/maps/search/?api=1&query={q}' target='_blank' rel='noopener'>Googleマップで見る</a></td></tr></table><p>※営業時間・定休日などは変更される場合があります。来店前に公式情報で最新情報をご確認ください。</p><p><a href='../area/kanagawa-sagamihara.html'>相模原の古着屋一覧へ</a>／<a href='../column/sagamihara-recommend.html'>相模原の古着屋13選コラムへ</a></p>"
-           head=set_head(shead,f"{s['name']}｜相模原の古着屋｜古着屋データベース",s['card'][:110],'https://furugiya-db.com/shop/'+s['slug']+'.html')
-           wr('shop/'+s['slug']+'.html',head+body+sfoot);R.append('created shop '+s['slug'])
-          # existing cards from kanagawa
-          kana=rd('kanagawa.html')
-          def find_card(t,name):
-           for m in re.finditer(r'<article class="card"[^>]*>.*?</article>',t,re.S):
-            if name in m.group(0):return m.group(0)
-           return None
-          existing_names=['無人古着屋 BLUE PEANUTS','KAERUFamily 小田急相模原店','LaughField','The Dope Hangout','古着屋drifters','古着83 相模原店']
-          existing=[]
-          for n in existing_names:
-           c=find_card(kana,n)
-           if c:
-            href=re.search(r'href="(shop/[^"]+)"',c).group(1);desc=re.search(r'<p>(.*?)</p>',c,re.S)
-            existing.append(dict(name=n,slug=href[5:-5],card=re.sub(r'<[^>]+>','',desc.group(1)) if desc else n))
-           else:R.append('existing card not found '+n)
-          R.append('existing='+str([x['name'] for x in existing]))
-          allshops=existing+shops
-          def card(s,prefix,level=3):
-           return f"<article class='card'><h{level}><a href='{prefix}shop/{s['slug']}.html'>{s['name']}</a></h{level}><span class='area'>相模原</span><p>{s['card']}</p></article>"
-          # kanagawa insert
-          if 'liberty-hashimoto' not in kana:
-           anchor=find_card(kana,'LaughField')
-           kana=kana.replace(anchor,anchor+''.join(card(s,'') for s in shops),1)
-          kana=kana.replace('156店','163店').replace('156件','163件')
-          wr('kanagawa.html',kana)
-          # genre insert + counts
-          genre_old={}
-          for g in set(s['genre'] for s in shops):
-           f='genre/'+g+'.html';t=rd(f);old=len(set(re.findall(r'href="(?:\.\./)?(shop/[^"#]+\.html)"',t)));genre_old[g]=old
-           add=''.join(f"<article class='card' data-pref='神奈川県' data-area='相模原'><h3><a href='../shop/{s['slug']}.html'>{s['name']}</a></h3><span class='area'>神奈川県・相模原</span><p>{s['card']}</p></article>" for s in shops if s['genre']==g and s['slug'] not in t)
-           if add:
-            idx=t.rfind('</article>')
-            t=t[:idx+10]+add+t[idx+10:]
-           new=len(set(re.findall(r'href="(?:\.\./)?(shop/[^"#]+\.html)"',t)))
-           t=t.replace(str(old)+'店',str(new)+'店')
-           wr(f,t);R.append(f'genre {g} {old}->{new}')
-          # DATA + SHOP_PAGES in index/shops
           prefs=set('北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 全国'.split())
-          for fname in ['index.html','shops.html']:
-           t=rd(fname)
-           if 'liberty-hashimoto' not in t or '古着屋LIBERTY' not in t:
-            dec=json.JSONDecoder();i=0;done=False
-            while not done:
-             i=t.find('["',i)
-             if i<0:break
-             try:v,j=dec.raw_decode(t[i:])
-             except Exception:i+=2;continue
-             if isinstance(v,list) and len(v)>=4 and v[1] in prefs:
-              if v[0]=='LaughField':
-               entries=[]
-               for s in shops:
-                e=[s['name'],'神奈川県','相模原',s['card'],s['addr']]
-                if len(v)>5:e.append([s['glabel']])
-                entries.append(json.dumps(e,ensure_ascii=False))
-               t=t[:i+j]+','+','.join(entries)+t[i+j:];done=True;R.append(fname+' DATA inserted len='+str(len(v)))
-              i+=j
-             else:i+=2
-           # shop pages keys
-           keys=''
-           for s in shops:
-            for k in [s['name']+'|相模原',s['name']]:
-             if json.dumps(k,ensure_ascii=False) not in t:keys+=json.dumps(k,ensure_ascii=False)+':"shop/'+s['slug']+'.html",'
-           if keys:t=t.replace('SHOP_PAGES={','SHOP_PAGES={'+keys,1)
-           wr(fname,t)
-          # area page
-          ahead,afoot=split_tpl(rd('area/kanagawa-fujisawa.html'))
-          ahead=set_head(ahead,'相模原の古着屋13店｜おすすめ一覧・営業時間・マップ｜神奈川県【古着屋データベース】','相模原市内の古着屋13店を橋本・淵野辺・相模大野など駅圏ごとに紹介。初心者の一軒目からヴィンテージ専門店、無人古着屋まで目的別に選べます。','https://furugiya-db.com/area/kanagawa-sagamihara.html')
-          abody="<nav><a href='../index.html'>トップ</a> ＞ <a href='../kanagawa.html'>神奈川県の古着屋</a> ＞ 相模原</nav><h1>相模原の古着屋（13店）</h1><p>相模原市は橋本・淵野辺・相模大野・小田急相模原と駅圏ごとに店の性格が分かれます。大型リユース店で相場をつかむ、専門店で一点物を掘る、無人店で夜に寄るなど、目的に合わせて回るのがおすすめです。初心者は駅近で試着しやすいトレファクスタイル橋本店や相模大野店から始めると安心です。</p>"+''.join(card(s,'../',2) for s in allshops)+"<h2>目的別の選び方</h2><p>ヴィンテージの一点物なら古着屋LIBERTYと古着屋meme、ブランド古着ならトレファクスタイル2店、量で掘るならセカンドストリート3店、夜や早朝なら24時間営業の古着83相模原店、駅近の無人店ならBLUE PEANUTSが候補です。</p><p><a href='../column/sagamihara-recommend.html'>相模原の古着屋13選コラムを読む</a></p>"
-          wr('area/kanagawa-sagamihara.html',ahead+abody+afoot);R.append('area created cards='+str(len(allshops)))
-          # column page
-          chead,cfoot=split_tpl(rd('column/fujisawa-recommend.html'))
-          chead=set_head(chead,'相模原の古着屋13選｜橋本・淵野辺・相模大野を目的別に巡る【古着屋データベース】','相模原の古着屋13選を初心者の一軒目、ヴィンテージ、ブランド、無人店など目的別に紹介。橋本・淵野辺・相模大野の回り方も解説します。','https://furugiya-db.com/column/sagamihara-recommend.html')
-          rows=''.join(f"<tr><td>{i+1}</td><td><a href='../shop/{s['slug']}.html'>{s['name']}</a></td><td>{s['card']}</td></tr>" for i,s in enumerate(allshops))
-          cbody="<nav><a href='../index.html'>トップ</a> ＞ <a href='../column.html'>コラム</a> ＞ 相模原の古着屋13選</nav><h1>相模原の古着屋13選｜橋本・淵野辺・相模大野を目的別に巡る</h1><p>相模原市は一つの駅前に店が集まるタイプではなく、橋本・淵野辺・相模大野・小田急相模原とエリアごとに回るのがコツです。初心者の1軒目は、駅近で試着しやすく価格帯もつかみやすいトレファクスタイル橋本店か相模大野店がおすすめ。そこから専門店や無人店へ広げると失敗が少なくなります。</p><h2>目的別早見表（13店）</h2><table><tr><th>#</th><th>店名</th><th>おすすめ理由</th></tr>"+rows+"</table><h2>目的別の選び方</h2><p>ヴィンテージの一点物は古着屋LIBERTYと古着屋meme、ブランド古着はトレファクスタイル橋本店・相模大野店、量で掘るならセカンドストリート相模原橋本店・光が丘店・淵野辺店。夜に寄れるのは24時間営業の古着83相模原店、駅近で気軽な無人店はBLUE PEANUTS、アメリカ直輸入のセレクト感ならLaughFieldです。</p><h2>回る順番の目安</h2><p>橋本エリアはトレファクスタイル橋本店→古着屋LIBERTY→古着屋meme。淵野辺エリアは古着屋drifters→セカンドストリート相模原淵野辺店。相模大野エリアはトレファクスタイル相模大野店→BLUE PEANUTS→LaughField。車ならセカンドストリート光が丘店と橋本店を加えると効率よく回れます。</p><h2>よくある質問</h2><p>Q. 初心者はどこから？ A. 駅近で試着しやすいトレファクスタイル橋本店か相模大野店からが安心です。Q. 夜でも行ける店は？ A. 24時間営業の古着83相模原店があります。Q. 車は必要？ A. 橋本・淵野辺・相模大野は電車でも回れますが、光が丘など郊外型は車が便利です。</p><p><a href='../area/kanagawa-sagamihara.html'>相模原の古着屋一覧へ</a></p>"
-          wr('column/sagamihara-recommend.html',chead+cbody+cfoot);R.append('column created rows='+str(len(allshops)))
-          # column.html card + buttons
-          t=rd('column.html')
-          if 'sagamihara-recommend' not in t:
-           m=re.search(r'<article class="card" data-category="エリアガイド"[^>]*>.*?</article>',t,re.S)
-           if m:
-            c=m.group(0)
-            c=re.sub(r'href="column/[^"]+"','href="column/sagamihara-recommend.html"',c,count=1)
-            c=re.sub(r'data-region="[^"]+"','data-region="関東"',c)
-            if 'data-region' not in c:c=c.replace('data-category="エリアガイド"','data-category="エリアガイド" data-region="関東"',1)
-            c=re.sub(r'(<h[23][^>]*><a[^>]*>).*?(</a>)',r'\g<1>相模原の古着屋13選\g<2>',c,flags=re.S)
-            c=re.sub(r'<p>.*?</p>','<p>橋本・淵野辺・相模大野を目的別に巡る相模原の古着屋13選。初心者の1軒目からヴィンテージ専門店、無人古着屋まで紹介します。</p>',c,flags=re.S)
-            t=t[:m.start()]+c+t[m.start():]
-          t=t.replace('エリアガイド（175）','エリアガイド（176）').replace('関東（72）','関東（73）').replace('すべて（355）','すべて（356）')
-          wr('column.html',t)
-          # sitemap
-          if os.path.exists('sitemap.xml'):
-           t=rd('sitemap.xml');add=''
-           for u in ['area/kanagawa-sagamihara.html','column/sagamihara-recommend.html']+['shop/'+s['slug']+'.html' for s in shops]:
-            if u not in t:add+='<url><loc>https://furugiya-db.com/'+u+'</loc></url>'
-           if add:t=t.replace('</urlset>',add+'</urlset>')
-           wr('sitemap.xml',t);R.append('sitemap added')
-          # global counts
-          for f in glob.glob('**/*.html',recursive=True):
-           t=rd(f);o=t
-           t=t.replace('1,718','1,725').replace('1718店舗','1725店舗').replace('355本','356本').replace('145エリア','146エリア').replace('156件','163件')
-           if t!=o:wr(f,t)
-          for f in glob.glob('saga-*.txt')+glob.glob('counts-*.txt'):os.remove(f)
-          open('saga-add.txt','w',encoding='utf-8').write('\n'.join(R))
+          def entries(f):
+           t=rd(f);dec=json.JSONDecoder();out=[];i=0
+           while True:
+            i=t.find('["',i)
+            if i<0:break
+            try:v,j=dec.raw_decode(t[i:])
+            except Exception:i+=2;continue
+            if isinstance(v,list) and len(v)>=4 and v[1] in prefs:out.append(v);i+=j
+            else:i+=2
+           return out
+          R=[]
+          for f in ['index.html','shops.html']:
+           e=entries(f);R.append(f"{f} DATA={len(e)} KANA={sum(1 for x in e if x[1]=='神奈川県')} SAGA_AREA={sum(1 for x in e if x[2]=='相模原')} dup={[k for k,c in collections.Counter((x[0],x[2]) for x in e).items() if c>1]}")
+           R.append(f+" SAGA_NAMES "+str([x[0] for x in e if '相模原' in x[2]+x[4] or '相模大野' in x[2]]))
+          slugs=['liberty-hashimoto','meme-nishihashimoto','trefacstyle-hashimoto','2ndstreet-sagamihara-hashimoto','2ndstreet-sagamihara-hikarigaoka','2ndstreet-sagamihara-fuchinobe','trefacstyle-sagamiono']
+          for f in ['index.html','shops.html','kanagawa.html','genre/vintage.html','genre/brand.html','genre/street.html','area/kanagawa-sagamihara.html','column/sagamihara-recommend.html','column.html','sitemap.xml']:
+           t=rd(f);R.append(f+' '+str({s:t.count(s) for s in slugs}))
+          R.append(f"COLUMN_FILES={len(glob.glob('column/*.html'))} AREA_FILES={len(glob.glob('area/*.html'))} SHOP_FILES={len(glob.glob('shop/*.html'))}")
+          for g in ['vintage','brand','street']:
+           t=rd('genre/'+g+'.html');R.append(g+' unique='+str(len(set(re.findall(r'href="(?:\.\./)?(shop/[^"#]+\.html)"',t))))+' title='+re.search(r'<title>(.*?)</title>',t,re.S).group(1)[:60])
+          for s in slugs:
+           t=rd('shop/'+s+'.html');R.append(s+' p='+str(len(re.findall(r'<p>',t)))+' len='+str(len(t)))
+          open('saga-verify.txt','w',encoding='utf-8').write('\n'.join(R))
           print('\n'.join(R))
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '相模原7店・エリアページ・13選コラム追加と数字整合'
+          git diff --cached --quiet || git commit -m '相模原追加検証レポート'
           git push
