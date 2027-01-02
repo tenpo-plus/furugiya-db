@@ -11,65 +11,69 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: fix breadcrumb DATA footer
+      - name: audit counts
         run: |
           python3 - <<'PY'
-          import re,glob,json
+          import re,glob,os,collections
           def rd(p):
            try:return open(p,encoding='utf-8',errors='ignore').read()
            except Exception:return ''
-          def wr(p,s):open(p,'w',encoding='utf-8').write(s)
-          SLUGS=['jam-kichijoji','flamingo-kichijoji','harajuku-chicago-kichijoji','safari-kichijoji-nakadori','ragtag-kichijoji','amber-lion-kichijoji','zootie-kichijoji','garnish-kichijoji','step-ahead-kichijoji-parco','iti-kichijoji','orfeo-kichijoji','little-brothers-kichijoji','onigunso-kichijoji','boogie-kichijoji','dracaena-north-kichijoji','florida-sekaishiten-kichijoji','ragtag-shinjuku','kindal-shinjuku','2nd-street-shinjuku','komehyo-shinjuku','leon-shinjuku','desertsnow-lumine-est-shinjuku','flower-lumine-est-shinjuku','bring-shinjuku']
-          for slug in SLUGS+['../column/kichijoji-recommend']:
-           p=('shop/'+slug+'.html') if not slug.startswith('.') else 'column/kichijoji-recommend.html'
-           t=rd(p);t=t.replace('神奈川県','東京都').replace('kanagawa.html','tokyo.html');wr(p,t)
-          for f in glob.glob('assets/*.js')+glob.glob('assets/*.json'):
-           t=rd(f);o=t;t=t.replace('1,684','1,719').replace('1684','1719').replace('全223本','全224本')
-           if t!=o:wr(f,t)
-          names={}
-          for slug in SLUGS:
-           t=rd('shop/'+slug+'.html');m=re.search(r'<h1>(.*?)</h1>',t,re.S);a=re.search(r'<th>住所</th><td>(.*?)</td>',t);ar=re.search(r'<th>エリア</th><td>東京都 (.*?)</td>',t);g=re.search(r'<th>ジャンル</th><td>(.*?)</td>',t)
-           if m:names[m.group(1)]=(slug,a.group(1) if a else '',ar.group(1) if ar else '',g.group(1).split('・') if g else [])
-          sample=None
+          def strip(s):return re.sub(r'<[^>]+>',' ',s)
+          O=[];A=O.append
+          for d in ['shop','column','area','genre','en','assets']:
+           fs=sorted(glob.glob(d+'/*'));A(f'DIR {d} {len(fs)} '+','.join(os.path.basename(x) for x in fs[:80]))
+          root=sorted(glob.glob('*.html'));A(f'ROOT {len(root)} '+','.join(root))
+          shop={os.path.basename(x)[:-5] for x in glob.glob('shop/*.html')}
+          col={os.path.basename(x)[:-5] for x in glob.glob('column/*.html')}
+          area={os.path.basename(x)[:-5] for x in glob.glob('area/*.html')}
+          A(f'FILES shop={len(shop)} column={len(col)} area={len(area)}')
+          for f in ['index.html','shops.html','column.html','links.html','data.html','zukan.html','guide.html']:
+           t=rd(f)
+           for kind,pat,files in [('shop',r'shop/([a-z0-9-]+)\.html',shop),('column',r'column/([a-z0-9-]+)\.html',col),('area',r'area/([a-z0-9-]+)\.html',area)]:
+            x=re.findall(pat,t);c=collections.Counter(x)
+            A(f'{f} {kind} refs={len(x)} uniq={len(c)} dup={[(k,v) for k,v in c.items() if v>2][:20]} missingfile={sorted(set(x)-files)[:20]} notref={len(files-set(x))} {sorted(files-set(x))[:30]}')
+           nums=collections.Counter(re.findall(r'(\d[\d,]*)(?:店舗|店|本|エリア|ガイド)',strip(t)))
+           A(f'{f} NUMS {nums.most_common(25)}')
+          prefs='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split()
           for f in ['index.html','shops.html']:
-           t=rd(f);m=re.search(r'\["MAISON DE VII"(?:[^\[\]]|\[[^\]]*\])*\]',t)
-           if m:
-            try:sample=json.loads(m.group(0))
-            except Exception as e:print('sample parse',e,m.group(0)[:300])
-           if sample:break
-          print('SAMPLE',sample)
-          if sample and len(sample)>5:
-           slug_i=[i for i,v in enumerate(sample) if isinstance(v,str) and 'shop/' in v]
-           genre_i=[i for i,v in enumerate(sample) if isinstance(v,list)]
-           for f in ['index.html','shops.html']:
-            t=rd(f)
-            for name,(slug,addr,area,genres) in names.items():
-             pat=r'\['+re.escape(json.dumps(name,ensure_ascii=False))+r'(?:[^\[\]]|\[[^\]]*\])*\]'
-             def rep(mm):
-              try:e=json.loads(mm.group(0))
-              except Exception:return mm.group(0)
-              if len(e)>=len(sample):return mm.group(0)
-              while len(e)<len(sample):e.append([] if isinstance(sample[len(e)],list) else (0 if isinstance(sample[len(e)],(int,float)) else ''))
-              for i in slug_i:e[i]='shop/'+slug+'.html' if 'shop/' in sample[i] else slug
-              for i in genre_i:e[i]=genres
-              return json.dumps(e,ensure_ascii=False)
-             t=re.sub(pat,rep,t,count=1)
-            wr(f,t)
-          p='assets/wear-shops.json';t=rd(p)
-          try:
-           data=json.loads(t)
-           lst=data if isinstance(data,list) else data.get('shops',[])
-           have={x[0] for x in lst if isinstance(x,list) and x}
-           for name,(slug,addr,area,genres) in names.items():
-            if name not in have:lst.append([name,'東京都',area,addr,'shop/'+slug+'.html'])
-           wr(p,json.dumps(data,ensure_ascii=False))
-           print('wear',len(lst))
-          except Exception as e:print('wear err',e)
+           t=rd(f);A(f'{f} PREFocc '+' '.join(f'{p}={t.count(p)}' for p in prefs))
+           m=re.search(r'MAISON DE VII.{0,600}',t,re.S);A(f'{f} SAMPLE '+(m.group(0)[:600] if m else 'none'))
+          # cards dup + counts for root/area/genre/en
+          for f in sorted(root+glob.glob('area/*.html')+glob.glob('genre/*.html')+glob.glob('en/*.html')):
+           t=rd(f);cards=re.findall(r'<article class="card"[^>]*>.*?<a href="([^"]+)"',t,re.S)
+           if cards:
+            c=collections.Counter(cards);dup=[(k,v) for k,v in c.items() if v>1]
+            title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1])
+            A(f'CARD {f} n={len(cards)} uniq={len(c)} dup={dup} title={title.strip()[:90]}')
+          # column.html articles
+          t=rd('column.html');arts=re.findall(r'<article[^>]*>(.*?)</article>',t,re.S);A(f'COLUMNART {len(arts)}')
+          cats=collections.Counter();regions=collections.Counter();seen=[]
+          for a in arts:
+           href=(re.findall(r'href="(?:column/)?([a-z0-9-]+)\.html"',a) or ['?'])[0];seen.append(href)
+           txt=re.sub(r'\s+',' ',strip(a)).strip()
+           cat=txt.split(' ')[0];cats[cat]+=1
+           h=re.search(r'(\d+)選',txt);d=re.findall(r'(\d+)店(?:厳選|を厳選|から|一覧)',txt)
+           if h and d and int(h.group(1)) not in [int(x) for x in d]:A(f'COLCARDMISMATCH {href} titleN={h.group(1)} descNums={d} {txt[:160]}')
+          A(f'COLCATS {cats} dupcards={[k for k,v in collections.Counter(seen).items() if v>1]} notincards={sorted(col-set(seen))} cardnotfile={sorted(set(seen)-col)}')
+          # each column file selected count
+          for f in sorted(glob.glob('column/*.html')):
+           t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1])
+           h=re.search(r'(\d+)選',title)
+           td=re.findall(r'<td><a href="\.\./shop/([a-z0-9-]+)\.html"',t)
+           allshop=re.findall(r'\.\./shop/([a-z0-9-]+)\.html',t)
+           if h:
+            A(f'COLFILE {os.path.basename(f)} N={h.group(1)} td={len(td)} tduniq={len(set(td))} tddup={[k for k,v in collections.Counter(td).items() if v>1]} alluniq={len(set(allshop))}')
+          # genre/kids/sneaker/highbrand mentions in index
+          t=rd('index.html')
+          for kw in ['子供服','スニーカー部門','ハイブランド部門','主要エリア','AREA GUIDE','ENGLISH GUIDE','ジャンル別に探す','コラム355','355本']:
+           for m in re.finditer(re.escape(kw),t):A(f'IDXKW {kw} '+re.sub(r'\s+',' ',strip(t[max(0,m.start()-160):m.start()+220]))[:380])
+          open('audit-counts.txt','w',encoding='utf-8').write('\n'.join(O))
+          print('\n'.join(O[:20]))
           PY
       - name: Commit
         run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '吉祥寺・新宿 修正 DATA詳細リンク・パンくず'
+          git diff --cached --quiet || git commit -m '数字整合性 監査レポート'
           git push
