@@ -1,0 +1,29 @@
+name: next25b-fix-20270102
+on:
+  push:
+    paths: ['.github/workflows/next25b-fix-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix chop address town
+        run: |
+          python3 - <<'PY'
+          p='shop/chop-noda.html'
+          s=open(p,encoding='utf-8').read()
+          assert '野田市柏寺606-1' in s
+          s2=s.replace('野田・中野台で','野田・柏寺で').replace('野田市中野台606-1','野田市柏寺606-1').replace('中野台まで','柏寺まで')
+          assert '中野台' not in s2
+          open(p,'w',encoding='utf-8').write(s2)
+          print('fixed chop-noda town')
+          PY
+      - name: commit
+        run: |
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add shop/chop-noda.html
+          git diff --cached --quiet || git commit -m 'Chop住所地名を柏寺に修正 2027-01-02'
+          git push
