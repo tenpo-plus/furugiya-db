@@ -1,0 +1,39 @@
+name: jankys hours 2027-01-02
+on:
+  push:
+    paths: ['.github/workflows/jankys-hours-20270102.yml']
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: |
+          python3 - <<'PY'
+          import re
+          f='shop/jankys-sakata.html'; s=open(f,encoding='utf-8').read(); orig=s
+          H='土・日・月・水 14:00-18:00／木 15:00-18:00（火・金定休日）'
+          # table hours cell
+          s=re.sub(r'(<th[^>]*>\s*営業時間\s*</th>\s*<td[^>]*>).*?(</td>)',r'\g<1>'+H+r'\g<2>',s,flags=re.S)
+          s=re.sub(r'(<th[^>]*>\s*定休日\s*</th>\s*<td[^>]*>).*?(</td>)',r'\g<1>火曜・金曜\g<2>',s,flags=re.S)
+          reps=[
+          ('現在の営業状況・時間は公式情報でご確認ください。','営業時間は土・日・月・水14:00-18:00、木15:00-18:00で、火・金が定休日です。'),
+          ('営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。','営業時間は土・日・月・水14:00-18:00、木15:00-18:00、火・金定休日です。変更される場合があるため、来店前に公式SNSで最新情報をご確認ください。'),
+          ('営業時間は公式情報で確認してください。','営業時間は土・日・月・水14:00-18:00、木15:00-18:00で、火・金が定休日です。'),
+          ]
+          for a,b in reps: s=s.replace(a,b)
+          s=re.sub(r'最終更新日：[^<]{0,20}','最終更新日：2027年1月2日',s,count=1)
+          s=re.sub(r'("dateModified"\s*:\s*")[^"]+(")',r'\g<1>2027-01-02\g<2>',s)
+          assert '14:00-18:00' in s and '15:00-18:00' in s
+          open(f,'w',encoding='utf-8').write(s); print('changed',s!=orig)
+          # sitemap lastmod for this page to today
+          try:
+              sm=open('sitemap.xml',encoding='utf-8').read()
+              sm2=re.sub(r'(<loc>https://furugiya-db\.com/shop/jankys-sakata\.html</loc>\s*<lastmod>)[^<]+(</lastmod>)',r'\g<1>2027-01-02\g<2>',sm)
+              open('sitemap.xml','w',encoding='utf-8').write(sm2); print('sitemap',sm2!=sm)
+          except FileNotFoundError: print('no sitemap')
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add shop/jankys-sakata.html sitemap.xml; git commit -m 'jankys hours 2027-01-02' || echo nochange; git push
