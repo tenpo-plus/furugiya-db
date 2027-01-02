@@ -1,0 +1,101 @@
+name: colhours-audit2-20270102
+on:
+  push:
+    paths: ['.github/workflows/colhours-audit2-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit columns and shop hours
+        run: |
+          python3 - <<'PY'
+          import re,glob,html,urllib.request,concurrent.futures,collections
+          def strip(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S|re.I)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def mainpart(s):
+              m=re.search(r'<main[^>]*>(.*)</main>',s,flags=re.S|re.I)
+              return m.group(1) if m else s
+          cols=[]
+          for f in sorted(glob.glob('column/*.html')):
+              s=open(f,encoding='utf-8',errors='ignore').read(); mp=mainpart(s)
+              mp2=re.sub(r'<(nav|footer|header|aside)[^>]*>.*?</\1>','',mp,flags=re.S|re.I)
+              blocks=[strip(x) for x in re.findall(r'<(?:p|li|h2|h3|td|th)[^>]*>(.*?)</(?:p|li|h2|h3|td|th)>',mp2,flags=re.S|re.I)]
+              blocks=[b for b in blocks if b]
+              h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,flags=re.S)
+              heads=[strip(x) for x in re.findall(r'<h[23][^>]*>(.*?)</h[23]>',mp2,flags=re.S)]
+              cols.append(dict(f=f,title=strip(h1.group(1)) if h1 else '',chars=sum(len(b) for b in blocks),main=len(strip(mp2)),heads=heads,first=blocks[:3]))
+          thin=sorted([c for c in cols if c['chars']<1500],key=lambda x:x['chars'])
+          lines=[f"COLUMNS total={len(cols)} lt1500_blocks={len(thin)} lt1500_main={sum(c['main']<1500 for c in cols)}"]
+          for i,c in enumerate(thin):
+              lines.append(f"\nC{i} {c['f']} chars={c['chars']} main={c['main']} TITLE={c['title']}")
+              lines.append('HEADS '+' | '.join(c['heads']))
+              for b in c['first']: lines.append('P '+b[:220])
+          open('col-audit2.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          shops=[]
+          TIME=re.compile(r'(\d{1,2})[:：時](\d{2})?\s*[〜~\-–—]\s*(\d{1,2})[:：時]')
+          for f in sorted(glob.glob('shop/*.html')):
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              fields={strip(a):strip(b) for a,b in re.findall(r'<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>',s,flags=re.S)}
+              h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,flags=re.S)
+              cut=len(s)
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  m=re.search(pat,s)
+                  if m: cut=min(cut,m.start())
+              paras=[strip(p) for p in re.findall(r'<p[^>]*>(.*?)</p>',s[:cut],flags=re.S) if strip(p)]
+              hour=''
+              for k,v in fields.items():
+                  if '営業' in k or '時間' in k: hour=v
+              ext=[]
+              for u in re.findall(r'href=["\'](https?://[^"\' ]+)',s):
+                  if any(x in u for x in ['furugiya-db.com','google.','maps','twitter.com','x.com/share','line.me','facebook.com/sharer','github']): continue
+                  if u not in ext: ext.append(u)
+              has=bool(TIME.search(hour+' '+' '.join(paras)))
+              shops.append(dict(f=f,name=strip(h1.group(1)) if h1 else '',fields=fields,paras=paras,hour=hour,ext=ext,has=has))
+          miss=[x for x in shops if not x['has']]
+          cats=collections.Counter()
+          for x in shops:
+              cats['hourfield' if x['hour'] else 'nohourfield']+=1
+          urls=sorted(set(u for x in miss for u in x['ext'][:3]))
+          def fetch(u):
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=8) as r:
+                      data=r.read(400000).decode('utf-8','ignore'); final=r.geturl(); status=r.status
+                  t=strip(data)
+                  snips=[]
+                  for m in re.finditer(r'営業時間|定休日|OPEN|Open|open|営業日|hours|Hours',t):
+                      sn=t[max(0,m.start()-40):m.start()+160]
+                      if sn not in snips: snips.append(sn)
+                      if len(snips)>=3: break
+                  if not snips:
+                      for m in TIME.finditer(t):
+                          snips.append(t[max(0,m.start()-60):m.start()+100])
+                          if len(snips)>=2: break
+                  return u,f"{status} {final} :: "+' || '.join(snips)
+              except Exception as e:
+                  return u,f"ERR {type(e).__name__} {str(e)[:100]}"
+          with concurrent.futures.ThreadPoolExecutor(max_workers=24) as ex:
+              fetched=dict(ex.map(fetch,urls))
+          head=f"SHOPS total={len(shops)} no_time_in_hour_or_paras={len(miss)} cats={dict(cats)} ext_urls={len(urls)} fetched_ok={sum(not v.startswith('ERR') for v in fetched.values())}"
+          for ci in range(8):
+              chunk=miss[ci*20:(ci+1)*20]
+              ls=[head+f" chunk={ci} range={ci*20}-{ci*20+len(chunk)}"]
+              for i,x in enumerate(chunk,ci*20):
+                  ls.append(f"\nS{i} {x['f']} {x['name']} HOURFIELD={x['hour']}")
+                  ls.append('FIELDS '+' | '.join(f"{k}={v}" for k,v in x['fields'].items()))
+                  ls.append('PARAS '+' / '.join(x['paras'])[:500])
+                  for u in x['ext'][:3]: ls.append(f"EXT {u} :: {fetched.get(u,'')[:420]}")
+              open(f'hours-audit2-{ci}.txt','w',encoding='utf-8').write('\n'.join(ls)+'\n')
+          print(head); print(lines[0])
+          PY
+      - name: commit reports
+        run: |
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add col-audit2.txt hours-audit2-*.txt
+          git diff --cached --quiet || git commit -m 'コラム1500字未満と営業時間欠落を監査 2027-01-02'
+          git push
