@@ -1,0 +1,44 @@
+name: enhance fix25 audit 2027-01-02n
+on:
+  push:
+    paths: ['.github/workflows/enhance-fix25-20270102n.yml']
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          changed=[]
+          f='column/route-shimokitazawa.html'; s=open(f,encoding='utf-8').read()
+          m=re.search(r'<h2>下北沢は駅を中心に放射状に回る</h2>(?:<p>.*?</p>\s*){2}',s,re.S)
+          if m:
+              add=m.group(0); s2=s[:m.start()]+s[m.end():]
+              i=s2.find('</article>')
+              if i>0 and m.start()>i:
+                  s=s2[:i]+add+s2[i:]; open(f,'w',encoding='utf-8').write(s); changed.append(f)
+          for f,val in [('shop/trefac-style-nakano-minamiguchi.html','11:00～20:00'),('shop/707-koenji.html','15:00～22:00')]:
+              s=open(f,encoding='utf-8').read(); label=val+' (2027-01-02公式確認)'
+              if re.search(r'<th[^>]*>\s*営業時間\s*</th>',s):
+                  ns=re.sub(r'(<th[^>]*>\s*営業時間\s*</th>\s*<td[^>]*>).*?(</td>)',r'\g<1>'+label+r'\g<2>',s,count=1,flags=re.S)
+              else:
+                  row=f'<tr><th>営業時間</th><td>{label}</td></tr>'
+                  mm=re.search(r'<tr[^>]*>\s*<th[^>]*>\s*定休日',s)
+                  ns=s[:mm.start()]+row+s[mm.start():] if mm else s.replace('</table>',row+'</table>',1)
+              if ns!=s: open(f,'w',encoding='utf-8').write(ns); changed.append(f)
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          for f in changed:
+              url='https://furugiya-db.com/'+f
+              sm=re.sub(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',r'\g<1>2027-01-02\g<2>',sm,count=1)
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          print(changed)
+          y=open('.github/workflows/enhance-final-20270102e.yml',encoding='utf-8').read()
+          code=y.split("<<'PY'",1)[1].split('\n          PY',1)[0]
+          code='\n'.join(x[10:] if x.startswith('          ') else x for x in code.splitlines())
+          exec(code.replace('enhance-final-20270102e.txt','enhance-final6-20270102n.txt'))
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add column shop sitemap.xml enhance-final6-20270102n.txt; git commit -m 'fix shimokitazawa placement, two official hours, audit 2027-01-02' || echo nochange; git push
