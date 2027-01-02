@@ -31,38 +31,33 @@ jobs:
           for f in glob.glob('shop/*.html'):
            h=re.search(r'<h1>(.*?)</h1>',rd(f),re.S)
            if h:shopnames[html.unescape(strip(h.group(1))).lower()]=os.path.basename(f)[:-5]
-          targets=[]
-          for e in entries('index.html'):
-           if any(k in e[2] for k in ['鎌倉','藤沢','吉祥寺','新宿']):targets.append(e)
-          R.append('targets='+str(len(targets)))
-          for fname in ['index.html','shops.html']:
-           t=rd(fname);m=re.search(r'SHOP_PAGES=\{',t)
-           if not m:R.append(fname+' no SHOP_PAGES');continue
-           # parse existing keys in object (until matching closing brace approx: next '};')
-           end=t.find('};',m.start())
-           obj=t[m.start():end]
-           added=[];missing=[]
-           for e in targets:
-            slug=shopnames.get(e[0].lower())
-            if not slug:missing.append(e[0]);continue
-            if json.dumps(e[0],ensure_ascii=False) in obj:continue
-            added.append((e[0],slug))
-           if added:
-            ins=','.join(json.dumps(n,ensure_ascii=False)+':'+json.dumps('shop/'+s+'.html') for n,s in added)+','
-            pos=m.end();t=t[:pos]+ins+t[pos:];open(fname,'w',encoding='utf-8').write(t)
-           R.append(fname+' added='+str(len(added))+' '+str(added)+' missingpage='+str(missing))
-          # verify static area/pref cards link
-          CARD=re.compile(r'<article class="card"[^>]*>.*?</article>',re.S)
-          for f in ['area/kanagawa-kamakura.html','area/kanagawa-kamakura-hase.html','area/kanagawa-fujisawa.html','area/tokyo-kichijoji.html','area/tokyo-shinjuku.html']:
-           cards=CARD.findall(rd(f));linked=[c for c in cards if 'shop/' in c]
-           R.append(f+' cards='+str(len(cards))+' linked='+str(len(linked)))
-          if os.path.exists('link-audit.txt'):os.remove('link-audit.txt')
-          open('link-fix.txt','w',encoding='utf-8').write('\n'.join(R))
+          targets=[e for e in entries('index.html') if any(k in e[2] for k in ['鎌倉','藤沢','吉祥寺','新宿'])]
+          # every file containing SHOP_PAGES or 店舗詳細 rendering
+          for fname in glob.glob('*.html')+glob.glob('assets/*.js'):
+           t=rd(fname)
+           if 'SHOP_PAGES' not in t and '店舗詳細' not in t:continue
+           R.append(fname+' SHOP_PAGES='+str(t.count('SHOP_PAGES'))+' 店舗詳細='+str(t.count('店舗詳細')))
+           for m in list(re.finditer(r'店舗詳細',t))[:2]:
+            R.append(' CTX '+re.sub(r'\s+',' ',t[max(0,m.start()-300):m.start()+200]))
+           # add targets to every SHOP_PAGES={...} occurrence
+           changed=0
+           for m in reversed(list(re.finditer(r'SHOP_PAGES=\{',t))):
+            end=t.find('};',m.start());obj=t[m.start():end]
+            added=[]
+            for e in targets:
+             slug=shopnames.get(e[0].lower())
+             if slug and json.dumps(e[0],ensure_ascii=False) not in obj:added.append((e[0],slug))
+            if added:
+             ins=','.join(json.dumps(n,ensure_ascii=False)+':'+json.dumps('shop/'+s+'.html') for n,s in added)+','
+             t=t[:m.end()]+ins+t[m.end():];changed+=len(added)
+           if changed:open(fname,'w',encoding='utf-8').write(t);R.append(fname+' added='+str(changed))
+          if os.path.exists('link-fix.txt'):os.remove('link-fix.txt')
+          open('link-fix2.txt','w',encoding='utf-8').write('\n'.join(R))
           print('\n'.join(R))
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '鎌倉・藤沢・吉祥寺・新宿 カード店舗ページリンク追加'
+          git diff --cached --quiet || git commit -m 'カードリンク 全SHOP_PAGESへ登録'
           git push
