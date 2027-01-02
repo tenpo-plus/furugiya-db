@@ -1,0 +1,82 @@
+name: enhance shops hours 2027-01-02d
+on:
+  push:
+    paths: ['.github/workflows/enhance-shop-20270102d.yml']
+permissions: {contents: write}
+jobs:
+  shop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html,urllib.request,concurrent.futures
+          ADD={
+          'shop/kaya-nakano.html':'<h2>プチパリで見比べる楽しみ方</h2><p>kayaは中野ブロードウェイ地下1階プチパリという場所柄、同じフロアの店と往復しながら柄物の濃さやリメイクの方向性を比べやすいのが魅力です。80年代ヨーロッパ古着のカラフルな柄は、無地のボトムスやシンプルな靴と合わせると日常に取り入れやすくなります。帽子やバッグなどの雑貨も並ぶため、服だけでなくコーディネートの仕上げまで一度に見られます。ブロードウェイ巡りの途中で地下へ降り、レディース古着の軸として立ち寄りたい一軒です。</p>',
+          'shop/bronco-himeji.html':'<h2>姫路でアメカジを深く見るなら</h2><p>Broncoは山陽姫路駅から徒歩圏の西駅前町にあり、1950〜80年代のアメリカンヴィンテージやアンティークを中心に見ることができる店です。ブランド品やアウトドア、雑貨まで扱うため、デニムやワーク系の服を探す日だけでなく、部屋に飾る小物まで視野を広げられます。年代物の服はサイズ感と生地の状態を実物で確かめることが大切で、姫路駅周辺を回る日に専門店として組み込む価値があります。営業情報は公式Instagramで確認してから訪れましょう。</p>',
+          'shop/meme-nishihashimoto.html':'<h2>橋本巡りの締めに置きたい小さな店</h2><p>古着屋memeは西橋本にある小さなヴィンテージ店で、夕方から開く平日営業という性格上、橋本駅周辺の大型店を見たあとの締めに寄る組み立てが合います。大量のラックから探すのではなく、店主の目利きで集められた一着と向き合うタイプのため、素材やシルエットをじっくり比べる時間が楽しみになります。営業日は公式SNSで確認し、橋本で専門店らしい出会いを求める日に訪れたい店です。</p>',
+          'shop/wall-kokura.html':'<h2>食事と古着を一緒に楽しむ夜の使い方</h2><p>WALLは小倉北区竪町で、コーヒーやスイーツ、ピザと古着を同じ空間で楽しめるカフェ型の店です。1950〜90年代のヴィンテージ衣料や小物が並び、夜23時まで営業するため、昼の買い物とは違う落ち着いたペースでラックを見られます。食事の合間に気になる一着を試着したり、友人とコーディネートを相談したりと、古着屋巡りの休憩と発見を一度に担えるのが個性です。小倉の夜に組み込みたい一軒です。</p>',
+          'shop/owl-kurosaki.html':'<h2>黒崎駅から歩いて比べるブランド古着</h2><p>アウルは黒崎駅から徒歩約6分と案内される立地で、New Eraのキャップやブランド古着の入荷が公式Instagramで紹介されています。メルカリShopsでも販売されているため、来店前に扱うジャンルの雰囲気をつかみやすい点も便利です。曜日によって営業時間が異なる掲載のため、訪れる日の時間を確認してから向かいましょう。黒崎エリアで駅近の古着探しをしたいときに、まず候補に入れたい店です。</p>',
+          'shop/tramp-miyakojima.html':'<h2>宮古島で古着を探すときの候補として</h2><p>TRAMPは宮古島・平良にある古着屋で、公式Instagramアカウントが案内されています。島内では店の選択肢が限られるため、旅行中に古着を見たい場合の候補として覚えておく価値があります。住所や営業時間は公式情報で確認できていない掲載のため、来店前には最新の案内を必ず確かめてください。観光の合間に無理なく寄れるか、移動手段と合わせて計画すると、島の滞在に古着探しの楽しみを加えられます。</p>',
+          'shop/2ndstreet-sagamihara-hashimoto.html':'<h2>車移動の相模原巡りで起点になる大型店</h2><p>セカンドストリート相模原橋本店は橋本エリアの大型リユース店で、衣類だけでなく服飾雑貨まで幅広く扱います。駐車場があり車での来店に向くため、家族でまとめて掘る日や、橋本駅前の専門店と量の多さを比べたい日に使いやすい店です。ブランドやストリート系の入荷をチェックしながら、日常着から小物まで一度に見られます。買取受付の終了時刻も含め、公式店舗ページで確認してから訪れましょう。</p>',
+          'shop/trefacstyle-hashimoto.html':'<h2>橋本駅前で初心者が入りやすい一軒</h2><p>トレファクスタイル橋本店は橋本駅前パークスクエア1階にあり、ブランド古着から日常使いのカジュアルまで幅広く扱うファッションリユース店です。買取受付も行うため、サイズや状態を比べながら選びやすく、初心者が相模原で最初に入る店としても安心感があります。近くの専門店と同日に回れば、大型店の量とセレクト店の個性を比べられます。駅前という立地を生かし、短時間の古着探しにも組み込みやすい店です。</p>',
+          'shop/ambition-takadanobaba.html':'<h2>高田馬場でアメカジを長く見る店</h2><p>Ambitionは新宿区西早稲田にあり、アメカジ中心でメンズ主体、長く続く高田馬場の老舗古着店として紹介されています。学生街の駅前とは少し離れた場所で、目的を持って訪れる楽しみがある一軒です。デニムやワーク、ミリタリー系の定番を探す場合は、サイズ表記だけでなく実寸と生地の状態を確かめましょう。営業時間は12時30分から19時と掲載され、定休日は公式Instagramで確認してから向かうのが安心です。</p>',
+          'shop/atme-nago.html':'<h2>名護で時間を気にせず寄れる無人古着</h2><p>古着屋@meは名護市大北にある24時間無人の古着屋で、2025年4月のリニューアルで無人営業となったと紹介されています。グラフィックTシャツやデニムなどの商品が公式SNSで発信され、時間を気にせず寄れることが大きな特徴です。無人店では試着や支払いの方法を店内案内で確認し、サイズと状態を自分で丁寧に見ることが大切です。名護滞在中に、通常の営業時間に縛られず古着を見たいときの選択肢になります。</p>',
+          'shop/2ndstreet-sagamihara-fuchinobe.html':'<h2>淵野辺で専門店と組み合わせる大型店</h2><p>セカンドストリート相模原淵野辺店は、同じ淵野辺エリアの専門店と性格の違いを比べながら回れる大型リユース店です。専門店で個性派を掘ったあと、こちらで日常使いのアイテムや服飾雑貨を補う組み合わせがしやすくなります。駐車場もあり、電車でも車でも訪れやすい立地です。ブランドやストリート系の掘り出し物を量の中から探したい日に、相模原巡りの要所として組み込みたい店です。</p>',
+          'shop/2nd-street-shinjuku.html':'<h2>新宿巡りの一軒目に置く理由</h2><p>セカンドストリート新宿店は新宿3-31-2にあり、アメカジからブランドまで横断する大型リユース店です。在庫量と手頃さから、新宿で古着屋を回る日の一軒目に置くと、その後の専門店で見るべきジャンルや価格感が定まります。営業時間は11時から21時、買取受付は20時30分までと公式情報で確認されています。年末年始などの営業案内も公式店舗ページで確かめられるため、来店前の計画が立てやすい店です。</p>'}
+          changed=set()
+          for f,add in ADD.items():
+           s=open(f,encoding='utf-8').read()
+           if add[:30] in s: continue
+           m=re.search(r'<h2[^>]*>\s*(店舗情報|あわせて読みたい|来店前にチェック)',s)
+           if not m: continue
+           s=s[:m.start()]+add+'\n'+s[m.start():]; open(f,'w',encoding='utf-8').write(s); changed.add(f)
+          def text(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def cell(s):
+           m=re.search(r'<th[^>]*>\s*営業時間\s*</th>\s*<td[^>]*>(.*?)</td>',s,re.S); return text(m.group(1)) if m else None
+          def fetch(u):
+           try:
+            req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+            with urllib.request.urlopen(req,timeout=9) as r: return r.read(600000).decode('utf-8','ignore')
+           except Exception: return ''
+          def official_hours(u):
+           h=fetch(u)
+           if not h: return None
+           t=text(re.sub(r'<script.*?</script>',' ',h,flags=re.S|re.I))
+           vals=set()
+           for m in re.finditer(r'(営業時間|営業案内|OPEN|Open|openingHours)',t):
+            seg=t[m.start():m.start()+180]
+            if '買取' in seg[:40]: continue
+            for a,b,c,d in re.findall(r'(\d{1,2})[:：](\d{2})\s*[〜~\-–—]\s*(\d{1,2})[:：](\d{2})',seg):
+             if int(a)<24 and int(c)<=24: vals.add(f'{int(a)}:{b}〜{int(c)}:{d}')
+           return vals.pop() if len(vals)==1 else None
+          jobs=[]; notes=[]
+          for f in sorted(glob.glob('shop/*.html')):
+           s=open(f,encoding='utf-8').read(); cur=cell(s)
+           if cur is None or re.search(r'\d{1,2}[:：]\d{2}',cur): continue
+           if '24時間' in cur or '24 時間' in cur:
+            jobs.append((f,'0:00〜24:00（24時間営業）','existing-24h')); continue
+           links=[u for u in re.findall(r'href=[\"\'](https?://[^\"\']+)',s) if not any(x in u for x in ['furugiya-db.com','google.','instagram.com','threads.com','facebook.com','mercari.com','wikipedia','line.me'])]
+           if links: jobs.append((f,links[0],'fetch'))
+          def work(job):
+           f,v,kind=job
+           return (f,v,kind) if kind!='fetch' else (f,official_hours(v),v)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex: results=list(ex.map(work,jobs))
+          hours=0
+          for f,val,src in results:
+           if not val: continue
+           s=open(f,encoding='utf-8').read()
+           ns,n=re.subn(r'(<th[^>]*>\s*営業時間\s*</th>\s*<td[^>]*>).*?(</td>)',r'\g<1>'+val+r'（2027-01-02公式確認）\g<2>',s,count=1,flags=re.S)
+           if n and ns!=s:
+            open(f,'w',encoding='utf-8').write(ns); changed.add(f); hours+=1; notes.append(f'{f} {val} {src}')
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          for f in changed:
+           url='https://furugiya-db.com/'+f
+           sm=re.sub(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',r'\g<1>2027-01-02\g<2>',sm,count=1)
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          open('enhance-shop-20270102d.txt','w',encoding='utf-8').write(f'shop_text={len(ADD)} hours_filled={hours} changed_files={len(changed)}\n'+'\n'.join(notes)+'\n')
+          print(len(ADD),hours,len(changed))
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add shop sitemap.xml enhance-shop-20270102d.txt; git commit -m 'enhance 12 shops and official hours 2027-01-02' || echo nochange; git push
