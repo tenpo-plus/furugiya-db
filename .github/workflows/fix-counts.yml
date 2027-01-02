@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: fix2
+      - name: fix3
         run: |
           python3 - <<'PY'
           import re,glob,os,collections,json,html
@@ -34,134 +34,94 @@ jobs:
            return out
           E=entries('index.html')
           CARD=re.compile(r'<article class="card"[^>]*>.*?</article>',re.S)
-          def href(c):
-           m=re.search(r'href="([^"]+)"',c);return m.group(1) if m else ''
+          def slugof(c):
+           m=re.search(r'shop/([a-z0-9-]+)\.html',c);return m.group(1) if m else None
           def cname(c):
            m=re.search(r'<h3><a href="[^"]+">(.*?)</a>',c,re.S);return html.unescape(strip(m.group(1))) if m else ''
-          def shopcards(t):return [c for c in CARD.findall(t) if 'shop/' in href(c)]
-          # name->slug from all cards + shop h1
+          def shopcards(t):return [c for c in CARD.findall(t) if slugof(c)]
           name2slug={}
           for f in glob.glob('*.html')+glob.glob('area/*.html')+glob.glob('genre/*.html'):
-           for c in shopcards(rd(f)):
-            m=re.search(r'shop/([a-z0-9-]+)\.html',href(c))
-            if m:name2slug.setdefault(cname(c),m.group(1))
+           for c in shopcards(rd(f)):name2slug.setdefault(cname(c).lower(),slugof(c))
           for f in glob.glob('shop/*.html'):
            h=re.search(r'<h1>(.*?)</h1>',rd(f),re.S)
-           if h:name2slug.setdefault(html.unescape(strip(h.group(1))),os.path.basename(f)[:-5])
+           if h:name2slug.setdefault(html.unescape(strip(h.group(1))).lower(),os.path.basename(f)[:-5])
+          def dedup(t,label):
+           seen=set();removed=[]
+           def rep(m):
+            s=slugof(m.group(0))
+            if s and s in seen:removed.append(s);return ''
+            if s:seen.add(s)
+            return m.group(0)
+           t2=CARD.sub(rep,t)
+           if removed:A('DEDUP '+label+' '+str(removed))
+           return t2
           def makecard(template,e,prefix):
-           slug=name2slug.get(e[0])
+           slug=name2slug.get(e[0].lower())
            if not slug:return None
-           c=re.sub(r'href="[^"]*shop/[a-z0-9-]+\.html"',f'href="{prefix}shop/{slug}.html"',template,count=1)
+           c=re.sub(r'shop/[a-z0-9-]+\.html','shop/'+slug+'.html',template)
            c=re.sub(r'(<h3><a href="[^"]+">).*?(</a>)',lambda m:m.group(1)+html.escape(e[0])+m.group(2),c,count=1,flags=re.S)
            c=re.sub(r'(<span class="area">).*?(</span>)',lambda m:m.group(1)+html.escape(e[1]+'・'+e[2])+m.group(2),c,count=1,flags=re.S)
            c=re.sub(r'(<p>).*?(</p>)',lambda m:m.group(1)+html.escape(e[3][:140])+m.group(2),c,count=1,flags=re.S)
            return c
-          def insert_after_last_shop(t,newcards):
-           ms=[m for m in CARD.finditer(t) if 'shop/' in href(m.group(0))]
-           if not ms:return t
-           idx=ms[-1].end();return t[:idx]+'\n'+'\n'.join(newcards)+t[idx:]
-          prefmap={'aichi':'愛知県','akita':'秋田県','aomori':'青森県','chiba':'千葉県','ehime':'愛媛県','fukui':'福井県','fukuoka':'福岡県','fukushima':'福島県','gifu':'岐阜県','gunma':'群馬県','hiroshima':'広島県','hokkaido':'北海道','hyogo':'兵庫県','ibaraki':'茨城県','ishikawa':'石川県','iwate':'岩手県','kagawa':'香川県','kagoshima':'鹿児島県','kanagawa':'神奈川県','kochi':'高知県','kumamoto':'熊本県','kyoto':'京都府','mie':'三重県','miyagi':'宮城県','miyazaki':'宮崎県','nagano':'長野県','nagasaki':'長崎県','nara':'奈良県','niigata':'新潟県','oita':'大分県','okayama':'岡山県','okinawa':'沖縄県','osaka':'大阪府','saga':'佐賀県','saitama':'埼玉県','shiga':'滋賀県','shimane':'島根県','shizuoka':'静岡県','tochigi':'栃木県','tokushima':'徳島県','tokyo':'東京都','tottori':'鳥取県','toyama':'富山県','wakayama':'和歌山県','yamagata':'山形県','yamaguchi':'山口県','yamanashi':'山梨県'}
-          for slug,pref in prefmap.items():
-           f=slug+'.html';t=rd(f);data=[e for e in E if e[1]==pref];dnames=[e[0] for e in data]
-           cards=shopcards(t);cnames=[cname(c) for c in cards]
-           extra=[n for n in cnames if n not in dnames];missing=[e for e in data if e[0] not in cnames]
-           if extra or missing or len(cards)!=len(data):A(f'PREFDIFF {pref} DATA={len(data)} cards={len(cards)} extra={extra} missing={[e[0] for e in missing]}')
-           # remove extra shop cards not in DATA (keep if removal would go below data and missing cannot be added)
-           if len(cards)>len(data):
-            seen=set()
-            def rep(m):
-             c=m.group(0)
-             if 'shop/' in href(c) and cname(c) in extra and cname(c) not in seen:
-              seen.add(cname(c));return ''
-             return c
-            t=CARD.sub(rep,t)
-           cards=shopcards(t);cnames=[cname(c) for c in cards];new=[]
-           for e in data:
-            if e[0] in cnames:continue
-            c=makecard(cards[-1],e,'') if cards else None
-            if c:new.append(c);cnames.append(e[0])
-            else:A(f'PREFNOSLUG {pref} {e[0]}')
-           if new:t=insert_after_last_shop(t,new)
-           n=len(shopcards(t))
+          def fill(f,cand,prefix,target):
+           t=dedup(rd(f),f);cards=shopcards(t)
+           if len(cards)>=target or not cards:return t,len(cards)
+           slugs={slugof(c) for c in cards};names={cname(c).lower() for c in cards};new=[];seen=set()
+           for e in cand:
+            if len(cards)+len(new)>=target:break
+            if e[0].lower() in names or e[0] in seen:continue
+            seen.add(e[0]);c=makecard(cards[-1],e,prefix)
+            if c and slugof(c) not in slugs:new.append(c);slugs.add(slugof(c));names.add(e[0].lower())
+           if new:
+            ms=[m for m in CARD.finditer(t) if slugof(m.group(0))];idx=ms[-1].end();t=t[:idx]+'\n'+'\n'.join(new)+t[idx:]
+            A('FILL '+f+' +'+str(len(new))+' '+str([cname(c) for c in new]))
+           return t,len(shopcards(t))
+          def settitle(t,n):
            t=re.sub(r'(<title>[^<]*?)\d+店',lambda m:m.group(1)+str(n)+'店',t,count=1)
            t=re.sub(r'(<h1>[^<]*?)\d+店',lambda m:m.group(1)+str(n)+'店',t,count=1)
-           wr(f,t)
-           if n!=len(data):A(f'PREFREMAIN {pref} DATA={len(data)} cards={n}')
-          # area shop cards to title target
+           return t
+          prefmap={'aichi':'愛知県','akita':'秋田県','aomori':'青森県','chiba':'千葉県','ehime':'愛媛県','fukui':'福井県','fukuoka':'福岡県','fukushima':'福島県','gifu':'岐阜県','gunma':'群馬県','hiroshima':'広島県','hokkaido':'北海道','hyogo':'兵庫県','ibaraki':'茨城県','ishikawa':'石川県','iwate':'岩手県','kagawa':'香川県','kagoshima':'鹿児島県','kanagawa':'神奈川県','kochi':'高知県','kumamoto':'熊本県','kyoto':'京都府','mie':'三重県','miyagi':'宮城県','miyazaki':'宮崎県','nagano':'長野県','nagasaki':'長崎県','nara':'奈良県','niigata':'新潟県','oita':'大分県','okayama':'岡山県','okinawa':'沖縄県','osaka':'大阪府','saga':'佐賀県','saitama':'埼玉県','shiga':'滋賀県','shimane':'島根県','shizuoka':'静岡県','tochigi':'栃木県','tokushima':'徳島県','tokyo':'東京都','tottori':'鳥取県','toyama':'富山県','wakayama':'和歌山県','yamagata':'山形県','yamaguchi':'山口県','yamanashi':'山梨県'}
+          for slug,pref in prefmap.items():
+           data=[e for e in E if e[1]==pref];t,n=fill(slug+'.html',data,'',len(data))
+           A('PREF '+pref+' DATA='+str(len(data))+' cards='+str(n))
+           wr(slug+'.html',settitle(t,n))
           for f in sorted(glob.glob('area/*.html')):
-           t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1]);m=re.search(r'(\d+)店',title)
+           t0=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t0,re.S) or [None,''])[1]);m=re.search(r'(\d+)店',title)
            if not m:continue
-           target=int(m.group(1));cards=shopcards(t)
-           if len(cards)==target:continue
-           datanames={e[0]:e for e in E};cp=[datanames[cname(c)][1] for c in cards if cname(c) in datanames]
+           target=int(m.group(1));cards=shopcards(dedup(t0,f))
+           datanames={e[0].lower():e for e in E};cp=[datanames[cname(c).lower()][1] for c in cards if cname(c).lower() in datanames]
            pref=collections.Counter(cp).most_common(1)[0][0] if cp else None
            label=re.sub(r'の古着屋.*','',title)
            cand=[e for e in E if e[1]==pref and (e[2] in label or label in e[2] or e[2] in title)]+[e for e in E if e[1]==pref]
-           cnames=[cname(c) for c in cards];new=[];seen=set()
-           for e in cand:
-            if len(cards)+len(new)>=target:break
-            if e[0] in cnames or e[0] in seen:continue
-            seen.add(e[0]);c=makecard(cards[-1],e,'../') if cards else None
-            if c and href(c) not in [href(x) for x in cards+new]:new.append(c);cnames.append(e[0])
-           if new:t=insert_after_last_shop(t,new)
-           n=len(shopcards(t));A(f'AREA {f} title={target} shopcards {len(cards)}->{n} added={[cname(c) for c in new]}')
-           if n!=target:
-            t=re.sub(r'(<title>[^<]*?)\d+店',lambda mm:mm.group(1)+str(n)+'店',t,count=1)
-            t=re.sub(r'(<h1>[^<]*?)\d+店',lambda mm:mm.group(1)+str(n)+'店',t,count=1)
-           wr(f,t)
-          # genre shop cards verify
-          for f in sorted(glob.glob('genre/*.html')):
-           t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1]);m=re.search(r'(\d+)店',title)
-           A(f'GENRE {f} title={m.group(1) if m else "?"} shopcards={len(shopcards(t))}')
-          # column tables fill with any pref shop with slug, prefer area match
-          for f in sorted(glob.glob('column/*.html')):
-           t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1]);h=re.search(r'(\d+)選',title)
-           if not h or 'yasui' in f:continue
-           N=int(h.group(1));td=re.findall(r'<td><a href="\.\./shop/([a-z0-9-]+)\.html">([^<]+)</a>',t)
-           if not td or len({x[0] for x in td})>=N:continue
-           datanames={e[0]:e for e in E};cp=[datanames[html.unescape(n)][1] for s,n in td if html.unescape(n) in datanames]
-           pref=collections.Counter(cp).most_common(1)[0][0] if cp else None
-           rows=[r for r in re.findall(r'<tr>.*?</tr>',t,re.S) if '../shop/' in r]
-           if not rows:continue
-           template=rows[-1];uniq={x[0] for x in td};tnames={html.unescape(n) for s,n in td};added=[]
-           cand=[e for e in E if e[1]==pref]
-           cand.sort(key=lambda e:0 if e[2] in title else 1)
-           for e in cand:
-            if len(uniq)>=N:break
-            slug=name2slug.get(e[0])
-            if not slug or slug in uniq or e[0] in tnames:continue
-            r=re.sub(r'href="\.\./shop/[a-z0-9-]+\.html"',f'href="../shop/{slug}.html"',template,count=1)
-            r=re.sub(r'(<td><a href="[^"]+">).*?(</a>)',lambda mm:mm.group(1)+html.escape(e[0])+mm.group(2),r,count=1,flags=re.S)
-            cells=re.findall(r'<td>.*?</td>',r,re.S)
-            if len(cells)>=3:
-             r=r.replace(cells[1],f'<td>{html.escape(e[2])}</td>',1);r=r.replace(cells[2],f'<td>{html.escape(e[3][:80])}</td>',1)
-            added.append(r);uniq.add(slug);tnames.add(e[0])
-           if added:
-            last=max(t.rfind(r) for r in rows);end=last+len(rows[-1])
-            t=t[:end]+'\n'+'\n'.join(added)+t[end:];wr(f,t)
-           A(f'COLTABLE2 {f} N={N} td->{len(uniq)} added={len(added)}')
-           if len(uniq)<N:
-            phrase=title.split('｜')[0];newphrase=re.sub(r'\d+選',str(len(uniq))+'選',phrase)
-            for ff in [f,'column.html','links.html']:
-             tt=rd(ff)
-             if phrase in tt:wr(ff,tt.replace(phrase,newphrase))
-            A(f'COLTITLE2 {f} {phrase}->{newphrase}')
-          # verify links/column
-          t=rd('links.html');A(f'LINKS columnUniq={len(set(re.findall(r"column/([a-z0-9-]+)\\.html",t)))} areaUniq={len(set(re.findall(r"area/([a-z0-9-]+)\\.html",t)))}')
-          
-          A('COLBUTTONS '+str(re.findall(r'>([^<>]*\(\d+\))<',t)[:30]))
+           t,n=fill(f,cand,'../',target)
+           if n!=target:A('AREA '+f+' title='+str(target)+' cards='+str(n))
+           wr(f,settitle(t,n))
+          genrekw={'amekaji':['アメカジ'],'brand':['ブランド'],'denim':['デニム'],'euro':['ヨーロッパ','ユーロ'],'ladies':['レディース'],'military':['ミリタリー'],'sneaker':['スニーカー'],'street':['ストリート'],'vintage':['ヴィンテージ']}
+          for g,kws in genrekw.items():
+           f='genre/'+g+'.html';t0=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t0,re.S) or [None,''])[1]);target=int(re.search(r'(\d+)店',title).group(1))
+           cand=[e for e in E if any(k in e[3] for k in kws)]
+           t,n=fill(f,cand,'../',target);A('GENRE '+g+' title='+str(target)+' cards='+str(n));wr(f,settitle(t,n))
+          # other root pages dedup
+          for f in glob.glob('*.html'):
+           if f=='tag.html' or f[:-5] in prefmap:continue
+           t=rd(f);t2=dedup(t,f)
+           if t2!=t:wr(f,t2)
+          t=rd('links.html');A('LINKS columnUniq='+str(len(set(re.findall(r'column/([a-z0-9-]+)',t))))+' areaUniq='+str(len(set(re.findall(r'area/([a-z0-9-]+)',t)))))
+          t=rd('column.html');cats=dict(collections.Counter(re.findall('data-category="([^"]*)"',t)));regs=dict(collections.Counter(re.findall('data-region="([^"]*)"',t)))
+          A('COLUMN cards='+str(len(CARD.findall(t)))+' cats='+str(cats)+' regs='+str(regs))
+          A('COLBUTTONS '+str(re.findall(r'>([^<>]*\(\d+\))<',t)[:40]))
           dup=[]
           for f in glob.glob('*.html')+glob.glob('area/*.html')+glob.glob('genre/*.html'):
            if f=='tag.html':continue
-           hs=[href(c) for c in CARD.findall(rd(f))];d=[k for k,v in collections.Counter(hs).items() if v>1]
+           ss=[slugof(c) for c in shopcards(rd(f))];d=[k for k,v in collections.Counter(ss).items() if v>1]
            if d:dup.append((f,d))
-          A(f'DUPCARDS {dup}')
-          wr('fix-report2.txt','\n'.join(R));print('\n'.join(R))
+          A('DUPCARDS '+str(dup))
+          wr('fix-report3.txt','\n'.join(R));print('\n'.join(R))
           PY
       - name: Commit
         run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '数字整合性 第二修正（エリア・都道府県・コラム表）'
+          git diff --cached --quiet || git commit -m '数字整合性 第三修正（slug基準カード集計）'
           git push
