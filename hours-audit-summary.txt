@@ -1,0 +1,5 @@
+shop files=1745
+hours missing/no-time=411
+patterns (hoursNone,hasTime,closedNone)={(False, True, False): 1016, (False, True, True): 318, (False, False, True): 203, (False, False, False): 178, (True, False, True): 28, (True, False, False): 2}
+missing with maps link=408
+missing hour cell values: [('公式情報で確認してください', 206), ('公式情報でご確認ください', 119), (None, 30), ('24時間営業', 8), ('営業時間は公式SNS等で来店前にご確認ください', 6), ('24時間営業・年中無休', 6), ('営業時間は公式Instagramで確認', 3), ('公開情報で確認できていないため、来店前に電話でご確認ください', 1), ('2027年1月9日グランドオープン予定。営業時間・休みは公式Instagramで案内（来店前確認推奨）', 1), ('24時間（無人営業）', 1), ('公式情報で要確認（2027年1月本オープン・予約制の案内あり）', 1), ('土曜・日曜中心（時間は週により変動、公式Instagramで要確認）', 1), ('営業日・時間は公式SNSで告知', 1), ('2026年12月19・20日「Final Business」告知以降の営業は未確認（公式Instagram @firefactory1 で要確認）', 1), ('実店舗休業中・来店不可（WEB STOREは営業中、再開予定は公式サイトで要確認）', 1)]
