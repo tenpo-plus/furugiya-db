@@ -12,27 +12,25 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,glob,os
-          R=[]
-          CARD=re.compile(r'<article class="card"[^>]*>.*?</article>',re.S)
-          # genre titles to actual shop-card counts
-          for f in glob.glob('genre/*.html'):
-           t=open(f,encoding='utf-8').read();n=len([c for c in CARD.findall(t) if 'shop/' in c])
-           t2=re.sub(r'(<title>[^<]*?)\d+店',lambda m:m.group(1)+str(n)+'店',t,count=1)
-           t2=re.sub(r'(<h1>[^<]*?)\d+店',lambda m:m.group(1)+str(n)+'店',t2,count=1)
-           if t2!=t:open(f,'w',encoding='utf-8').write(t2);R.append(f+' cards='+str(n))
-          # remaining DAISYBELL mentions with context (report only, remove if in list/link contexts)
+          import re,glob,os,json
           for f in glob.glob('**/*.html',recursive=True)+glob.glob('assets/*'):
-           t=open(f,encoding='utf-8',errors='ignore').read()
-           for m in re.finditer(r'DAISYBELL',t):
-            R.append(f+' ...'+re.sub(r'\s+',' ',t[max(0,m.start()-120):m.start()+120])+'...')
-          if os.path.exists('daisybell-report.txt'):os.remove('daisybell-report.txt')
-          open('daisybell2.txt','w',encoding='utf-8').write('\n'.join(R))
-          print('\n'.join(R))
+           t=open(f,encoding='utf-8',errors='ignore').read();o=t
+           t=t.replace('、姉妹店DAISYBELLと合わせて回れます','')
+           # remove en DATA entry ["DAISYBELL", ...] array
+           dec=json.JSONDecoder();i=0
+           while True:
+            i=t.find('["DAISYBELL"',i)
+            if i<0:break
+            try:v,j=dec.raw_decode(t[i:])
+            except Exception:i+=2;continue
+            end=i+j+1 if t[i+j:i+j+1]==',' else i+j
+            t=t[:i]+t[end:]
+           if t!=o:open(f,'w',encoding='utf-8').write(t);print(f)
+          if os.path.exists('daisybell2.txt'):os.remove('daisybell2.txt')
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m 'DAISYBELL削除 ジャンル件数再整合'
+          git diff --cached --quiet || git commit -m 'DAISYBELL残存言及・英語版DATA削除'
           git push
