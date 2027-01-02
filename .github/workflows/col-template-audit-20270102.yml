@@ -1,0 +1,45 @@
+name: col-template-audit-20270102
+on: {push: {paths: ['.github/workflows/col-template-audit-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html,os
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read()
+          clean=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          rep=[]
+          cols=sorted(glob.glob('column/*.html'))
+          rep.append(f'COLS {len(cols)}')
+          kw=['順番','初心者','予算','定休日','実測','データ','回り方','1軒目','目的別','閉店','開店時間','曜日','巡り','プラン','チェックリスト','記録']
+          for f in cols:
+           t=rd(f);h1=clean(re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S).group(1)) if '<h1' in t else ''
+           if any(k in h1 or k in f for k in kw): rep.append(f'KW {f} {h1}')
+          rep.append('ALLSLUGS '+' '.join(os.path.basename(f)[:-5] for f in cols))
+          t=rd('column/brand-used-price-guide.html')
+          rep.append(f'TEMPLATE len={len(t)}')
+          for pat in [r'<title>.*?</title>',r'<meta name="description"[^>]*>',r'<link rel="canonical"[^>]*>',r'<meta property="og:[^>]*>',r'<script type="application/ld\+json">.*?</script>',r'<link rel="stylesheet"[^>]*>',r'<script[^>]*src="[^"]+"[^>]*>']:
+           rep.append('HEAD '+str(re.findall(pat,t,re.S)[:6])[:1200])
+          for marker in ['<article','<h1','目次','最終更新日','<img','関連コラム','次に読む','このテーマの店を探す','</article>','このページをシェア']:
+           i=t.find(marker);rep.append(f'MARK {marker} @{i} :: '+t[max(0,i-200):i+500].replace(chr(10),' ')[:700])
+          c=rd('column.html')
+          rep.append(f'COLUMNHTML len={len(c)} links={len(set(re.findall(chr(34)+"column/[^\"]+\.html"+chr(34),c)))} 356={c.count("356")} 355={c.count("355")}')
+          i=c.find('brand-used-price-guide');rep.append('CARDCTX '+c[max(0,i-1200):i+1200].replace(chr(10),' '))
+          for pat in ['全356','356本','355本','コラム一覧']:
+           rep.append(f'COUNTCTX {pat} '+str([c[max(0,m.start()-80):m.start()+80].replace(chr(10),' ') for m in list(re.finditer(pat,c))[:3]]))
+          s=rd('sitemap.xml');rep.append(f'SITEMAP loc={s.count("<loc>")} len={len(s)}')
+          i=s.find('brand-used-price-guide');rep.append('SMCTX '+s[max(0,i-400):i+400])
+          rep.append('SMTAIL '+s[-600:])
+          for fn in ['index.html','links.html']:
+           if os.path.exists(fn):
+            x=rd(fn);rep.append(f'{fn} 356={x.count("356")} collinks={len(set(re.findall("column/[^\"]+\\.html",x)))}')
+          open('col-template-report.txt','w',encoding='utf-8').write('\n'.join(rep))
+          print('\n'.join(rep[:20]))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A;git diff --cached --quiet || git commit -m 'コラム構造監査 2027-01-02'
+          git pull --rebase origin main || true;git push
