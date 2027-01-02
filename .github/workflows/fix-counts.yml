@@ -11,69 +11,88 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: audit counts
+      - name: audit2
         run: |
           python3 - <<'PY'
-          import re,glob,os,collections
+          import re,glob,os,collections,json
           def rd(p):
            try:return open(p,encoding='utf-8',errors='ignore').read()
            except Exception:return ''
-          def strip(s):return re.sub(r'<[^>]+>',' ',s)
+          def strip(s):return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)).strip()
           O=[];A=O.append
-          for d in ['shop','column','area','genre','en','assets']:
-           fs=sorted(glob.glob(d+'/*'));A(f'DIR {d} {len(fs)} '+','.join(os.path.basename(x) for x in fs[:80]))
-          root=sorted(glob.glob('*.html'));A(f'ROOT {len(root)} '+','.join(root))
-          shop={os.path.basename(x)[:-5] for x in glob.glob('shop/*.html')}
-          col={os.path.basename(x)[:-5] for x in glob.glob('column/*.html')}
-          area={os.path.basename(x)[:-5] for x in glob.glob('area/*.html')}
-          A(f'FILES shop={len(shop)} column={len(col)} area={len(area)}')
-          for f in ['index.html','shops.html','column.html','links.html','data.html','zukan.html','guide.html']:
-           t=rd(f)
-           for kind,pat,files in [('shop',r'shop/([a-z0-9-]+)\.html',shop),('column',r'column/([a-z0-9-]+)\.html',col),('area',r'area/([a-z0-9-]+)\.html',area)]:
-            x=re.findall(pat,t);c=collections.Counter(x)
-            A(f'{f} {kind} refs={len(x)} uniq={len(c)} dup={[(k,v) for k,v in c.items() if v>2][:20]} missingfile={sorted(set(x)-files)[:20]} notref={len(files-set(x))} {sorted(files-set(x))[:30]}')
-           nums=collections.Counter(re.findall(r'(\d[\d,]*)(?:店舗|店|本|エリア|ガイド)',strip(t)))
-           A(f'{f} NUMS {nums.most_common(25)}')
           prefs='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split()
+          def entries(f):
+           t=rd(f);dec=json.JSONDecoder();out=[];i=0
+           while True:
+            i=t.find('["',i)
+            if i<0:break
+            try:
+             v,j=dec.raw_decode(t[i:])
+            except Exception:
+             i+=2;continue
+            if isinstance(v,list) and len(v)>=4 and isinstance(v[0],str) and len(v)>1 and v[1] in prefs:out.append(v);i+=j
+            else:i+=2
+           return out
           for f in ['index.html','shops.html']:
-           t=rd(f);A(f'{f} PREFocc '+' '.join(f'{p}={t.count(p)}' for p in prefs))
-           m=re.search(r'MAISON DE VII.{0,600}',t,re.S);A(f'{f} SAMPLE '+(m.group(0)[:600] if m else 'none'))
-          # cards dup + counts for root/area/genre/en
-          for f in sorted(root+glob.glob('area/*.html')+glob.glob('genre/*.html')+glob.glob('en/*.html')):
-           t=rd(f);cards=re.findall(r'<article class="card"[^>]*>.*?<a href="([^"]+)"',t,re.S)
-           if cards:
-            c=collections.Counter(cards);dup=[(k,v) for k,v in c.items() if v>1]
-            title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1])
-            A(f'CARD {f} n={len(cards)} uniq={len(c)} dup={dup} title={title.strip()[:90]}')
-          # column.html articles
-          t=rd('column.html');arts=re.findall(r'<article[^>]*>(.*?)</article>',t,re.S);A(f'COLUMNART {len(arts)}')
-          cats=collections.Counter();regions=collections.Counter();seen=[]
-          for a in arts:
-           href=(re.findall(r'href="(?:column/)?([a-z0-9-]+)\.html"',a) or ['?'])[0];seen.append(href)
-           txt=re.sub(r'\s+',' ',strip(a)).strip()
-           cat=txt.split(' ')[0];cats[cat]+=1
-           h=re.search(r'(\d+)選',txt);d=re.findall(r'(\d+)店(?:厳選|を厳選|から|一覧)',txt)
-           if h and d and int(h.group(1)) not in [int(x) for x in d]:A(f'COLCARDMISMATCH {href} titleN={h.group(1)} descNums={d} {txt[:160]}')
-          A(f'COLCATS {cats} dupcards={[k for k,v in collections.Counter(seen).items() if v>1]} notincards={sorted(col-set(seen))} cardnotfile={sorted(set(seen)-col)}')
-          # each column file selected count
+           E=entries(f);A(f'DATA {f} n={len(E)} lens={collections.Counter(len(e) for e in E)} sample={E[0] if E else None}')
+           A(' PREF '+str(dict(collections.Counter(e[1] for e in E))))
+           A(' AREATOP '+str(collections.Counter((e[1],e[2]) for e in E).most_common(25)))
+           g=collections.Counter()
+           for e in E:
+            for x in e:
+             if isinstance(x,list):
+              for y in x:g[y]+=1
+           A(' GENRES '+str(g))
+           names=[e[0] for e in E];A(' DUPNAMES '+str([k for k,v in collections.Counter(names).items() if v>1]))
+           slugs=[]
+           for e in E:
+            s=[x for x in e if isinstance(x,str) and 'shop/' in x];slugs.append(s[0] if s else '')
+           A(f' SLUGS with={sum(1 for s in slugs if s)} uniq={len(set(slugs))} dup={[k for k,v in collections.Counter(slugs).items() if v>1 and k]} noslug={[E[i][0]+"/"+E[i][1]+"/"+E[i][2] for i,s in enumerate(slugs) if not s][:80]}')
+          E=entries('index.html')
+          prefmap={'aichi':'愛知県','akita':'秋田県','aomori':'青森県','chiba':'千葉県','ehime':'愛媛県','fukui':'福井県','fukuoka':'福岡県','fukushima':'福島県','gifu':'岐阜県','gunma':'群馬県','hiroshima':'広島県','hokkaido':'北海道','hyogo':'兵庫県','ibaraki':'茨城県','ishikawa':'石川県','iwate':'岩手県','kagawa':'香川県','kagoshima':'鹿児島県','kanagawa':'神奈川県','kochi':'高知県','kumamoto':'熊本県','kyoto':'京都府','mie':'三重県','miyagi':'宮城県','miyazaki':'宮崎県','nagano':'長野県','nagasaki':'長崎県','nara':'奈良県','niigata':'新潟県','oita':'大分県','okayama':'岡山県','okinawa':'沖縄県','osaka':'大阪府','saga':'佐賀県','saitama':'埼玉県','shiga':'滋賀県','shimane':'島根県','shizuoka':'静岡県','tochigi':'栃木県','tokushima':'徳島県','tokyo':'東京都','tottori':'鳥取県','toyama':'富山県','wakayama':'和歌山県','yamagata':'山形県','yamaguchi':'山口県','yamanashi':'山梨県'}
+          def cards(f):
+           t=rd(f);return re.findall(r'<article class="card"[^>]*>.*?<h3><a href="([^"]+)">([^<]+)</a>',t,re.S)
+          for slug,pref in prefmap.items():
+           c=cards(slug+'.html');cn=[n for h,n in c];dn=[e[0] for e in E if e[1]==pref]
+           if len(c)!=len(dn) or len(set(cn))!=len(cn):A(f'PREFDIFF {pref} data={len(dn)} cards={len(c)} uniq={len(set(cn))} missing={[x for x in dn if x not in cn]} extra={[x for x in cn if x not in dn]} dup={[k for k,v in collections.Counter(cn).items() if v>1]}')
+          for f in sorted(glob.glob('area/*.html')):
+           t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1]);m=re.search(r'(\d+)店',title);c=cards(f)
+           if m and int(m.group(1))!=len(c):A(f'AREADIFF {f} title={m.group(1)} cards={len(c)} uniq={len(set(c))}')
+          for f in sorted(glob.glob('genre/*.html'))+['highbrand.html','highbrand-shops.html','coordinate-kids.html']:
+           t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1]);c=cards(f)
+           A(f'GENRE {f} cards={len(c)} uniq={len(set(c))} title={title[:100]} nums={collections.Counter(re.findall(r"(\d[\d,]*)(?:店舗|店)",strip(t))).most_common(8)}')
+          for pat in ['子供服取扱い','子供服を扱','キッズ','ハイブランド専門','36店','30店']:
+           hits=[]
+           for f in glob.glob('*.html')+glob.glob('genre/*.html')+glob.glob('assets/*'):
+            if pat in rd(f):hits.append(f)
+           A(f'KW {pat} {hits}')
+          t=rd('column.html');arts=re.findall(r'(<article[^>]*>)(.*?)</article>',t,re.S);A(f'COLART {len(arts)} sampletag={arts[0][0] if arts else ""}')
+          for attr in ['data-cat','data-category','data-region','data-area','data-genre']:
+           vals=re.findall(attr+r'="([^"]*)"',t);A(f'COLATTR {attr} {collections.Counter(vals)}')
+          seen=[]
+          for tag,body in arts:
+           href=(re.findall(r'href="column/([a-z0-9-]+)\.html"',body) or ['?'])[0];seen.append(href)
+          col={os.path.basename(x)[:-5] for x in glob.glob('column/*.html')}
+          A(f'COLCARD uniq={len(set(seen))} dup={[k for k,v in collections.Counter(seen).items() if v>1]} missing={sorted(col-set(seen))} extra={sorted(set(seen)-col)}')
           for f in sorted(glob.glob('column/*.html')):
-           t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1])
-           h=re.search(r'(\d+)選',title)
-           td=re.findall(r'<td><a href="\.\./shop/([a-z0-9-]+)\.html"',t)
-           allshop=re.findall(r'\.\./shop/([a-z0-9-]+)\.html',t)
-           if h:
-            A(f'COLFILE {os.path.basename(f)} N={h.group(1)} td={len(td)} tduniq={len(set(td))} tddup={[k for k,v in collections.Counter(td).items() if v>1]} alluniq={len(set(allshop))}')
-          # genre/kids/sneaker/highbrand mentions in index
+           t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1]);h=re.search(r'(\d+)選',title)
+           if not h:continue
+           td=re.findall(r'<td><a href="\.\./shop/([a-z0-9-]+)\.html"',t);allu=set(re.findall(r'\.\./shop/([a-z0-9-]+)\.html',t))
+           actual=len(set(td)) if td else len(allu)
+           if actual and actual!=int(h.group(1)):A(f'COLFILEDIFF {os.path.basename(f)} N={h.group(1)} tduniq={len(set(td))} alluniq={len(allu)}')
           t=rd('index.html')
-          for kw in ['子供服','スニーカー部門','ハイブランド部門','主要エリア','AREA GUIDE','ENGLISH GUIDE','ジャンル別に探す','コラム355','355本']:
-           for m in re.finditer(re.escape(kw),t):A(f'IDXKW {kw} '+re.sub(r'\s+',' ',strip(t[max(0,m.start()-160):m.start()+220]))[:380])
-          open('audit-counts.txt','w',encoding='utf-8').write('\n'.join(O))
-          print('\n'.join(O[:20]))
+          for m in re.finditer(r'mecca-card.{0,900}?</button>',t,re.S):A('MECCA '+strip(m.group(0))[:220])
+          for kw in ['AREA GUIDE 主要エリア','ENGLISH GUIDE','エリア144','エリア145','全224本','224本','207本','コラム一覧（全']:
+           A(f'IDX {kw} count={t.count(kw)}')
+          for f in ['links.html','data.html','zukan.html','column.html']:
+           tt=strip(rd(f));A(f'PAGE {f} '+str([tt[max(0,m.start()-40):m.start()+60] for m in re.finditer(r'(?:エリア|コラム|全|ガイド)[^ ]{0,20}\d+(?:本|エリア|ガイド)?',tt)][:12]))
+          open('audit2.txt','w',encoding='utf-8').write('\n'.join(O))
+          print(len(O))
           PY
       - name: Commit
         run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '数字整合性 監査レポート'
+          git diff --cached --quiet || git commit -m '数字整合性 差分監査'
           git push
