@@ -12,34 +12,28 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,os,collections,glob
-          def rd(p):return open(p,encoding='utf-8',errors='ignore').read()
-          t=rd('column.html');R=[]
-          # fix broken all button
-          t2=t.replace('data-cat="\\g<1>221）</button>','data-cat="すべて">すべて（355）</button>')
-          R.append('ALL_BUTTON_FIXED '+str(t2!=t));t=t2
-          pref=[('americamura','近畿'),('amerikamura','近畿'),('harajuku','関東'),('koenji','関東'),('osu','中部'),('shimokitazawa','関東')]
-          fixed=0
-          for m in list(re.finditer(r'<article class="card" data-category="エリアガイド"(?![^>]*data-region)([^>]*)>.*?href="(column/[^"#]+\.html)"',t,re.S)):
-           slug=m.group(2)
-           region=next((r for p,r in pref if '/'+p in slug),None)
-           if region:
-            tag=m.group(0).split('>',1)[0]
-            t=t.replace(tag,tag+' data-region="'+region+'"',1);fixed+=1;R.append('REGION '+slug+' '+region)
-          R.append('region_fixed='+str(fixed))
-          cats=collections.Counter(x[0] for x in re.findall(r'data-category="([^"]+)"[^>]*>.*?href="(column/[^"#]+\.html)"',t,re.S))
-          regs=collections.Counter(x[0] for x in re.findall(r'data-region="([^"]+)"[^>]*>.*?href="(column/[^"#]+\.html)"',t,re.S))
+          import re,collections,os,glob
+          t=open('column.html',encoding='utf-8').read()
+          arts=re.findall(r'<article class="card"([^>]*)>(.*?)</article>',t,re.S)
+          R=[f'articles={len(arts)} raw_region={t.count(chr(34))} data-region_count={t.count("data-region=")}']
+          cats=collections.Counter();regs=collections.Counter();noreg=[]
+          for attrs,body in arts:
+           c=re.search(r'data-category="([^"]+)"',attrs);r=re.search(r'data-region="([^"]+)"',attrs);h=re.search(r'href="(column/[^"]+)"',body)
+           if c:cats[c.group(1)]+=1
+           if r:regs[r.group(1)]+=1
+           elif c and c.group(1)=='エリアガイド':noreg.append(h.group(1) if h else attrs[:80])
           R.append('CATS '+str(dict(cats))+' sum='+str(sum(cats.values())))
           R.append('REGIONS '+str(dict(regs))+' sum='+str(sum(regs.values())))
-          open('column.html','w',encoding='utf-8').write(t)
-          for f in glob.glob('counts-*.txt'):
-           os.remove(f)
-          open('counts-final.txt','w',encoding='utf-8').write('\n'.join(R))
+          R.append('NO_REGION '+str(noreg))
+          i=t.find('harajuku-ladies')
+          R.append('CTX '+re.sub(r'\s+',' ',t[max(0,i-300):i+100]))
+          for f in glob.glob('counts-*.txt'):os.remove(f)
+          open('counts-verify.txt','w',encoding='utf-8').write('\n'.join(R))
           print('\n'.join(R))
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '地域属性18本追加・すべてボタン修復・監査ファイル削除'
+          git diff --cached --quiet || git commit -m '地域属性検証レポート'
           git push
