@@ -1,0 +1,88 @@
+name: thin-audit-20270102
+on: {push: {paths: ['.github/workflows/thin-audit-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html,json,statistics
+          from collections import Counter
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read()
+          clean=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def paras(s): return [clean(x) for x in re.findall(r'<p[^>]*>(.*?)</p>',s,re.S) if clean(x)]
+          def sec(t,a,b):
+           m=re.search(a+r'.*?</h2>(.*?)(?='+b+r')',t,re.S)
+           return paras(m.group(1)) if m else []
+          shops=[]
+          for f in sorted(glob.glob('shop/*.html')):
+           t=rd(f)
+           h1=clean(re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S).group(1)) if re.search(r'<h1',t) else ''
+           about=sec(t,r'について',r'<h2[^>]*>\s*おすすめポイント')
+           rec=sec(t,r'おすすめポイント',r'<h2[^>]*>\s*店舗情報')
+           chk=sec(t,r'来店前にチェック',r'<h2|</main>|<section[^>]*share|このページをシェア')
+           body=''.join(about+rec)
+           ext=[u for u in re.findall(r'href="(https?://[^"]+)"',t) if 'furugiya-db.com' not in u and 'google.com/maps' not in u and 'twitter.com' not in u and 'line.me' not in u]
+           tbl=clean(re.search(r'店舗情報.*?</table>',t,re.S).group(0)) if '店舗情報' in t and '</table>' in t else ''
+           shops.append(dict(f=f,h1=h1,about=about,rec=rec,chk=chk,body=body,n=len(body),ext=ext[:4],tbl=tbl[:300],yok=t.count('要確認')))
+          sent=Counter()
+          for s in shops:
+           for x in set(re.split(r'。',s['body'])):
+            if len(x)>=15: sent[x]+=1
+          for s in shops:
+           parts=[x for x in re.split(r'。',s['body']) if len(x)>=15]
+           s['tmpl']=round(100*sum(len(x) for x in parts if sent[x]>=10)/max(1,sum(len(x) for x in parts)))
+           s['dup']=[(sent[x],x[:60]) for x in parts if sent[x]>=10][:3]
+          rep=[]
+          ns=sorted(s['n'] for s in shops)
+          rep.append(f"SHOPS files={len(shops)} body(about+rec) median={statistics.median(ns)} min={ns[0]} p10={ns[len(ns)//10]} p25={ns[len(ns)//4]} max={ns[-1]}")
+          for th in [200,300,400,500,600,800]: rep.append(f" shop body<{th}: {sum(1 for n in ns if n<th)}")
+          for th in [30,50,70]: rep.append(f" shop tmpl>={th}%: {sum(1 for s in shops if s['tmpl']>=th)}")
+          rep.append('TOP duplicated sentences: '+str([(c,x[:70]) for x,c in sent.most_common(25) if c>=10]))
+          thin=sorted(shops,key=lambda s:(s['n'],-s['tmpl']))
+          rep.append('== SHOP THIN 80 (n,tmpl%,yokakunin,file,h1) ==')
+          for s in thin[:80]: rep.append(f"{s['n']} {s['tmpl']}% yok={s['yok']} {s['f']} {s['h1']} ext={s['ext']}")
+          rep.append('== SHOP HIGH-TMPL 40 ==')
+          for s in sorted(shops,key=lambda s:(-s['tmpl'],s['n']))[:40]: rep.append(f"{s['n']} {s['tmpl']}% {s['f']} {s['h1']} dup={s['dup']}")
+          rep.append('== SHOP THIN DETAIL 36 ==')
+          for s in thin[:36]:
+           rep.append(f"--- {s['f']} {s['h1']} n={s['n']} tmpl={s['tmpl']}% ext={s['ext']}")
+           rep.append('TBL '+s['tbl'])
+           rep.append('ABOUT '+' / '.join(s['about']))
+           rep.append('REC '+' / '.join(s['rec']))
+           rep.append('CHK '+' / '.join(s['chk'])[:300])
+          cols=[]
+          for f in sorted(glob.glob('column/*.html')):
+           t=rd(f); ps=paras(t)
+           ps=[p for p in ps if '営業時間・定休日などは変更' not in p]
+           h1=clean(re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S).group(1)) if re.search(r'<h1',t) else ''
+           cols.append(dict(f=f,h1=h1,n=sum(len(p) for p in ps),np=len(ps),h2=len(re.findall(r'<h2',t)),ps=ps))
+          cs=sorted(c['n'] for c in cols)
+          if cs:
+           rep.append(f"COLUMNS files={len(cols)} pchars median={statistics.median(cs)} min={cs[0]} p10={cs[len(cs)//10]} max={cs[-1]}")
+           for th in [800,1200,2000,3000]: rep.append(f" column p<{th}: {sum(1 for n in cs if n<th)}")
+          rep.append('== COLUMN THIN 60 ==')
+          for c in sorted(cols,key=lambda c:c['n'])[:60]: rep.append(f"{c['n']} p={c['np']} h2={c['h2']} {c['f']} {c['h1']}")
+          rep.append('== COLUMN THIN DETAIL 15 ==')
+          for c in sorted(cols,key=lambda c:c['n'])[:15]:
+           rep.append(f"--- {c['f']} {c['h1']} n={c['n']}")
+           rep.append(' / '.join(c['ps'])[:1200])
+          for fn in ['index.html','shops.html']:
+           try:
+            t=rd(fn); m=re.search(r'(?:var|let|const)\s+DATA\s*=\s*',t); d=json.JSONDecoder().raw_decode(t[m.end():])[0]
+            rep.append(f"DATA {fn} entries={len(d)} sample={str(d[0])[:400]}")
+            if d and isinstance(d[0],(list,tuple)):
+             for i in range(max(len(x) for x in d if isinstance(x,(list,tuple)))):
+              vals=[str(x[i]) for x in d if isinstance(x,(list,tuple)) and i<len(x)]
+              rep.append(f" field{i} avglen={round(statistics.mean(len(v) for v in vals),1)} max={max(len(v) for v in vals)} ex={max(vals,key=len)[:80]}")
+           except Exception as e: rep.append(f"DATA {fn} ERR {e}")
+          open('thin-audit-report.txt','w',encoding='utf-8').write('\n'.join(rep))
+          print('\n'.join(rep[:30]))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '薄い内容の実測監査レポート 2027-01-02'
+          git pull --rebase origin main || true;git push
