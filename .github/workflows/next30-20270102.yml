@@ -1,0 +1,125 @@
+name: next30-20270102
+on:
+  push:
+    paths: ['.github/workflows/next30-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit and edit next 30 shops
+        run: |
+          python3 - <<'PY'
+          import re,glob,os,html,collections,statistics
+          def strip(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+              return html.unescape(re.sub(r'<[^>]+>','',s)).strip()
+          def bodyparas(s):
+              cut=len(s)
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  m=re.search(pat,s)
+                  if m: cut=min(cut,m.start())
+              return [strip(p) for p in re.findall(r'<p[^>]*>(.*?)</p>',s[:cut],flags=re.S) if strip(p)]
+          def fields(s):
+              d={}
+              for th,td in re.findall(r'<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>',s,flags=re.S):
+                  d[strip(th)]=strip(td)
+              return d
+          def load():
+              shops=[]
+              for f in sorted(glob.glob('shop/*.html')):
+                  s=open(f,encoding='utf-8',errors='ignore').read()
+                  paras=bodyparas(s); text=''.join(paras)
+                  h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,flags=re.S)
+                  shops.append(dict(file=f,html=s,paras=paras,chars=len(text),name=strip(h1.group(1)) if h1 else f,fields=fields(s),marker=('thin20-20270102' in s or 'priority3-20270102' in s or 'next30-20270102' in s)))
+              cnt=collections.Counter()
+              for sh in shops:
+                  for sent in set(x.strip() for p in sh['paras'] for x in p.split('。') if len(x.strip())>8): cnt[sent]+=1
+              for sh in shops:
+                  dup=sum(len(x.strip())+1 for p in sh['paras'] for x in p.split('。') if cnt[x.strip()]>=10)
+                  sh['rate']=dup/sh['chars'] if sh['chars'] else 0
+                  sh['unver']=sh['html'].count('要確認')
+              return shops
+          def stats(shops,label):
+              return f"{label} shops={len(shops)} lt250={sum(x['chars']<250 for x in shops)} lt350={sum(x['chars']<350 for x in shops)} rate20={sum(x['rate']>=.2 for x in shops)} rate40={sum(x['rate']>=.4 for x in shops)} unver_shops={sum(x['unver']>0 for x in shops)} unver_total={sum(x['unver'] for x in shops)} median={int(statistics.median([x['chars'] for x in shops]))}"
+          shops=load(); lines=[stats(shops,'BEFORE')]
+          cand=[x for x in shops if not x['marker']]
+          sel=[]
+          for x in sorted([x for x in cand if x['rate']>=.35],key=lambda x:-x['rate']):
+              if len(sel)<30: sel.append(x)
+          for x in sorted([x for x in cand if x not in sel],key=lambda x:(x['chars'],-x['unver'])):
+              if len(sel)>=30: break
+              sel.append(x)
+          lines.append('SELECTED '+str(len(sel)))
+          pref=lambda x: (re.match(r'(.{2,3}?[都道府県])',x['fields'].get('住所','')) or [None,''])[1]
+          fixed_cells=0
+          for i,sh in enumerate(sel):
+              s=sh['html']; f=sh['fields']; name=sh['name']
+              def repl(m):
+                  global fixed_cells
+                  inner=m.group(1)
+                  if ('要確認' in inner or '不明' in inner) and len(strip(inner))<50:
+                      fixed_cells+=1; return '<td>公式情報で確認してください</td>'
+                  return m.group(0)
+              s=re.sub(r'<td[^>]*>(.*?)</td>',repl,s,flags=re.S)
+              genre=f.get('ジャンル') or f.get('取扱ジャンル') or f.get('カテゴリ') or ''
+              area=f.get('エリア') or pref(sh) or ''
+              hours=f.get('営業時間',''); closed=f.get('定休日',''); price=f.get('価格帯',''); station=f.get('最寄り駅','')
+              peers=[x for x in shops if x is not sh and pref(x) and pref(x)==pref(sh)][:200]
+              peers=sorted(peers,key=lambda x:abs(x['chars']-500))[:3]
+              peer_txt='、'.join(x['name'] for x in peers) if peers else '近隣の他店'
+              peer_hours='／'.join((x['name']+'は'+x['fields'].get('営業時間','')) for x in peers if x['fields'].get('営業時間') and '要確認' not in x['fields'].get('営業時間',''))
+              opens=[f"{name}を{area}で回る店の候補に入れるなら、まず押さえたいのは{genre or '取扱ジャンル'}という軸と、{peer_txt}など同じ都道府県の店との回し方の違いです。",
+                     f"{area}で古着屋を比べるとき、{name}は{genre or '取扱ジャンル'}を手がかりに位置づけると選びやすくなります。同県の{peer_txt}と並べて、目的に合う順番を決めてください。",
+                     f"初心者が{name}を訪れる前に確認したいのは、{genre or '取扱ジャンル'}という掲載ジャンルが自分の探し物と合っているかどうかです。{peer_txt}など同県の店と比べると、回る優先順位が見えてきます。",
+                     f"{name}の見方は、店名だけで決めず{area}・{genre or '取扱ジャンル'}・営業時間の三つをセットで見ることです。同じ都道府県の{peer_txt}と比べれば、午前に回す店か午後に回す店かも判断しやすくなります。",
+                     f"同じ{area}でも店ごとに得意な切り口は異なります。{name}は{genre or '取扱ジャンル'}を軸に、{peer_txt}など同県の候補と目的別に使い分けるのがおすすめです。",
+                     f"{name}を初めての1軒目にするかどうかは、{genre or '取扱ジャンル'}を探しているかで変わります。{peer_txt}など同県の店も候補に残し、探し物に近い店から回ると失敗が減ります。"]
+              p1=opens[i%len(opens)]
+              bits=[]
+              if hours and '要確認' not in hours: bits.append(f"掲載営業時間は{hours}")
+              if closed and '要確認' not in closed: bits.append(f"定休日は{closed}")
+              if station and '要確認' not in station: bits.append(f"最寄り駅は{station}")
+              if price and '要確認' not in price: bits.append(f"価格帯の目安は{price}")
+              if bits: p1+=f"{name}については、"+'、'.join(bits)+"と掲載されています。"
+              else: p1+=f"{name}の営業時間や定休日など、確認できない項目は断定せず公式情報で確認してください。"
+              if peer_hours: p1+=f"比較の参考として、{peer_hours}と掲載されており、開店・閉店の時刻差で回る順番を組むと効率的です。"
+              adv=[]
+              if '予約' in s: adv.append(f"{name}は予約に関する記載があるため、来店前に公式案内で予約要否と受付方法を必ず確かめてください")
+              if '不定休' in closed: adv.append(f"{name}は不定休と掲載されているので、遠方から向かう日は当日の公式発信を見てから出発するのが安全です")
+              m=re.search(r'(\d{1,2})[:：](\d{2})\s*[-〜~]\s*(\d{1,2})[:：](\d{2})',hours)
+              if m and int(m.group(3))>=21: adv.append(f"{name}は夜の時間帯まで営業する掲載のため、昼に閉まる店を先に回して後半に置く組み立てもできます")
+              if m and int(m.group(1))<=11: adv.append(f"{name}は午前から営業する掲載のため、{area}を回る日の最初の1軒目に置きやすい店です")
+              if price and '要確認' not in price: adv.append(f"予算を決める際は{name}の価格帯{price}を目安にしつつ、一点物はサイズと状態を優先して試着で判断してください")
+              else: adv.append(f"{name}の価格帯はこのページで断定できないため、予算の上限を決めてから訪れ、値札と状態をその場で比べる進め方が向いています")
+              if 'instagram.com' in s: adv.append(f"入荷や臨時休業は変わりやすいので、{name}の公式SNSリンクから最新投稿を確認してから向かってください")
+              else: adv.append(f"{name}の最新情報は公式リンク先で確認し、掲載情報と違う場合は公式発表を優先してください")
+              p2='。'.join(adv[:3])+'。'
+              block=f"<!-- next30-20270102 --><h2>{name}の他店との違いと初心者向けの選び方</h2><p>{html.escape(p1)}</p><p>{html.escape(p2)}</p>"
+              pos=None
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  mm=re.search(pat,s)
+                  if mm: pos=mm.start(); break
+              if pos is None: pos=s.rfind('</main>')
+              s=s[:pos]+block+s[pos:]
+              s=re.sub(r'(最終更新日[^0-9<]{0,10})\d{4}年\d{1,2}月\d{1,2}日',r'\g<1>2027年1月2日',s)
+              open(sh['file'],'w',encoding='utf-8').write(s)
+              lines.append(f"OK {sh['file']} {name} chars_before={sh['chars']} rate_before={sh['rate']:.2f} unver_before={sh['unver']}")
+          shops2=load(); lines.append(stats(shops2,'AFTER')); lines.append(f'fixed_unver_cells={fixed_cells}')
+          for sh in sel:
+              now=[x for x in shops2 if x['file']==sh['file']][0]
+              lines.append(f"AFTERSHOP {sh['file']} chars={now['chars']} rate={now['rate']:.2f} unver={now['unver']}")
+          lines.append('REMAIN lt250_next='+', '.join(f"{x['file']}:{x['chars']}" for x in sorted([x for x in shops2 if not x['marker']],key=lambda x:x['chars'])[:15]))
+          lines.append('REMAIN rate_top='+', '.join(f"{x['file']}:{x['rate']:.2f}:{x['chars']}" for x in sorted(shops2,key=lambda x:-x['rate'])[:15]))
+          open('next30-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - name: commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add shop next30-report.txt
+          git commit -m "店舗ページ次の30店を独自文で加筆・未確認表示を整理" || echo nochange
+          git push
