@@ -1,0 +1,46 @@
+BEFORE shops=1745 lt250=85 rate20=112 rate40=19 selected=41
+OK shop/peace-town-gifu-nagara.html chars 194->381 rate 0.27->0.14
+OK shop/38clothing.html chars 195->393 rate 0.27->0.13
+OK shop/aura-clothing-antiques.html chars 195->386 rate 0.27->0.19
+OK shop/ruin-tenma.html chars 195->359 rate 0.27->0.15
+OK shop/tsutenkaku-drip-shinsekai.html chars 196->360 rate 0.27->0.15
+OK shop/amore-vintage-omotesando.html chars 196->398 rate 0.00->0.00
+OK shop/monique-vintage-matsumoto.html chars 198->383 rate 0.27->0.14
+OK shop/pilz-gifu.html chars 198->400 rate 0.27->0.18
+OK shop/content-vintage-sumadera.html chars 199->387 rate 0.27->0.14
+OK shop/dig-time-aomori.html chars 199->372 rate 0.27->0.14
+OK shop/mellow-urayasu.html chars 199->408 rate 0.27->0.13
+OK shop/slow-living-ibaraki.html chars 199->356 rate 0.27->0.15
+OK shop/fogtownmarket.html chars 200->396 rate 0.27->0.13
+OK shop/orange-vintage-taisho.html chars 200->359 rate 0.27->0.15
+OK shop/butterfly-tsudanuma.html chars 201->405 rate 0.26->0.18
+OK shop/crazy-about-sanjo.html chars 201->374 rate 0.26->0.14
+OK shop/knock-on-wood-handa.html chars 201->389 rate 0.26->0.19
+OK shop/big-time-umeda-nu-chayamachi.html chars 202->354 rate 0.26->0.15
+OK shop/selfurugi-isesaki.html chars 203->393 rate 0.26->0.13
+OK shop/next51-mikunigaoka.html chars 204->386 rate 0.26->0.14
+OK shop/petwhac-yokkaichi.html chars 205->367 rate 0.26->0.14
+OK shop/yotte-hirakata.html chars 205->375 rate 0.26->0.14
+OK shop/babydoll-wakayama.html chars 206->425 rate 0.26->0.17
+OK shop/row-used-clothing-tamatsukuri.html chars 206->395 rate 0.26->0.13
+OK shop/blue-valentine-kasukabe.html chars 208->411 rate 0.25->0.13
+OK shop/top-of-the-hill-machida.html chars 210->367 rate 0.25->0.14
+OK shop/vehicle-kitami.html chars 211->396 rate 0.25->0.13
+OK shop/hood-vintage-itoshima.html chars 213->434 rate 0.25->0.17
+OK shop/ours-kitajima.html chars 216->384 rate 0.00->0.00
+OK shop/becky-used-room-minami.html chars 221->362 rate 0.00->0.00
+OK shop/selfish-kitajima.html chars 221->381 rate 0.00->0.00
+OK shop/lvmy-lnd-nakano.html chars 221->399 rate 0.00->0.00
+OK shop/mos-blue-nakano.html chars 221->397 rate 0.00->0.00
+OK shop/recycle-boutique-abc-nakano.html chars 222->402 rate 0.00->0.00
+OK shop/new-york-joe-kichijoji.html chars 229->384 rate 0.00->0.00
+OK shop/against-the-vintage-ito.html chars 227->439 rate 0.23->0.12
+OK shop/too-tsuruga.html chars 246->394 rate 0.00->0.00
+OK shop/trefac-style-nakano-minamiguchi.html chars 244->412 rate 0.00->0.00
+OK shop/mos-green-nakano.html chars 245->433 rate 0.00->0.00
+OK shop/furugiya-log-izumo-otsu.html chars 246->411 rate 0.22->0.18
+OK shop/jankys-sakata.html chars 247->403 rate 0.21->0.18
+AFTER shops=1745 lt250=44 rate20=82 rate40=19 median=441
+REMAIN lt250_next=shop/ragtag-fukuoka-parco.html:182, shop/replay-toyonaka.html:182, shop/shiro-vintage-himeji.html:182, shop/taian-toyonaka.html:182, shop/ulc-basic-supply-komagome.html:182, shop/used-clothing-asow.html:182, shop/yard-warehouse-nakatsugawa.html:182, shop/abocado-nipponbashi.html:183, shop/choice-akashi.html:183, shop/georgiabird-himeji-ekimae.html:183, shop/io-port-kurobe.html:183, shop/mood-mibu.html:183, shop/redlight-obihiro.html:183, shop/reo-vintage-kitasenju.html:183, shop/school-bus-itoshima.html:183
+SITEMAP total=2264 commits_today=431 changed_html_today=1306 changed_in_sitemap=1224 updated_to_today=26 already_today=1198 reverted_false_today=0 final_today_lastmod=1224
+REVERTED 
