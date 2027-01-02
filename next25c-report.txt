@@ -1,0 +1,31 @@
+BEFORE shops=1745 lt250=198 rate20=216 rate40=19 selected=25
+OK shop/glean-kisarazu.html chars 176->398 rate 0.30->0.13
+OK shop/gulim-isesaki.html chars 176->362 rate 0.30->0.15
+OK shop/hinome-ueda.html chars 176->376 rate 0.30->0.14
+OK shop/hipbone-slim-okayama.html chars 176->380 rate 0.30->0.14
+OK shop/kaede-chofu.html chars 176->372 rate 0.30->0.14
+OK shop/neoteny-kuramae.html chars 176->362 rate 0.30->0.15
+OK shop/shushubell-sendai.html chars 176->378 rate 0.30->0.14
+OK shop/suzukino-inage.html chars 176->377 rate 0.30->0.14
+OK shop/tokyo-furugi-ogaki.html chars 176->351 rate 0.30->0.15
+OK shop/you-look-good-kyoto.html chars 176->381 rate 0.30->0.14
+OK shop/maison-de-vii-daikanyama.html chars 176->404 rate 0.00->0.00
+OK shop/ama-fukuya-himeji.html chars 177->402 rate 0.30->0.13
+OK shop/clout-ashiya.html chars 177->384 rate 0.30->0.14
+OK shop/gleeful-kashiwa.html chars 177->365 rate 0.30->0.15
+OK shop/gracier-ekoda.html chars 177->403 rate 0.30->0.13
+OK shop/junintoiro-takaoka.html chars 177->366 rate 0.30->0.14
+OK shop/marukin-store-kagawa.html chars 177->368 rate 0.30->0.14
+OK shop/nowayhome-kameido.html chars 177->381 rate 0.30->0.14
+OK shop/rc-one-alcyone.html chars 177->410 rate 0.30->0.13
+OK shop/shouten-oshu.html chars 177->377 rate 0.30->0.14
+OK shop/after-phase-kanazawa.html chars 178->377 rate 0.30->0.14
+OK shop/alternative-hiragishi.html chars 178->409 rate 0.30->0.13
+OK shop/blu-mishima.html chars 178->375 rate 0.30->0.14
+OK shop/doremi-nara.html chars 178->386 rate 0.30->0.14
+OK shop/hut-vintage-tsu.html chars 178->372 rate 0.30->0.14
+AFTER shops=1745 lt250=173 rate20=192 rate40=19 median=441
+REMAIN lt250_next=shop/louise-sapporo.html:178, shop/mimizuku-onomichi.html:178, shop/mushroom-yahiko.html:178, shop/offhouse-nara-kashiwagi.html:178, shop/old-rocket-oshu.html:178, shop/part-of-town-isesaki.html:178, shop/shamrock-kashiwa.html:178, shop/antonio-inage.html:179, shop/cobbles-kurashiki.html:179, shop/furugi-souko-yonezawa.html:179, shop/overheat-nishinomiya.html:179, shop/press-suzuka.html:179, shop/raggate-vintage-neyagawa.html:179, shop/sanbiki-no-koneko-hiroshima.html:179, shop/second-street.html:179
+REMAIN rate_top=shop/louise-sapporo.html:0.30:178, shop/mimizuku-onomichi.html:0.30:178, shop/mushroom-yahiko.html:0.30:178, shop/offhouse-nara-kashiwagi.html:0.30:178, shop/old-rocket-oshu.html:0.30:178, shop/part-of-town-isesaki.html:0.30:178, shop/shamrock-kashiwa.html:0.30:178, shop/antonio-inage.html:0.30:179, shop/cobbles-kurashiki.html:0.30:179, shop/furugi-souko-yonezawa.html:0.30:179, shop/overheat-nishinomiya.html:0.30:179, shop/press-suzuka.html:0.30:179, shop/raggate-vintage-neyagawa.html:0.30:179, shop/second-street.html:0.30:179, shop/us-tokyo-sangenjaya.html:0.30:179
+SITEMAP total=2264 commits_today_incl_workflows=418 changed_html_today=1223 changed_in_sitemap=1141 updated_to_today=14 already_today=1127 reverted_false_today=0 final_today_lastmod=1141
+REVERTED 
