@@ -1,0 +1,85 @@
+DATA index.html dq=1727 sq=0 total=1727
+DATA pref {'東京都': 398, '山形県': 20, '愛媛県': 20, '神奈川県': 162, '千葉県': 27, '大阪府': 83, '愛知県': 58, '京都府': 31, '福岡県': 43, '兵庫県': 40, '北海道': 41, '宮城県': 36, '広島県': 35, '岡山県': 20, '静岡県': 22, '新潟県': 26, '石川県': 22, '沖縄県': 23, '埼玉県': 31, '青森県': 21, '岩手県': 21, '秋田県': 20, '福島県': 20, '茨城県': 21, '栃木県': 21, '群馬県': 21, '富山県': 21, '福井県': 21, '山梨県': 25, '長野県': 21, '岐阜県': 21, '三重県': 20, '滋賀県': 22, '奈良県': 20, '和歌山県': 20, '鳥取県': 20, '島根県': 20, '山口県': 23, '徳島県': 20, '香川県': 23, '高知県': 19, '佐賀県': 19, '長崎県': 21, '熊本県': 27, '大分県': 20, '宮崎県': 21, '鹿児島県': 20}
+DATA context ead" aria-hidden="true"><b>MENU</b><span>FURUGIYA DATABASE</span></div><a href="#top">トップ</a><a href="#prefectures">都道府県から探す</a><a href="#guide">エリアガイド</a><a href="#genre">ジャンル別に探す</a><a href="column.html">コラム</a><a href="links.html">全リンク</a><a href="shops.html">お店紹介</a><a href="guide.html">はじめてガイド</a><a href="meguri.html">巡りプランナー</a><a href="shind
+DATA shops.html dq=1727 sq=0 total=1727
+PREF 愛知県 headline=58 distinctShopLinks=58 data=58
+PREF 秋田県 headline=20 distinctShopLinks=20 data=20
+PREF 青森県 headline=21 distinctShopLinks=21 data=21
+PREF 千葉県 headline=27 distinctShopLinks=27 data=27
+PREF 愛媛県 headline=20 distinctShopLinks=20 data=20
+PREF 福井県 headline=21 distinctShopLinks=21 data=21
+PREF 福岡県 headline=43 distinctShopLinks=43 data=43
+PREF 福島県 headline=20 distinctShopLinks=20 data=20
+PREF 岐阜県 headline=21 distinctShopLinks=21 data=21
+PREF 群馬県 headline=21 distinctShopLinks=21 data=21
+PREF 広島県 headline=35 distinctShopLinks=35 data=35
+PREF 北海道 headline=41 distinctShopLinks=41 data=41
+PREF 兵庫県 headline=40 distinctShopLinks=40 data=40
+PREF 茨城県 headline=21 distinctShopLinks=21 data=21
+PREF 石川県 headline=22 distinctShopLinks=22 data=22
+PREF 岩手県 headline=21 distinctShopLinks=21 data=21
+PREF 香川県 headline=23 distinctShopLinks=23 data=23
+PREF 鹿児島県 headline=20 distinctShopLinks=20 data=20
+PREF 神奈川県 headline=162 distinctShopLinks=156 data=162
+PREF 高知県 headline=19 distinctShopLinks=19 data=19
+PREF 熊本県 headline=27 distinctShopLinks=27 data=27
+PREF 京都府 headline=31 distinctShopLinks=31 data=31
+PREF 三重県 headline=20 distinctShopLinks=20 data=20
+PREF 宮城県 headline=36 distinctShopLinks=36 data=36
+PREF 宮崎県 headline=21 distinctShopLinks=21 data=21
+PREF 長野県 headline=21 distinctShopLinks=21 data=21
+PREF 長崎県 headline=21 distinctShopLinks=21 data=21
+PREF 奈良県 headline=20 distinctShopLinks=20 data=20
+PREF 新潟県 headline=26 distinctShopLinks=26 data=26
+PREF 大分県 headline=20 distinctShopLinks=20 data=20
+PREF 岡山県 headline=20 distinctShopLinks=20 data=20
+PREF 沖縄県 headline=23 distinctShopLinks=23 data=23
+PREF 大阪府 headline=83 distinctShopLinks=83 data=83
+PREF 佐賀県 headline=19 distinctShopLinks=19 data=19
+PREF 埼玉県 headline=31 distinctShopLinks=31 data=31
+PREF 滋賀県 headline=22 distinctShopLinks=22 data=22
+PREF 島根県 headline=20 distinctShopLinks=20 data=20
+PREF 静岡県 headline=22 distinctShopLinks=22 data=22
+PREF 栃木県 headline=21 distinctShopLinks=21 data=21
+PREF 徳島県 headline=20 distinctShopLinks=20 data=20
+PREF 東京都 headline=398 distinctShopLinks=398 data=398
+PREF 鳥取県 headline=20 distinctShopLinks=20 data=20
+PREF 富山県 headline=21 distinctShopLinks=21 data=21
+PREF 和歌山県 headline=20 distinctShopLinks=20 data=20
+PREF 山形県 headline=20 distinctShopLinks=20 data=20
+PREF 山口県 headline=23 distinctShopLinks=23 data=23
+PREF 山梨県 headline=25 distinctShopLinks=25 data=25
+AREA area/kanagawa-sagamihara.html headline=13 distinct=0 h1=相模原の古着屋（13店）
+COLUMN column/akita-recommend.html title=10 hayami=['10'] tableRows=12 shopRows=9 numbered=10 alt=[] strict=['10', '10', '10'] svg=[]
+COLUMN column/aomori-recommend.html title=10 hayami=['10'] tableRows=12 shopRows=9 numbered=10 alt=[] strict=['10', '10', '10'] svg=[]
+COLUMN column/beginner.html title=5 hayami=[] tableRows=0 shopRows=0 numbered=0 alt=[] strict=[] svg=[]
+COLUMN column/chiba-kisarazu-recommend.html title=3 hayami=['3'] tableRows=6 shopRows=1 numbered=3 alt=[] strict=['3', '3', '3'] svg=[]
+COLUMN column/chiba-matsudo-recommend.html title=3 hayami=['3'] tableRows=6 shopRows=1 numbered=3 alt=[] strict=['3', '3', '3'] svg=[]
+COLUMN column/chiba-recommend.html title=10 hayami=['10'] tableRows=12 shopRows=9 numbered=10 alt=[] strict=['10', '10', '10'] svg=[]
+COLUMN column/hiroshima-onomichi-recommend.html title=3 hayami=['3'] tableRows=5 shopRows=2 numbered=3 alt=[] strict=['3', '3', '3'] svg=[]
+COLUMN column/hiroshima-recommend.html title=12 hayami=[] tableRows=0 shopRows=0 numbered=10 alt=['12'] strict=['10'] svg=['10']
+COLUMN column/ikebukuro-recommend.html title=10 hayami=[] tableRows=0 shopRows=0 numbered=0 alt=['10'] strict=['10'] svg=[]
+COLUMN column/iwate-oshu-recommend.html title=5 hayami=['5'] tableRows=8 shopRows=3 numbered=5 alt=[] strict=['5', '5', '5'] svg=[]
+COLUMN column/kichijoji-recommend.html title=18 hayami=[] tableRows=0 shopRows=0 numbered=0 alt=[] strict=[] svg=[]
+COLUMN column/kitasenju-recommend.html title=3 hayami=['3'] tableRows=6 shopRows=1 numbered=3 alt=[] strict=['3', '3', '3'] svg=[]
+COLUMN column/kochi-recommend.html title=10 hayami=['10'] tableRows=12 shopRows=9 numbered=10 alt=['10'] strict=['10', '10', '10'] svg=['10']
+COLUMN column/kyoto-teramachi-recommend.html title=4 hayami=['4'] tableRows=6 shopRows=3 numbered=4 alt=[] strict=['4', '4', '4'] svg=[]
+COLUMN column/mie-suzuka-recommend.html title=3 hayami=['3'] tableRows=5 shopRows=2 numbered=3 alt=[] strict=['3', '3', '3'] svg=[]
+COLUMN column/mie-tsu-recommend.html title=5 hayami=['5'] tableRows=8 shopRows=3 numbered=5 alt=[] strict=['5', '5', '5'] svg=[]
+COLUMN column/mito-recommend.html title=10 hayami=['10'] tableRows=12 shopRows=9 numbered=10 alt=['10'] strict=['10', '10', '10'] svg=['10']
+COLUMN column/miyagi-furukawa-recommend.html title=3 hayami=['3'] tableRows=6 shopRows=1 numbered=3 alt=[] strict=['3', '3', '3'] svg=[]
+COLUMN column/morioka-recommend.html title=10 hayami=['10'] tableRows=12 shopRows=9 numbered=10 alt=[] strict=['10', '10', '10'] svg=[]
+COLUMN column/nagasaki-recommend.html title=10 hayami=['10'] tableRows=14 shopRows=5 numbered=6 alt=[] strict=['10', '10', '10'] svg=[]
+COLUMN column/niigata-furumachi-recommend.html title=10 hayami=['10'] tableRows=12 shopRows=9 numbered=10 alt=['10'] strict=['10', '10', '10'] svg=['10']
+COLUMN column/saga-recommend.html title=10 hayami=['10'] tableRows=13 shopRows=6 numbered=7 alt=[] strict=['10', '10', '10'] svg=[]
+COLUMN column/sagamihara-recommend.html title=13 hayami=['13'] tableRows=13 shopRows=13 numbered=0 alt=[] strict=[] svg=[]
+COLUMN column/sangenjaya-recommend.html title=3 hayami=['3'] tableRows=5 shopRows=2 numbered=3 alt=[] strict=['3', '3', '3'] svg=[]
+COLUMN column/sapporo-susukino-recommend.html title=3 hayami=['3'] tableRows=6 shopRows=1 numbered=3 alt=[] strict=['3', '3', '3'] svg=[]
+COLUMN column/shiga-omihachiman-recommend.html title=5 hayami=['5'] tableRows=7 shopRows=4 numbered=5 alt=[] strict=['5', '5', '5'] svg=[]
+COLUMN column/shiga-ritto-recommend.html title=3 hayami=['3'] tableRows=5 shopRows=2 numbered=3 alt=[] strict=['3', '3', '3'] svg=[]
+COLUMN column/shimane-izumo-recommend.html title=8 hayami=['8'] tableRows=11 shopRows=6 numbered=8 alt=[] strict=['8', '8', '8'] svg=[]
+COLUMN column/shinjuku-recommend.html title=11 hayami=['3'] tableRows=23 shopRows=3 numbered=3 alt=[] strict=['3', '3', '3'] svg=[]
+COLUMN column/tochigi-oyama-recommend.html title=4 hayami=['4'] tableRows=7 shopRows=2 numbered=4 alt=[] strict=['4', '4', '4'] svg=[]
+COLUMN column/utsunomiya-recommend.html title=10 hayami=['10'] tableRows=12 shopRows=9 numbered=10 alt=['10'] strict=['10', '10', '10'] svg=['10']
+COLUMN column/wakayama-recommend.html title=10 hayami=['10'] tableRows=12 shopRows=9 numbered=10 alt=['10'] strict=['10', '10', '10'] svg=['10']
+COLUMN column/yamagata-sakata-recommend.html title=4 hayami=['4'] tableRows=9 shopRows=1 numbered=4 alt=[] strict=['4', '4', '4'] svg=[]
