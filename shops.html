@@ -153,7 +153,7 @@ var RULES=[["スニーカー",/スニーカー/],["ヴィンテージ",/ヴィ�
 function tags(d){var out=[];RULES.forEach(function(r){if(out.length<3&&r[1].test(d[3]))out.push(r[0]);});return out.length?out:["古着"];}
 var LINES={"高円寺": ["中央線", "#F15A22", "#fff"], "中野": ["中央線", "#F15A22", "#fff"], "阿佐ヶ谷": ["中央線", "#F15A22", "#fff"], "西荻窪": ["中央線", "#F15A22", "#fff"], "吉祥寺": ["中央線", "#F15A22", "#fff"], "国分寺": ["中央線", "#F15A22", "#fff"], "立川": ["中央線", "#F15A22", "#fff"], "八王子": ["中央線", "#F15A22", "#fff"], "下北沢": ["小田急線", "#2A6EBB", "#fff"], "町田": ["小田急線", "#2A6EBB", "#fff"], "経堂": ["小田急線", "#2A6EBB", "#fff"], "豪徳寺": ["小田急線", "#2A6EBB", "#fff"], "原宿": ["山手線", "#80C241", "#fff"], "渋谷": ["山手線", "#80C241", "#fff"], "池袋": ["山手線", "#80C241", "#fff"], "新宿": ["山手線", "#80C241", "#fff"], "恵比寿": ["山手線", "#80C241", "#fff"], "高田馬場": ["山手線", "#80C241", "#fff"], "上野": ["山手線", "#80C241", "#fff"], "日暮里": ["山手線", "#80C241", "#fff"], "巣鴨": ["山手線", "#80C241", "#fff"], "大塚": ["山手線", "#80C241", "#fff"], "駒込": ["山手線", "#80C241", "#fff"], "中目黒": ["東急東横線", "#DA0442", "#fff"], "祐天寺": ["東急東横線", "#DA0442", "#fff"], "代官山": ["東急東横線", "#DA0442", "#fff"], "学芸大学": ["東急東横線", "#DA0442", "#fff"], "自由が丘": ["東急東横線", "#DA0442", "#fff"], "調布": ["京王線", "#DD0077", "#fff"], "笹塚": ["京王線", "#DD0077", "#fff"], "明大前": ["京王線", "#DD0077", "#fff"], "府中": ["京王線", "#DD0077", "#fff"], "浅草": ["銀座線", "#FF9500", "#fff"], "京橋": ["銀座線", "#FF9500", "#fff"], "清澄白河": ["大江戸線", "#B6007A", "#fff"], "三軒茶屋": ["東急田園都市線", "#00A040", "#fff"], "北千住": ["常磐線", "#00B261", "#fff"], "千駄木": ["千代田線", "#009944", "#fff"], "綾瀬": ["千代田線", "#009944", "#fff"], "江古田": ["西武池袋線", "#EE7B1A", "#fff"], "東久留米": ["西武池袋線", "#EE7B1A", "#fff"], "蒲田": ["京浜東北線", "#00B2E5", "#fff"], "赤羽": ["京浜東北線", "#00B2E5", "#fff"], "王子": ["京浜東北線", "#00B2E5", "#fff"], "錦糸町": ["総武線", "#FFD400", "#333"], "亀戸": ["総武線", "#FFD400", "#333"], "千駄ヶ谷": ["総武線", "#FFD400", "#333"], "平井": ["総武線", "#FFD400", "#333"], "三ノ輪": ["日比谷線", "#9FA0A0", "#fff"], "蔵前": ["浅草線", "#E85298", "#fff"], "十条": ["埼京線", "#00AC9A", "#fff"], "成増": ["東武東上線", "#0F6CC6", "#fff"]};
 function card(d){
- var sp=SHOP_PAGES[d[0]+"|"+d[2]];
+ var sp=(SHOP_PAGES[d[0]+"|"+d[2]]||SHOP_PAGES[d[0]]);
  var map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d[0]+" "+(d[4]||(d[1]+" "+d[2])));
  var prefLink=PREF_SLUG[d[1]]?'<a class="pref-link" href="'+PREF_SLUG[d[1]]+'.html">'+esc(d[1])+'の古着屋</a>':"";
  var L=(d[1]==="東京都"&&LINES[d[2]])||null;var PL=(d[1]==="沖縄県"&&d[2]==="那覇");
@@ -231,7 +231,7 @@ if(!btn||typeof DATA==='undefined')return;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 btn.addEventListener('click',function(){
   var d=DATA[Math.floor(Math.random()*DATA.length)];
-  var sp=(typeof SHOP_PAGES!=='undefined')?SHOP_PAGES[d[0]+'|'+d[2]]:null;
+  var sp=(typeof SHOP_PAGES!=='undefined')?(SHOP_PAGES[d[0]+'|'+d[2]]||SHOP_PAGES[d[0]]):null;
   var q=encodeURIComponent(d[0]+' '+(d[4]||(d[1]+' '+d[2])));
   box.innerHTML='<div class="pick-card'+((d[1]==="東京都"&&LINES[d[2]])?' lineframe':((d[1]==="沖縄県"&&d[2]==="那覇")?' plane':''))+'" style="'+((d[1]==="東京都"&&LINES[d[2]])?'--lc:'+LINES[d[2]][1]+';':'')+'background:#faf6ec;color:#191d23;border-radius:16px;padding:16px '+(((d[1]==="東京都"&&LINES[d[2]])||(d[1]==="沖縄県"&&d[2]==="那覇"))?'70px':'18px')+' 16px 18px;border:3px solid '+((d[1]==="東京都"&&LINES[d[2]])?LINES[d[2]][1]:((d[1]==="沖縄県"&&d[2]==="那覇")?"#00a6c8":"#C9A86A"))+'">'
     +'<span style="color:#c22f1d;font-weight:800;font-size:.8rem">'+esc(d[1])+'・'+esc(d[2])+'</span>'
