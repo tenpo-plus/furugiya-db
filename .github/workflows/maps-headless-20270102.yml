@@ -1,0 +1,39 @@
+name: maps headless 2027-01-02
+on:
+  push:
+    paths: ['.github/workflows/maps-headless-20270102.yml']
+permissions: {contents: write}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          which google-chrome chromium chromium-browser google-chrome-stable || true
+          python3 - <<'PY'
+          import re,html,urllib.parse,subprocess,shutil
+          chrome=shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser') or shutil.which('google-chrome-stable')
+          rows=[]
+          for line in open('hours-missing-0.txt',encoding='utf-8'):
+              m=re.search(r'(shop/\S+\.html) \| (.*?) \| (.*?) \| hours=.* \| (https?://\S+)',line)
+              if m: rows.append(m.groups())
+          out=[f'chrome={chrome}']
+          for f,name,addr,url in [rows[0],rows[3],rows[4],rows[10],rows[20],rows[30]]:
+              url=urllib.parse.quote(html.unescape(url),safe=':/?&=+%')
+              try:
+                  p=subprocess.run([chrome,'--headless=new','--no-sandbox','--disable-gpu','--lang=ja-JP','--virtual-time-budget=15000','--dump-dom',url],capture_output=True,text=True,timeout=60)
+                  data=p.stdout
+              except Exception as e:
+                  out.append(f'{f} {name} ERROR {e}'); continue
+              txt=re.sub(r'<script.*?</script>|<style.*?</style>',' ',data,flags=re.S)
+              txt=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',txt)))
+              out.append(f'{f} | {name} | domlen={len(data)} textlen={len(txt)}')
+              for kw in ['営業時間','曜日','閉業','午前','午後','定休日','営業中','営業時間外']:
+                  ms=list(re.finditer(kw,txt)); out.append(f'  {kw}={len(ms)}')
+                  for m in ms[:2]: out.append('    '+txt[max(0,m.start()-80):m.start()+240])
+          open('maps-headless-report.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add maps-headless-report.txt; git commit -m 'maps headless report' || echo nochange; git push
