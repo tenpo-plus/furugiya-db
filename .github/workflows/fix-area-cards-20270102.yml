@@ -1,0 +1,75 @@
+name: fix-area-cards-20270102
+on: {push: {paths: ['.github/workflows/fix-area-cards-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,glob,html
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read()
+          wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          clean=lambda s:html.unescape(re.sub(r'<[^>]+>',' ',s)).split()
+          rep=[];actual={}
+          for af in sorted(glob.glob('area/*.html')):
+           t=rd(af);arts=len(re.findall(r'<article[ >]',t))
+           m=re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S);h=' '.join(clean(m.group(1))) if m else ''
+           mm=re.search(r'（(\d+)店）',h);h1=int(mm.group(1)) if mm else None
+           actual[af]=(arts,h1,h)
+           if h1 is not None and arts and h1!=arts:rep.append(f'AREA_H1_MISMATCH {af} h1={h1} articles={arts}')
+          def section(t):
+           m=re.search(r'エリアから探す.*?</h2>',t,re.S)
+           if not m:return None
+           n=re.search(r'<h2[ >]',t[m.end():]);end=m.end()+(n.start() if n else len(t))
+           return m.end(),end
+          def cards(sec):
+           return list(re.finditer(r'<a\b[^>]*href="(area/[^"]+\.html)"[^>]*>(.*?)</a>',sec,re.S))
+          total=0;fixed=0
+          for pf in sorted(glob.glob('*.html')):
+           t=rd(pf);s=section(t)
+           if not s:continue
+           a,b=s;sec=t[a:b];orig=sec
+           # remove plain text links added previously
+           sec2=re.sub(r'<p class="area-guide-links">.*?</p>','',sec,flags=re.S)
+           if sec2!=sec:rep.append(f'REMOVE_TEXTLINK {pf}');sec=sec2
+           # clone card for sagamihara / kichijoji if missing as card
+           for target,name in [('area/kanagawa-sagamihara.html','相模原'),('area/tokyo-kichijoji.html','吉祥寺')]:
+            if pf==target.split('/')[1].split('-')[0]+'.html' and target not in sec:
+             cs=cards(sec);assert cs,pf
+             src=cs[2] if len(cs)>2 else cs[0];clone=src.group(0)
+             toks=clean(src.group(2));oldname=toks[1] if len(toks)>1 else toks[0]
+             cnt=actual[target][0] or actual[target][1]
+             clone=clone.replace(src.group(1),target).replace(oldname,name)
+             clone=re.sub(r'\d+店',f'{cnt}店',clone,count=1)
+             # strip any background photo so it is a plain color card like neighbours
+             clone=re.sub(r'background-image\s*:[^;"}]+;?','',clone)
+             clone=re.sub(r'<img[^>]*>','',clone)
+             sec=sec[:cs[0].start()]+clone+sec[cs[0].start():]
+             rep.append(f'CARD_ADD {pf} {name} {cnt}店 clone_from={src.group(1)} html={clone[:300]}')
+           # fix counts of all area cards in section (reverse order)
+           for m in reversed(cards(sec)):
+            href,inner=m.group(1),m.group(2);toks=clean(inner)
+            cm=re.search(r'(\d+)店',inner)
+            if not cm or href not in actual:continue
+            total+=1;arts,h1,h=actual[href];cnt=arts or h1
+            if cnt and int(cm.group(1))!=cnt:
+             newinner=inner[:cm.start()]+f'{cnt}店'+inner[cm.end():]
+             sec=sec[:m.start(2)]+newinner+sec[m.end(2):];fixed+=1
+             rep.append(f'CARD_FIX {pf} {href} {toks} {cm.group(1)}->{cnt} (articles={arts} h1={h1})')
+           if sec!=orig:
+            t=t[:a]+sec+t[b:];wr(pf,t)
+          # kanagawa intro hiratsuka count
+          t=rd('kanagawa.html');cnt=actual.get('area/kanagawa-hiratsuka.html',(None,None))[0]
+          if cnt:
+           t2=re.sub(r'平塚（\d+店）',f'平塚（{cnt}店）',t,count=1)
+           rep.append(f'kanagawa intro hiratsuka->{cnt} changed={t2!=t}');wr('kanagawa.html',t2)
+          rep.insert(0,f'cards_checked={total} cards_fixed={fixed}')
+          wr('area-cards-report.txt',chr(10).join(rep));print(chr(10).join(rep))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '相模原・吉祥寺エリアカード化とエリアカード店数修正 2027-01-02'
+          git pull --rebase origin main || true;git push
