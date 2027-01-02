@@ -1,0 +1,30 @@
+name: run-counts2-20270102
+on:
+  push:
+    paths: ['.github/workflows/run-counts2-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run extracted audit script
+        run: |
+          python3 - <<'PY'
+          import textwrap,shutil,os
+          p='.github/workflows/audit-counts2-20270102.yml/audit-counts2-20270102.yml'
+          lines=open(p,encoding='utf-8').read().splitlines()
+          a=[i for i,l in enumerate(lines) if "python3 - <<'PY'" in l][0]+1
+          b=[i for i,l in enumerate(lines) if l.strip()=='PY'][0]
+          code=textwrap.dedent('\n'.join(lines[a:b]))
+          exec(compile(code,'audit','exec'))
+          shutil.rmtree('.github/workflows/audit-counts2-20270102.yml',ignore_errors=True)
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Audit and fix shop counts in columns and sitewide"
+          git push
