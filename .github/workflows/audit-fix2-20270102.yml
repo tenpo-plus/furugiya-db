@@ -1,0 +1,87 @@
+name: audit-fix2-20270102
+on: {push: {paths: ['.github/workflows/audit-fix2-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,glob,html,textwrap
+          from collections import Counter
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read();wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          clean=lambda s:html.unescape(re.sub(r'<[^>]+>',' ',s))
+          rep=[]
+          def shoparts(t):return sum(1 for x in re.findall(r'<article\b.*?</article>',t,re.S) if 'Googleマップ' in x or '店舗ページ' in x)
+          def h1cnt(t):
+           m=re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S);h=clean(m.group(1)).strip() if m else ''
+           mm=re.search(r'（(\d+)店）',h);return h,int(mm.group(1)) if mm else None
+          # column total label
+          cols=len(glob.glob('column/*.html'));cnt=0
+          for f in glob.glob('**/*.html',recursive=True):
+           t=rd(f);t2=re.sub(r'全[\d,]+本',f'全{cols}本',t)
+           if t2!=t:wr(f,t2);cnt+=1
+          rep.append(f'column total->{cols} files={cnt}')
+          ct=rd('column.html')
+          rep.append('column.html category/region numbers: '+str(re.findall(r'[^<>]{0,20}\d+\s*(?:本|件)',clean(ct))[:60]))
+          # genre counts: actual articles, fix top + genre h1/title numbers
+          idx=rd('index.html')
+          for f in sorted(glob.glob('genre/*.html')):
+           t=rd(f);h,n=h1cnt(t);arts=shoparts(t);rep.append(f'GENRE {f} h1={n} articles={arts} title={h}')
+           if arts and n!=arts:
+            t2=re.sub(r'（\d+店）',f'（{arts}店）',t);t2=re.sub(r'(\d+)店',f'{arts}店',t2,count=2);wr(f,t2);rep.append(f' genre h1 fix {n}->{arts}')
+           # top link count
+           def repl(m):
+            inner=m.group(2);new=re.sub(r'\d+店',f'{arts}店',inner,count=1);return m.group(1)+new+'</a>'
+           idx2=re.sub(r'(<a\b[^>]*href="'+re.escape(f)+r'"[^>]*>)(.*?)</a>',repl,idx,flags=re.S)
+           if idx2!=idx:rep.append(f' top genre link {f} ->{arts}');idx=idx2
+          wr('index.html',idx)
+          # pref/area h1 vs articles detailed
+          for pat in ['*.html','area/*.html']:
+           for f in sorted(glob.glob(pat)):
+            h,n=h1cnt(rd(f));a=shoparts(rd(f))
+            if n and a and n!=a:rep.append(f'H1_MISMATCH {f} h1={n} articles={a} {h}')
+          # sitemap dedupe/add/remove
+          sm=rd('sitemap.xml');urls=re.findall(r'<url>.*?</url>',sm,re.S);seen=set();keep=[];removed=[]
+          htmlfiles=set(glob.glob('**/*.html',recursive=True))
+          for u in urls:
+           m=re.search(r'<loc>([^<]+)</loc>',u);loc=m.group(1) if m else ''
+           path=re.sub(r'^https://furugiya-db\.com/?','',loc) or 'index.html'
+           if loc in seen or path not in htmlfiles:removed.append(loc);continue
+           seen.add(loc);keep.append(u)
+          added=[]
+          for f in sorted(htmlfiles):
+           if f=='404.html':continue
+           loc='https://furugiya-db.com/'+('' if f=='index.html' else f)
+           if loc not in seen:keep.append(f'<url><loc>{loc}</loc><lastmod>2027-01-02</lastmod></url>');added.append(loc)
+          sm2=re.sub(r'(<urlset[^>]*>).*?(</urlset>)',lambda m:m.group(1)+''.join(keep)+m.group(2),sm,flags=re.S)
+          wr('sitemap.xml',sm2);rep.append(f'sitemap before={len(urls)} after={len(keep)} removed={removed} added={added}')
+          # broken + dup detailed
+          broken=Counter();dup=[]
+          for f in sorted(htmlfiles):
+           t=rd(f);base=os.path.dirname(f)
+           for href in re.findall(r'href="([^"]+)"',t):
+            if href.startswith(('http','mailto:','tel:','#','javascript:','data:')):continue
+            p=href.split('#')[0].split('?')[0]
+            if not p:continue
+            target=os.path.normpath(os.path.join(base,p)) if not p.startswith('/') else p[1:]
+            if p.endswith('/'):target=os.path.join(target,'index.html')
+            if not os.path.exists(target):broken[(f,href)]+=1
+           if '/' not in f or f.startswith('area/'):
+            c=Counter(re.findall(r'href="(?:\.\./)?(shop/[^"]+\.html)"',t))
+            d=[(k,v) for k,v in c.items() if v>1]
+            if d:dup.append((f,d))
+          rep.append(f'BROKEN total={sum(broken.values())}')
+          for k,v in broken.items():rep.append(f' broken {v}x {k}')
+          rep.append(f'DUP pages={len(dup)}')
+          for f,d in dup:rep.append(f' dup {f} {d}')
+          out=[]
+          for line in rep:out+=textwrap.wrap(line,110) or ['']
+          wr('audit-fix2-report.txt',chr(10).join(out));print(chr(10).join(out))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'コラム総数・ジャンル件数・sitemap整合性修正 2027-01-02'
+          git pull --rebase origin main || true;git push
