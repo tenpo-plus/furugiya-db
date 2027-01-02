@@ -1,0 +1,41 @@
+column/nagasaki-recommend.html 10->6
+column/saga-recommend.html 10->7
+column/hiroshima-recommend.html 12->10
+column/shinjuku-recommend.html 11->11
+table column/akita-recommend.html 12->10
+svg img/column/akita-recommend.svg ->10
+table column/aomori-recommend.html 12->10
+table column/chiba-kisarazu-recommend.html 6->3
+table column/chiba-matsudo-recommend.html 6->3
+table column/chiba-recommend.html 12->10
+table column/hiroshima-onomichi-recommend.html 5->3
+table column/iwate-oshu-recommend.html 8->5
+table column/kitasenju-recommend.html 6->3
+table column/kochi-recommend.html 12->10
+table column/kyoto-teramachi-recommend.html 6->4
+table column/mie-suzuka-recommend.html 5->3
+table column/mie-tsu-recommend.html 8->5
+table column/mito-recommend.html 12->10
+table column/miyagi-furukawa-recommend.html 6->3
+table column/morioka-recommend.html 12->10
+svg img/column/nagano-recommend.svg ->8
+table column/nagasaki-recommend.html 14->6
+svg img/column/niigata-bandai-recommend.svg ->2
+table column/niigata-furumachi-recommend.html 12->10
+svg img/column/niigata-nagaoka-recommend.svg ->4
+table column/saga-recommend.html 13->7
+svg img/column/saga-recommend.svg ->7
+table column/sangenjaya-recommend.html 5->3
+table column/sapporo-susukino-recommend.html 6->3
+svg img/column/sendai-ekimae-recommend.svg ->3
+table column/shiga-omihachiman-recommend.html 7->5
+svg img/column/shiga-omihachiman-recommend.svg ->5
+table column/shiga-ritto-recommend.html 5->3
+table column/shimane-izumo-recommend.html 11->8
+table column/shinjuku-recommend.html 23->11
+svg img/column/shinjuku-recommend.svg ->11
+table column/tochigi-oyama-recommend.html 7->4
+svg img/column/tottori-recommend.svg ->8
+table column/utsunomiya-recommend.html 12->10
+table column/wakayama-recommend.html 12->10
+table column/yamagata-sakata-recommend.html 9->4
