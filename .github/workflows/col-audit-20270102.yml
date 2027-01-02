@@ -1,0 +1,91 @@
+name: col audit 2027-01-02
+on:
+  push:
+    paths: ['.github/workflows/col-audit-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Audit columns
+        run: |
+          python3 - <<'PY'
+          import re,glob,html,statistics,collections,os
+          files=sorted(glob.glob('column/*.html'))
+          def clean(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>|<nav.*?</nav>|<header.*?</header>|<footer.*?</footer>','',s,flags=re.S|re.I)
+              return s
+          def text(s):
+              s=re.sub(r'<[^>]+>',' ',s); return re.sub(r'\s+',' ',html.unescape(s)).strip()
+          docs=[]
+          for f in files:
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              h1m=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I); h1=text(h1m.group(1)) if h1m else ''
+              tm=re.search(r'<title>(.*?)</title>',s,re.S|re.I); title=text(tm.group(1)) if tm else ''
+              dm=re.search(r'name=["\']description["\'][^>]*content=["\'](.*?)["\']',s,re.S|re.I); desc=html.unescape(dm.group(1)) if dm else ''
+              body=clean(s)
+              am=re.search(r'<article.*?</article>',body,re.S|re.I) or re.search(r'<main.*?</main>',body,re.S|re.I)
+              if am: body=am.group(0)
+              blocks=[]
+              for tag,inner in re.findall(r'<(h2|h3|p|li|td|th)[^>]*>(.*?)</\1>',body,re.S|re.I):
+                  t=text(inner)
+                  if len(t)<4: continue
+                  if t.startswith(('目次','読了','著者：','関連コラム','取扱い店','まだ取扱い','紐づけには','古着の街から','このテーマの店','← コラム','スニーカー部門に戻る')): continue
+                  if t in blocks: continue
+                  blocks.append(t)
+              heads=[text(x) for x in re.findall(r'<h2[^>]*>(.*?)</h2>',body,re.S|re.I)]
+              heads=[h for h in heads if h not in ('関連コラム','取扱い店')]
+              full=' '.join(blocks)
+              sents=[x.strip() for x in re.split(r'(?<=。)',full) if len(x.strip())>=20]
+              docs.append(dict(f=f,h1=h1,title=title,desc=desc,blocks=blocks,heads=heads,full=full,chars=len(full.replace(' ','')),sents=sents))
+          freq=collections.Counter()
+          for d in docs:
+              for x in set(d['sents']): freq[x]+=1
+          for d in docs:
+              bc=sum(len(x) for x in d['sents'] if freq[x]>=4)
+              d['boiler']=round(100*bc/max(1,d['chars']),1)
+              subj=re.split(r'[｜|]',d['h1'])[0]
+              subj=re.sub(r'(の選び方|の見分け方|ガイド|徹底解説|完全ガイド)$','',subj)
+              toks=[]
+              for t in re.findall(r'[ァ-ヶー]{3,}|[一-龥]{2,}|[A-Za-z][A-Za-z0-9]{2,}|[0-9]+',subj):
+                  if t not in toks and t not in ('古着','選び方','見分け方','中古','方法','解説','一覧','おすすめ','ガイド','完全','徹底','買う','とき','状態','チェック','合わせ方'): toks.append(t)
+              d['toks']=toks; d['missing']=[t for t in toks if t not in d['full']]
+              d['mismatch']=bool(toks and len(d['missing'])>=max(1,len(toks)//2))
+              d['score']=d['chars']-d['boiler']*20-(500 if d['mismatch'] else 0)
+          docs_sorted=sorted(docs,key=lambda d:d['score'])
+          def cnt(fn): return sum(1 for d in docs if fn(d))
+          lines=[]
+          lines.append(f"column files={len(docs)}")
+          lines.append(f"chars median={statistics.median([d['chars'] for d in docs])} min={min(d['chars'] for d in docs)} max={max(d['chars'] for d in docs)}")
+          for th in (600,1000,1500,2000,2500,3000): lines.append(f"chars<{th}: {cnt(lambda d,th=th:d['chars']<th)}")
+          for th in (5,10,15,20,30,40): lines.append(f"boiler>={th}%: {cnt(lambda d,th=th:d['boiler']>=th)}")
+          lines.append(f"mismatch flag: {cnt(lambda d:d['mismatch'])}")
+          lines.append(f"thin(<1500) or boiler>=15 or mismatch: {cnt(lambda d:d['chars']<1500 or d['boiler']>=15 or d['mismatch'])}")
+          lines.append(f"thin(<2000) or boiler>=10 or mismatch: {cnt(lambda d:d['chars']<2000 or d['boiler']>=10 or d['mismatch'])}")
+          lines.append('--- duplicate h1 ---')
+          for h,c in collections.Counter(d['h1'] for d in docs).items():
+              if c>1: lines.append(f"{c} {h}")
+          lines.append('--- most common sentences ---')
+          for s,c in freq.most_common(30):
+              if c>=4: lines.append(f"{c} {s[:160]}")
+          open('col-audit-summary.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          for i in range(6):
+              chunk=docs_sorted[i*70:(i+1)*70]; out=[f"rank {i*70+1}-{i*70+len(chunk)} of {len(docs)}"]
+              for j,d in enumerate(chunk):
+                  out.append(f"{i*70+j+1}. {d['f']} chars={d['chars']} boiler={d['boiler']}% h2={len(d['heads'])} mismatch={d['mismatch']} missing={','.join(d['missing'])}")
+                  out.append(f"  H1: {d['h1']}")
+                  out.append(f"  TITLE: {d['title']}")
+                  out.append(f"  HEADS: {' / '.join(d['heads'][:10])}")
+                  out.append(f"  BODY: {d['full'][:500]}")
+              open(f'col-audit-{i}.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(lines))
+          PY
+      - name: Commit reports
+        run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add col-audit-summary.txt col-audit-0.txt col-audit-1.txt col-audit-2.txt col-audit-3.txt col-audit-4.txt col-audit-5.txt
+          git commit -m 'col audit 2027-01-02' || echo nochange
+          git push
