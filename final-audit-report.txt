@@ -1,0 +1,15 @@
+column files=363 median=1787 min=734
+chars<1000: 11
+chars<1500: 86
+chars<2000: 204
+boiler>=10%: 194
+boiler>=15%: 160
+boiler>=20%: 120
+boiler>=30%: 31
+boiler>=40%: 1
+target chars<1500 or boiler>=30: 108
+thinnest: column/sizing.html c=734 b=0.0, column/ladies-brand-bag.html c=878 b=0.0, column/spring-summer.html c=897 b=0.0, column/furugi-travel.html c=898 b=0.0, column/amekaji.html c=905 b=0.0, column/repair.html c=908 b=0.0, column/furugiya-chikaku.html c=916 b=0.0, column/student-budget.html c=925 b=0.0, column/brands.html c=946 b=0.0, column/mens-furugi.html c=969 b=0.0
+shop files=1745 hours missing=181
+hours missing sample: shop/21garage-wakayama.html, shop/3peace-chigasaki.html, shop/3store-hachioji.html, shop/55055-saga.html, shop/707-koenji.html, shop/abocado-nipponbashi.html, shop/against-the-vintage-ito.html, shop/ai-yutenji.html, shop/ak-edat-motosumiyoshi.html, shop/akabana-vintage-chatan.html, shop/albatross-koenji.html, shop/amerique-sapporo.html, shop/amoeba-takaoka.html, shop/anchor-vintage-motomachi.html, shop/antonio-inage.html, shop/aoihitsuji-takamatsu.html, shop/babylon-zoo-nakamozu.html, shop/becky-used-room-minami.html, shop/bomber-himeji.html, shop/bronco-himeji.html
+sitemap entries=2264 changed html today=1408
+sitemap today_in_changed=1325 fixed_to_today=69 reverted=0 lastmod_today_total=1325
