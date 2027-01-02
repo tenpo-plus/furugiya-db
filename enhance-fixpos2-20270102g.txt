@@ -1,0 +1,24 @@
+moved=10
+column/spring-summer.html
+column/furugi-travel.html
+column/furugiya-chikaku.html
+column/student-budget.html
+column/mens-furugi.html
+column/furugi-yasui.html
+column/harajuku-beginner.html
+column/koenji-beginner.html
+column/shimokitazawa-beginner.html
+column/amerikamura-beginner.html
+column/sizing.html already-outside
+column/ladies-brand-bag.html already-outside
+column/amekaji.html already-outside
+column/repair.html already-outside
+column/brands.html already-outside
+column/deadstock.html already-outside
+column/euro.html already-outside
+column/price.html already-outside
+column/sell-tips.html already-outside
+column/route-harajuku.html already-outside
+column/niigata-nagaoka-recommend.html norel
+column/yamaguchi-ube-recommend.html norel
+column/sendai-honcho-recommend.html norel
