@@ -12,28 +12,19 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,collections,os,glob
+          import re,os,glob
           t=open('column.html',encoding='utf-8').read()
-          arts=re.findall(r'<article class="card"([^>]*)>(.*?)</article>',t,re.S)
-          R=[f'articles={len(arts)} raw_region={t.count(chr(34))} data-region_count={t.count("data-region=")}']
-          cats=collections.Counter();regs=collections.Counter();noreg=[]
-          for attrs,body in arts:
-           c=re.search(r'data-category="([^"]+)"',attrs);r=re.search(r'data-region="([^"]+)"',attrs);h=re.search(r'href="(column/[^"]+)"',body)
-           if c:cats[c.group(1)]+=1
-           if r:regs[r.group(1)]+=1
-           elif c and c.group(1)=='エリアガイド':noreg.append(h.group(1) if h else attrs[:80])
-          R.append('CATS '+str(dict(cats))+' sum='+str(sum(cats.values())))
-          R.append('REGIONS '+str(dict(regs))+' sum='+str(sum(regs.values())))
-          R.append('NO_REGION '+str(noreg))
-          i=t.find('harajuku-ladies')
-          R.append('CTX '+re.sub(r'\s+',' ',t[max(0,i-300):i+100]))
+          R=[]
+          for slug in ['harajuku-ladies','osu-beginner']:
+           i=t.find('href="column/'+slug+'.html"')
+           R.append(slug+' CTX '+re.sub(r'\s+',' ',t[max(0,i-500):i+100]))
           for f in glob.glob('counts-*.txt'):os.remove(f)
-          open('counts-verify.txt','w',encoding='utf-8').write('\n'.join(R))
+          open('counts-ctx.txt','w',encoding='utf-8').write('\n'.join(R))
           print('\n'.join(R))
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '地域属性検証レポート'
+          git diff --cached --quiet || git commit -m 'カードHTML確認レポート'
           git push
