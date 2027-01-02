@@ -1,0 +1,31 @@
+col_changed=29 hours_filled=1 changed_total=30
+column/aomori-hachinohe-recommend.html
+column/aomori-hirosaki-recommend.html
+column/brand-bag-serial.html
+column/chiba-funabashi-recommend.html
+column/chiba-kashiwa-recommend.html
+column/chiba-kisarazu-recommend.html
+column/chiba-matsudo-recommend.html
+column/furugi-travel.html
+column/furugiya-osusume.html
+column/harajuku-beginner.html
+column/hokkaido-hakodate-recommend.html
+column/kanazawa-katamachi-recommend.html
+column/kanazawa-satomimachi-recommend.html
+column/kobe-tor-west-recommend.html
+column/kyoto-teramachi-recommend.html
+column/ladies-brand-bag.html
+column/mie-tsu-recommend.html
+column/military.html
+column/nagasaki-sasebo-recommend.html
+column/nagasaki-shianbashi-recommend.html
+column/niigata-bandai-recommend.html
+column/route-daimyo.html
+column/saitama-kawagoe-recommend.html
+column/sendai-ekimae-recommend.html
+column/size-notation.html
+column/sizing.html
+column/tshirt-print.html
+column/vintage-brand-value.html
+column/vintage-sale-timing.html
+shop/gleeful-terracemall-matsudo.html 12:00～20:00 https://www.gleeful.co.jp/store/shimokitazawa
