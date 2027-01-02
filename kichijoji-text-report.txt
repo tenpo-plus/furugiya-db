@@ -1,0 +1,26 @@
+area_shop_links=18
+BEFORE repeated_sentences:
+16x 吉祥寺で回る場合は、開店時刻の早い店から始めて、ジャンルの違う店を続けて見ると相場観が掴みやすくなります :: ['shop/jam-kichijoji.html', 'shop/flamingo-kichijoji.html', 'shop/harajuku-chicago-kichijoji.html', 'shop/safari-kichijoji-nakadori.html', 'shop/ragtag-kichijoji.html', 'shop/amber-lion-kichijoji.html', 'shop/zootie-kichijoji.html', 'shop/garnish-kichijoji.html', 'shop/step-ahead-kichijoji-parco.html', 'shop/iti-kichijoji.html', 'shop/orfeo-kichijoji.html', 'shop/little-brothers-kichijoji.html', 'shop/onigunso-kichijoji.html', 'shop/boogie-kichijoji.html', 'shop/dracaena-north-kichijoji.html', 'shop/florida-sekaishiten-kichijoji.html']
+16x 試着ではサイズ表記だけでなく、肩幅・着丈・生地の傷みまで確認しましょう :: ['shop/jam-kichijoji.html', 'shop/flamingo-kichijoji.html', 'shop/harajuku-chicago-kichijoji.html', 'shop/safari-kichijoji-nakadori.html', 'shop/ragtag-kichijoji.html', 'shop/amber-lion-kichijoji.html', 'shop/zootie-kichijoji.html', 'shop/garnish-kichijoji.html', 'shop/step-ahead-kichijoji-parco.html', 'shop/iti-kichijoji.html', 'shop/orfeo-kichijoji.html', 'shop/little-brothers-kichijoji.html', 'shop/onigunso-kichijoji.html', 'shop/boogie-kichijoji.html', 'shop/dracaena-north-kichijoji.html', 'shop/florida-sekaishiten-kichijoji.html']
+16x 営業時間・定休日・在庫は変わることがあるため、来店前に公式サイト・公式SNSで最新情報をご確認ください :: ['shop/jam-kichijoji.html', 'shop/flamingo-kichijoji.html', 'shop/harajuku-chicago-kichijoji.html', 'shop/safari-kichijoji-nakadori.html', 'shop/ragtag-kichijoji.html', 'shop/amber-lion-kichijoji.html', 'shop/zootie-kichijoji.html', 'shop/garnish-kichijoji.html', 'shop/step-ahead-kichijoji-parco.html', 'shop/iti-kichijoji.html', 'shop/orfeo-kichijoji.html', 'shop/little-brothers-kichijoji.html', 'shop/onigunso-kichijoji.html', 'shop/boogie-kichijoji.html', 'shop/dracaena-north-kichijoji.html', 'shop/florida-sekaishiten-kichijoji.html']
+16x Googleマップで入口の位置を先に押さえておくと、ビルの階数や路地の入口で迷いにくくなります :: ['shop/jam-kichijoji.html', 'shop/flamingo-kichijoji.html', 'shop/harajuku-chicago-kichijoji.html', 'shop/safari-kichijoji-nakadori.html', 'shop/ragtag-kichijoji.html', 'shop/amber-lion-kichijoji.html', 'shop/zootie-kichijoji.html', 'shop/garnish-kichijoji.html', 'shop/step-ahead-kichijoji-parco.html', 'shop/iti-kichijoji.html', 'shop/orfeo-kichijoji.html', 'shop/little-brothers-kichijoji.html', 'shop/onigunso-kichijoji.html', 'shop/boogie-kichijoji.html', 'shop/dracaena-north-kichijoji.html', 'shop/florida-sekaishiten-kichijoji.html']
+NO_REWRITE shop/dracaena-kichijoji.html paras=['dracaena 吉祥寺本店は東京都・吉祥寺エリアの古着屋です。アメリカヴィンテージ中心のセレクトで知られる吉祥寺の店。武蔵野市吉祥寺南町1-15-7 重川ビル1F、営業時間・定休日は情報が分かれるため要確認、Instagramは@drac', '営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。']
+NO_REWRITE shop/new-york-joe-exchange-kichijoji.html paras=['NEW YORK JOE EXCHANGE 吉祥寺店は東京都・吉祥寺エリアの古着屋です。幅広い古着が手頃な価格帯で揃う吉祥寺の人気店。武蔵野市吉祥寺南町1-15-14、12:00–20:00、定休日は要確認、Instagramは@newyo', '営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。']
+REWRITE shop/jam-kichijoji.html changed=True
+REWRITE shop/flamingo-kichijoji.html changed=True
+REWRITE shop/harajuku-chicago-kichijoji.html changed=True
+REWRITE shop/safari-kichijoji-nakadori.html changed=True
+REWRITE shop/ragtag-kichijoji.html changed=True
+REWRITE shop/amber-lion-kichijoji.html changed=True
+REWRITE shop/zootie-kichijoji.html changed=True
+REWRITE shop/garnish-kichijoji.html changed=True
+REWRITE shop/step-ahead-kichijoji-parco.html changed=True
+REWRITE shop/iti-kichijoji.html changed=True
+REWRITE shop/orfeo-kichijoji.html changed=True
+REWRITE shop/little-brothers-kichijoji.html changed=True
+REWRITE shop/onigunso-kichijoji.html changed=True
+REWRITE shop/boogie-kichijoji.html changed=True
+REWRITE shop/dracaena-north-kichijoji.html changed=True
+REWRITE shop/florida-sekaishiten-kichijoji.html changed=True
+AFTER repeated_sentences:
+card_style <a class="area-card" href="area/tokyo-kichijoji.html" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/harajuku.jpg) center/cover"> -> <a class="area-card" href="area/tokyo-kichijoji.html" style="background:linear-gradient(135deg,#0f766e,#14b8a6);">
