@@ -1,0 +1,144 @@
+name: allthin0-20270102
+on:
+  push:
+    paths: ['.github/workflows/allthin0-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: edit allthin chunk0 shops and sitemap
+        run: |
+          python3 - <<'PY'
+          import re,glob,html,collections,statistics,subprocess,datetime
+          MARK=['thin20-20270102','priority3-20270102','next30-20270102','next25-20270102','next25b-20270102','next25c-20270102','allthin0-20270102','allthin1-20270102','allthin2-20270102','allthin3-20270102']
+          TEXTS={
+          'shop/sanbiki-no-koneko-hiroshima.html':('広島サンモール5階で定番と小物を','3びきの子ねこ広島店は広島市中区基町6-27広島サンモール5階にある商業施設内の古着店で、メンズ・レディースの定番アイテムと小物が並びます。同じフロアのUNION RAGと合わせて回れる点も強みです。','営業は10時30分から20時で、サンモールの休みに準じます。中心部で買い物の合間に寄りやすく、まずは定番のシャツやニットから見ると店の雰囲気がつかめます。'),
+          'shop/3peace-hiratsuka.html':('平塚の倉庫で量から掘る3peace','3peace古着卸売倉庫関東倉庫は平塚市岡崎にある巨大な古着卸売倉庫で、約5万着の古着が並ぶと公式サイトで紹介されています。海外輸入古着を扱い、卸売価格で選べる点が特徴です。','営業は10時から20時、不定休で、一般客は予約制、最低購入金額5000円の案内があります。量が多いため、探すカテゴリと予算を決め、公式サイトで予約条件を確認してから訪ねてください。'),
+          'shop/louise-sapporo.html':('すすきの近くで6年セールの案内も','LOUISEは札幌市中央区南4条西5丁目アイビル2にあり、すすきの近くの古着屋です。公式Instagramでは6周年セールや、古いシャツをトートバッグに作り替える取り組みも紹介されています。','営業時間は公式情報で確認してください。リメイクやシルクスクリーンの企画がある時期は一点物の動きが早いため、公式Instagram @louise_used_clothing で新着と営業案内を先に見ると安心です。'),
+          'shop/mimizuku-onomichi.html':('尾道で60〜70年代のワンピースを','古着屋ミミズクは尾道市三軒家町2-5、JR尾道駅から歩ける場所にあります。1960〜70年代のヴィンテージワンピースを中心に、バンドTや古着小物も扱う店として紹介されています。','営業は12時から18時、不定休が目安です。年代物のワンピースはサイズや状態の個体差が大きいため、試着できる服装で訪ね、公式Instagramで営業日を確認してください。'),
+          'shop/mushroom-yahiko.html':('弥彦でアメリカ古着とロージングストアを','mushroomは西蒲原郡弥彦村矢作1108-1にあり、アメリカ古着を中心にデニムやワーク、ヴィンテージを扱います。公式サイトではSHOP NEWSも案内されています。','営業は11時から18時、水曜定休が目安です。万代方面から車で行く計画を立てる場合は、定休日を避け、公式サイトで入荷や営業変更を確認してから向かってください。'),
+          'shop/offhouse-nara-kashiwagi.html':('奈良柏木で衣料から家具まで一度に','オフハウス奈良柏木店は奈良市柏木町456-1にあり、国道24号線沿いの大型リユース店です。衣料品やブランド品に加え、家具や家電まで扱い、駐車場1100台と案内されています。','営業は10時から20時、年中無休が目安です。古着だけを狙う日でも売場が広いため、公式の店舗ページで取扱いと営業時間を確認し、時間を確保して回るのがおすすめです。'),
+          'shop/old-rocket-oshu.html':('奥州でアメリカ古着専門店を訪ねる','古着天国OLD ROCKETは奥州市水沢真城字柿ノ木下59-3にあるアメリカ古着専門店です。公式Instagramでは入荷案内も発信されています。','平日は12時から18時、土日は11時から18時、水曜と木曜が定休の目安です。週末は開店が早いため、奥州を回る日は午前中に組み込み、公式SNSで営業変更を確認してください。'),
+          'shop/part-of-town-isesaki.html':('伊勢崎で大胆なセレクトをオンラインでも','PART OF TOWNは伊勢崎市田中町78-1の1階にある古着セレクトショップです。公式オンラインストアでは大胆不敵なセレクトと紹介され、異様な価格でアーカイブを配信する企画も案内されています。','営業は12時から19時で、定休日は公式情報で確認してください。オンラインストアに限らずInstagramでもリモートで購入できる案内があるため、遠方からは投稿の在庫確認が入口になります。'),
+          'shop/shamrock-kashiwa.html':('柏で1997年からのデッドストックを','古着屋SHAMROCKは柏市旭町1-7-3飯塚ビル1階にあり、1997年から柏駅南口近くで営業してきた店です。アメリカのデッドストック古着やアンティーク雑貨を扱い、1950年代のボーリングシャツなども紹介されています。','平日は12時から19時、土日祝は11時から19時、月曜休みが目安です。公式サイトでは革靴やデッドストックの在庫も案内されるため、狙う年代を決めて訪ねると掘りやすくなります。'),
+          'shop/antonio-inage.html':('稲毛で80年代PENDLETONや70年代Levi’sを','Antonioは千葉市稲毛区の古着屋で、公式オンラインでは80年代PENDLETONや90年代Polo Ralph Lauren、70年代Levi’s、ミリタリー、スポーツなどを掲載しています。','JR稲毛駅から徒歩6分、京成稲毛駅から徒歩2分と公式オンラインストアで案内されています。営業時間は公式情報で確認し、オンラインで気になる年代の品を見てから実店舗へ向かうと効率的です。'),
+          'shop/cobbles-kurashiki.html':('倉敷駅前で80〜00年代USAを','COBBLESは倉敷市阿知1-3-1井上ビル2階にあり、80〜00年代のUSAヴィンテージやストリートブランドを扱います。2025年7月に実店舗を開いた倉敷駅前の古着屋として紹介されています。','営業時間は公式Instagram @cobbles_online で確認してください。駅前の2階店舗なので入口を先に地図で確かめ、倉敷観光や駅周辺の回遊と合わせて訪ねるのがおすすめです。'),
+          'shop/furugi-souko-yonezawa.html':('米沢の倉庫型大型店でアメリカ古着を','古着倉庫米沢店は米沢市中田町514-1にあるアメリカ古着中心の倉庫型大型店です。平日と土日祝で営業時間が変わり、量の多さが特徴です。','平日は12時から20時、土日祝は11時から20時、不定休が目安です。倉庫型で売場が広いため、探すアイテムを決めてから入り、公式Instagramで営業変更を確認してください。'),
+          'shop/overheat-nishinomiya.html':('西宮でオーナー直買い付けの70〜90年代を','OVERHEATは西宮市寿町8-33にあり、オーナーがアメリカで直接買い付けた70〜90年代のヴィンテージやワーク、ジャパンデニムなどを扱います。公式オンラインショップも案内されています。','営業は13時から19時、水曜定休が目安です。直買い付けの品は入荷ごとに表情が変わるため、公式BASEで新着の傾向を見てから訪ねると好みに合う年代を絞れます。'),
+          'shop/press-suzuka.html':('鈴鹿で国内外の古着とダックジャケットを','古着屋PRESS鈴鹿店は鈴鹿市江島町18-20にあり、国内外の古着を豊富に並べる店です。ダックジャケットやスウェットなども公式Instagramで紹介されています。','営業は12時から19時が目安です。三重県内で古着を回る日は、公式Instagramで入荷と営業変更を確認し、鈴鹿市内の移動時間に余裕を持って訪ねてください。'),
+          'shop/raggate-vintage-neyagawa.html':('寝屋川で24時間無人セルフ会計を','RAGGATE VINTAGE寝屋川店は寝屋川市池田3-8-12にあり、ロサンゼルス直輸入の古着約5000着を無人・セルフ会計で24時間買える店です。','24時間営業のため、通常の古着店が閉まる時間帯にも立ち寄れます。無人店舗の入店方法や会計手順は公式SNSで事前に確認し、サイズや状態を自分で丁寧に見て選んでください。'),
+          'shop/second-street.html':('全国の店舗ごとに在庫を見比べる','セカンドストリートは全国に展開するリユース店で、古着の在庫や取扱いは店舗ごとに異なります。公式サイトで店舗情報や営業時間を確認してから訪ねるのが基本です。','住所や営業時間は店舗によって違うため、公式サイトの店舗検索で最寄り店を確かめてください。ブランド古着を狙う場合は、同じ商品が他店にある可能性も含めて在庫確認が役立ちます。'),
+          'shop/us-tokyo-sangenjaya.html':('三軒茶屋でUSAワークとオリジナルを','US TOKYOは世田谷区代沢4-16-22中里ビル1階にある古着屋で、USAワークやミリタリー、オリジナルファティーグが自慢と紹介されています。公式オンラインストアも案内されています。','営業は14時から20時、水曜定休が目安です。三軒茶屋から歩く場合は開店時刻に合わせ、公式オンラインでワーク系の新着を見てから訪ねると好みを絞れます。'),
+          'shop/zushi-oyabe.html':('小矢部の隠れ家で予約して見るアメリカ古着','ZUSHIは小矢部市埴生1177にある隠れ家ショップで、オーナーがセレクトしたアメリカ古着を中心に、90年代のスウェットやTシャツ、ニットなどを扱います。','営業はInstagramのDMによる予約制で、当日連絡も可能と案内されています。来店前に公式Instagram @zushi_used_store へ連絡し、場所と時間を確かめてから訪ねてください。'),
+          'shop/beck-ueda.html':('上田本店で数千点規模の古着を','BECK上田本店は上田市常田3-1-16林ビル1階にあり、ストリート系やアメリカ古着を中心に数千点規模の品揃えが紹介されています。コーディネート提案も行う店です。','平日は12時から19時、土日祝は11時から19時で、定休日は公式情報で確認してください。週末は開店が早いため、上田を回る日は午前中から組み込むと時間を有効に使えます。'),
+          'shop/black-hand-oyama.html':('小山で60〜90年代のバイカー系を','BLACK HANDは小山市城東3-7-4-1パールハイツ103にあり、2026年4月にオープンしたアメリカ・バイカー系の古着店です。60〜90年代のUSヴィンテージやワークウェア、ミリタリー、レザーが中心です。','営業は12時から20時、月曜定休が目安です。レザーやワーク系はサイズと状態の確認が重要なので、試着できる服装で訪ね、公式Instagramで入荷を確認してください。'),
+          'shop/boundary243-okayama.html':('岡山市北区で海外買い付けのUSEDを','Boundary243は岡山市北区中山下1-7-1篠原ビル102にあり、海外買い付けのヴィンテージやユーズドアイテムを扱います。公式オンラインでも品物を確認できる店です。','営業は13時から20時で、定休日は公式情報で確認してください。公式サイトでは海外買い付けの古着とUSEDアイテムを多数取り扱うと紹介されているため、新着の傾向を見てから訪ねると選びやすくなります。'),
+          'shop/charcoal-gifu.html':('岐阜・日ノ出町でUsedとVintageを','CHARCOALは岐阜市日ノ出町1丁目12-2にあり、柳ケ瀬商店街に近い古着店です。メンズとレディースのUsedやVintage衣料に加え、インテリア雑貨も扱います。','月曜、金曜、土曜、日曜は12時から19時、火曜、水曜、木曜は定休が目安です。曜日で営業が大きく変わるため、柳ケ瀬へ行く前に公式Instagramで営業日を確認してください。'),
+          'shop/chum-kumagaya.html':('熊谷でヴィンテージとオールジャンルを','chumは熊谷市弥生2-62ダイクラビル2階にあるメンズ・レディース古着店です。公式通販ではヴィンテージやオールジャンルの古着が案内されています。','営業時間は公式情報で確認してください。2階の店舗なので入口を先に確かめ、公式サイトで気になるジャンルの掲載を見てから訪ねると、熊谷での滞在時間を有効に使えます。'),
+          'shop/desertsnow-koriyama.html':('郡山でヨーロッパとアメリカの古着を','デザートスノー郡山店は郡山市の古着店で、公式Instagramではヨーロッパやアメリカのヴィンテージが紹介されています。郡山エリアで古着を探す際の候補になる店です。','営業時間や定休日は公式情報で確認してください。来店前に公式Instagram @desertsnow_koriyama で入荷と営業案内を見て、郡山市内の移動計画に組み込むのがおすすめです。'),
+          'shop/emil-tomakomai.html':('苫小牧の住宅街でガレージ改装の古着を','Emilは苫小牧市東開町3丁目10-6にあり、2025年4月に住宅街のガレージを改装して開いた古着屋です。アメリカ古着を中心に、リーバイスやラルフローレン、ペンドルトン、ミリタリー、映画やアニメTシャツなどを扱います。','営業は12時から20時、不定休で、公式Instagramで要確認と案内されています。駐車場は2〜3台分とされるため、車で行く場合は公式案内を先に確かめてください。'),
+          'shop/sixhelmets-esaka.html':('江坂でバイカー向けアメリカヴィンテージを','sixhelmetsは吹田市江の木町30-23にあるバイカーやアメリカヴィンテージを扱う江坂の専門店です。ライダー好みの一点物が並ぶと紹介されています。','営業は10時30分から20時が目安です。バイカー系のレザーやワークはサイズ感が重要なので、公式サイトやSNSで入荷を確認し、試着を前提に訪ねてください。'),
+          'shop/time-traveler-kakamigahara.html':('各務原でミリタリーとアートを軸に','古着屋TIME TRAVELERは各務原市各務おがせ町9丁目200-1の101にあり、ミリタリーとアートを軸にしたヴィンテージショップです。店舗、オンライン、イベントで展開すると紹介されています。','平日は13時から19時、土日は11時から19時、不定休が目安です。公式BASEでは約5000点以上の在庫や2023年8月オープンも案内されているため、新着を見てから訪ねると掘りやすくなります。'),
+          'shop/yolo-vintage-nishinomiya.html':('西宮・南昭和町でイタリア買い付けニットを','YOLO vintageは西宮市南昭和町8-8コモ西宮103にあり、阪急西宮北口駅から徒歩5分のヴィンテージ古着店です。イタリア買い付けのニットなど、ヴィンテージアイテムが紹介されています。','営業時間は公式Instagram @yoloandco_vintage で要確認と案内されています。駅から歩ける立地なので、西宮北口周辺の用事と合わせ、来店前に当日の営業案内を確かめてください。'),
+          'shop/amerique-sapporo.html':('円山公園で民族の布や手仕事の品を','Amériqueは札幌市中央区大通西24丁目1-1リラハイツ円山公園1階にあり、古着に器、民族の布、カゴ、木彫りなど手仕事の品を並べる店です。店主は約10年ヨーロッパのヴィンテージに携わり、海外で買い付けたと紹介されています。','営業時間は公式情報で確認してください。住まいのなかで使うことを想定した品選びが特徴のため、服だけでなく器や布ものまで一緒に見ると店の世界観が伝わります。'),
+          'shop/furugiya-mix-amagasaki.html':('阪神尼崎の商店街で低価格の衣類を','古着屋mixは尼崎市神田中通4-109、阪神尼崎の商店街にある古着店です。低価格の衣類やバッグ、小物などが並ぶ店として紹介されています。','営業は10時から19時、木曜定休が目安です。商店街で買い物をしながら立ち寄りやすく、価格帯を意識して日常使いの古着を探す日に向いています。'),
+          'shop/keizo-soko-namerikawa.html':('滑川の築50年倉庫でアメリカ古着を','KEIZO倉庫は滑川市追分3575にあり、築約50年の倉庫を改装した店です。アメリカ中心の古着やアンティーク雑貨を販売し、KEIZO酒場も併設すると紹介されています。','営業日は公式SNSで確認してください。ニットやスウェット、長袖シャツなどが並ぶため、倉庫型の売場をじっくり回る時間を確保し、滑川方面へ行く前に営業案内を確かめてください。'),
+          'shop/lighter-tsukaguchi.html':('塚口でラルフローレン専門の古着を','Lighterは尼崎市南塚口町2-35-17塚口ビル1階にあり、ラルフローレン専門の古着屋です。PoloやRRL、Polo Sportなど系列ブランドをメンズ中心に扱い、買取も案内されています。','営業は11時から19時が目安で、阪急塚口駅から徒歩5分、JR塚口駅から約10分と公式オンラインストアで案内されています。ブランドを絞って探したい日に向く店です。'),
+          'shop/notime-nagano.html':('長野で24時間無人古着を','NOTIME長野店は長野市北尾張部7-1にある24時間営業の無人古着店です。毎月アメリカやタイで買い付けたレギュラー古着が中心で、ヴィンテージも扱います。','春夏は3000〜5000円、秋冬は4000〜8000円が中心と紹介されています。無人店舗のため入店方法は公式サイトで確認し、時間帯を問わず自分のペースで選べる点が強みです。'),
+          'shop/peaks-koshigaya.html':('越谷でアメリカ直買い付けをセレクト','PEAKSは越谷市越ケ谷1-12-1エガワプラザ2階にあり、アメリカで直接買い付けた古着を扱います。サイズや状態にこだわってセレクトしたアイテムが紹介されています。','営業時間は公式Instagram @peaks_vintage で確認してください。2階の店舗なので入口を先に確かめ、越谷駅周辺を回る日に組み込むと立ち寄りやすくなります。'),
+          'shop/selfish-clothing-store.html':('北条で常時300着以上のアメカジを','Selfish Clothing Storeは松山市北条辻1-31にある古着屋で、アメカジやストリートを中心に常時300着以上を扱います。アロハシャツやバンドTも揃うと紹介されています。','営業時間は週替わり告知で、公式Instagramで確認する形です。北条方面へ行く前に当週の営業案内を見て、常時300着以上の売場を回る時間を確保してください。'),
+          'shop/timomocy-kure.html':('呉・中通りでアメリカ古着を豊富に','TIMOMOCYは呉市中通2丁目3-18にあり、アメリカ古着を豊富に扱う古着屋です。メンズとレディースにも対応し、店頭にはハンドメイドシャツやグッズの取扱いも紹介されています。','営業時間は公式情報で確認してください。公式ブログでは日々の入荷や商品紹介も案内されるため、呉へ行く前に新着の傾向を見てから訪ねると選びやすくなります。'),
+          'shop/nishikaigan-anchor-hiroshima.html':('広島・立町でアメリカ古着とストリートを','西海岸ANCHOR広島店は広島市中区立町2-4サンタックビル1階にあり、立町電停すぐの古着店です。広い店内にアメリカ古着とストリート系アイテムが並びます。','営業は11時から20時が目安です。中心部で物量を見たいときや、古着に慣れていない人の入門店として使いやすい立地のため、広島市内を回る日の起点にもなります。'),
+          'shop/bek-ogaki.html':('大垣で1990年代Levi’s 501などを','古着屋BEKは大垣市静里町1150にあり、2026年5月16日にオープンした古着屋です。1990年代のLevi’s 501など年代を感じる古着が紹介されています。','営業は12時から19時、不定休が目安です。新しい店のため入荷の動きは公式Instagram @bek_used で確認し、大垣市内を回る日に組み込んでください。'),
+          'shop/bell-store-kokura.html':('小倉でカナダ・アメリカ・ヨーロッパ買い付けを','BELL STOREは北九州市小倉北区馬借2-1-20千代ビル101にあり、古着とアンティーク雑貨の店です。店主がカナダ、アメリカ、ヨーロッパへ買い付けに行き、現地で選んだ古着を扱います。','営業時間は公式情報で確認してください。コーヒーを楽しめるヴィンテージショップとしての顔も紹介されているため、小倉でゆっくり古着と雑貨を見たい日に向いています。'),
+          'shop/desire-store-takaoka.html':('高岡で1990年代以降のデザイン古着を','DESIRE STOREは高岡市清水町2-3-41、国道156号沿いにある古着屋です。1990年代以降のデザイン性の高い古着や、手作業で作るオリジナルアイテムを扱います。','営業時間は公式情報で確認してください。メンズ古着やユニセックス商品も揃うため、公式サイトで新着やオリジナルの傾向を見てから高岡方面へ向かうと選びやすくなります。'),
+          'shop/nowayhome-katsutadai.html':('勝田台でUSAヴィンテージとミリタリーを','NOWAYHOMEは八千代市勝田台北1-19-45にある古着店で、公式オンラインではUSA製ヴィンテージやL.L.Bean、Patagonia、Polo Ralph Lauren、Carhartt、軍物などが掲載されています。','勝田台駅から徒歩5分、無料駐車場ありと公式サイトで案内されています。ミリタリーやファイヤーキングも販売し通販も可能なため、来店前にオンラインの在庫を見ておくと効率的です。'),
+          'shop/odda-soka.html':('草加で店名を変えてリニューアルした古着を','古着屋ODDAは草加市旭町379-3にあり、2026年2月21日にMAJOR通宝草加店から店名を変えてリニューアルオープンしました。新旧の古着が並ぶ店です。','営業は11時から19時で、定休日は公式Instagramで要確認と案内されています。SNSフォローで10パーセントオフの案内もあるため、来店前に公式Instagram @furugiya_odda を確認してください。'),
+          'shop/parer-ayase.html':('綾瀬でStone IslandやC.P. Companyを','PARER綾瀬店は足立区東綾瀬1-26-7にあり、欧州買い付けでStone IslandやC.P. Companyなどを扱います。リメイクにも注力する店として紹介されています。','営業は14時から21時で、定休日は公式Instagram @parer.ayase で要確認です。欧州ブランドを狙う日は開店時刻に合わせ、リメイク品の一点物も合わせて見てください。'),
+          'shop/petrichor-matsumoto.html':('松本大手でアメリカ仕入れと焼き菓子を','Petrichorは松本市大手2-5-19にあり、アメリカ仕入れのメンズ・レディース古着に焼き菓子やアクセサリーを合わせる店です。','平日は13時から19時、土日祝は11時から19時、水曜定休が目安です。松本市中心部を回る日に組み込みやすく、服だけでなく小物や焼き菓子まで一緒に見る楽しみがあります。'),
+          }
+          def strip(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+              return html.unescape(re.sub(r'<[^>]+>',' ',s)).strip()
+          def paras(s):
+              cut=len(s)
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  m=re.search(pat,s)
+                  if m: cut=min(cut,m.start())
+              return [strip(p) for p in re.findall(r'<p[^>]*>(.*?)</p>',s[:cut],flags=re.S) if strip(p)]
+          def load():
+              shops=[]
+              for f in sorted(glob.glob('shop/*.html')):
+                  s=open(f,encoding='utf-8',errors='ignore').read(); ps=paras(s)
+                  shops.append(dict(file=f,paras=ps,chars=len(''.join(ps)),marker=any(x in s for x in MARK)))
+              cnt=collections.Counter()
+              for sh in shops:
+                  for sent in set(x.strip() for p in sh['paras'] for x in p.split('。') if len(x.strip())>8): cnt[sent]+=1
+              for sh in shops:
+                  dup=sum(len(x.strip())+1 for p in sh['paras'] for x in p.split('。') if cnt[x.strip()]>=10)
+                  sh['rate']=dup/sh['chars'] if sh['chars'] else 0
+              return shops
+          before={x['file']:x for x in load()}
+          lines=[f"BEFORE shops={len(before)} lt250={sum(x['chars']<250 for x in before.values())} rate20={sum(x['rate']>=.2 for x in before.values())} rate40={sum(x['rate']>=.4 for x in before.values())} selected={len(TEXTS)}"]
+          for f,(head,p1,p2) in TEXTS.items():
+              s=open(f,encoding='utf-8').read(); assert 'allthin0-20270102' not in s, f
+              block=f'<!-- allthin0-20270102 --><h2>{html.escape(head)}</h2><p>{html.escape(p1)}</p><p>{html.escape(p2)}</p>'
+              pos=None
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  m=re.search(pat,s)
+                  if m: pos=m.start(); break
+              if pos is None: pos=s.rfind('</main>')
+              s=s[:pos]+block+s[pos:]
+              s=re.sub(r'(最終更新日[^0-9]{0,10})\d{4}年\d{1,2}月\d{1,2}日',r'\g<1>2027年1月2日',s)
+              open(f,'w',encoding='utf-8').write(s)
+          after={x['file']:x for x in load()}
+          for f in TEXTS: lines.append(f"OK {f} chars {before[f]['chars']}->{after[f]['chars']} rate {before[f]['rate']:.2f}->{after[f]['rate']:.2f}")
+          rem=[x for x in after.values() if not x['marker']]
+          lines.append(f"AFTER shops={len(after)} lt250={sum(x['chars']<250 for x in after.values())} rate20={sum(x['rate']>=.2 for x in after.values())} rate40={sum(x['rate']>=.4 for x in after.values())} median={int(statistics.median([x['chars'] for x in after.values()]))}")
+          lines.append('REMAIN lt250_next='+', '.join(f"{x['file']}:{x['chars']}" for x in sorted([x for x in rem if x['chars']<250],key=lambda x:x['chars'])[:15]))
+          out=subprocess.check_output(['git','log','--pretty=format:COMMIT\t%H\t%cI','--name-only'],text=True)
+          jst=datetime.timezone(datetime.timedelta(hours=9)); today='2027-01-02'; changed=set(TEXTS); last_before={}; cur=None; commits=0
+          for line in out.splitlines():
+              if line.startswith('COMMIT\t'):
+                  _,sha,iso=line.split('\t'); cur=datetime.datetime.fromisoformat(iso).astimezone(jst).date().isoformat()
+                  if cur==today: commits+=1
+              elif line.strip() and cur:
+                  f=line.strip()
+                  if cur==today and f.endswith('.html'): changed.add(f)
+                  elif cur!=today and f not in last_before: last_before[f]=cur
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          def tofile(loc):
+              p=loc.replace('https://furugiya-db.com','')
+              return 'index.html' if p in ('','/') else p.lstrip('/')
+          updated=already=reverted=0; reverted_list=[]
+          def repl(m):
+              global updated,already,reverted
+              loc,lm=m.group(1),m.group(2); f=tofile(loc)
+              if f in changed:
+                  if lm==today: already+=1
+                  else: updated+=1
+                  return f'<loc>{loc}</loc>\n<lastmod>{today}</lastmod>'
+              if lm==today and f in last_before:
+                  reverted+=1; reverted_list.append(f'{f}:{last_before[f]}')
+                  return f'<loc>{loc}</loc>\n<lastmod>{last_before[f]}</lastmod>'
+              return m.group(0)
+          sm2=re.sub(r'<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>',repl,sm)
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          final=re.findall(r'<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>',sm2)
+          lines.append(f"SITEMAP total={len(final)} commits_today={commits} changed_html_today={len(changed)} changed_in_sitemap={sum(tofile(l) in changed for l,_ in final)} updated_to_today={updated} already_today={already} reverted_false_today={reverted} final_today_lastmod={sum(lm==today for _,lm in final)}")
+          lines.append('REVERTED '+', '.join(reverted_list))
+          open('allthin0-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - name: commit
+        run: |
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add shop sitemap.xml allthin0-report.txt
+          git diff --cached --quiet || git commit -m '薄い店舗44店を独自文で加筆しsitemap更新日を実変更分に修正 2027-01-02'
+          git push
