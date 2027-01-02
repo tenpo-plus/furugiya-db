@@ -1,0 +1,146 @@
+name: new-columns-20270102
+on: {push: {paths: ['.github/workflows/new-columns-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html,os,statistics,json
+          from collections import Counter
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read()
+          wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          clean=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          shops=sorted(glob.glob('shop/*.html'));N=len(shops)
+          rows=[];body=[];yok=0;ext=0
+          for f in shops:
+           t=rd(f);d={}
+           for th,td in re.findall(r'<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>',t,re.S): d[clean(th)]=clean(td)
+           rows.append(d);yok+=('要確認' in t)
+           ext+=bool([u for u in re.findall(r'href="(https?://[^"]+)"',t) if 'furugiya-db.com' not in u and 'google.com/maps' not in u and 'twitter.com' not in u and 'line.me' not in u and 'googletagmanager' not in u and 'googlesyndication' not in u])
+           main=t.split('<main>',1)[-1];pre=main.split('店舗情報</h2>')[0]
+           body.append(sum(len(clean(x)) for x in re.findall(r'<p[^>]*>(.*?)</p>',pre,re.S)))
+          def cell(k): return [d.get(k,'') for d in rows]
+          closed=cell('定休日');hours=cell('営業時間');price=[d.get('価格帯','') for d in rows]
+          def cnt(vals,kw): return sum(1 for v in vals if kw in v)
+          days={d:sum(1 for v in closed if re.search(d+r'(曜|定休|・|、|/|\s|$)',v)) for d in '月火水木金土日'}
+          starts=[]
+          for v in hours:
+           m=re.search(r'(\d{1,2})[:：](\d{2})',v)
+           if m: starts.append(int(m.group(1)))
+          buckets={'10時以前':sum(1 for h in starts if h<=10),'11時台':sum(1 for h in starts if h==11),'12時台':sum(1 for h in starts if h==12),'13時台':sum(1 for h in starts if h==13),'14時台':sum(1 for h in starts if h==14),'15時以降':sum(1 for h in starts if h>=15)}
+          S=dict(N=N,closed_n=sum(1 for v in closed if v),futei=cnt(closed,'不定休'),mukyu=sum(1 for v in closed if '年中無休' in v or v.startswith('なし') or '定休日なし' in v),closed_yok=cnt(closed,'要確認'),days=days,hours_n=len(starts),buckets=buckets,yoyaku=cnt(hours,'予約制'),h24=cnt(hours,'24時間'),yoru=sum(1 for v in hours if '翌' in v),hours_yok=cnt(hours,'要確認'),price_n=sum(1 for v in price if v),price_yok=cnt(price,'要確認'),yok=yok,ext=ext,med=int(statistics.median(body)),thin250=sum(1 for n in body if n<250))
+          pct=lambda a,b:round(100*a/max(1,b))
+          dayrows=''.join(f'<tr><td>{d}曜日</td><td>{days[d]}店</td><td>{pct(days[d],S["closed_n"])}%</td></tr>' for d in '月火水木金土日')
+          bucketrows=''.join(f'<tr><td>{k}</td><td>{v}店</td><td>{pct(v,S["hours_n"])}%</td></tr>' for k,v in buckets.items())
+          A=[
+          dict(slug='closed-day-opening-data',cat='買い方入門',title='古着屋の定休日・開店時刻を実測集計｜曜日で回る順番が変わる理由',short='古着屋の定休日・開店時刻を実測集計',desc=f'古着屋データベース掲載店の店舗ページ{S["N"]}件分から定休日と開店時刻を集計。何曜日に休む店が多いか、何時開店が中心かを実測し、曜日と時刻から回る順番を組み立てる方法を解説します。',alt='カレンダーと時計を並べた古着屋巡りの計画図',body=f'''
+          <p class="lead">古着屋巡りでいちばん多い失敗は、目当ての店が休みだった、まだ開いていなかった、という時間の読み違いです。そこで古着屋データベースの店舗ページ{S["N"]}件分から、定休日と営業時間の表記をそのまま集計しました。感覚ではなく実測の分布から、曜日と時刻で回る順番を決める方法を考えます。</p>
+          <h2>集計の方法と注意点</h2><p>対象は2027年1月2日時点で当サイトに掲載している店舗ページ{S["N"]}件です。定休日の記載がある店は{S["closed_n"]}店、営業開始時刻を読み取れた店は{S["hours_n"]}店でした。表記は各店の公式情報をもとに整理したものですが、臨時休業や季節による変更までは反映できません。数字は傾向を見るためのもので、来店前には必ず公式SNSなどで当日の営業を確認してください。</p>
+          <h2>定休日は曜日で偏る</h2><p>定休日に曜日名を含む店を曜日ごとに数えると、次の分布になりました。複数の曜日を休む店はそれぞれに数えているため、合計は店舗数と一致しません。</p><div style="overflow-x:auto;margin:12px 0"><table style="border-collapse:collapse;width:100%;font-size:.92rem"><thead><tr><th>定休日</th><th>店舗数</th><th>定休日記載店に占める割合</th></tr></thead><tbody>{dayrows}</tbody></table></div><p>一方で「不定休」は{S["futei"]}店、「年中無休・定休日なし」系は{S["mukyu"]}店、定休日に「要確認」を含む表記は{S["closed_yok"]}店ありました。つまり、曜日を決めただけでは安全ではなく、不定休の店ほど公式告知の確認が重要になります。</p>
+          <h2>開店時刻の中心は昼前後</h2><div style="overflow-x:auto;margin:12px 0"><table style="border-collapse:collapse;width:100%;font-size:.92rem"><thead><tr><th>開店時刻</th><th>店舗数</th><th>割合</th></tr></thead><tbody>{bucketrows}</tbody></table></div><p>午前中から回る計画は、大型店や駅ビルの店を先に置き、個人店は開店時刻に合わせて後ろへ回すと空振りが減ります。逆に夕方からしか動けない日は、閉店の早い店を先にし、夜まで開く店を最後に置く逆算が有効です。</p>
+          <h2>特殊な営業形態を先に固定する</h2><p>営業時間に「予約制」を含む店は{S["yoyaku"]}店、「24時間」を含む店は{S["h24"]}店、翌日まで営業する表記のある店は{S["yoru"]}店ありました。予約制の店は順路の固定点として最初に枠を決め、24時間や夜型の店は前後の空き時間に差し込むと、全体の計画が崩れにくくなります。たとえば<a href="../shop/logue-niigata.html">LOGUE</a>のような完全予約制の店と、<a href="../shop/fukuyasan-itami.html">服屋さん</a>のような深夜営業の店では、置く位置が正反対になります。</p>
+          <h2>曜日と時刻で順番を組む手順</h2><p>まず候補店を、定休日がその曜日に当たる店、不定休で要確認の店、確実に開く店の三つに分けます。次に開店時刻の早い順ではなく、閉店時刻の早い順に並べ替えます。最後に予約制の店の枠を固定し、その前後に移動時間を置きます。この手順は<a href="meguri-budget.html">古着屋巡りの予算の立て方</a>や<a href="furugi-travel-tips.html">旅行先で古着屋巡り</a>と組み合わせると、時間とお金の両方で無理のない計画になります。</p><p>エリアごとの店の並びは<a href="../column.html">コラム一覧</a>のエリアガイドから、店そのものは<a href="../index.html">店舗検索</a>から確認できます。</p>''',related=[('meguri-budget.html','古着屋巡りの予算の立て方'),('furugi-travel-tips.html','旅行先で古着屋巡り'),('new-year-shopping.html','年末年始の古着屋巡りガイド'),('first-shop-anchor.html','初心者の1軒目はアンカー店で決める')]),
+          dict(slug='first-shop-anchor',cat='買い方入門',title='初心者の1軒目は「アンカー店」で決める｜量・試着・相談の3タイプ',short='初心者の1軒目はアンカー店で決める',desc='古着初心者の1軒目を、量で比べる店、試着で比べる店、相談できる店の3タイプから選ぶ方法を解説。最初の一軒を基準点にして、その後の回る順番まで決める考え方です。',alt='古着屋のラックの前で基準になる一着を選ぶ様子',body='''
+          <p class="lead">初心者の1軒目選びは、人気店の名前で決めるより、自分が何で迷うかで決めるほうが失敗しません。古着屋データベースでは、最初の一軒をその日の基準点にする「アンカー店」という考え方を提案します。量で比べる店、試着で比べる店、相談できる店の三つから一つを選び、残りの店はその基準との差で見る方法です。</p>
+          <h2>タイプ1 量で比べる店</h2><p>サイズ感も相場もまだ分からない人は、同じカテゴリがたくさん並ぶ大型店から始めると、自分のサイズと価格の幅を一度に掴めます。たとえば<a href="../shop/kinji-kyoto.html">KINJI京都店</a>のように量のある店では、柄シャツやデニムを数点集めて試着し、合うサイズと合わないサイズの境目を覚えることが目的です。最初から買う必要はなく、基準を作ることが成果になります。</p>
+          <h2>タイプ2 試着で比べる店</h2><p>欲しいアイテムが決まっている人は、古着と新品、年代違い、素材違いを同じ店で比べられる店が向いています。<a href="../shop/calm-kanayama.html">CALM</a>のようにヴィンテージデニムとオリジナルデニムを履き比べられる店では、色落ちの好みと股上や裾幅の好みを同時に確認できます。比較対象があると、一点物への衝動買いを防げます。</p>
+          <h2>タイプ3 相談できる店</h2><p>ジャンル自体が分からない人は、店主のセレクトがはっきりした専門店で、好きな雰囲気を言葉にする練習をするのが近道です。予約制で一組ずつ案内する<a href="../shop/logue-niigata.html">LOGUE</a>のような店は、試着しながら生地や年代の話を聞けるため、知識の入口になります。ただし予約が必要な店は、思いつきで最初に置かず、枠を取ってから順路を組んでください。</p>
+          <h2>アンカー店から順番を広げる</h2><p>基準ができたら、二軒目以降は「アンカー店より安いか、年代が古いか、サイズが合うか」のどれか一つで比べます。全部で勝とうとすると判断が止まるため、比べる軸を一つに絞るのがコツです。ジャンルを広げたい場合は<a href="../genre/amekaji.html">アメカジ</a>、<a href="../genre/euro.html">ヨーロッパ古着</a>、<a href="../genre/ladies.html">レディース</a>のジャンル別一覧から次の候補を選べます。</p><p>アイテムそのものの選び方は<a href="beginner.html">古着初心者が最初に買うべきアイテム5選</a>、店内での振る舞いは<a href="manners.html">古着屋巡りのマナーと楽しみ方</a>、時間の組み立ては<a href="closed-day-opening-data.html">定休日・開店時刻の実測集計</a>もあわせてどうぞ。</p>''',related=[('beginner.html','古着初心者が最初に買うべきアイテム5選'),('manners.html','古着屋巡りのマナーと楽しみ方'),('closed-day-opening-data.html','古着屋の定休日・開店時刻を実測集計'),('total-cost-budget.html','古着の予算は値札で終わらない')]),
+          dict(slug='total-cost-budget',cat='予算・価格',title='古着の予算は値札で終わらない｜交通費・お直し・返品不可まで入れた総額',short='古着の予算は値札で終わらない',desc=f'古着の予算を値札だけでなく交通費、クリーニング、お直し、返品できないリスクまで含めた総額で組む方法を解説。価格帯表記の実測も交え、失敗コストを先に見積もる考え方です。',alt='ノートと電卓で古着の総額予算を計算する様子',body=f'''
+          <p class="lead">予算3,000円や10,000円で何が買えるかは、すでに多くの記事で語られています。ここでは一歩進めて、値札の外側にかかるお金まで含めた「総額」で予算を組む方法を考えます。古着は一点物で返品できないことも多いため、失敗したときのコストを先に見積もることが、結果的に一番の節約になります。</p>
+          <h2>価格帯表記は当てにしすぎない</h2><p>当サイトの店舗ページ{S["N"]}件のうち、価格帯の記載がある店は{S["price_n"]}店で、そのうち「要確認」を含む表記は{S["price_yok"]}店ありました。価格帯は店の傾向を知る目安にはなりますが、目当てのカテゴリや年代で大きく変わります。予算は価格帯表記ではなく、自分の上限から逆算して決めるのが安全です。</p>
+          <h2>総額に入れる四つの費用</h2><p>一つ目は交通費です。遠方の店ほど、買えなかった場合の移動費が重くなります。二つ目はクリーニングや匂い対策の費用、三つ目は裾上げやボタン交換などのお直し、四つ目はサイズが合わなかったときに売り直す手間と差額です。値札が安くても、お直しが必要な一着は総額で高くなることがあります。</p>
+          <h2>返品不可は価格の一部</h2><p>通販では返品・交換不可の条件が明記される店も少なくありません。その場合、実寸の確認不足はそのまま損失になります。店頭でも一点物は同じサイズの交換が利かないため、試着できない状況では上限を低めに設定するのが合理的です。状態の見方は<a href="furugi-condition-check.html">古着の状態チェックリスト</a>、実寸は<a href="sizing.html">古着のサイズ表記の読み方</a>を参考にしてください。</p>
+          <h2>総額予算の組み立て例</h2><p>たとえば総額10,000円なら、主役の一着に6,000円、交通費に1,500円、クリーニングとお直しの予備に1,500円、残り1,000円を掘り出し物枠として残す組み立てができます。予備費を使わなければ次回に回せます。大切なのは、値札が上限ぴったりの品を買う前に、予備費を侵食していないかを確認することです。</p><p>金額別の買い方は<a href="budget-3000-guide.html">予算3,000円で古着を買う入門</a>と<a href="budget-10000-guide.html">予算10,000円で古着を買う入門</a>、1日の配分は<a href="meguri-budget.html">古着屋巡りの予算の立て方</a>、修理の判断は<a href="repair.html">古着のリペア入門</a>もあわせてどうぞ。店探しは<a href="../index.html">店舗検索</a>から。</p>''',related=[('meguri-budget.html','古着屋巡りの予算の立て方'),('budget-10000-guide.html','予算10,000円で古着を買う入門'),('furugi-condition-check.html','古着の状態チェックリスト'),('closed-day-opening-data.html','古着屋の定休日・開店時刻を実測集計')]),
+          dict(slug='shop-page-reading-data',cat='古着の知識',title='店舗ページの読み方を実測で考える｜要確認表示と公式リンクの見分け方',short='店舗ページの読み方を実測で考える',desc=f'古着屋データベースの店舗ページ{S["N"]}件を実測し、要確認表示や公式リンクの有無、本文の長さから、来店前に何をどこまで信じてよいかの読み方を解説します。',alt='店舗ページの情報欄を確認するチェックリスト',body=f'''
+          <p class="lead">古着屋データベースの店舗ページは、住所や営業時間だけでなく「要確認」という言葉も含めて読むためのページです。掲載店{S["N"]}件分のページを実測すると、情報の濃さには店ごとに差があることが分かります。その差を前提に、来店前に何を確認すればよいかを整理します。</p>
+          <h2>実測で見えた情報のばらつき</h2><p>店舗情報表より前の本文段落の合計は、中央値で約{S["med"]}字、250字未満の店が{S["thin250"]}店ありました。本文が短い店は情報が少ないのではなく、公式発信が少ない、営業形態が特殊、開店して間もないなど理由はさまざまです。短さだけで店の良し悪しは判断できません。</p><p>ページ内に「要確認」を含む店は{S["yok"]}店、公式サイトや公式SNSへの外部リンクがある店は{S["ext"]}店でした。要確認は未確認という意味ではなく、営業時間や定休日が変わりやすい項目に付けている注意書きです。公式リンクがある店は、そこが最新情報の一次情報になります。</p>
+          <h2>信じてよい情報と確認すべき情報</h2><p>住所と最寄り駅、扱うジャンルの大枠は比較的安定しています。一方で営業時間、定休日、価格帯、在庫は変わりやすい項目です。特に不定休の店、予約制の店、イベント出店が多い店は、当日の公式告知が最優先になります。定休日と開店時刻の分布は<a href="closed-day-opening-data.html">実測集計のコラム</a>にまとめました。</p>
+          <h2>来店前の確認は三点に絞る</h2><p>確認するのは、今日開いているか、何時までか、目当てのカテゴリが今あるかの三点で十分です。全部を調べようとすると出発が遅れます。公式SNSの直近の投稿、店舗ページの公式リンク、地図アプリの営業時間表示の順に当たると、短時間で判断できます。</p>
+          <h2>情報が薄い店ほど現地の価値がある</h2><p>本文が短い店や公式発信が少ない店は、ネットで分からない分、現地でしか得られない情報が多い店でもあります。掘り出し物は情報の薄い場所に残りやすい一方、空振りのリスクも上がります。近くの確実に開く店と組み合わせて回るのが、実測データから言える現実的な回り方です。</p><p>店探しの入口は<a href="../index.html">店舗検索</a>、ジャンル別は<a href="../genre/vintage.html">ヴィンテージ古着</a>や<a href="../genre/denim.html">デニム古着</a>、読み物の入口は<a href="../column.html">コラム一覧</a>からどうぞ。</p>''',related=[('closed-day-opening-data.html','古着屋の定休日・開店時刻を実測集計'),('first-shop-anchor.html','初心者の1軒目はアンカー店で決める'),('furugiya-chikaku.html','近くの古着屋の探し方'),('total-cost-budget.html','古着の予算は値札で終わらない')]),
+          ]
+          tpl=rd('column/brand-used-price-guide.html')
+          rep=[f'STATS {S}']
+          def svg(a):
+           return f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#f4efe4"/><rect x="70" y="70" width="1060" height="535" rx="28" fill="#fffdf6" stroke="#2d4a3e" stroke-width="6"/><circle cx="210" cy="220" r="82" fill="none" stroke="#b5522d" stroke-width="14"/><path d="M210 165v58l42 30" fill="none" stroke="#2d4a3e" stroke-width="14" stroke-linecap="round"/><path d="M360 190h560M360 280h460M360 370h520" stroke="#2d4a3e" stroke-width="18" stroke-linecap="round" opacity=".55"/><text x="120" y="540" font-family="sans-serif" font-size="44" font-weight="700" fill="#2d4a3e">{a["short"]}</text></svg>'
+          for a in A:
+           slug=a['slug'];fn=f'column/{slug}.html'
+           if os.path.exists(fn): rep.append('SKIP '+fn);continue
+           t=tpl.replace('brand-used-price-guide',slug)
+           t=re.sub(r'<title>.*?</title>',f'<title>{a["title"]}【古着屋データベース】</title>',t,flags=re.S)
+           t=re.sub(r'(<meta name="description" content=")[^"]*(")',r'\g<1>'+a['desc']+r'\g<2>',t)
+           t=re.sub(r'(<meta property="og:title" content=")[^"]*(")',r'\g<1>'+a['title']+r'\g<2>',t)
+           t=re.sub(r'(<meta property="og:description" content=")[^"]*(")',r'\g<1>'+a['desc']+r'\g<2>',t)
+           t=t.replace('ブランド中古相場・価格推移の見方｜比べ方を間違えないための手順',a['title'])
+           t=re.sub(r'"headline":"[^"]*"','"headline":"'+a['title']+'"',t)
+           t=re.sub(r'"description":"[^"]*"','"description":"'+a['desc']+'"',t,count=1)
+           t=re.sub(r'"dateModified":"[^"]*"','"dateModified":"2027-01-02"',t)
+           t=re.sub(r'(<div class="breadcrumb">.*?&gt;)[^<]*(</div>)',r'\g<1>'+a['short']+r'\g<2>',t,flags=re.S)
+           t=re.sub(r'<span class="cat">.*?</span>',f'<span class="cat">{a["cat"]}</span>',t,flags=re.S)
+           t=re.sub(r'<h1[^>]*>.*?</h1>',f'<h1>{a["title"]}</h1>',t,flags=re.S)
+           t=re.sub(r'最終更新日：20\d\d年\d+月\d+日','最終更新日：2027年1月2日',t)
+           t=re.sub(r'(<img[^>]*alt=")[^"]*(")',r'\g<1>'+a['alt']+r'\g<2>',t,count=1)
+           rel='<h2>関連コラム</h2><p>'+'<br>'.join(f'<a href="{u}">{n}</a>' for u,n in a['related'])+'<br><a href="../column.html">コラム一覧を見る</a>／<a href="../index.html">店舗データベースで古着屋を探す</a></p></section>'
+           t=re.sub(r'<p class="lead">.*?(?=<h2>関連コラム</h2>)',a['body'].strip(),t,flags=re.S)
+           t=re.sub(r'<h2>関連コラム</h2>.*?</section>',rel,t,flags=re.S)
+           wr(fn,t);wr(f'img/column/{slug}.svg',svg(a))
+           rep.append(f'OK {fn} chars={len(re.sub(chr(60)+"[^>]+>","",a["body"]))}')
+          c=rd('column.html')
+          blocks=re.findall(r'<article[^>]*>.*?</article>',c,re.S)
+          first=c.find(blocks[0]) if blocks else -1
+          cards=''
+          for a in A:
+           if f'column/{a["slug"]}.html' in c: continue
+           src=[b for b in blocks if 'column/meguri-budget.html' in b] or blocks[:1]
+           b=src[0]
+           old_h=re.search(r'<h3[^>]*>.*?<a[^>]*>(.*?)</a>',b,re.S)
+           old_p=re.search(r'<p[^>]*>(.*?)</p>',b,re.S)
+           b=re.sub(r'column/[a-z0-9-]+\.html',f'column/{a["slug"]}.html',b)
+           b=re.sub(r'(<img[^>]*src=")[^"]*(")',r'\g<1>img/column/'+a['slug']+'.svg'+r'\g<2>',b)
+           b=re.sub(r'(<img[^>]*alt=")[^"]*(")',r'\g<1>'+a['alt']+r'\g<2>',b)
+           if old_h: b=b.replace(clean(old_h.group(1)),a['title'])
+           if old_p: b=b.replace(old_p.group(1),a['desc'])
+           b=b.replace('予算・価格',a['cat'])
+           b=re.sub(r'data-cat="[^"]*"',f'data-cat="{a["cat"]}"',b)
+           cards+=b
+          if cards and first>=0: c=c[:first]+cards+c[first:]
+          total=len(glob.glob('column/*.html'))
+          c=c.replace('全359本',f'全{total}本').replace('359本を',f'{total}本を').replace('359本を表示中',f'{total}本を表示中')
+          c=re.sub(r'すべて（\d+）',f'すべて（{total}）',c,count=1)
+          for cat,n in [('買い方入門',2),('予算・価格',1),('古着の知識',1)]:
+           c=re.sub(cat+r'（(\d+)）',lambda m:cat+'（'+str(int(m.group(1))+n)+'）',c,count=1)
+          i=c.find('"itemListElement":[')
+          if i>=0:
+           j=c.find('[',i);depth=0;k=j
+           while k<len(c):
+            if c[k]=='[': depth+=1
+            elif c[k]==']':
+             depth-=1
+             if depth==0: break
+            k+=1
+           pos=[int(x) for x in re.findall(r'"position":(\d+)',c[j:k])];base=max(pos) if pos else 0
+           items=','.join(json.dumps({"@type":"ListItem","position":base+idx+1,"name":a['title'],"url":f'https://furugiya-db.com/column/{a["slug"]}.html'},ensure_ascii=False) for idx,a in enumerate(A) if f'column/{a["slug"]}.html' not in c[j:k])
+           if items: c=c[:k]+','+items+c[k:]
+          wr('column.html',c);rep.append(f'COLUMNHTML total={total} cards_added={cards.count(chr(60)+"article")}')
+          s=rd('sitemap.xml')
+          for a in A:
+           u=f'https://furugiya-db.com/column/{a["slug"]}.html'
+           if u not in s: s=s.replace('</urlset>',f'<url><loc>{u}</loc><lastmod>2027-01-02</lastmod></url></urlset>')
+          wr('sitemap.xml',s);rep.append(f'SITEMAP loc={s.count(chr(60)+"loc>")}')
+          for fn in ['index.html','links.html']:
+           if os.path.exists(fn):
+            x=rd(fn);x=re.sub(r'(コラム[^<]{0,12})35[69]本',r'\g<1>'+str(total)+'本',x);x=x.replace('全356本',f'全{total}本').replace('全359本',f'全{total}本')
+            for a in A:
+             if fn=='links.html' and f'column/{a["slug"]}.html' not in x:
+              m=re.search(r'<a[^>]*href="column/brand-used-price-guide\.html"[^>]*>.*?</a>',x,re.S)
+              if m: x=x[:m.end()]+f'<a href="column/{a["slug"]}.html">{a["title"]}</a>'+x[m.end():]
+            wr(fn,x);rep.append(fn+' updated')
+          wr('new-columns-report.txt','\n'.join(rep));print('\n'.join(rep))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A;git diff --cached --quiet || git commit -m '独自切り口の新規コラム4本を追加 2027-01-02'
+          git pull --rebase origin main || true;git push
