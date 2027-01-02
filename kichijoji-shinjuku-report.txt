@@ -1,0 +1,8 @@
+shopfiles=1734
+new_in_tokyo=24
+new_in_index=32
+kichijoji_area_cards=18
+shinjuku_area_new=8
+sitemap_new=24
+column_k=21
+column_j_new=10
