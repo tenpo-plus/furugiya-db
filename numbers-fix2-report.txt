@@ -1,0 +1,5 @@
+BREAD column/closed-day-opening-data.html True
+BREAD column/first-shop-anchor.html True
+BREAD column/total-cost-budget.html True
+BREAD column/shop-page-reading-data.html True
+NUMFIX total=363 files=272 ['highbrand-shops.html', 'column.html', 'highbrand.html', 'column/harajuku-osusume.html', 'column/breitling-serial.html', 'column/miumiu-serial.html', 'column/kapital-guide.html', 'column/seasonal-buying-guide.html', 'column/leather.html', 'column/hysteric-glamour-tags.html', 'column/hermes-birkin-kelly.html', 'column/human-made-tags.html', 'column/jacket-buying-guide.html', 'column/price.html', 'column/vca-alhambra.html', 'column/bvlgari-serial.html', 'column/champion-tags.html', 'column/new-year-shopping.html', 'column/undercover-guide.html', 'column/furugi-shimi-yobare.html', 'column/burberry-tags.html', 'column/chanel-matrasse-serial.html', 'column/vintage-fukubukuro.html', 'column/brand-bag-sell.html', 'column/vintage-sale-timing.html', 'column/carhartt-dating.html', 'column/loewe-serial.html', 'column/chloe-serial.html', 'column/stussy-tags.html', 'column/track-jacket.html']
