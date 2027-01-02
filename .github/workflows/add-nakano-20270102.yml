@@ -1,0 +1,107 @@
+name: add-nakano-20270102
+on: {push: {paths: ['.github/workflows/add-nakano-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,json,urllib.parse
+          rd=lambda f:open(f,encoding='utf-8').read();wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          dec=json.JSONDecoder()
+          SHOPS=[
+          dict(slug='without-end-higashinakano',name='without end',area='中野',genres=['ストリート','アメカジ','ブランド古着'],addr='東京都中野区東中野4-26-12 佐藤ビル',hours='月・木・金14:30〜20:00／火・水・土・日15:30〜20:00',closed='公式情報でご確認ください',station='落合駅から徒歩約2分',lead='東中野で国産ブランドとアメカジ、ストリートをメンズ中心に扱う店。',card='落合駅から徒歩約2分、東中野4-26-12佐藤ビルにあるwithout end。国産ブランドとアメカジ、ストリートをメンズ中心に扱い、スニーカーやシューズも探しやすい。営業は月・木・金14:30〜20:00、火・水・土・日15:30〜20:00。公式Instagram @withoutend2018で当日の案内を確認したい。（2027-01-02確認）',paras=['東中野4-26-12佐藤ビルにあるwithout endは、ブロードウェイ周辺の専門店とは少し離れた場所で、国産ブランドとアメカジ、ストリートをメンズ中心に扱う店です。落合駅から徒歩約2分とアクセスがよく、中野駅北口の巡回に東中野・落合側を足したい日の目的地になります。','品揃えの軸は、日常に取り入れやすいストリートブランドとアメカジの定番です。服だけでなくシューズやスニーカーも含めて見られるため、コーディネートの足元まで含めて探したい人に向きます。サイズ感はブランドごとに差が出やすいので、実寸と試着で確認するのが確実です。','営業は午後の遅い時間からで、月・木・金は14:30、火・水・土・日は15:30開店、20:00閉店が目安です。午前中からブロードウェイ周辺を回り、夕方に東中野へ移動する組み立てだと、開店時刻の違いを無駄なく使えます。','営業時間は変更されることがあるため、来店前に公式Instagram @withoutend2018や公式オンラインストアで当日の案内を確認してください。オンラインでも商品の雰囲気を先に見られるので、目当てのジャンルを絞ってから訪れるのもおすすめです。'],official='https://withoutend.fashionstore.jp/'),
+          dict(slug='poison-frog-saginomiya',name='古着屋ポイズンフロッグ',area='中野',genres=['アメカジ','ヴィンテージ','ミリタリー'],addr='東京都中野区鷺宮3-41-14',hours='金14:00〜21:00／土・日14:00〜22:00',closed='月〜木曜日',station='都立家政駅・鷺ノ宮駅から徒歩約5分',lead='鷺宮でアメリカ古着とヴィンテージ、ミリタリーを扱う週末中心の店。',card='中野区鷺宮3-41-14、新青梅街道沿いにある古着屋ポイズンフロッグ。アメリカ古着とヴィンテージ、ミリタリー、キャラクターTシャツを中心に扱い、毎週入荷が更新される。営業は金14:00〜21:00、土・日14:00〜22:00で月〜木曜定休。公式Instagram @poison_frog_vintageで営業日を確認したい。（2027-01-02確認）',paras=['古着屋ポイズンフロッグは、中野区鷺宮3-41-14の新青梅街道沿いにある個人店です。都立家政駅と鷺ノ宮駅のどちらからも徒歩約5分で、中野駅周辺のブロードウェイ巡りとは別に、西武新宿線沿いの住宅街へ足を延ばす目的地になります。','扱う中心はアメリカ古着とヴィンテージで、ミリタリーやキャラクターTシャツなど、アメリカものらしい品揃えが軸です。毎週入荷が更新されるため、オンラインストアで最近の入荷を見てから訪れると、店頭での掘り出し物の探し方が絞れます。','営業は金曜14:00〜21:00、土・日曜14:00〜22:00が目安で、月〜木曜は定休です。週末にこの店を目的地として組み立てるのが基本で、平日に中野駅周辺を回る日とは分けて計画するのがおすすめです。','営業日や時間はイベントなどで変わることがあります。来店前に公式Instagram @poison_frog_vintageの営業カレンダーと公式オンラインストアを確認してください。遠方から向かう場合は、オンラインで気になる一点の在庫感を先に見ておくと安心です。'],official='https://tk0797.thebase.in/'),
+          dict(slug='river-river-yakushi-ai-road',name='RIVER RIVER 薬師あいロード店',area='中野',genres=['無人古着屋','24時間営業','レディース'],addr='東京都中野区新井1-36-7 コスモス中野102',hours='24時間営業',closed='年中無休',station='中野駅北口から徒歩約12分',lead='薬師あいロードで24時間開く、清潔感のある無人古着屋。',card='中野区新井1-36-7コスモス中野102、薬師あいロードにある24時間営業の無人古着屋RIVER RIVER。状態の良さと清潔感にこだわったメンズ・レディース古着が並び、時間を気にせず試着しながら選べる。公式Instagram @furugi_riverriverで入荷を確認したい。（2027-01-02確認）',paras=['RIVER RIVER 薬師あいロード店は、中野区新井1-36-7コスモス中野102にある24時間営業の無人古着屋です。中野駅北口から徒歩約12分、新井薬師の商店街へ向かう途中にあり、ブロードウェイ周辺の専門店巡りの前後にも組み込みやすい立地です。','コンセプトは清潔感のある古着で、状態の良さにこだわったメンズ・レディースのセレクトが並びます。無人店のため自分のペースで試着しながら選べ、古着に慣れていない人や、日常に取り入れやすい一着を探す大人世代にも入りやすい店です。','24時間年中無休という営業形態は、中野エリアの他の専門店が閉まる夜間や早朝にも使える強みです。ブロードウェイの店を回ったあとの締めや、仕事帰りの短い時間の掘り出し物探しにも向きます。','無人店のため、支払い方法や試着のルールは店頭の案内に従ってください。入荷やセールの情報は公式Instagram @furugi_riverriverで案内されるため、来店前に確認すると目当てのジャンルを絞れます。'],official='https://www.instagram.com/furugi_riverriver'),
+          dict(slug='bazzstore-numabukuro',name='BAZZSTORE 沼袋店',area='中野',genres=['ブランド古着','買取','レディース'],addr='東京都中野区沼袋3-4-18 沼袋3丁目ビル2F',hours='12:00〜22:00',closed='年中無休',station='沼袋駅南口改札すぐ',lead='沼袋駅前でブランド古着の販売と買取を行うBAZZSTOREの店舗。',card='中野区沼袋3-4-18沼袋3丁目ビル2F、西武新宿線沼袋駅南口改札すぐのBAZZSTORE沼袋店。メンズ・レディースのブランド古着やバッグ、アクセサリーを販売し、買取受付は12:00〜21:30。営業12:00〜22:00、年中無休。公式店舗ページで最新情報を確認したい。（2027-01-02確認）',paras=['BAZZSTORE 沼袋店は、中野区沼袋3-4-18沼袋3丁目ビル2Fにあり、西武新宿線沼袋駅南口改札を出てすぐの立地です。中野駅周辺の専門店巡りとは別に、西武新宿線沿いの沼袋を目的地にする日の中心になる一軒です。','ブランド古着からノーブランドまでを扱い、メンズ・レディースの服にバッグやアクセサリーも並びます。販売だけでなく買取受付も行うため、売りたい品を持ち込む相談と買い物を同じ来店で済ませられるのがチェーン店ならではの使いやすさです。','営業は12:00〜22:00、買取受付は12:00〜21:30で年中無休と案内されています。夜22時まで開いているため、仕事帰りや夕方からの短い時間でも寄りやすく、駅前という立地も含めて初心者の最初の一軒にも向きます。','買取の条件や査定の受付状況は時期により変わることがあります。来店前に公式店舗ページで営業時間と買取案内を確認し、売りたい品がある場合は本人確認書類の要否も合わせて見ておきましょう。'],official='https://www.bazzstore.com/shop005/'),
+          ]
+          tpl=rd('shop/kaya-nakano.html')
+          for s in SHOPS:
+           t=tpl
+           t=re.sub(r'<title>.*?</title>',f"<title>{s['name']}｜中野の古着屋｜古着屋データベース</title>",t,count=1,flags=re.S)
+           t=t.replace('kaya-nakano.html',s['slug']+'.html')
+           t=re.sub(r'(<h1[^>]*>).*?(</h1>)',r'\g<1>'+s['name']+r'\g<2>',t,count=1,flags=re.S)
+           t=re.sub(r'kayaについて',s['name']+'について',t)
+           t=re.sub(r'>kaya<','>'+s['name']+'<',t)
+           # lead: first p after h1 area - replace kaya lead sentence
+           t=re.sub(r'中野ブロードウェイ地下で80年代ヨーロッパ古着とリメイクを扱う店。',s['lead'],t)
+           # about paragraphs: replace section between について</h2> and 店舗情報
+           about=''.join(f"<p>{p}</p>" for p in s['paras'])
+           t=re.sub(r'(について</h2>).*?(<h2[^>]*>店舗情報)',r'\g<1>'+about+r'\g<2>',t,count=1,flags=re.S)
+           rows=[('店名',s['name']),('住所',s['addr']),('営業時間',s['hours']),('定休日',s['closed']),('最寄り駅',s['station']),('公式サイト',f"<a href=\"{s['official']}\" target=\"_blank\" rel=\"noopener\">公式サイト・公式SNS</a>")]
+           for k,v in rows:
+            t=re.sub(r'(<th[^>]*>'+k+r'</th>\s*<td[^>]*>).*?(</td>)',r'\g<1>'+v+r'\g<2>',t,count=1,flags=re.S)
+           q=urllib.parse.quote(s['name']+' '+s['addr'])
+           t=re.sub(r'href="https://www\.google\.com/maps/search/\?api=1&query=[^"]*"',f'href="https://www.google.com/maps/search/?api=1&query={q}"',t)
+           t=re.sub(r'href="https://maps\.google\.com/\?q=[^"]*"',f'href="https://www.google.com/maps/search/?api=1&query={q}"',t)
+           wr('shop/'+s['slug']+'.html',t);print('created',s['slug'])
+          # cards into area + tokyo (clone kaya article)
+          def add_cards(fn,prefix):
+           t=rd(fn);m=re.search(r'<article\b[^>]*>(?:(?!</article>).)*?kaya(?:(?!</article>).)*?</article>',t,re.S)
+           if not m:print('no card template',fn);return
+           cards=''
+           for s in SHOPS:
+            if s['slug'] in t:continue
+            c=m.group(0)
+            c=re.sub(r'href="[^"]*kaya-nakano\.html"',f'href="{prefix}shop/{s["slug"]}.html"',c)
+            c=re.sub(r'(<h[23][^>]*>\s*<a[^>]*>).*?(</a>)',r'\g<1>'+s['name']+r'\g<2>',c,flags=re.S)
+            c=re.sub(r'(<p[^>]*>).*?(</p>)',r'\g<1>'+s['card']+r'\g<2>',c,count=1,flags=re.S)
+            q=urllib.parse.quote(s['name']+' '+s['addr'])
+            c=re.sub(r'href="https://www\.google\.com/maps/search/\?api=1&query=[^"]*"',f'href="https://www.google.com/maps/search/?api=1&query={q}"',c)
+            cards+=c
+           if cards:t=t[:m.end()]+cards+t[m.end():];wr(fn,t);print('cards added',fn)
+          add_cards('area/tokyo-nakano.html','../')
+          add_cards('tokyo.html','')
+          # DATA + SHOP_PAGES in index/shops
+          def parse_var(t,n):
+           m=re.search(r'(?:var|let|const)\s+'+n+r'\s*=\s*',t);v,j=dec.raw_decode(t[m.end():]);return v,m.end(),m.end()+j
+          for fn in ['index.html','shops.html']:
+           t=rd(fn);data,s1,e1=parse_var(t,'DATA');sp,s2,e2=parse_var(t,'SHOP_PAGES')
+           print(fn,'DATA before',len(data),'sample nakano',[d for d in data if d[2]=='中野'][:2])
+           for s in SHOPS:
+            if not any(d[0]==s['name'] for d in data):data.append([s['name'],'東京都','中野',s['card'],s['addr'],'/'.join(s['genres'])])
+            sp[s['name']+'|中野']='shop/'+s['slug']+'.html'
+           # replace SHOP_PAGES first if later in file
+           for n,v in sorted([('DATA',data),('SHOP_PAGES',sp)],key=lambda x:-parse_var(t,x[0])[1]):
+            _,a,b=parse_var(t,n);t=t[:a]+json.dumps(v,ensure_ascii=False,separators=(',',':'))+t[b:]
+           wr(fn,t);print(fn,'DATA after',len(data))
+          # counts: total 1724->1728, Tokyo 394->398, Nakano 11->15 (scoped)
+          for f in glob.glob('**/*.html',recursive=True):
+           t=rd(f);o=t
+           t=t.replace('1,724','1,728').replace('1724','1728')
+           t=t.replace('東京都（394）','東京都（398）').replace('東京都 394件','東京都 398件').replace('東京 394','東京 398')
+           if t!=o:wr(f,t)
+          for f in ['tokyo.html']:
+           t=rd(f);t=t.replace('（394店）','（398店）').replace('394店掲載','398店掲載').replace('古着屋394店','古着屋398店');wr(f,t)
+          for f in ['area/tokyo-nakano.html','index.html','tokyo.html','links.html']:
+           t=rd(f);o=t
+           t=re.sub(r'中野の古着屋（11店）','中野の古着屋（15店）',t);t=re.sub(r'中野の古着屋11店','中野の古着屋15店',t)
+           t=re.sub(r'中野エリアの古着屋を11店','中野エリアの古着屋を15店',t);t=re.sub(r'中野エリアには11店','中野エリアには15店',t)
+           t=re.sub(r'中野（11店）','中野（15店）',t);t=re.sub(r'中野の古着屋11選','中野の古着屋15選',t)
+           t=re.sub(r'古着屋11店を一覧','古着屋15店を一覧',t)
+           if t!=o:wr(f,t);print('nakano count',f)
+          # top main area nakano button
+          t=rd('index.html');t=re.sub(r'(中野の古着屋)11(店を表示)',r'\g<1>15\g<2>',t);t=re.sub(r'(NAKANO[^<]*<[^>]*>\s*)11( SHOPS)',r'\g<1>15\g<2>',t);wr('index.html',t)
+          # column nakano update
+          for f in glob.glob('column/*.html'):
+           t=rd(f)
+           if '中野の古着屋10選' in t or '中野の古着屋15選' in t:
+            t=t.replace('中野の古着屋10選','中野の古着屋15選')
+            add='<h2>追加で押さえたい4店と目的別の選び方</h2><p>初心者の1軒目は、駅前で入りやすいBAZZSTORE沼袋店か、24時間開くRIVER RIVER薬師あいロード店が安心です。メンズのストリート・アメカジならwithout end、アメリカヴィンテージとミリタリーなら週末営業の古着屋ポイズンフロッグを目的地にしましょう。</p>'+''.join(f"<h3>{s['name']}</h3><p>{s['card']}</p><p><a href=\"../shop/{s['slug']}.html\">{s['name']}の店舗ページを見る</a></p>" for s in SHOPS)
+            if '追加で押さえたい4店' not in t:
+             t=re.sub(r'(</main>|</article>|</body>)',add+r'\g<1>',t,count=1)
+            wr(f,t);print('column updated',f)
+          # sitemap
+          sm=rd('sitemap.xml')
+          for s in SHOPS:
+           loc='https://furugiya-db.com/shop/'+s['slug']+'.html'
+           if loc not in sm:sm=sm.replace('</urlset>',f'<url><loc>{loc}</loc><lastmod>2027-01-02</lastmod></url></urlset>',1)
+          wr('sitemap.xml',sm)
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '中野4店追加（without end・ポイズンフロッグ・RIVER RIVER・BAZZSTORE沼袋）数字整合 2027-01-02'
+          git pull --rebase origin main || true;git push
