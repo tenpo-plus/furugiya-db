@@ -1,0 +1,24 @@
+SHOP_PAGES before=1744
+sitemap_shop_before=1735
+tekitou-clothing-ikebukuro expanded=True linked_from=['tokyo.html', 'area/tokyo-ikebukuro.html']
+bird-ikebukuro expanded=True linked_from=['tokyo.html', 'area/tokyo-ikebukuro.html']
+tanpopo-house-otsuka expanded=True linked_from=['tokyo.html', 'area/tokyo-ikebukuro.html']
+prein-hiroshima expanded=True linked_from=['hiroshima.html']
+inity-hiroshima expanded=True linked_from=['hiroshima.html']
+nizzak-hiroshima expanded=True linked_from=['hiroshima.html', 'area/hiroshima-fukuromachi.html']
+pennet-hiroshima expanded=True linked_from=['hiroshima.html', 'area/hiroshima-fukuromachi.html']
+honey-trap-hiroshima expanded=True linked_from=['hiroshima.html']
+furugi-no-silver-hiroshima expanded=True linked_from=['hiroshima.html']
+no-bad-hiroshima expanded=True linked_from=['hiroshima.html']
+lead-hiroshima expanded=True linked_from=['hiroshima.html']
+merci-hiroshima expanded=True linked_from=['hiroshima.html']
+charmant-hiroshima expanded=True linked_from=['hiroshima.html']
+jolly-good-clothing-machida expanded=True linked_from=['tokyo.html', 'area/tokyo-machida.html']
+muzin-takamatsu expanded=True linked_from=['kagawa.html', 'area/kagawa-takamatsu.html']
+tamachi-thrift-takamatsu expanded=True linked_from=['kagawa.html', 'area/kagawa-takamatsu.html']
+urafuuri-takamatsu expanded=True linked_from=['kagawa.html', 'area/kagawa-takamatsu.html']
+grind-takamatsu expanded=True linked_from=['kagawa.html', 'area/kagawa-takamatsu.html']
+85-store-nanto expanded=True linked_from=['toyama.html']
+vintage-eucalyptus expanded=True linked_from=['chiba.html']
+SHOP_PAGES after=1764 window_ok=True sp_def=True full_alias=True
+sitemap_shop_after=1735
