@@ -1,0 +1,5 @@
+index.html SHOP_PAGES=23 店舗詳細=2
+ CTX ocument.createElement("p");ad.className="addr";ad.textContent=d[4];li.appendChild(ad)} var actions=document.createElement("div");actions.className="card-actions"; var sp=SHOP_PAGES[d[0]+"|"+d[2]];if(sp){var dl=document.createElement("a");dl.className="detail-link";dl.href=sp;dl.textContent="店舗詳細";actions.appendChild(dl)} var lk=document.createElement("a");lk.className="maplink";lk.target="_blank";lk.rel="noopener";lk.href="https://www.google.com/maps/search/?api=1&query="+encodeURICo
+ CTX Child(g); if(d[4]){var ad=document.createElement("p");ad.className="addr";ad.textContent=d[4];li.appendChild(ad)} var actions=document.createElement("div");actions.className="card-actions"; if(sp2){var dl=document.createElement("a");dl.className="detail-link";dl.href=sp2;dl.textContent="店舗詳細";actions.appendChild(dl)} var lk=document.createElement("a");lk.className="maplink";lk.target="_blank";lk.rel="noopener";lk.href="https://www.google.com/maps/search/?api=1&query="+encodeURICo
+index.html added=56
+shops.html SHOP_PAGES=4 店舗詳細=0
