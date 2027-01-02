@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: new shop pages
+      - name: card audit
         run: |
           python3 - <<'PY'
-          import re,glob,os,collections,json,html,urllib.parse
+          import re,glob,os,html,json,collections
           def rd(p):
            try:return open(p,encoding='utf-8',errors='ignore').read()
            except Exception:return ''
@@ -32,9 +32,7 @@ jobs:
             if isinstance(v,list) and len(v)>=4 and v[1] in prefs:out.append(v);i+=j
             else:i+=2
            return out
-          E=entries('index.html')
-          areas={'鎌倉':'kamakura','藤沢':'fujisawa','吉祥寺':'kichijoji','新宿':'shinjuku'}
-          # existing shop names
+          E={e[0].lower():e for e in entries('index.html')}
           shopnames={}
           for f in glob.glob('shop/*.html'):
            h=re.search(r'<h1>(.*?)</h1>',rd(f),re.S)
@@ -44,93 +42,32 @@ jobs:
            m=re.search(r'shop/([a-z0-9-]+)\.html',c);return m.group(1) if m else None
           def cname(c):
            m=re.search(r'<h3><a href="[^"]+">(.*?)</a>',c,re.S);return html.unescape(strip(m.group(1))) if m else ''
-          # area files by keyword in title
-          areafiles={}
-          for kw in areas:
-           areafiles[kw]=[f for f in glob.glob('area/*.html') if kw in strip((re.search(r'<title>(.*?)</title>',rd(f),re.S) or [None,''])[1])]
-          A('AREAFILES '+str(areafiles))
-          # template shop page with table
-          template=None
-          for f in sorted(glob.glob('shop/*.html')):
-           t=rd(f)
-           if '<table' in t and '<main' in t and len(t)>3000:template=t;break
-          A('TEMPLATE main='+str('<main' in template)+' table='+str('<table' in template))
-          def makepage(e,slug):
-           name,pref,area,desc=e[0],e[1],e[2],e[3];addr=e[4] if len(e)>4 else ''
-           genres='・'.join(e[5]) if len(e)>5 and isinstance(e[5],list) else '古着'
-           gmap='https://www.google.com/maps/search/?api=1&query='+urllib.parse.quote(name+' '+addr)
-           # split desc sentences
-           sents=[s for s in re.split(r'(?<=。)',desc) if s]
-           p1=''.join(sents[:2]) or desc
-           p2=(''.join(sents[2:4]) or f'{name}は{pref}{area}で{genres}を探すときに候補に入れたい一軒です。紹介文にある取扱いジャンルを目安に、サイズ感や状態を実物で確かめながら選べるのが実店舗の良さです。')
-           p3=f'所在地は{addr}です。{area}周辺を回る日は、近隣の古着屋と合わせて巡ると比較しやすくなります。来店前にはGoogleマップで場所を確認し、営業時間や定休日は店舗の公式情報で最新情報をご確認ください。'
-           p4=f'古着は一点物が中心のため、在庫は日々変わります。気になるジャンル（{genres}）を中心に、試着してサイズ感と状態を確かめるのがおすすめです。価格帯や決済方法も変わることがあるため、来店前に公式SNSなどで確認しておくと安心です。'
-           main=f'<main><nav><a href="../index.html">トップ</a> &gt; {html.escape(pref)} &gt; {html.escape(area)}</nav><h1>{html.escape(name)}</h1><p>{html.escape(p1)}</p><p>{html.escape(p2)}</p><p>{html.escape(p3)}</p><p>{html.escape(p4)}</p><h2>店舗情報</h2><table><tr><th>店名</th><td>{html.escape(name)}</td></tr><tr><th>都道府県</th><td>{html.escape(pref)}</td></tr><tr><th>エリア</th><td>{html.escape(area)}</td></tr><tr><th>住所</th><td>{html.escape(addr)}</td></tr><tr><th>ジャンル</th><td>{html.escape(genres)}</td></tr><tr><th>地図</th><td><a href="{gmap}" target="_blank" rel="noopener">Googleマップで開く</a></td></tr></table><p><a href="{gmap}" target="_blank" rel="noopener">📍 Googleマップで場所を確認する</a></p></main>'
-           t=template
-           t=re.sub(r'(<title>).*?(</title>)',lambda m:m.group(1)+html.escape(name)+'｜'+pref+'・'+area+'の古着屋【古着屋データベース】'+m.group(2),t,count=1,flags=re.S)
-           t=re.sub(r'<meta name="description" content="[^"]*"',f'<meta name="description" content="{html.escape(desc[:120])}"',t,count=1)
-           if '<main' in t and '</main>' in t:
-            t=re.sub(r'<main.*?</main>',main,t,count=1,flags=re.S)
-           else:
-            t=t.replace('</body>',main+'</body>')
-           return t
-          def ensurecard(page,e,slug,prefix):
-           t=rd(page);cards=[c for c in CARD.findall(t) if slugof(c)]
+          files=['area/kanagawa-kamakura.html','area/kanagawa-kamakura-hase.html','area/kanagawa-fujisawa.html','area/tokyo-kichijoji.html','area/tokyo-shinjuku.html','tokyo.html','kanagawa.html']
+          for f in files:
+           t=rd(f);cards=CARD.findall(t);changed=0;issues=[]
            for c in cards:
-            if cname(c).lower()==e[0].lower():
-             # expand desc to 3+ lines if short, fix href
-             new=re.sub(r'shop/[a-z0-9-]+\.html','shop/'+slug+'.html',c)
-             pm=re.search(r'<p>(.*?)</p>',new,re.S)
-             if pm and len(strip(pm.group(1)))<120:
-              new=new.replace(pm.group(0),'<p>'+html.escape(e[3][:180])+'</p>',1)
-             if new!=c:wr(page,t.replace(c,new,1));return 'updated'
-             return 'exists'
-           if not cards:return 'nocardtemplate'
-           c=cards[-1];c=re.sub(r'shop/[a-z0-9-]+\.html','shop/'+slug+'.html',c)
-           c=re.sub(r'href="[^"]*shop/'+slug+r'\.html"',f'href="{prefix}shop/{slug}.html"',c)
-           c=re.sub(r'(<h3><a href="[^"]+">).*?(</a>)',lambda m:m.group(1)+html.escape(e[0])+m.group(2),c,count=1,flags=re.S)
-           c=re.sub(r'(<span class="area">).*?(</span>)',lambda m:m.group(1)+html.escape(e[1]+'・'+e[2])+m.group(2),c,count=1,flags=re.S)
-           c=re.sub(r'(<p>).*?(</p>)',lambda m:m.group(1)+html.escape(e[3][:180])+m.group(2),c,count=1,flags=re.S)
-           ms=[m for m in CARD.finditer(t) if slugof(m.group(0))];idx=ms[-1].end();t=t[:idx]+'\n'+c+t[idx:];wr(page,t);return 'added'
-          created=[];skipped=[];existing=0
-          counters=collections.Counter()
-          for e in E:
-           kw=[k for k in areas if k in e[2]]
-           if not kw:continue
-           kw=kw[0]
-           if e[0].lower() in shopnames:existing+=1;continue
-           desc=e[3] if len(e)>3 else '';addr=e[4] if len(e)>4 else ''
-           if len(desc)<80 or len(addr)<8 or not re.search(r'\d',addr):
-            skipped.append((e[0],e[1],e[2],'desc'+str(len(desc))+' addr='+addr));continue
-           counters[kw]+=1
-           ascii_part=re.sub(r'[^a-z0-9]+','-',e[0].lower()).strip('-')
-           slug=(ascii_part+'-'+areas[kw]) if len(ascii_part)>=3 else areas[kw]+'-shop-'+str(counters[kw])
-           base=slug;i=2
-           while os.path.exists('shop/'+slug+'.html'):slug=base+'-'+str(i);i+=1
-           wr('shop/'+slug+'.html',makepage(e,slug));shopnames[e[0].lower()]=slug;created.append((e[0],e[1],e[2],slug))
-           # cards area + pref
-           for f in areafiles.get(kw,[]):A('CARD '+f+' '+e[0]+' '+ensurecard(f,e,slug,'../'))
-           prefpage='tokyo.html' if e[1]=='東京都' else 'kanagawa.html' if e[1]=='神奈川県' else None
-           if prefpage:A('CARD '+prefpage+' '+e[0]+' '+ensurecard(prefpage,e,slug,''))
-          A('EXISTING '+str(existing)+' CREATED '+str(len(created))+' '+str(created))
-          A('SKIPPED '+str(len(skipped))+' '+str(skipped))
-          # shops.html DATA ensure created entries present (they are in index DATA)
-          S=entries('shops.html');sk={(x[0],x[1],x[2]) for x in S};missing=[e for e in E if (e[0],e[1],e[2]) not in sk]
-          if missing:
-           t=rd('shops.html');pos=t.find('["');t=t[:pos]+','.join(json.dumps(x,ensure_ascii=False) for x in missing)+','+t[pos:];wr('shops.html',t)
-          A('SHOPS DATA '+str(len(S))+'->'+str(len(entries('shops.html'))))
-          # sitemap
-          t=rd('sitemap.xml')
-          for name,pref,area,slug in created:
-           loc='shop/'+slug+'.html'
-           if loc not in t:t=t.replace('</urlset>','<url><loc>https://furugiya-db.com/'+loc+'</loc></url>\n</urlset>')
-          wr('sitemap.xml',t)
-          wr('new-shops.txt','\n'.join(R));print('\n'.join(R))
+            n=cname(c)
+            if not any(k in c for k in ['鎌倉','藤沢','吉祥寺','新宿']) and f in ['tokyo.html','kanagawa.html']:continue
+            slug=slugof(c);pm=re.search(r'<p>(.*?)</p>',c,re.S);plen=len(strip(pm.group(1))) if pm else 0
+            if not slug or not os.path.exists('shop/'+slug+'.html') or plen<120:
+             issues.append((n,slug,plen))
+             e=E.get(n.lower());real=shopnames.get(n.lower())
+             if e and real:
+              new=re.sub(r'shop/[a-z0-9-]+\.html','shop/'+real+'.html',c)
+              if pm and plen<120:new=new.replace(pm.group(0),'<p>'+html.escape(e[3][:180])+'</p>',1)
+              if new!=c:t=t.replace(c,new,1);changed+=1
+           if changed:wr(f,t)
+           A(f+' cards='+str(len(cards))+' issues='+str(issues)+' fixed='+str(changed))
+          # column tables for these areas
+          for f in glob.glob('column/*kamakura*.html')+glob.glob('column/*fujisawa*.html')+glob.glob('column/*kichijoji*.html')+glob.glob('column/*shinjuku*.html'):
+           t=rd(f);td=re.findall(r'<td><a href="\.\./shop/([a-z0-9-]+)\.html">([^<]+)</a>',t)
+           A(f+' td='+str(len(td))+' missingfile='+str([(s,n) for s,n in td if not os.path.exists('shop/'+s+'.html')]))
+          wr('card-audit.txt','\n'.join(R));print('\n'.join(R))
           PY
       - name: Commit
         run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '鎌倉・藤沢・吉祥寺・新宿 不足店舗ページ作成'
+          git diff --cached --quiet || git commit -m '鎌倉・藤沢・吉祥寺・新宿 カードリンク監査修正'
           git push
