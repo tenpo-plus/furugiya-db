@@ -1,0 +1,38 @@
+name: fix-card-position-20270102
+on: {push: {paths: ['.github/workflows/fix-card-position-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          rd=lambda f:open(f,encoding='utf-8').read();wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          BLUE='background:linear-gradient(135deg,#1d4ed8,#38bdf8);'
+          def set_blue(card):
+           card=re.sub(r'<img[^>]*>','',card)
+           def fix_tag(m):
+            tag=m.group(0);tag=re.sub(r'background(?:-image)?\s*:[^;"]+;?','',tag)
+            return re.sub(r'style="',f'style="{BLUE}',tag,count=1) if 'style="' in tag else tag.replace('<a ',f'<a style="{BLUE}" ',1)
+           return re.sub(r'<a\b[^>]*>',fix_tag,card,count=1)
+          def card_re(href):return re.compile(r'<a\b[^>]*href="'+re.escape(href)+r'"[^>]*>.*?</a>',re.S)
+          # Tokyo: move Kichijoji card to right after Yutenji card, blue background
+          t=rd('tokyo.html')
+          km=card_re('area/tokyo-kichijoji.html').search(t);assert km,'kichijoji card'
+          kcard=set_blue(km.group(0));t=t[:km.start()]+t[km.end():]
+          ym=card_re('area/tokyo-yutenji.html').search(t);assert ym,'yutenji card'
+          t=t[:ym.end()]+kcard+t[ym.end():];wr('tokyo.html',t)
+          order=[h for h in re.findall(r'class="area-card" href="(area/[^"]+)"',t)]
+          print('tokyo order',order[:10]);print('kichijoji card',kcard[:300])
+          # Kanagawa: Sagamihara card plain blue background
+          t=rd('kanagawa.html');sm=card_re('area/kanagawa-sagamihara.html').search(t);assert sm,'sagamihara card'
+          scard=set_blue(sm.group(0));t=t[:sm.start()]+scard+t[sm.end():];wr('kanagawa.html',t)
+          print('sagamihara card',scard[:300])
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '吉祥寺カードを祐天寺の下へ移動し青背景化・相模原カード背景色統一 2027-01-02'
+          git pull --rebase origin main || true;git push
