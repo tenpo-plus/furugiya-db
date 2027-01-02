@@ -1,0 +1,76 @@
+name: fix-kichijoji-text-20270102
+on: {push: {paths: ['.github/workflows/fix-kichijoji-text-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,html
+          from collections import Counter
+          rd=lambda f:open(f,encoding='utf-8').read();wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          clean=lambda s:html.unescape(re.sub(r'<[^>]+>','',s)).strip()
+          area=rd('area/tokyo-kichijoji.html')
+          files=[]
+          for h in re.findall(r'href="(?:\.\./)?(shop/[^"]+\.html)"',area):
+           if h not in files:files.append(h)
+          # opening, paragraph3, paragraph4 per shop file
+          T={
+          'iti-kichijoji':('南町の路地で、服と暮らしの小物が同じ棚に並ぶiti。','井の頭公園へ向かう南口側を歩く日は、柄物やドレスを先に押さえたいitiから見ると、その後の無地・定番探しの軸が決まります。レディースフロアと雑貨の棚を往復しながら、コーディネート全体を思い描けるのが強みです。','平日は正午、週末は11時開店で21時まで。花瓶やラグのような一点物は持ち帰り方法も含め、店頭で状態を確かめてから決めるのが安心です。'),
+          'jam-kichijoji':('2026年2月に南口へ加わった、大型店の物量が魅力のJAM吉祥寺店。','駅から約3分という近さは、短時間でグッドレギュラーを一通り見たい日に効きます。サイズや年代を見比べやすい大型店なので、専門店で一点物を掘る前の基準づくりにも、最後の総ざらいにも使えます。','開店したばかりの店は売り場構成が変わることもあります。目当てのジャンルがある場合は、公式の入荷案内を見てから向かうと空振りが減ります。'),
+          'orfeo-kichijoji':('公園口近くの弥生ビル2階で、古い年代の品を静かに選べるOrfeo。','1900年代から90年代までのアンティークやデッドストックは、状態の見極めが買い物の成否を分けます。Orfeoでは新品と合わせやすいコンディションの品を中心に、素材の質感まで手に取って比べられます。','2階の店舗なので、弥生ビルの入口と階段の位置を先に確認しておくと迷いません。年代物の生地は試着の際に縫い目や裏地も見ておきましょう。'),
+          'boogie-kichijoji':('東永ビル2階で、年代に縛られないセレクトを楽しめるBoogie。','2017年オープンのBoogieは「面白いかどうか」で選ばれた品が並ぶため、年代やブランドで絞る買い方とは違う出会いがあります。グッドレギュラーの中から自分の感覚に合う一点を拾う店です。','ビルの2階にあるため、入口の看板を見落とさないよう東永ビルの位置を押さえてください。営業日は公式案内で確かめてから出かけるのが確実です。'),
+          'zootie-kichijoji':('中道通りの奥で、英国中心のヨーロッパ古着を長く扱ってきたZootie。','1996年スタートのZootieでは、1940〜70年代のヨーロッパ物がメンズ・レディースとも質の高さで揃います。中道通りを奥へ進むほど専門店の色が濃くなる吉祥寺らしい一軒です。','ヨーロッパ古着はサイズ表記の感覚が国ごとに違うため、肩幅と着丈を実寸で見るのが近道です。営業時間は来店前に公式情報で確認してください。'),
+          'ragtag-kichijoji':('南口から徒歩約2分、ブランド古着を状態表記付きで比べられるRAGTAG吉祥寺店。','デザイナーズやインポートを狙う日は、状態や難点の表記があるRAGTAGが比較の基準になります。同じブランドでも個体差が大きい古着だからこそ、表記と実物を照らして選べる安心感があります。','カーサカルム吉祥寺1階という立地は駅からの動線も短めです。買取も行う店なので、売りたい品がある日は査定の受付時間も合わせて確認しましょう。'),
+          'garnish-kichijoji':('中道通りの奥で、服と生活雑貨の世界観が地続きのgarnish。','1940〜70年代のアメリカ古着に家具・照明・食器・キルトが混ざるgarnishは、部屋づくりまで含めて眺めたい店です。服だけを探す日よりも、時間を取って棚の奥まで見たい日に向きます。','中道通りは奥へ行くほど店が点在します。garnishを目的地にする日は、同じ通りの専門店と組み合わせて歩く順番を決めておくと効率的です。'),
+          'onigunso-kichijoji':('アメリカから独自輸入する古着と雑貨が詰まった、秘密基地のようなオニグンソー。','ジャルダン吉祥寺の一角にあるオニグンソーは、所狭しと並ぶ物量そのものが楽しみです。アメリカン雑貨と古着を一緒に掘る感覚は、整然とした大型店とは対照的な吉祥寺の顔です。','店内は品数が多いぶん、目当てのカテゴリを決めてから入ると見落としが減ります。営業時間は公式案内で確かめてください。'),
+          'flamingo-kichijoji':('井の頭公園へ向かう南口側、ビルの2階で21時まで見られるフラミンゴ吉祥寺店。','アメリカとヨーロッパの古着を男女とも扱うフラミンゴは、仕事帰りや夕方からの散策でも寄りやすい営業時間が魅力です。公園側の店を回る日の締めに置くと、時間を気にせず試着できます。','2階店舗のため、メゾン吉祥寺の入口を確認してから向かいましょう。夜は混み合うこともあるので、試着待ちの余裕を見ておくと安心です。'),
+          'amber-lion-kichijoji':('南町の並びで、ベーシックなアメカジを丁寧に選べるAMBER LION。','大人から子どもまで見やすい品揃えと小物の充実が、AMBER LIONの使いやすさです。派手な一点物よりも、日常に馴染む定番を家族で探したい日に合います。','南町は小さな店が並ぶエリアです。近くの南口側の店と合わせて回る場合は、各店の開店時刻の差を先に見ておきましょう。'),
+          'dracaena-north-kichijoji':('ダイヤ街で複数フロアを使い、北口から約1分で入れるdracaena NORTH。','駅に近いdracaena NORTHは、21時まで開いているため到着直後や帰り際の短い時間にも組み込めます。複数フロアにUSEDとヴィンテージが分かれるので、階ごとに目的を絞って見るのがコツです。','ダイヤ街は人通りが多い通りです。フロア移動の前に見たいジャンルを決めておくと、混雑時でも回りやすくなります。'),
+          'little-brothers-kichijoji':('アメリカとカナダ仕入れの古着を手頃に探せるLittle Brothers吉祥寺店。','ベーシックから個性的なデザインまで価格の壁が低めなLittle Brothersは、まず一着買ってみたい人の入口になります。南町の他店と価格帯を比べながら回ると、手頃さの理由も見えてきます。','手頃な品ほど回転が速い傾向があります。気になる一点はサイズと状態をその場で確かめ、迷ったら公式の入荷情報も見て判断しましょう。'),
+          'safari-kichijoji-nakadori':('中道通り沿いで、アメリカンヴィンテージを軸にワークやスニーカーまで扱うSAFARI。','SAFARI吉祥寺中道通り店は、ワークやアウトドア、スニーカーまで含めて「アメリカの古着」を横断できるのが強みです。中道通りの専門店巡りでは、北口側の本命として時間を割きたい一軒です。','スニーカーはサイズ表記と実際の履き心地の差が出やすい分野です。試し履きの可否や状態を店頭で確認してから決めましょう。'),
+          'step-ahead-kichijoji-parco':('吉祥寺PARCO本館6階で、雨の日でも回れるSTEP AHEAD。','館内店舗のSTEP AHEADは、天候に左右されずアメリカ買付の古着を見られるのが最大の利点です。レギュラーからヴィンテージまで揃うので、路面店巡りの合間の休憩がてらにも寄れます。','PARCOの営業時間に準じるため、閉館時刻と最終入館の感覚を押さえておきましょう。6階までの移動時間も見込んでおくと安心です。'),
+          'harajuku-chicago-kichijoji':('東急裏の地下で、古着に着物・和装まで加わる原宿シカゴ吉祥寺店。','日本・アメリカ・ヨーロッパの古着に雑貨や和装が混ざる原宿シカゴは、ジャンルを横断して掘りたい日に向きます。老舗チェーンの物量は、専門店で絞り込んだ後の総ざらいにも使えます。','地下店舗のため、Q&Kビルの入口と階段の位置を先に確認しておくと迷いません。和装はサイズの見方が洋服と違うので、店頭で相談しながら選ぶのがおすすめです。'),
+          'florida-sekaishiten-kichijoji':('東急裏、アイビル地下1階に約90坪の売り場を持つフロリダ世界支店。','広いフロアにUS古着が並ぶフロリダは、毎月の入れ替えも含めて物量で勝負する店です。じっくり掘る時間を確保できる日に、吉祥寺巡りの中心に置きたい一軒です。','地下1階の店舗なので、アイビルの入口を確認してから向かいましょう。入れ替えの時期は公式案内を見ると、狙い目の週が分かります。'),
+          }
+          rep=[f'area_shop_links={len(files)}']
+          def paras(t):
+           m=re.search(r'について</h2>(.*?)<h2[^>]*>店舗情報',t,re.S)
+           return re.findall(r'<p>(.*?)</p>',m.group(1),re.S) if m else []
+          def repeated():
+           c=Counter();where={}
+           for f in files:
+            for p in paras(rd(f)):
+             for s in clean(p).split('。'):
+              s=s.strip()
+              if len(s)>=15:c[s]+=1;where.setdefault(s,[]).append(f)
+           return [(n,s,where[s]) for s,n in c.most_common() if n>=3]
+          rep.append('BEFORE repeated_sentences:')
+          for n,s,w in repeated():rep.append(f'{n}x {s} :: {w}')
+          for f in files:
+           key=f.split('/')[-1][:-5]
+           if key not in T:rep.append(f'NO_REWRITE {f} paras={[clean(p)[:120] for p in paras(rd(f))]}');continue
+           t=rd(f);op,p3,p4=T[key]
+           t2=re.sub(r'(<p>)[^<]*?は吉祥寺エリアの古着屋です。',r'\g<1>'+op,t,count=1)
+           t2=re.sub(r'<p>吉祥寺で回る場合は、.*?</p>',f'<p>{p3}</p>',t2,count=1,flags=re.S)
+           t2=re.sub(r'<p>営業時間・定休日・在庫は変わることがあるため、.*?</p>',f'<p>{p4}</p>',t2,count=1,flags=re.S)
+           rep.append(f'REWRITE {f} changed={t2!=t}');wr(f,t2)
+          rep.append('AFTER repeated_sentences:')
+          for n,s,w in repeated():rep.append(f'{n}x {s} :: {w}')
+          # Kichijoji card: plain color instead of cloned photo
+          t=rd('tokyo.html')
+          m=re.search(r'<a\b[^>]*href="area/tokyo-kichijoji\.html"[^>]*>',t)
+          if m:
+           tag=m.group(0);new=re.sub(r'background(?:-image)?\s*:[^;"]+;?','',tag)
+           grad='background:linear-gradient(135deg,#0f766e,#14b8a6);'
+           new=re.sub(r'style="',f'style="{grad}',new,count=1) if 'style="' in new else new.replace('<a ',f'<a style="{grad}" ',1)
+           t=t[:m.start()]+new+t[m.end():];wr('tokyo.html',t);rep.append(f'card_style {tag[:220]} -> {new[:220]}')
+          wr('kichijoji-text-report.txt',chr(10).join(rep));print(chr(10).join(rep))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '吉祥寺18店の定型文を店ごとに書き換え・吉祥寺カード単色化 2027-01-02'
+          git pull --rebase origin main || true;git push
