@@ -1,0 +1,92 @@
+shops.html DATA=1724 SHOP_PAGES=1757
+shops.html no_page_before=30
+MISS shops.html BAZZSTORE 池袋西口店|池袋 cands=['shop/bazzstore-ikebukuro.html'] desc_len=74 data=['BAZZSTORE 池袋西口店', '東京都', '池袋', '池袋西口の大型古着店。常時6,000点超の品揃えで、買取も行います。住所：豊島区西池袋1-28-7 ニイミビル1F、12:00〜22:00 年中無休', '東京都豊島区西池袋1-28-7 ニイミビル1F']
+REGISTER shops.html BAZZSTORE 池袋西口店|池袋 -> shop/bazzstore-ikebukuro.html
+MISS shops.html 3びきの子ねこ サンシャインシティALTA店|池袋 cands=['shop/sanbiki-no-koneko-ikebukuro.html'] desc_len=60 data=['3びきの子ねこ サンシャインシティALTA店', '東京都', '池袋', 'サンシャインシティALTA B1のレディースレトロ古着店。住所：豊島区東池袋3-1-3 サンシャインシティALTA B1', '東京都豊島区東池袋3-1-3 サンシャインシティALTA B1']
+REGISTER shops.html 3びきの子ねこ サンシャインシティALTA店|池袋 -> shop/sanbiki-no-koneko-ikebukuro.html
+MISS shops.html GRAPEFRUIT MOON サンシャインシティALTA店|池袋 cands=['shop/grapefruit-moon-ikebukuro.html'] desc_len=57 data=['GRAPEFRUIT MOON サンシャインシティALTA店', '東京都', '池袋', '60〜80年代の欧米古着とアンティーク雑貨を扱う店。住所：豊島区東池袋3-1-3 サンシャインシティALTA B1', '東京都豊島区東池袋3-1-3 サンシャインシティALTA B1']
+REGISTER shops.html GRAPEFRUIT MOON サンシャインシティALTA店|池袋 -> shop/grapefruit-moon-ikebukuro.html
+MISS shops.html TEKITOU CLOTHING|池袋 cands=['shop/tekitou-clothing-ikebukuro.html'] desc_len=44 data=['TEKITOU CLOTHING', '東京都', '池袋', '西池袋の古着店。住所：豊島区西池袋3-33-28 101、12:30〜20:30 不定休', '東京都豊島区西池袋3-33-28 101']
+REGISTER shops.html TEKITOU CLOTHING|池袋 -> shop/tekitou-clothing-ikebukuro.html
+MISS shops.html BIRD IKEBUKURO|池袋 cands=['shop/bird-ikebukuro.html'] desc_len=49 data=['BIRD IKEBUKURO', '東京都', '池袋', '西池袋の古着店。住所：豊島区西池袋5-12-12 MFビル102、12:00〜20:00 水曜定休', '東京都豊島区西池袋5-12-12 MFビル102']
+REGISTER shops.html BIRD IKEBUKURO|池袋 -> shop/bird-ikebukuro.html
+MISS shops.html SELFURUGI 池袋店|池袋 cands=['shop/selfurugi-ikebukuro.html'] desc_len=26 data=['SELFURUGI 池袋店', '東京都', '池袋', '24時間営業の無人古着店。住所：豊島区目白2-4-8', '東京都豊島区目白2-4-8']
+REGISTER shops.html SELFURUGI 池袋店|池袋 -> shop/selfurugi-ikebukuro.html
+MISS shops.html たんぽぽハウス 大塚店|池袋 cands=['shop/tanpopo-house-otsuka.html'] desc_len=34 data=['たんぽぽハウス 大塚店', '東京都', '池袋', '大塚の古着店。住所：豊島区北大塚2-16-9、11:00〜20:00', '東京都豊島区北大塚2-16-9']
+REGISTER shops.html たんぽぽハウス 大塚店|池袋 -> shop/tanpopo-house-otsuka.html
+MISS shops.html WEGO 池袋P'パルコ店|池袋 cands=['shop/wego-ikebukuro-pparco.html'] desc_len=54 data=["WEGO 池袋P'パルコ店", '東京都', '池袋', "池袋P'パルコ4FのWEGO。古着・リメイクも扱います。住所：豊島区東池袋1-50-35 池袋P'パルコ4F", "東京都豊島区東池袋1-50-35 池袋P'パルコ4F"]
+REGISTER shops.html WEGO 池袋P'パルコ店|池袋 -> shop/wego-ikebukuro-pparco.html
+MISS shops.html PREIN|本通 cands=['shop/prein-hiroshima.html'] desc_len=212 data=['PREIN', '広島県', '本通', '本通アーケード沿いの石田ビル2階にあるヨーロッパ古着の店。2017年オープンで、日本人の体型に合うサイズ感のユーロ古着を中心に、レディースとメンズの両方を扱います。公式オンラインストアでも実店舗の商品を販売しており、来店前に在庫の雰囲気を確認しやすいのが特徴です。calmeと続けて回ると、同じ本通でもユーロの選び方の違いが見比べられます。 住所：広島県広島市中区本通7-12 石田ビル2F、13:00〜19:00・水曜定休', '広島県広島市中区本通7-12 石田ビル2F']
+REGISTER shops.html PREIN|本通 -> shop/prein-hiroshima.html
+MISS shops.html 西海岸ANCHOR 広島店|立町 cands=['shop/nishikaigan-anchor-hiroshima.html'] desc_len=191 data=['西海岸ANCHOR 広島店', '広島県', '立町', '立町電停すぐのサンタックビル1階にある古着屋西海岸グループの広島店。広い店内にアメリカ古着とストリート系のアイテムが並び、価格も手に取りやすい水準が中心です。中心部でまず物量を見たいときや、古着に慣れていない人の入門店として使いやすい一軒です。チェーン店のため当サイトではこの1店舗として掲載しています。 住所：広島県広島市中区立町2-4 サンタックビル1F、11:00〜20:00', '広島県広島市中区立町2-4 サンタックビル1F']
+REGISTER shops.html 西海岸ANCHOR 広島店|立町 -> shop/nishikaigan-anchor-hiroshima.html
+MISS shops.html 3びきの子ねこ 広島店|紙屋町 cands=['shop/sanbiki-no-koneko-hiroshima.html'] desc_len=206 data=['3びきの子ねこ 広島店', '広島県', '紙屋町', '紙屋町の広島サンモール5階にある商業施設内の古着店。メンズ・レディースの定番アイテムと小物がそろい、昭和レトロな雰囲気の服を探す人にも向きます。同じフロアのUNION RAGと合わせて見比べられ、雨の日でも施設内で回りやすいのが強みです。10時30分開店と中心部の店の中では早めに回り始められます。 住所：広島県広島市中区紙屋町2-2-18 広島サンモール5F、10:30〜20:00（サンモールの休みに準ずる）', '広島県広島市中区紙屋町2-2-18 広島サンモール5F']
+REGISTER shops.html 3びきの子ねこ 広島店|紙屋町 -> shop/sanbiki-no-koneko-hiroshima.html
+MISS shops.html 古着屋 Inity|本川町 cands=['shop/inity-hiroshima.html'] desc_len=223 data=['古着屋 Inity', '広島県', '本川町', '紙屋町から川を渡った本川町のビル2階にあるアメリカ古着専門店。60〜80年代のMade in USAを中心に、レギュラーからヴィンテージまで幅広く扱います。公式Instagramでは年末年始の営業案内や入荷情報が発信されており、営業日は来店前に確認するのが確実です。本通の密集地から少し離れるぶん、落ち着いて棚を見られます。 住所：広島県広島市中区本川町2-6-18 成広ビル2F、営業日・時間は公式Instagramで案内（火曜定休の案内あり）', '広島県広島市中区本川町2-6-18 成広ビル2F']
+REGISTER shops.html 古着屋 Inity|本川町 -> shop/inity-hiroshima.html
+MISS shops.html nizzak|袋町 cands=['shop/nizzak-hiroshima.html'] desc_len=233 data=['nizzak', '広島県', '袋町', '袋町の第2森田ビル101にあるアメリカ古着の店。ラルフローレンやアウトドアブランドなど人気ブランドのレギュラー古着を手頃な価格で並べています。GrabやMANOAなど袋町の店とはしごしやすく、ブランド古着を気軽に試したいときの候補になります。営業時間は案内により表記が分かれるため、公式Instagramの確認がおすすめです。 住所：広島県広島市中区袋町1-30 第2森田ビル101、12:00〜20:00・金曜定休（表記が分かれるため公式Instagramで確認）', '広島県広島市中区袋町1-30 第2森田ビル101']
+REGISTER shops.html nizzak|袋町 -> shop/nizzak-hiroshima.html
+MISS shops.html Pennet.|袋町 cands=['shop/pennet-hiroshima.html'] desc_len=196 data=['Pennet.', '広島県', '袋町', '袋町のビルの2階にあるレディース中心のセレクト古着店。レトロな女性向けアイテムや小物、アクセサリーがそろい、日本製の古着に出会えることもあります。公式Instagramでは月ごとの営業日カレンダーが案内されています。火曜・水曜が定休のため、袋町巡りは木曜以降に組むと回りやすくなります。 住所：広島県広島市中区袋町2-2-201、13:00〜19:00（18:00閉店の日あり）・火曜水曜定休', '広島県広島市中区袋町2-2-201']
+REGISTER shops.html Pennet.|袋町 -> shop/pennet-hiroshima.html
+MISS shops.html HONEY TRAP|中町 cands=['shop/honey-trap-hiroshima.html'] desc_len=207 data=['HONEY TRAP', '広島県', '中町', '中町のKUBビル2階にあるレディース古着の店。Y2Kやトレンド系のアイテムを学生にも手の届く価格で展開し、10代から20代前半の客層が多いと紹介されています。公式Instagramではコーディネート写真とともに住所が案内されています。STUDYやKAZZINのある中町エリアで、トレンド寄りの選択肢として加えたい一軒です。 住所：広島県広島市中区中町2-24 KUBビル2F、営業時間は公式Instagramで確認', '広島県広島市中区中町2-24 KUBビル2F']
+REGISTER shops.html HONEY TRAP|中町 -> shop/honey-trap-hiroshima.html
+MISS shops.html ふるぎのシルバー|千田町 cands=['shop/furugi-no-silver-hiroshima.html'] desc_len=199 data=['ふるぎのシルバー', '広島県', '千田町', '千田町にある70年代のレトロ古着を扱う個性派の店。カラフルで派手なデザインの服やヴィンテージスカーフなど、他店では見かけにくい色柄が持ち味です。公式Instagramでは入荷案内が発信されています。営業時間が短めのため、中心部を回る日の午後の早い時間に組み込むと安心です。 住所：広島県広島市中区千田町1-14-2、13:00〜18:00（12:00開店の案内もあり、公式Instagramで確認）', '広島県広島市中区千田町1-14-2']
+REGISTER shops.html ふるぎのシルバー|千田町 -> shop/furugi-no-silver-hiroshima.html
+MISS shops.html no bad|新天地 cands=['shop/no-bad-hiroshima.html'] desc_len=205 data=['no bad', '広島県', '新天地', '新天地の広島ゼロゲート1階にある古着店。普段着に取り入れやすいレギュラー古着からヴィンテージまでを扱い、公式オンラインストアの商品は実店舗でも販売されています。公式Instagramではポップアップイベントの案内も多く、2026年12月にもイベント開催が告知されていました。八丁堀から歩いて回れる立地です。 住所：広島県広島市中区新天地2-7 広島ゼロゲート1F、11:00〜20:00（イベント時は変更あり）', '広島県広島市中区新天地2-7 広島ゼロゲート1F']
+REGISTER shops.html no bad|新天地 -> shop/no-bad-hiroshima.html
+MISS shops.html LEAD -street front store-|三川町 cands=['shop/lead-hiroshima.html'] desc_len=208 data=['LEAD -street front store-', '広島県', '三川町', '三川町でアメリカヴィンテージとデニムを扱うLEADの路面店。2026年3月1日に三川町6-11-101でオープンが公式Instagramで告知されました。リーバイスなどのデニムを軸に、年代や質にこだわる一着を探す人に向きます。旧住所（三川町10-23-203）で案内する情報も残っているため、来店時は新しい住所を確認してください。 住所：広島県広島市中区三川町6-11-101、営業時間は公式Instagramで確認', '広島県広島市中区三川町6-11-101']
+REGISTER shops.html LEAD -street front store-|三川町 -> shop/lead-hiroshima.html
+MISS shops.html select shop Merci.|荒神町 cands=['shop/merci-hiroshima.html'] desc_len=224 data=['select shop Merci.', '広島県', '荒神町', '広島駅南口から徒歩圏の荒神町にあるセレクトショップ。フランスをはじめとするヨーロッパ古着やアメリカ古着、服飾雑貨、アンティーク、食器までを扱います。公式サイトでは月曜から土曜12時から19時の営業が案内されています。新幹線や在来線の発着前後に寄れる距離で、中区中心部とは違う落ち着いた買い物ができます。 住所：広島県広島市南区荒神町5-15 フジタニュー荒神ビル103、月曜〜土曜12:00〜19:00・不定休（日曜は公式Instagramで確認）', '広島県広島市南区荒神町5-15 フジタニュー荒神ビル103']
+REGISTER shops.html select shop Merci.|荒神町 -> shop/merci-hiroshima.html
+MISS shops.html Charmant|横川 cands=['shop/charmant-hiroshima.html'] desc_len=188 data=['Charmant', '広島県', '横川', '横川エリアの三篠町にあるヨーロッパ古着の店。レディース・メンズ・キッズのヨーロッパ古着に加え、アンティーク雑貨やハンドメイドアイテムも扱います。公式サイトがあり、状態のよい綺麗めのアイテムを探す人に向きます。横川駅から歩いて行けるため、広島駅から中区へ向かう途中の寄り道にも組み込めます。 住所：広島県広島市西区三篠町1-8-4 山藤ビル1F、11:00〜20:00・火曜定休', '広島県広島市西区三篠町1-8-4 山藤ビル1F']
+REGISTER shops.html Charmant|横川 -> shop/charmant-hiroshima.html
+MISS shops.html 3peace古着卸売倉庫 関東倉庫|平塚 cands=['shop/3peace-hiratsuka.html'] desc_len=201 data=['3peace古着卸売倉庫 関東倉庫', '神奈川県', '平塚', '平塚市岡崎にある巨大な古着卸売倉庫。約5万着の古着が並ぶと公式案内で紹介され、業者向けの倉庫でありながら一般客にも開放されています。一般来店は予約不要で、最低購入金額5,000円の案内があるため、数着まとめて掘りたい日に向きます。駅からは離れるので車での来店が前提になります。 住所：神奈川県平塚市岡崎2976-1、10:00〜20:00・不定休（一般客は予約不要、最低購入金額5,000円の案内あり）', '神奈川県平塚市岡崎2976-1']
+REGISTER shops.html 3peace古着卸売倉庫 関東倉庫|平塚 -> shop/3peace-hiratsuka.html
+MISS shops.html GLOBAL STOCK MARKET OSC湘南シティ店|平塚 cands=['shop/global-stock-market-hiratsuka.html'] desc_len=169 data=['GLOBAL STOCK MARKET OSC湘南シティ店', '神奈川県', '平塚', 'OSC湘南シティ1階にある古着店。豊富な品揃えと手頃な価格が特徴で、古着の子供服も取り扱いが案内されています。平塚駅南口から歩いて行ける施設内にあるため、買い物のついでに寄りやすい一軒です。公式Instagramで入荷情報を確認できます。 住所：神奈川県平塚市代官町33-1 OSC湘南シティ1F、10:00〜20:00・無休（施設案内）', '神奈川県平塚市代官町33-1 OSC湘南シティ1F']
+REGISTER shops.html GLOBAL STOCK MARKET OSC湘南シティ店|平塚 -> shop/global-stock-market-hiratsuka.html
+MISS shops.html Catona 平塚紅谷町店|平塚 cands=['shop/catona-hiratsuka-beniyacho.html'] desc_len=164 data=['Catona 平塚紅谷町店', '神奈川県', '平塚', '湘南発祥のリサイクルブティックCatonaの平塚紅谷町店。平塚駅から徒歩圏の紅谷町にあり、レディースを中心に状態のよい服を探しやすい店です。買取や委託販売の案内もあり、売る側の相談もできます。チェーン店のため当サイトではこの1店舗として掲載しています。 住所：神奈川県平塚市紅谷町12-24、10:30〜18:00・年末年始休業', '神奈川県平塚市紅谷町12-24']
+REGISTER shops.html Catona 平塚紅谷町店|平塚 -> shop/catona-hiratsuka-beniyacho.html
+MISS shops.html Jolly Good Clothing|町田 cands=['shop/jolly-good-clothing-machida.html'] desc_len=230 data=['Jolly Good Clothing', '東京都', '町田', '町田の原町田にある英国ヴィンテージ専門の古着店。公式サイトでは、良いものを大切に長く使い続ける英国流のライフスタイルやテーラード文化を、衣類と雑貨を通して紹介すると案内されています。営業時間は14時から19時で火曜・水曜・木曜が定休のため、週末に町田を回る日の午後に組み込むのがおすすめです。アメリカ古着中心の店が多い町田で、英国ものに絞って探せる貴重な一軒です。 住所：東京都町田市原町田2-2-1 アムール町田1F、14:00〜19:00・火曜水曜木曜定休', '東京都町田市原町田2-2-1 アムール町田1F']
+REGISTER shops.html Jolly Good Clothing|町田 -> shop/jolly-good-clothing-machida.html
+MISS shops.html MUZIN田町店|高松 cands=['shop/muzin-takamatsu.html'] desc_len=164 data=['MUZIN田町店', '香川県', '高松', '高松・田町商店街にある無人古着屋。店員を置かない分価格を抑え、夜23時まで営業する長い営業時間が強みで、国内外の古着やデッドストックを人目を気にせずゆっくり見られます。商店街巡りの合間や仕事帰りにも寄りやすく、初めての無人店体験にも向いた一軒です。 住所：香川県高松市田町3-11 妹尾ビル2F、10:00〜23:00・無人営業', '香川県高松市田町3-11 妹尾ビル2F']
+REGISTER shops.html MUZIN田町店|高松 -> shop/muzin-takamatsu.html
+MISS shops.html タマチスリフト|高松 cands=['shop/tamachi-thrift-takamatsu.html'] desc_len=158 data=['タマチスリフト', '香川県', '高松', '高松市田町の商店街にある無人の古着屋で、券売機で会計する仕組みが話題になった店です。価格表示が分かりやすく、店員に気を遣わず短時間で掘れるのが魅力。同じ田町のMUZINと合わせて回れば、無人店同士の品揃えの違いを比べながら安く掘る楽しみを味わえます。 住所：香川県高松市田町11-1、10:00〜21:00・無人営業', '香川県高松市田町11-1']
+REGISTER shops.html タマチスリフト|高松 -> shop/tamachi-thrift-takamatsu.html
+MISS shops.html 裏風狸|高松 cands=['shop/urafuuri-takamatsu.html'] desc_len=173 data=['裏風狸', '香川県', '高松', '高松・塩上町、瓦町エリアにあるブリトーと古着の複合店。食事と買い物をまとめて楽しめる寄り道スポットで、ヴィンテージからストリートまでカジュアルで個性的なアイテムが並びます。営業時間は曜日で変わる案内のため、訪れる前に公式Instagramで当日の営業を確認してください。 住所：香川県高松市塩上町1-1-3、営業時間は公式Instagramで確認', '香川県高松市塩上町1-1-3']
+REGISTER shops.html 裏風狸|高松 -> shop/urafuuri-takamatsu.html
+MISS shops.html GRIND|高松 cands=['shop/grind-takamatsu.html'] desc_len=170 data=['GRIND', '香川県', '高松', '高松南部・仏生山町にあるアメカジとストリート中心の古着屋。日常に取り入れやすいカジュアルなアイテムがそろい、中心部から少し離れた郊外立地で車での古着巡りと相性が良い一軒です。イベント出店も行う店で、普段使いの一着を探す人に寄ってほしい店です。 住所：香川県高松市仏生山町甲469-2、平日14:00〜20:00・土日祝12:00〜20:00', '香川県高松市仏生山町甲469-2']
+REGISTER shops.html GRIND|高松 -> shop/grind-takamatsu.html
+MISS shops.html 85-Store（ハコストア）|南砺 cands=['shop/85-store-nanto.html'] desc_len=174 data=['85-Store（ハコストア）', '富山県', '南砺', '富山県南砺市井波にある古着と新品のセレクトショップで、公式サイトではオーセンティックな古着とニューアイテムを提案する店と案内されています。メンズ・レディースとも扱い、井波の町並み散策と合わせて寄れる立地も魅力。営業日カレンダーが公式で案内されるため来店前確認がおすすめです。 住所：富山県南砺市本町4丁目100、12:00〜18:00・水曜木曜定休', '富山県南砺市本町4丁目100']
+REGISTER shops.html 85-Store（ハコストア）|南砺 -> shop/85-store-nanto.html
+MISS shops.html ヴィンテージユーカリ|ユーカリが丘 cands=['shop/vintage-eucalyptus.html'] desc_len=103 data=['ヴィンテージユーカリ', '千葉県', 'ユーカリが丘', '佐倉市ユーカリが丘1丁目にある古着店で、既存紹介ではデニムの品揃えに定評があるとされる。婦人服や小物も扱う店舗として掲載されており、営業時間は11時から18時との情報があるが、定休日は公式情報で要確認です。', '']
+REGISTER shops.html ヴィンテージユーカリ|ユーカリが丘 -> shop/vintage-eucalyptus.html
+shops.html no_page_after=0 remain=[]
+shops stat with_page=1724 replaced=False
+index.html DATA=1724 SHOP_PAGES=1777
+index.html no_page_before=10
+MISS index.html BAZZSTORE 池袋西口店|池袋 cands=['shop/bazzstore-ikebukuro.html'] desc_len=74 data=['BAZZSTORE 池袋西口店', '東京都', '池袋', '池袋西口の大型古着店。常時6,000点超の品揃えで、買取も行います。住所：豊島区西池袋1-28-7 ニイミビル1F、12:00〜22:00 年中無休', '東京都豊島区西池袋1-28-7 ニイミビル1F']
+REGISTER index.html BAZZSTORE 池袋西口店|池袋 -> shop/bazzstore-ikebukuro.html
+MISS index.html 3びきの子ねこ サンシャインシティALTA店|池袋 cands=['shop/sanbiki-no-koneko-ikebukuro.html'] desc_len=60 data=['3びきの子ねこ サンシャインシティALTA店', '東京都', '池袋', 'サンシャインシティALTA B1のレディースレトロ古着店。住所：豊島区東池袋3-1-3 サンシャインシティALTA B1', '東京都豊島区東池袋3-1-3 サンシャインシティALTA B1']
+REGISTER index.html 3びきの子ねこ サンシャインシティALTA店|池袋 -> shop/sanbiki-no-koneko-ikebukuro.html
+MISS index.html GRAPEFRUIT MOON サンシャインシティALTA店|池袋 cands=['shop/grapefruit-moon-ikebukuro.html'] desc_len=57 data=['GRAPEFRUIT MOON サンシャインシティALTA店', '東京都', '池袋', '60〜80年代の欧米古着とアンティーク雑貨を扱う店。住所：豊島区東池袋3-1-3 サンシャインシティALTA B1', '東京都豊島区東池袋3-1-3 サンシャインシティALTA B1']
+REGISTER index.html GRAPEFRUIT MOON サンシャインシティALTA店|池袋 -> shop/grapefruit-moon-ikebukuro.html
+MISS index.html SELFURUGI 池袋店|池袋 cands=['shop/selfurugi-ikebukuro.html'] desc_len=26 data=['SELFURUGI 池袋店', '東京都', '池袋', '24時間営業の無人古着店。住所：豊島区目白2-4-8', '東京都豊島区目白2-4-8']
+REGISTER index.html SELFURUGI 池袋店|池袋 -> shop/selfurugi-ikebukuro.html
+MISS index.html WEGO 池袋P'パルコ店|池袋 cands=['shop/wego-ikebukuro-pparco.html'] desc_len=54 data=["WEGO 池袋P'パルコ店", '東京都', '池袋', "池袋P'パルコ4FのWEGO。古着・リメイクも扱います。住所：豊島区東池袋1-50-35 池袋P'パルコ4F", "東京都豊島区東池袋1-50-35 池袋P'パルコ4F"]
+REGISTER index.html WEGO 池袋P'パルコ店|池袋 -> shop/wego-ikebukuro-pparco.html
+MISS index.html 西海岸ANCHOR 広島店|立町 cands=['shop/nishikaigan-anchor-hiroshima.html'] desc_len=191 data=['西海岸ANCHOR 広島店', '広島県', '立町', '立町電停すぐのサンタックビル1階にある古着屋西海岸グループの広島店。広い店内にアメリカ古着とストリート系のアイテムが並び、価格も手に取りやすい水準が中心です。中心部でまず物量を見たいときや、古着に慣れていない人の入門店として使いやすい一軒です。チェーン店のため当サイトではこの1店舗として掲載しています。 住所：広島県広島市中区立町2-4 サンタックビル1F、11:00〜20:00', '広島県広島市中区立町2-4 サンタックビル1F']
+REGISTER index.html 西海岸ANCHOR 広島店|立町 -> shop/nishikaigan-anchor-hiroshima.html
+MISS index.html 3びきの子ねこ 広島店|紙屋町 cands=['shop/sanbiki-no-koneko-hiroshima.html'] desc_len=206 data=['3びきの子ねこ 広島店', '広島県', '紙屋町', '紙屋町の広島サンモール5階にある商業施設内の古着店。メンズ・レディースの定番アイテムと小物がそろい、昭和レトロな雰囲気の服を探す人にも向きます。同じフロアのUNION RAGと合わせて見比べられ、雨の日でも施設内で回りやすいのが強みです。10時30分開店と中心部の店の中では早めに回り始められます。 住所：広島県広島市中区紙屋町2-2-18 広島サンモール5F、10:30〜20:00（サンモールの休みに準ずる）', '広島県広島市中区紙屋町2-2-18 広島サンモール5F']
+REGISTER index.html 3びきの子ねこ 広島店|紙屋町 -> shop/sanbiki-no-koneko-hiroshima.html
+MISS index.html 3peace古着卸売倉庫 関東倉庫|平塚 cands=['shop/3peace-hiratsuka.html'] desc_len=201 data=['3peace古着卸売倉庫 関東倉庫', '神奈川県', '平塚', '平塚市岡崎にある巨大な古着卸売倉庫。約5万着の古着が並ぶと公式案内で紹介され、業者向けの倉庫でありながら一般客にも開放されています。一般来店は予約不要で、最低購入金額5,000円の案内があるため、数着まとめて掘りたい日に向きます。駅からは離れるので車での来店が前提になります。 住所：神奈川県平塚市岡崎2976-1、10:00〜20:00・不定休（一般客は予約不要、最低購入金額5,000円の案内あり）', '神奈川県平塚市岡崎2976-1']
+REGISTER index.html 3peace古着卸売倉庫 関東倉庫|平塚 -> shop/3peace-hiratsuka.html
+MISS index.html GLOBAL STOCK MARKET OSC湘南シティ店|平塚 cands=['shop/global-stock-market-hiratsuka.html'] desc_len=169 data=['GLOBAL STOCK MARKET OSC湘南シティ店', '神奈川県', '平塚', 'OSC湘南シティ1階にある古着店。豊富な品揃えと手頃な価格が特徴で、古着の子供服も取り扱いが案内されています。平塚駅南口から歩いて行ける施設内にあるため、買い物のついでに寄りやすい一軒です。公式Instagramで入荷情報を確認できます。 住所：神奈川県平塚市代官町33-1 OSC湘南シティ1F、10:00〜20:00・無休（施設案内）', '神奈川県平塚市代官町33-1 OSC湘南シティ1F']
+REGISTER index.html GLOBAL STOCK MARKET OSC湘南シティ店|平塚 -> shop/global-stock-market-hiratsuka.html
+MISS index.html Catona 平塚紅谷町店|平塚 cands=['shop/catona-hiratsuka-beniyacho.html'] desc_len=164 data=['Catona 平塚紅谷町店', '神奈川県', '平塚', '湘南発祥のリサイクルブティックCatonaの平塚紅谷町店。平塚駅から徒歩圏の紅谷町にあり、レディースを中心に状態のよい服を探しやすい店です。買取や委託販売の案内もあり、売る側の相談もできます。チェーン店のため当サイトではこの1店舗として掲載しています。 住所：神奈川県平塚市紅谷町12-24、10:30〜18:00・年末年始休業', '神奈川県平塚市紅谷町12-24']
+REGISTER index.html Catona 平塚紅谷町店|平塚 -> shop/catona-hiratsuka-beniyacho.html
+index.html no_page_after=0 remain=[]
+AREA missing_total=2 prefs={'kanagawa.html': ['area/kanagawa-sagamihara.html'], 'tokyo.html': ['area/tokyo-kichijoji.html']}
+AREA add kanagawa.html: ['area/kanagawa-sagamihara.html']
+AREA add tokyo.html: ['area/tokyo-kichijoji.html']
+kanagawa intro link added=True
+kanagawa sagamihara links=2
