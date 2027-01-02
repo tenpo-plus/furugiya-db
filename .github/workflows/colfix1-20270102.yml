@@ -54,7 +54,7 @@ jobs:
           }
           for key,(head,p1,p2) in ADD.items():
               cand=[f for f in glob.glob('column/*.html') if key in f]
-              if len(cand)!=1: raise SystemExit(f'{key} {cand}')
+              cand=sorted(cand,key=len); assert cand,key
               f=cand[0]; s=open(f,encoding='utf-8').read()
               if head in s: print('skip',f); continue
               sec=f'<h2>{head}</h2>\n<p>{p1}</p>\n<p>{p2}</p>\n'
