@@ -1,0 +1,21 @@
+OK shop/decouverte-aoyama.html body 125->390 anchor=<h2>店舗情報</h2>
+OK shop/eva-fashion-art-daikanyama.html body 125->356 anchor=<h2>店舗情報</h2>
+OK shop/paradise-vintage-jingumae.html body 151->410 anchor=<h2>店舗情報</h2>
+OK shop/logue-niigata.html body 164->436 anchor=<h2>店舗情報</h2>
+OK shop/allu-omotesando.html body 167->436 anchor=<h2>店舗情報</h2>
+OK shop/kakaci-uji.html body 163->419 anchor=<h2>店舗情報</h2>
+OK shop/uoop-imaike.html body 163->411 anchor=<h2>店舗情報</h2>
+OK shop/calm-kanayama.html body 164->421 anchor=<h2>店舗情報</h2>
+OK shop/the1989-hanamaki.html body 165->438 anchor=<h2>店舗情報</h2>
+OK shop/mat-anjo.html body 166->457 anchor=<h2>店舗情報</h2>
+OK shop/caikot-kokubunji.html body 166->433 anchor=<h2>店舗情報</h2>
+OK shop/gypsy-noda.html body 167->418 anchor=<h2>店舗情報</h2>
+OK shop/laune-matsumoto.html body 169->447 anchor=<h2>店舗情報</h2>
+OK shop/refuge-shiki.html body 169->447 anchor=<h2>店舗情報</h2>
+OK shop/fukuyasan-itami.html body 167->426 anchor=<h2>店舗情報</h2>
+OK shop/kinji-kyoto.html body 239->512 anchor=<h2>店舗情報</h2>
+OK column/brand-used-price-guide.html body 600->856 anchor=<h2>関連コラム</h2>
+OK column/brand-history-guide.html body 612->864 anchor=<h2>関連コラム</h2>
+OK column/sagamihara-recommend.html body 602->835 anchor=<h2>よくある質問</h2>
+OK column/brand-authenticity-check.html body 727->955 anchor=<h2>関連コラム</h2>
+DONE 20/20
