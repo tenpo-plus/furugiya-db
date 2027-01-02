@@ -1,0 +1,130 @@
+name: next25c-20270102
+on:
+  push:
+    paths: ['.github/workflows/next25c-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: edit next25c shops and sitemap
+        run: |
+          python3 - <<'PY'
+          import re,glob,html,collections,statistics,subprocess,datetime
+          MARK=['thin20-20270102','priority3-20270102','next30-20270102','next25-20270102','next25b-20270102','next25c-20270102']
+          TEXTS={
+          'shop/glean-kisarazu.html':('木更津・江川で朝から見るプリントT','Gleanは木更津市江川634-1にある古着屋で、バンドTやムービーT、企業T、アニメTなどプリントTを軸に、ヴィンテージからレギュラー、90〜2000年代のストリートまで幅広くセレクトすると公式BASEで紹介されています。','朝9時開店が目安で、平日は17時閉店の案内があります。曜日で閉店時刻や定休日が変わるため、公式Instagramの月間スケジュールを確認してから向かうのが確実です。プリントの色落ちや着込まれた風合いまで見比べたい店です。'),
+          'shop/gulim-isesaki.html':('伊勢崎・宮子町から高崎移転を控えるGULIM','GULIMは伊勢崎市宮子町3504-2ブルーム宮子Aにあり、メンズ・レディースの古着に加え、雑貨や古道具、アンティークも扱います。公式Instagramでは2027年春に高崎へ移転する予定が告知されています。','営業は13時から20時、木曜定休が目安です。移転に伴うセールや住所変更が進む時期のため、来店前に公式Instagramの最新告知で営業場所と時間を確認してください。'),
+          'shop/hinome-ueda.html':('上田で年代の幅を見るヒノメ','古着屋ヒノメは長野市ではなく上田市中央3-5-7にあり、近年ものから100年以上前のアンティーク、ミリタリーやヴィンテージまで扱います。公式投稿ではM-65やM51など実物系アイテムの実寸紹介も見られます。','営業は13時から19時で、火曜はアポイント制と案内されています。年代もサイズ感も一点ごとに違うため、気になるジャンルがある日は公式Instagramで入荷と営業形態を確かめてから訪ねてください。'),
+          'shop/hipbone-slim-okayama.html':('岡山・米倉でNY買い付けの年代を掘る','HiPBONE SLiMは岡山市南区米倉96-16にあり、ニューヨーク買い付けの50〜90年代ヴィンテージを広い店内に並べる大型古着店です。公式オンラインストアではドレスやブラウス、デニムなど年代表示の商品が多く掲載されています。','営業は13時から20時、不定休が目安です。レディースの柄物からメンズの定番まで量が多いため、探す年代やアイテムを決めてから見ると回りやすく、通販可否は公式案内で確認してください。'),
+          'shop/kaede-chofu.html':('調布駅近くの楓ビルでヴィンテージを','ヴィンテージショップ楓は調布市布田4-19-11楓ビル1階にあり、調布駅から徒歩圏で立ち寄れる古着店です。地域の店舗ページでも調布駅徒歩5分と紹介され、駅前で短時間に古着を見たい日に組み込みやすい立地です。','営業は11時から18時、月曜定休と案内されてきましたが、情報源で表記に差があるため来店前に最新情報を確認してください。駅近の利便性を活かし、調布での用事の前後に寄る使い方が向いています。'),
+          'shop/neoteny-kuramae.html':('蔵前の1棟4フロアを巡るNEOTENY','NEOTENYは台東区蔵前2-3-4ダイシンビルにあり、古いビル1棟を使った4フロアで欧米の古着を展開します。2023年12月に開業し、公式Instagramでは3周年を迎えたことも告知されています。','平日は13時から21時、土日は12時から20時、不定休が目安です。フロアごとに雰囲気が変わるため、入口だけで判断せず上階や地下まで回ると、形や質感で選ぶ楽しさが広がります。'),
+          'shop/shushubell-sendai.html':('仙台・国分町で欧州とミリタリーを','ShuShuBellは仙台市青葉区国分町1-3-13遠藤ビルにあり、2008年に開いた古着店です。公式ショップでは30〜90年代のヴィンテージやミリタリー、Levi’s、Champion、Ralph Laurenなどの掲載が見られます。','月曜から土曜は12時から20時、日曜は11時から19時が目安です。大町には2号店もあるため、目指す店の住所を先に確認し、国分町の本店と取り違えないよう注意してください。'),
+          'shop/suzukino-inage.html':('稲毛で一点物のスポーツ・企業モノを','SUZUKINOは千葉市稲毛区船台町34-6にあり、オーナーがセレクトした古着を扱います。公式オンラインストアでは90年代のスポーツアイテムや企業モノ、カレッジ系など一点物として状態やサイズを詳しく載せています。','営業日は不定のため、来店前に公式Instagramのストーリーなどで当日の案内を確認してください。オンラインで気になる品を見つけたら、実店舗在庫かどうかも含め先に確かめると無駄がありません。'),
+          'shop/tokyo-furugi-ogaki.html':('大垣城そばで曜日を選んで訪ねる','トーキョーフルギは大垣市郭町1-34水都ビル1階にあり、大垣城に近い路面店です。公式Instagramでは入荷商品や営業カレンダーが案内され、曜日によって営業時間が大きく変わる点が特徴です。','水曜から土曜は11時から19時、日曜は11時から15時、月曜と火曜は定休が目安です。日曜に大垣を回る場合は閉店が早いため、午前の早い時間に組み込むのが安全です。'),
+          'shop/you-look-good-kyoto.html':('大徳寺近くでミックス感を楽しむ','YOU LOOK GOODは京都市北区紫野上門前町30、大徳寺近くにあるレディース古着・ヴィンテージ店です。日本国内だけでなくタイやアメリカで買い付けた品に、身近な古着も混ぜるセレクトが紹介されています。','2020年1月にオープンしたと紹介され、公式BASEやInstagramではスタイリング提案も発信されています。営業時間の表記には幅があるため、北大路方面へ向かう前に公式情報で当日の時間を確認してください。'),
+          'shop/maison-de-vii-daikanyama.html':('代官山でハイブランドのアーカイブを','MAISON DE VIIは渋谷区猿楽町23-6スコットサイド代官山1階にあり、ハイブランド中心のヴィンテージ・アーカイブを扱います。公式サイトではCHANEL、HERMÈS、Dior、Louis Vuitton、PRADAなどが取扱ブランドとして挙げられています。','営業は11時から19時が目安で、バッグやジュエリー、ウェアが並びます。価格帯の高い一点物が多いため、予算と狙うブランドを決めて訪ね、買取を考える場合は公式サイトで条件を先に確認してください。'),
+          'shop/ama-fukuya-himeji.html':('姫路・北条口の2階でアメリカ古着を','A.M.A fukuyaは姫路市北条口3-51のl.a.cビル2階にあり、アメリカで集めた70〜90年代のヴィンテージやカジュアル、ユニセックスアイテムを扱います。公式Instagramではフーディーやスタジャンなどの着用投稿も見られます。','営業時間や休みは月間予定で変わるため、来店前に公式Instagram @amafukuya の案内を確認してください。2階の店舗なので、北条口の建物名を目印にし、姫路駅周辺の回遊に組み込むと探しやすくなります。'),
+          'shop/clout-ashiya.html':('芦屋川近くで80〜90年代を中心に','Cloutは芦屋市東芦屋町5-1ラファエラ芦屋川201にあり、アメリカから買い付けた古着を中心に扱うセレクトショップです。80〜90年代のカジュアルやストリートアイテム、デッドストックも公式オンラインストアに掲載されています。','営業は11時から18時、水曜定休、金曜は予約制と案内されています。Levi’sやアウトドア系などカテゴリで探せる公式ストアを先に見て、実店舗で確かめたい年代を絞ってから訪ねると効率的です。'),
+          'shop/gleeful-kashiwa.html':('柏本店で古着とカフェを一緒に','Gleeful柏店は柏市柏3-9-9パーク・ノヴァ柏1階にあり、2008年に最初にオープンした本店です。2015年に現在の場所へ移転し、カフェを併設して生まれ変わったと公式紹介にあります。','古着は12時から20時、カフェは11時から18時が目安です。メンズとレディースの比率は約半々とされ、ヴィンテージからレギュラーまで幅広いため、柏の古着巡りの休憩点としても使いやすい店です。'),
+          'shop/gracier-ekoda.html':('江古田で米欧ワークと90年代Tを','Gracierは練馬区豊玉上1-20-14、江古田駅南口から歩ける場所にあり、2014年から地元で親しまれてきた古着店です。アメリカとヨーロッパのワークウェアやシャツ、90年代Tシャツ、動物柄の品などが紹介されています。','営業は14時30分から21時、月曜は16時からという案内例があり、不定休のため公式Instagram @ekoda.gracier で確認してください。DMやBASEでの通販案内もあるため、遠方からは投稿の在庫確認が入口になります。'),
+          'shop/junintoiro-takaoka.html':('高岡でスラックスからデザイナーズまで','古着屋十人十色は高岡市川原本町521にあり、50年代のスラックスから90〜2000年代のニットやデザイナーズアイテムまで扱います。公式BASEではスタイリング画像とともに一点物の古着が掲載されています。','営業は13時から20時が目安です。ユニセックスで使えるアイテムも多く、年代をまたいで組み合わせる提案が見られるため、単品だけでなく着こなしの参考にしながら選ぶ楽しみがあります。'),
+          'shop/marukin-store-kagawa.html':('観音寺でUSA古着とアメリカン雑貨を','マルキンストア香川は観音寺市植田町1051-2にあり、USA古着を中心に古着や雑貨を豊富に扱います。公式Instagramではアメリカンな巾着ポーチや雑貨エリアの案内もあり、服以外も見どころになっています。','営業は11時から19時、木曜定休が目安です。公式オンラインストアでは取扱店舗が香川か高知か表示されるため、気になる品は店舗表示を確認し、実店舗で見られるか先に確かめてください。'),
+          'shop/nowayhome-kameido.html':('亀戸でアメリカ古着とアンティーク雑貨を','ノーウェイホーム亀戸は江東区亀戸5-21-16ルピナス102にあり、アメリカ古着やミリタリー、Ralph Laurenなどのほかアンティーク雑貨も扱います。公式案内ではFire-KingやPyrexなどの雑貨も挙げられています。','平日は13時から19時、土日祝は12時から18時、不定休が目安です。勝田台店と入荷を共有する投稿もあるため、目当ての品がある場合は亀戸店の在庫かどうかを公式情報で確認してください。'),
+          'shop/rc-one-alcyone.html':('坂出の元フレンチレストランで大量に掘る','R.C.ONEアルシオーネは坂出市府中町5411-1にあり、元フレンチレストランの空間を活かしたヴィンテージショップです。常時3000〜5000点、Levi’s 501や505のブラックデニム、80〜90年代シングルステッチTシャツの多さが紹介されています。','営業は11時から20時、不定休が目安で、ワークスペースやカフェも併設すると公式サイトにあります。約10日に1回の入荷情報は公式Instagramで案内されるため、量の多さに備えて時間を確保して訪ねてください。'),
+          'shop/shouten-oshu.html':('奥州でデッドストックとUS古着を追う','笑店は奥州エリアでヴィンテージやデッドストック、古着を扱う合同会社の店です。公式サイトではUS古着やLevi’s、Championなどの入荷が案内され、年代物の状態表記を確かめながら選べる点が特徴です。','住所や営業時間、来店可否は公式情報で要確認のため、現地へ向かう前に公式サイトで最新案内を確かめてください。デッドストックは保管状態に差が出るため、写真と説明をよく読んでから判断するのが向いています。'),
+          'shop/after-phase-kanazawa.html':('金沢・長町のせせらぎ通り沿いの新店','AFTER PHASEは金沢市長町1-3-55、せせらぎ通り沿いに2026年11月6日にオープンしたヴィンテージショップです。店主が海外で買い付けた一点物を扱う新店として紹介されています。','開業して間もないため、営業時間や定休日は公式Instagram @afterphase___ の案内で確認してください。金沢中心部で飲食店やショップが並ぶ通り沿いなので、長町散策の途中に組み込みやすい立地です。'),
+          'shop/alternative-hiragishi.html':('平岸の住宅街で毎月の買い付け品を','alternativeは札幌市豊平区平岸4条4-4-15にあり、住宅街の中にある古着店です。関西や関東など国内の倉庫へ毎月買い付けに行くと紹介され、90年代のアウトドアやサッカー系ヴィンテージも見どころとされています。','営業は13時から19時という掲載例がありますが、年末年始などは公式Instagram @alternative_hiragishi で告知されます。店内はコンパクトなため、公式BASEで気になるカテゴリを先に見てから訪ねると探しやすくなります。'),
+          'shop/blu-mishima.html':('三島のビル3階で米欧セレクトを','古着屋Bluは三島市芝本町5-36小川ビル3階にあり、アメリカやヨーロッパからセレクトした古着を扱います。公式オンラインストアでは実店舗と在庫を共有していると案内され、年代や生産国の表記も確認できます。','公式ECでは平日15時から20時、土日祝13時から22時、不定休と案内されています。路面店ではないため入口を見落としやすく、三島駅から向かう前にビル名と3階であることを地図で確かめてください。'),
+          'shop/doremi-nara.html':('東向商店街で古着とリメイクを','DoReMiは奈良市東向北町27の1階にあり、2025年9月5日にオープンした古着とリメイク中心の店です。ガーリーな要素にエッジを効かせた世界観や、デザイナーが手掛けるブランドの展開も紹介されています。','営業は11時から19時、月曜定休が目安です。リワークされた一点物は同じ物が再入荷しにくいため、公式Instagram @doremi_d_d_d で新着を見て、近鉄奈良駅からの商店街歩きに組み込むのがおすすめです。'),
+          'shop/hut-vintage-tsu.html':('津で欧米古着とヴィンテージラグを','HUT VINTAGEは津市雲出本郷町1403-1にあり、アメリカとヨーロッパの古着やヴィンテージラグを扱います。各国の現地バイヤーから仕入れた品を店頭とオンラインで販売すると紹介されています。','公式オンラインストアではLevi’sのデニムジャケットや欧州ミリタリーなどの掲載が見られます。営業時間は公式情報で確認し、服だけでなく部屋に置くラグまで一緒に選べる点を見どころに訪ねてください。'),
+          }
+          def strip(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+              return html.unescape(re.sub(r'<[^>]+>',' ',s)).strip()
+          def paras(s):
+              cut=len(s)
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  m=re.search(pat,s)
+                  if m: cut=min(cut,m.start())
+              return [strip(p) for p in re.findall(r'<p[^>]*>(.*?)</p>',s[:cut],flags=re.S) if strip(p)]
+          def load():
+              shops=[]
+              for f in sorted(glob.glob('shop/*.html')):
+                  s=open(f,encoding='utf-8',errors='ignore').read(); ps=paras(s)
+                  shops.append(dict(file=f,paras=ps,chars=len(''.join(ps)),marker=any(x in s for x in MARK)))
+              cnt=collections.Counter()
+              for sh in shops:
+                  for sent in set(x.strip() for p in sh['paras'] for x in p.split('。') if len(x.strip())>8): cnt[sent]+=1
+              for sh in shops:
+                  dup=sum(len(x.strip())+1 for p in sh['paras'] for x in p.split('。') if cnt[x.strip()]>=10)
+                  sh['rate']=dup/sh['chars'] if sh['chars'] else 0
+              return shops
+          before={x['file']:x for x in load()}
+          lines=[f"BEFORE shops={len(before)} lt250={sum(x['chars']<250 for x in before.values())} rate20={sum(x['rate']>=.2 for x in before.values())} rate40={sum(x['rate']>=.4 for x in before.values())} selected={len(TEXTS)}"]
+          for f,(head,p1,p2) in TEXTS.items():
+              s=open(f,encoding='utf-8').read()
+              assert 'next25c-20270102' not in s, f
+              if f=='shop/glean-kisarazu.html': s=s.replace('1634-1','634-1')
+              block=f'<!-- next25c-20270102 --><h2>{html.escape(head)}</h2><p>{html.escape(p1)}</p><p>{html.escape(p2)}</p>'
+              pos=None
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  m=re.search(pat,s)
+                  if m: pos=m.start(); break
+              if pos is None: pos=s.rfind('</main>')
+              s=s[:pos]+block+s[pos:]
+              s=re.sub(r'(最終更新日[^0-9]{0,10})\d{4}年\d{1,2}月\d{1,2}日',r'\g<1>2027年1月2日',s)
+              open(f,'w',encoding='utf-8').write(s)
+          after={x['file']:x for x in load()}
+          for f in TEXTS:
+              lines.append(f"OK {f} chars {before[f]['chars']}->{after[f]['chars']} rate {before[f]['rate']:.2f}->{after[f]['rate']:.2f}")
+          rem=[x for x in after.values() if not x['marker']]
+          lines.append(f"AFTER shops={len(after)} lt250={sum(x['chars']<250 for x in after.values())} rate20={sum(x['rate']>=.2 for x in after.values())} rate40={sum(x['rate']>=.4 for x in after.values())} median={int(statistics.median([x['chars'] for x in after.values()]))}")
+          lines.append('REMAIN lt250_next='+', '.join(f"{x['file']}:{x['chars']}" for x in sorted([x for x in rem if x['chars']<250],key=lambda x:x['chars'])[:15]))
+          lines.append('REMAIN rate_top='+', '.join(f"{x['file']}:{x['rate']:.2f}:{x['chars']}" for x in sorted(rem,key=lambda x:-x['rate'])[:15]))
+          out=subprocess.check_output(['git','log','--pretty=format:COMMIT\t%H\t%cI','--name-only'],text=True)
+          jst=datetime.timezone(datetime.timedelta(hours=9)); today='2027-01-02'
+          changed=set(TEXTS); last_before={}; cur=None; commits=0
+          for line in out.splitlines():
+              if line.startswith('COMMIT\t'):
+                  _,sha,iso=line.split('\t'); cur=datetime.datetime.fromisoformat(iso).astimezone(jst).date().isoformat()
+                  if cur==today: commits+=1
+              elif line.strip() and cur:
+                  f=line.strip()
+                  if cur==today and f.endswith('.html'): changed.add(f)
+                  elif cur!=today and f not in last_before: last_before[f]=cur
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          def tofile(loc):
+              p=loc.replace('https://furugiya-db.com','')
+              return 'index.html' if p in ('','/') else p.lstrip('/')
+          updated=already=reverted=0; reverted_list=[]
+          def repl(m):
+              global updated,already,reverted
+              loc,lm=m.group(1),m.group(2); f=tofile(loc)
+              if f in changed:
+                  if lm==today: already+=1
+                  else: updated+=1
+                  return f'<loc>{loc}</loc>\n<lastmod>{today}</lastmod>'
+              if lm==today and f in last_before:
+                  reverted+=1; reverted_list.append(f'{f}:{last_before[f]}')
+                  return f'<loc>{loc}</loc>\n<lastmod>{last_before[f]}</lastmod>'
+              return m.group(0)
+          sm2=re.sub(r'<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>',repl,sm)
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          final=re.findall(r'<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>',sm2)
+          lines.append(f"SITEMAP total={len(final)} commits_today_incl_workflows={commits} changed_html_today={len(changed)} changed_in_sitemap={sum(tofile(l) in changed for l,_ in final)} updated_to_today={updated} already_today={already} reverted_false_today={reverted} final_today_lastmod={sum(lm==today for _,lm in final)}")
+          lines.append('REVERTED '+', '.join(reverted_list))
+          open('next25c-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - name: commit
+        run: |
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add shop sitemap.xml next25c-report.txt
+          git diff --cached --quiet || git commit -m '店舗ページ次の25店を独自文で加筆しsitemap更新日を実変更分に修正 2027-01-02'
+          git push
