@@ -1,0 +1,25 @@
+name: audit-fix6-20270102
+on: {push: {paths: ['.github/workflows/audit-fix6-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          rd=lambda f:open(f,encoding='utf-8').read();wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          M={'without-end-higashinakano':('without end',['ストリート古着','アメカジ古着','ブランド古着']),'poison-frog-saginomiya':('古着屋ポイズンフロッグ',['アメカジ古着','ヴィンテージ古着','ミリタリー古着']),'river-river-yakushi-ai-road':('RIVER RIVER 薬師あいロード店',['無人古着屋','24時間営業','レディース古着']),'bazzstore-numabukuro':('BAZZSTORE 沼袋店',['ブランド古着','買取','レディース古着'])}
+          for slug,(name,tags) in M.items():
+           f='shop/'+slug+'.html';t=rd(f)
+           t=t.replace('＞ kaya','＞ '+name).replace('>kaya<','>'+name+'<')
+           for old,new in zip(['ヨーロッパ古着','80年代古着','リメイク','レディース古着'],tags+['中野の古着屋']):t=t.replace('>'+old+'<','>'+new+'<',1)
+           t=t.replace('ユーロ古着は国や年代でサイズ表記が異なるため、表記より身幅・肩幅・袖丈の実寸を基準に選びましょう。','来店前に公式情報で営業時間と定休日を確認し、サイズは表記だけでなく身幅・肩幅・着丈の実寸で選びましょう。')
+           wr(f,t);print(f)
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '中野新店舗ページのパンくず・タグ修正 2027-01-02'
+          git pull --rebase origin main || true;git push
