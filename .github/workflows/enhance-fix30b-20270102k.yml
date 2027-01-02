@@ -1,0 +1,37 @@
+name: enhance fix30b sitemap audit 2027-01-02k
+on:
+  push:
+    paths: ['.github/workflows/enhance-fix30b-20270102k.yml']
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          f='column/tshirt-print.html'; s=open(f,encoding='utf-8').read()
+          m=re.search(r'<h2>プリントの割れと生地の疲れを見分ける</h2>(?:<p>.*?</p>\s*){2}',s,re.S)
+          if m and m.start()>s.find('あわせて読みたい'):
+              add=m.group(0); s=s[:m.start()]+s[m.end():]
+              t=re.search(r'<h2[^>]*>\s*あわせて読みたい',s); assert t
+              s=s[:t.start()]+add+s[t.start():]; open(f,'w',encoding='utf-8').write(s)
+          files=[x.strip() for x in open('enhance-next30-20270102i.txt',encoding='utf-8').read().splitlines()[1:] if x.startswith('column/')]
+          files+=['column/route-nakazakicho.html','shop/gleeful-terracemall-matsudo.html']
+          sm=open('sitemap.xml',encoding='utf-8').read(); notes=[]
+          for f in files:
+              url='https://furugiya-db.com/'+f
+              sm,n=re.subn(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',r'\g<1>2027-01-02\g<2>',sm,count=1)
+              notes.append(f'{f} sitemap_match={n}')
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          open('enhance-fix30b-20270102k.txt','w',encoding='utf-8').write('\n'.join(notes)+'\n')
+          print(notes)
+          y=open('.github/workflows/enhance-final-20270102e.yml',encoding='utf-8').read()
+          code=y.split("<<'PY'",1)[1].split('\n          PY',1)[0]
+          code='\n'.join(x[10:] if x.startswith('          ') else x for x in code.splitlines())
+          exec(code.replace('enhance-final-20270102e.txt','enhance-final4-20270102k.txt'))
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add column sitemap.xml enhance-fix30b-20270102k.txt enhance-final4-20270102k.txt; git commit -m 'move tshirt addition, sitemap dates, audit 2027-01-02' || echo nochange; git push
