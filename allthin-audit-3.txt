@@ -1,0 +1,190 @@
+SHOPS total=1745 lt250=173 rate20=192 rate40=19 median=441 cand=173 official_urls=140 fetched_ok=62 chunk=3 range=133-173
+
+== 133 shop/peace-town-gifu-nagara.html PEACE TOWN 岐阜長良店 chars=194 rate=0.27
+FIELDS 店名=PEACE TOWN 岐阜長良店 | エリア=岐阜県 岐阜 | 住所=岐阜県岐阜市鷺山東2丁目9-1 メゾニティー鷺山A 1階 | 営業時間=13:00〜18:00・水曜・木曜定休（公式Instagramで要確認） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS PEACE TOWN 岐阜長良店は岐阜県・岐阜エリアの古着屋です。岐阜市鷺山東2丁目9-1にある古着倉庫PEACE TOWNの2号店で、Carharttやadidas、Nikeなどのブランド古着やシルバーアクセサリーが豊富な大型店です。営業時間は公式Instagramで要確認です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/peacetown.gifu/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 134 shop/38clothing.html 38CLOTHING chars=195 rate=0.27
+FIELDS 店名=38CLOTHING | エリア=北海道 北大前 | 住所=札幌市北区北19条西5丁目1-35 メゾンドエルム19 1F | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式BASE | 地図=Googleマップで見る
+PARAS 38CLOTHINGは北海道・北大前エリアの古着屋です。北19条西5丁目にあるVintage＆Used clothing store。公式ブログやBASEではリーバイスのデニムやフリース、シャツなどを紹介し、店頭と並行して販売している。Instagramでも新入荷を案内する古着店だ。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://38clothing.base.shop/ :: 200 https://38clothing.base.shop/ TITLE=38clothing DESC=38clothing北海道札幌市北区北19条西5丁目1－35 メゾンドエルム 1FVINTAGE&USED CLOTHINGOPEN 12:00~20:00E-mail(メール）tec@38clothing.comTel(電話)011-788-2738【Instagram】・38clothing・38clothing_sub【Twitter】・@38CLOTHING
+
+== 135 shop/aura-clothing-antiques.html AURA clothing & antiques chars=195 rate=0.27
+FIELDS 店名=AURA clothing & antiques | エリア=福岡県 警固 | 住所=福岡市中央区警固1-5-1 SKビル101 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式ブログ | 地図=Googleマップで見る
+PARAS AURA clothing & antiquesは福岡県・警固エリアの古着屋です。福岡市中央区警固、上人橋通りにある古着とアンティークの店。1960〜90年代のニットやジャケット、ベストなど、年代や国もさまざまな一点物を紹介しています。電話やDMでの通販問い合わせにも対応しています。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT http://auraclt.exblog.jp/ :: ERR HTTPError HTTP Error 403: Forbidden
+
+== 136 shop/ruin-tenma.html 古着屋 Ruin chars=195 rate=0.27
+FIELDS 店名=古着屋 Ruin | エリア=大阪府 天満 | 住所=大阪市北区天神橋5-8-9山武ビル1F | 営業時間=平日15:00〜22:00・土日13:00〜22:00 | 公式SNS・サイト=Instagram @ruin_shoposaka | 地図=Googleマップで見る
+PARAS 古着屋 Ruinは大阪府・天満エリアの古着屋です。70〜90年代中心の隠れ家古着屋で、天満の夜遅くまで開いているのが魅力。大阪市北区天神橋5-8-9山武ビル1F、平日15:00〜22:00・土日13:00〜22:00、定休日要確認。Instagramは@ruin_shoposaka。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/ruin_shoposaka/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 137 shop/tsutenkaku-drip-shinsekai.html Tsutenkaku DRIP chars=196 rate=0.27
+FIELDS 店名=Tsutenkaku DRIP | エリア=大阪府 新世界 | 住所=公式情報でご確認ください | 営業時間=平日12:00〜21:00・土日11:00〜21:00 | 公式SNS・サイト=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS Tsutenkaku DRIPは大阪府・新世界エリアの古着屋です。SupremeやStüssy、アニメTなどストリート系に特化した新世界の古着店。大阪市浪速区恵美須東1-19-4（住所表記に競合あり要確認）、平日12:00〜21:00・土日11:00〜21:00、定休日・SNS要確認。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+
+== 138 shop/amore-vintage-omotesando.html AMORE Vintage 表参道店 chars=196 rate=0.00
+FIELDS 店名=AMORE Vintage 表参道店 | 住所=東京都渋谷区神宮前5-1-15 CHビル1F | 営業時間=11:00〜20:00 | 定休日=不定休 | 最寄り駅=東京メトロ 表参道駅から徒歩約5分 | 価格帯=公式情報でご確認ください | 公式SNS・サイト=公式サイト | 地図=Googleマップで見る
+PARAS 表参道のヴィンテージシャネル専門店として知られるハイブランド古着店。 / 表参道・神宮前にある、ヴィンテージシャネルを軸にしたハイブランド専門の古着店です。バッグやアクセサリーの品揃えが厚く、1980〜2000年代のデザイナーズヴィンテージを一点ずつ見比べられます。近くの青山店やメンズ専門店とは扱うアイテムが異なるため、探している形や年代がある場合は来店前に公式サイトで確認するのがおすすめです。
+EXT http://www.amorevintagejapan.com/ :: 200 https://amorevintagejapan.com/ TITLE=AMORE Vintage Tokyo Official online shop | luxury brand items DESC=We have carefully curated luxury vintage items from brands such as Chanel, Hermès, Louis Vuitton, and Dior. Through our official online shop, we bring you unique, heart-stirring pieces to discover.
+
+== 139 shop/monique-vintage-matsumoto.html Monique vintage store chars=198 rate=0.27
+FIELDS 店名=Monique vintage store | エリア=長野県 松本市中央 | 住所=長野県松本市中央2-5-24 | 営業時間=11:00〜18:00、不定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS Monique vintage storeは長野県・松本市中央エリアの古着屋です。長野県松本市中央2-5-24にあるMonique vintage storeは、アメリカを中心に買い付けた古着とアンティーク雑貨を扱い、リペア・リメイクや買取も行う。営業は11:00〜18:00、不定休です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT http://monique-vintage.com/ :: 200 https://monique-vintage.com/ TITLE=Monique | アンティーク雑貨と古着のセレクトショップ ( 松本市の古着屋 / 雑貨屋 ) DESC=アメリカをメインに買い付けてきた古着は、 縫製技術を持つスタッフがサイズ直しや 補修をしてから、出来る限りベストな 状態で店頭にお出ししています。 着なくなった服が、また着たくなるように。 あなたがもう着ない服も古着好きの誰かが気に入るかもしれません。 長い時間をかけて大切にされてきた服を次へと繋げていく。 “モニック”はリペア・リメイクとヴィンテージ古着の買い取りもしています。
+
+== 140 shop/pilz-gifu.html PiLZ vintage & antique chars=198 rate=0.27
+FIELDS 店名=PiLZ vintage & antique | エリア=岐阜県 岐阜市玉宮町 | 住所=岐阜県岐阜市玉宮町2-16 澤ビル1F | 営業時間=公式情報でご確認ください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS PiLZ vintage & antiqueは岐阜県・岐阜市玉宮町エリアの古着屋です。岐阜市玉宮町の澤ビル1階にある店で、アメリカのヴィンテージ古着やアンティーク、Fire Kingなどを扱います。1800年代のアンティークから1950年代や70年代の服、アクセサリー、ブーツまで揃います。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/pilz_gifu/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 141 shop/content-vintage-sumadera.html content vintage & used chars=199 rate=0.27
+FIELDS 店名=content vintage & used | エリア=兵庫県 神戸・須磨寺 | 住所=神戸市須磨区須磨寺町1-1-12 | 営業時間=水・日13:00〜18:00、金・土13:00〜19:00、月・火・木休み | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS content vintage & usedは兵庫県・神戸・須磨寺エリアの古着屋です。神戸市須磨区須磨寺町1-1-12、須磨寺近くのvintage＆used古着店。公式Instagramの案内では水・日13:00〜18:00、金・土13:00〜19:00で、月・火・木は休みとされていました。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/p/DaN-pl7SaXi/ :: 200 https://www.instagram.com/p/DaN-pl7SaXi/ TITLE=Instagram DESC=6 likes, 0 comments - content.vintage on June 30, 2026: "7月から金曜土曜が19時までの営業になります！".
+
+== 142 shop/dig-time-aomori.html 古着屋 DIG TIME chars=199 rate=0.27
+FIELDS 店名=古着屋 DIG TIME | エリア=青森県 青森 | 住所=青森県青森市緑3-10-1 佐藤テナントB | 営業時間=12:00〜20:00・月曜定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS 古着屋 DIG TIMEは青森県・青森エリアの古着屋です。青森市緑3-10-1にあるTOY SOLDIERSの2号店で、2026年4月にオープンしたアメリカ古着中心の店。スウェットやTシャツなど手頃な価格帯のアイテムが1,000点以上並び、12:00〜20:00・月曜定休と案内されています。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/digtime20260424/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 143 shop/mellow-urayasu.html mellow / mic by mellow chars=199 rate=0.27
+FIELDS 店名=mellow / mic by mellow | エリア=千葉県 浦安 | 住所=浦安市北栄1-15-27 熊川ビル2F（本店） | 営業時間=本店12:00〜21:00（mic by mellowは平日13:00〜21:00・土日12:00〜21:00） | 公式SNS・サイト=Instagram @mellow_used_clothing | 地図=Googleマップで見る
+PARAS mellow / mic by mellowは千葉県・浦安エリアの古着屋です。浦安で20年以上続くmellowは、世界各地で一点ずつ買い付けた幅広いジャンルの古着を扱う。2025年に開いた3号店mic by mellowはディズニーなどキャラクター古着専門店だ。本店と駅前店を合わせて巡れる。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/mellow_used_clothing/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 144 shop/slow-living-ibaraki.html Slow Living chars=199 rate=0.27
+FIELDS 店名=Slow Living | エリア=大阪府 茨木 | 住所=茨木市別院町6-32紀和ビル | 営業時間=13:00〜19:30（日曜12:00〜19:00） | 公式SNS・サイト=Instagram @slowliving_ibaraki | 地図=Googleマップで見る
+PARAS Slow Livingは大阪府・茨木エリアの古着屋です。ヴィンテージからデザイナーズまで扱う茨木の店で、レディース中心の品揃えが魅力。茨木市別院町6-32紀和ビル、13:00〜19:30（日曜12:00〜19:00）、定休日要確認。Instagramは@slowliving_ibaraki。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/slowliving_ibaraki/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 145 shop/fogtownmarket.html 古着屋 霧の街 fogtownmarket chars=200 rate=0.27
+FIELDS 店名=古着屋 霧の街 fogtownmarket | エリア=北海道 釧路 | 住所=釧路市愛国東3丁目6-1 | 営業時間=12:00〜19:00／基本月曜定休（祝日は営業し振替休あり） | 公式SNS・サイト=公式BASE | 地図=Googleマップで見る
+PARAS 古着屋 霧の街 fogtownmarketは北海道・釧路エリアの古着屋です。釧路市愛国東にある古着屋で、公式BASEでも中古・ヴィンテージ品を販売している。Instagramでは90年代USA製を中心としたスウェットや、少しポップなキャップの入荷を発信する。買い付けや営業日もSNSで案内する。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://fogtownm.base.shop/ :: 200 https://fogtownm.base.shop/ TITLE=霧の街 DESC=北海道・釧路発。流行りより“好き”を大事に、街と個人に馴染む服を提案しています。ヴィンテージTシャツやミュージック・アニメ・映画などカルチャー系古着を中心に展開する古着ショップです。
+
+== 146 shop/orange-vintage-taisho.html ORANGE. vintage and etc chars=200 rate=0.27
+FIELDS 店名=ORANGE. vintage and etc | エリア=大阪府 大正 | 住所=大阪市大正区三軒家東1-5-18 | 営業時間=13:00〜19:00 | 公式SNS・サイト=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS ORANGE. vintage and etcは大阪府・大正エリアの古着屋です。NY買い付けのレディースヴィンテージを中心に、アメリカ・アジアの古着やアクセサリーも。大阪市大正区三軒家東1-5-18、13:00〜19:00、定休日要確認。公式BASEあり、公式SNSは公式情報でご確認ください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+
+== 147 shop/butterfly-tsudanuma.html 古着Butterfly 船橋津田沼 chars=201 rate=0.26
+FIELDS 店名=古着Butterfly 船橋津田沼 | エリア=千葉県 津田沼 | 住所=千葉県船橋市前原西1丁目34-1 1階 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS 古着Butterfly 船橋津田沼は千葉県・津田沼エリアの古着屋です。船橋市前原西1丁目34-1の1階にある古着店で、公式Instagramではオンライン古着屋として案内されている。オンラインストアでは80年代や90年代のスウェットなどを販売し、営業時間は14時から20時までと掲載されています。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/butterfly___official/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 148 shop/crazy-about-sanjo.html CRAZY ABOUT chars=201 rate=0.26
+FIELDS 店名=CRAZY ABOUT | エリア=新潟県 三条 | 住所=新潟県三条市神明町6-1 | 営業時間=公式情報で確認してください | 地図=Googleマップで見る
+PARAS CRAZY ABOUTは新潟県・三条エリアの古着屋です。三条市神明町6-1にある古着店。店名にはused＆vintage clothingと掲げ、ポロシャツやスウィングトップ、リーバイス、パーカー、ライナージャケットなどの取扱いが掲載されている。営業時間は11時から19時までと案内されています。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+
+== 149 shop/knock-on-wood-handa.html KNOCK ON WOOD GENERAL STORE chars=201 rate=0.26
+FIELDS 店名=KNOCK ON WOOD GENERAL STORE | エリア=愛知県 半田市青山 | 住所=愛知県半田市青山4-21-13 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS KNOCK ON WOOD GENERAL STOREは愛知県・半田市青山エリアの古着屋です。半田市青山にあるヴィンテージ古着に特化した店で、戦前から1960年代頃のワークウエアや小物を中心に扱います。Leeのアドバタイジング物のコレクションでも知られています。最新情報は公式情報でご確認ください / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/knockonwood98/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 150 shop/big-time-umeda-nu-chayamachi.html BIG TIME 梅田 NU茶屋町 chars=202 rate=0.26
+FIELDS 店名=BIG TIME 梅田 NU茶屋町 | エリア=大阪府 梅田・茶屋町 | 住所=大阪市北区茶屋町10-12 NU茶屋町1F・2F | 営業時間=11:00〜21:00 | 公式SNS・サイト=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS BIG TIME 梅田 NU茶屋町は大阪府・梅田・茶屋町エリアの古着屋です。アメリカ・ヨーロッパのヴィンテージを1F・2Fの2フロアで展開する梅田の大型店。大阪市北区茶屋町10-12 NU茶屋町1F・2F、11:00〜21:00、定休日は施設に準ずるか要確認。公式SNSは公式情報でご確認ください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+
+== 151 shop/selfurugi-isesaki.html SELFURUGI 伊勢崎店 chars=203 rate=0.26
+FIELDS 店名=SELFURUGI 伊勢崎店 | エリア=群馬県 伊勢崎 | 住所=群馬県伊勢崎市宮子町3635-8 三共アミューズメントスペースB | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS SELFURUGI 伊勢崎店は群馬県・伊勢崎エリアの古着屋です。伊勢崎市宮子町の24時間営業の無人古着屋。海外買い付けのレギュラー古着を中心にヴィンテージもあり、ColumbiaやThe North Faceなどのブランド古着が多め。春夏3,000〜5,000円、秋冬3,000〜7,000円が中心。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://avend.co.jp/shop/ :: 200 https://avend.co.jp/shop/ TITLE=NOTIME・SELFURUGI 店舗一覧 - 株式会社AVEND DESC=無人古着屋NOTIME・SELFURUGIの全店舗一覧。北海道から九州まで地域別に、住所・営業時間・入店方法（LINE認証かそのまま入店か）をまとめています。
+
+== 152 shop/next51-mikunigaoka.html USED MARKET NEXT51三国ヶ丘店 chars=204 rate=0.26
+FIELDS 店名=USED MARKET NEXT51三国ヶ丘店 | エリア=大阪府 三国ヶ丘 | 住所=堺市堺区向陵中町4丁4-4 | 営業時間=11:00〜20:00 | 公式SNS・サイト=Instagram @next51_mikunigaoka | 地図=Googleマップで見る
+PARAS USED MARKET NEXT51三国ヶ丘店は大阪府・三国ヶ丘エリアの古着屋です。専門店が集まる古着のデパートで、メンズセレクトからUSヴィンテージ、靴まで揃う。堺市堺区向陵中町4丁4-4、11:00〜20:00、年末年始以外無休とされる。Instagramは@next51_mikunigaoka。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/next51_mikunigaoka/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 153 shop/petwhac-yokkaichi.html 古着と家具 PETWHAC 赤堀店 chars=205 rate=0.26
+FIELDS 店名=古着と家具 PETWHAC 赤堀店 | エリア=三重県 四日市 | 住所=三重県四日市市赤堀新町5-5 | 営業時間=土13:00〜19:00・日13:00〜18:00・月〜金曜休（来店前に公式Instagramで要確認） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS 古着と家具 PETWHAC 赤堀店は三重県・四日市エリアの古着屋です。四日市市赤堀新町の土日限定で営業する古着と家具・雑貨の複合店。椅子や照明などの家具と古着ラックが同居する店内で、服とインテリアをまとめて見られるのが魅力。入荷情報は公式Instagramで確認できるため、週末の来店前にチェックしたい。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/petwhac_yokkaichi :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 154 shop/yotte-hirakata.html yotte∴ used clothing store chars=205 rate=0.26
+FIELDS 店名=yotte∴ used clothing store | エリア=大阪府 枚方 | 住所=公式情報で確認してください | 営業時間=12:00〜19:00 | 公式SNS・サイト=Instagram @yotte_clothing | 地図=Googleマップで見る
+PARAS yotte∴ used clothing storeは大阪府・枚方エリアの古着屋です。米国ヴィンテージ中心の古着屋で、カーディガンやモヘア、ブラウス、キルト、帽子などが並ぶ。枚方市桜町10-10-6（住所要確認）、12:00〜19:00、定休日要確認。Instagramは@yotte_clothing。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/yotte_clothing/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 155 shop/babydoll-wakayama.html Baby doll -by OLD SAW MILLS- chars=206 rate=0.26
+FIELDS 店名=Baby doll -by OLD SAW MILLS- | エリア=和歌山県 和歌山市 | 住所=公式情報でご確認ください | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS Baby doll -by OLD SAW MILLS-は和歌山県・和歌山市エリアの古着屋です。和歌山市のヴィンテージ衣料とアンティークの店で、1920〜70年代を中心に年代物の一点物が並ぶ。ライダースやオーバーオール、ドレス、ハワイアンシャツなど濃い品ぞろえが魅力で、営業日時は公式情報でご確認ください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://vintage-babydoll.ocnk.net/ :: 200 https://vintage-babydoll.ocnk.net/ TITLE=Baby doll -vintage clothing & antiques- DESC=ようこそ vintage clothing & antiques shop “Baby doll”へ♪ 和歌山市にあるヴィンテージ古着屋 アメリカより直接買い付けたＭｅｎ’ｓ、Ｌａｄｙ’ｓのｖｉｎｔａｇｅ古着を取り扱っております♪ 当店は、和歌山市で American vintage shop を始めさせていただいて,早 今年で20年目を迎えます。 アメリカより直接 vintage clothing & antiques を買い付けております。 主に、40’ｓ～70’ｓまでのバイカー、ミリタリー、インディアン系＆モ
+
+== 156 shop/row-used-clothing-tamatsukuri.html ROW used clothing chars=206 rate=0.26
+FIELDS 店名=ROW used clothing | エリア=大阪府 玉造 | 住所=大阪市東成区中道4-11-15 | 営業時間=10:00〜17:00（金曜20:00まで） | 公式SNS・サイト=Instagram @row_used_clothing | 地図=Googleマップで見る
+PARAS ROW used clothingは大阪府・玉造エリアの古着屋です。メンズ中心のアメカジやグッドレギュラー、サッカーシャツやジャージが並ぶオンライン併売店。大阪市東成区中道4-11-15、10:00〜17:00（金曜20:00まで）、定休日要確認。Instagramは@row_used_clothing。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/row_used_clothing/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 157 shop/blue-valentine-kasukabe.html BLUE VALENTINE & MANHATTAN TREATS chars=208 rate=0.25
+FIELDS 店名=BLUE VALENTINE & MANHATTAN TREATS | エリア=埼玉県 春日部 | 住所=春日部市中央4-9-14 板橋ビル105 | 営業時間=12:00〜20:00、木曜定休 | 公式SNS・サイト=公式サイト | 地図=Googleマップで見る
+PARAS BLUE VALENTINE & MANHATTAN TREATSは埼玉県・春日部エリアの古着屋です。春日部市中央のアメリカンカジュアル古着店で、メンズ・レディースのヴィンテージやユーズドを扱います。公式オンラインにはPatagoniaやLevi’s、ミリタリーなどが並びます。12時から20時、木曜定休です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.bluevalentine.jp/ :: 200 https://www.bluevalentine.jp/ TITLE=BLUE VALENTINE DESC=AMERICAN CLOTHING STORE "BLUE VALENTINE&MANHATTAN TREATS"取扱ブランド・CHILI BEANS・CAPTAINS HELM ・STANDARD CALIFORNIA・LOCALS ONLY・SURFSKATECAMP・HAVE A GRATEFUL DAY・BORN X RAISED・RUTHLESS・SEAGER・GNARHUNTERS・SPUN SPIRIT・RIP CITY SKATES・DOGTOWN・JOKERS SKATE SHOP・BRONZE 
+
+== 158 shop/top-of-the-hill-machida.html Top of the Hill 町田 chars=210 rate=0.25
+FIELDS 店名=Top of the Hill 町田 | エリア=東京都 町田 | 住所=町田市原町田4-6-1 | 営業時間=公式情報でご確認ください | 公式SNS・サイト=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS Top of the Hill 町田は東京都・町田エリアの古着屋です。町田市原町田4-6-1。60〜80年代のモッズ・ヒッピー系を軸に、ヨーロッパ系ワンピースやヴィンテージアクセサリーなどレディース中心の品揃え。営業時間・定休日・公式SNSは情報源で食い違うため要確認。公式サイト topofthehill.jp。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+
+== 159 shop/vehicle-kitami.html vehicle used clothing market chars=211 rate=0.25
+FIELDS 店名=vehicle used clothing market | エリア=北海道 北見 | 住所=北海道北見市留辺蘂町旭東5-7 | 営業時間=平日11:00〜19:00、土日11:00〜20:00 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS vehicle used clothing marketは北海道・北見エリアの古着屋です。北見市留辺蘂町旭東5-7の古着店。バンドTシャツやスカジャン、ストリート系古着、スプーンリングなどのアクセサリーを紹介している。平日11:00〜19:00、土日11:00〜20:00。休みは公式Instagramで要確認です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/p/DhNes60RC64/ :: 200 https://www.instagram.com/p/DhNes60RC64/ TITLE=Instagram DESC=「年末のスケジュールです。 年内は12/27（日）で営業終了です。 12/29（火）からは年始の準備なのでご来店されてもご対応出来ませんのでご了承下さい🙇🏼‍♂️」 - 2026年12月21日、「いいね！」29件、コメント0件 - vehicle_used_clothing_market
+
+== 160 shop/hood-vintage-itoshima.html HOOD VINTAGE CLOTHING STORE chars=213 rate=0.25
+FIELDS 店名=HOOD VINTAGE CLOTHING STORE | エリア=福岡県 糸島市前原 | 住所=糸島市前原西1丁目7-39 第一廣瀬ビル23号室 | 営業時間=公式情報で確認してください | 公式SNS・サイト=Instagram | 地図=Googleマップで見る
+PARAS HOOD VINTAGE CLOTHING STOREは福岡県・糸島市前原エリアの古着屋です。糸島市前原西にあるヴィンテージクロージングストア。公式Instagramでは1970年代のストライプTシャツや1990年代のWranglerカットオフデニムなどを紹介しています。Tシャツからアウター、パンツまで幅広く扱います。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/hood_vintage_clothing_store/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 161 shop/ours-kitajima.html ours chars=213 rate=0.00
+FIELDS 店名=ours | 住所=公式情報で確認してください | エリア=北島・鯛浜 | ジャンル=アメリカ古着・アウトドア・キッズ古着
+PARAS トップ > 徳島県の古着屋 > ours / oursは北島町鯛浜にある古着屋です。アメリカ古着とアウトドアに加えてキッズ古着も扱い、家族で立ち寄れる品揃えが特徴です。 / 同じ北島町のSelfishがワーク・ミリタリー中心なのに対し、oursはキッズまで含めた幅広さが違いです。徳島市中心部と北島町を合わせて回ると、年代もジャンルも違う古着を見比べられます。詳細な番地は公式情報で要確認のため、来店前に公式SNSなどで確認してください。
+
+== 162 shop/becky-used-room-minami.html Becky Used Room chars=218 rate=0.00
+FIELDS 店名=Becky Used Room | 住所=公式情報で確認してください | エリア=美波・北河内 | ジャンル=レディース古着・雑貨
+PARAS トップ > 徳島県の古着屋 > Becky Used Room / Becky Used Roomは美波町北河内にある古着屋です。レディース古着と雑貨を扱い、徳島県南部で女性向けの古着を探せる貴重な一軒です。 / 美波町は徳島市中心部から離れた県南エリアで、ドライブがてらの古着巡りに向いています。メンズ中心の店が多い徳島で、レディースと雑貨に寄せたセレクトが違いです。詳細な番地は公式情報で要確認のため、来店前に公式SNSなどで確認してください。
+
+== 163 shop/selfish-kitajima.html Selfish chars=218 rate=0.00
+FIELDS 店名=Selfish | 住所=公式情報で確認してください | エリア=北島・江尻 | ジャンル=アメリカ古着・ワーク・ミリタリー／メンズ中心
+PARAS トップ > 徳島県の古着屋 > Selfish / Selfishは北島町江尻にある古着屋です。アメリカ古着とワーク・ミリタリーを中心に、メンズ向けの実用的なアイテムが揃います。 / 徳島市中心部から少し離れた北島町は、車で回る古着巡りに組み込みやすいエリアです。ワークウェアやミリタリーの厚手アイテムを探すなら、中心部のストリート系の店とは違う掘り出しが期待できます。詳細な番地は公式情報で要確認のため、来店前に公式SNSなどで確認してください。
+
+== 164 shop/lvmy-lnd-nakano.html LVMY LND chars=221 rate=0.00
+FIELDS 店名=LVMY LND | 住所=東京都中野区中野5-1-11 ヴィラ石井1F | 営業時間=公式情報でご確認ください | 定休日=公式情報でご確認ください | 最寄り駅=中野駅北口から徒歩圏内 | 価格帯=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS 中野駅北口側の路面1階にある古着セレクトショップ。 / 中野駅北口側、ヴィラ石井1階にある路面の古着セレクトショップ。メンズ・レディース古着を扱い、公式オンラインストアでも商品を確認できる。営業時間は公式情報で確認してから訪れたい。 / 公式オンラインストア lvmylnd.square.siteで入荷や営業の最新情報を確認してから訪れると安心である。中野エリアの他の古着屋と合わせて回りやすい立地のため、目的のジャンルを絞って巡回順に入れたい一軒だ。
+
+== 165 shop/mos-blue-nakano.html M.O.S BLUE chars=221 rate=0.00
+FIELDS 店名=M.O.S BLUE | 住所=東京都中野区中野1-61-11 | 営業時間=公式情報でご確認ください | 定休日=公式情報でご確認ください | 最寄り駅=中野駅南口から徒歩圏内 | 価格帯=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS 青系の古着だけを集めた色専門の古着屋。 / 青系のアイテムに絞った色専門の古着屋で、M.O.Sの1号店。シャツやデニム、バッグまで青でそろえた店内が特徴と紹介されている。営業日は公式Instagram @m.o.s_nakanoで確認したい。 / 公式Instagram @m.o.s_nakanoで入荷や営業の最新情報を確認してから訪れると安心である。中野エリアの他の古着屋と合わせて回りやすい立地のため、目的のジャンルを絞って巡回順に入れたい一軒だ。
+
+== 166 shop/recycle-boutique-abc-nakano.html リサイクルブティックABC 中野店 chars=222 rate=0.00
+FIELDS 店名=リサイクルブティックABC 中野店 | 住所=東京都中野区中野5-51-3 | 定休日=公式情報でご確認ください | 最寄り駅=中野駅北口から徒歩約6〜10分 | 価格帯=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS レディースのブランド古着を扱うリサイクルブティック。 / 中野駅北口側にあるレディースブランド古着のリサイクルブティック。デパートやセレクトショップ系ブランドの服を扱うと公式サイトで案内されている。営業は10:30〜19:00で、来店前に公式サイトを確認したい。 / 公式サイト re-abc.comで入荷や営業の最新情報を確認してから訪れると安心である。中野エリアの他の古着屋と合わせて回りやすい立地のため、目的のジャンルを絞って巡回順に入れたい一軒だ。
+
+== 167 shop/new-york-joe-kichijoji.html NEW YORK JOE EXCHANGE 吉祥寺店 chars=226 rate=0.00
+FIELDS 店名=NEW YORK JOE EXCHANGE 吉祥寺店 | 住所=東京都武蔵野市吉祥寺本町1-5-2 | エリア=吉祥寺 | 営業時間=12:00〜20:00
+PARAS トップ > 東京都 > 吉祥寺 / NEW YORK JOE EXCHANGE 吉祥寺店は、東京都武蔵野市吉祥寺本町にある古着屋です。売る・買う・交換する仕組みが特徴で、手放したい服を持ち込んで次の服と入れ替える楽しさがあります。 / 吉祥寺は古着屋が集まる街ですが、この店は交換の仕組みそのものが目当てになるタイプです。クローゼットを整理しながら新しい一着を探したい日に向いています。営業時間は12:00〜20:00です。来店前に最新の営業状況をご確認ください。
+
+== 168 shop/against-the-vintage-ito.html AGAINST THE VINTAGE chars=227 rate=0.23
+FIELDS 店名=AGAINST THE VINTAGE（アゲンスト・ザ・ビンテージ） | エリア=静岡県 伊東 | 住所=静岡県伊東市中央町11-3 セントラルビル2階 | 営業時間=2027年1月9日グランドオープン予定。営業時間・休みは公式Instagramで案内（来店前確認推奨） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS ヴィンテージ古着 / AGAINST THE VINTAGEは静岡県・伊東エリアの古着屋です。伊東市中央町11-3 セントラルビル2階のAGAINST THE VINTAGE（アゲンスト・ザ・ビンテージ）は、スタイリストの柴田一宏さんら3人が共同経営する古着店。2026年12月19・20日にプレオープンし、2027年1月9日にグランドオープン予定です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/against_the_vintage/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 169 shop/too-tsuruga.html 拾 too chars=243 rate=0.00
+FIELDS 店名=拾 too | 住所=公式情報で確認してください | エリア=敦賀・本町 | ジャンル=古着・日本のアンティーク・古道具・器
+PARAS トップ > 福井県の古着屋 > 拾 too / 拾 tooは敦賀市本町にある古着とアンティークの店です。古着に加えて日本のアンティーク、古道具や器も扱い、敦賀の商店街エリアで「拾う」楽しみを味わえる個性的な一軒です。 / 嶺南エリアは嶺北の福井市周辺とは距離があり、敦賀を拠点に回る計画が立てやすい地域です。アメリカ古着中心の店が多い中で、日本の古道具・器と古着を合わせて見られる点が拾 tooの違いです。詳細な番地は公式情報で要確認のため、来店前に公式SNSなどで営業日と場所を確認してください。
+
+== 170 shop/trefac-style-nakano-minamiguchi.html トレファクスタイル 中野南口店 chars=244 rate=0.00
+FIELDS 店名=トレファクスタイル 中野南口店 | 住所=東京都中野区中野2-14-22 | 定休日=公式情報でご確認ください | 最寄り駅=中野駅南口から徒歩圏内 | 価格帯=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS ブランド古着の買取・販売を行う中野駅南口側の店。 / 中野駅南口側でブランド古着やトレンド古着の買取・販売を行うトレファクスタイルの店舗。公式店舗ページでは営業11:00〜20:00、買取受付11:00〜19:00と案内されている。メンズ・レディースを幅広く見たい人の入口になる。 / 公式店舗ページ tf-style.com/shop/831で入荷や営業の最新情報を確認してから訪れると安心である。中野エリアの他の古着屋と合わせて回りやすい立地のため、目的のジャンルを絞って巡回順に入れたい一軒だ。
+
+== 171 shop/mos-green-nakano.html M.O.S GREEN chars=245 rate=0.00
+FIELDS 店名=M.O.S GREEN | 住所=東京都中野区中野2-14-19 | 営業時間=公式情報でご確認ください | 定休日=公式情報でご確認ください | 最寄り駅=中野駅南口から徒歩約5分 | 価格帯=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS 緑系の古着だけを集めた色専門の古着屋。 / 緑系のアイテムに絞った色専門の古着屋で、2021年にオープンしたM.O.Sの2号店。カーキなどのミリタリー系も含め、緑でそろえた品ぞろえが特徴である。営業日は公式Instagram @m.o.s.green.nakanoで確認したい。 / 公式Instagram @m.o.s.green.nakanoで入荷や営業の最新情報を確認してから訪れると安心である。中野エリアの他の古着屋と合わせて回りやすい立地のため、目的のジャンルを絞って巡回順に入れたい一軒だ。
+
+== 172 shop/furugiya-log-izumo-otsu.html 古着屋LOG 大津店 chars=246 rate=0.22
+FIELDS 店名=古着屋LOG 大津店 | エリア=島根県 出雲市 | 住所=島根県出雲市大津町1102-15 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS 出雲市大津町1102-15にある古着屋LOGの1号店。2025年1月のリニューアルでインテリアショップを併設しました。公式SNSで営業や入荷が案内されていますが、営業時間・定休日は公式情報でご確認ください。 / 古着屋LOG 大津店は島根県・出雲市エリアの古着屋です。古着屋LOGの1号店。出雲市大津町で、洗濯・アイロン済みの清潔な古着を低価格で販売する。インテリアショップ併設の複合型店舗。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/furugiya_log/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 173 shop/jankys-sakata.html Janky's chars=247 rate=0.21
+FIELDS 店名=Janky's | エリア=山形県 酒田 | 住所=山形県酒田市御成町12-10 | 営業時間=公式情報で確認してください | 地図=Googleマップで見る
+PARAS 酒田市御成町12-10、酒田駅から徒歩圏とされるJanky's。アメリカ・ヨーロッパ古着をノンブランドからハイクオリティーヴィンテージまで幅広く扱うと紹介される。現在の営業状況・時間は公式情報でご確認ください。 / Janky'sは山形県・酒田エリアの古着屋です。酒田駅から徒歩圏の古着屋。アメリカ・ヨーロッパの古着から、ノンブランドからハイクオリティーヴィンテージまで幅広く扱うと紹介される。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。

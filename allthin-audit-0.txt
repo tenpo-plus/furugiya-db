@@ -1,0 +1,217 @@
+SHOPS total=1745 lt250=173 rate20=192 rate40=19 median=441 cand=173 official_urls=140 fetched_ok=62 chunk=0 range=1-44
+
+== 1 shop/sanbiki-no-koneko-hiroshima.html 3びきの子ねこ 広島店 chars=176 rate=0.00
+FIELDS エリア=広島県・紙屋町 | 住所=広島県広島市中区紙屋町2-2-18 広島サンモール5F | 営業時間=10:30〜20:00（サンモールの休みに準ずる） | 主なジャンル=メンズ・レディース・小物 | 公式案内=公式サイト／公式SNS
+PARAS トップ ＞ 広島県の古着屋 ＞ 3びきの子ねこ 広島店 / 紙屋町の広島サンモール5階にある商業施設内の古着店。メンズ・レディースの定番アイテムと小物がそろい、昭和レトロな雰囲気の服を探す人にも向きます。同じフロアのUNION RAGと合わせて見比べられ、雨の日でも施設内で回りやすいのが強みです。10時30分開店と中心部の店の中では早めに回り始められます。
+EXT https://www.instagram.com/3neko_hiroshima/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 2 shop/3peace-hiratsuka.html 3peace古着卸売倉庫 関東倉庫 chars=177 rate=0.00
+FIELDS エリア=神奈川県・平塚 | 住所=神奈川県平塚市岡崎2976-1 | 営業時間=10:00〜20:00・不定休（一般客は予約不要、最低購入金額5,000円の案内あり） | 主なジャンル=古着卸売倉庫・輸入古着 | 公式案内=公式サイト／施設案内
+PARAS トップ ＞ 神奈川県の古着屋 ＞ 平塚 ＞ 3peace古着卸売倉庫 関東倉庫 / 平塚市岡崎にある巨大な古着卸売倉庫。約5万着の古着が並ぶと公式案内で紹介され、業者向けの倉庫でありながら一般客にも開放されています。一般来店は予約不要で、最低購入金額5,000円の案内があるため、数着まとめて掘りたい日に向きます。駅からは離れるので車での来店が前提になります。
+EXT https://3peace.shop :: 200 https://3peace.shop TITLE=3peace古着卸売倉庫｜海外輸入古着卸・FC加盟募集 DESC=3peace（スリーピース）は海外輸入古着の卸売事業を展開する古着卸売倉庫です。 古着屋様・法人様・個人バイヤー様向けの仕入れはもちろん、一般のお客様にも倉庫を開放し、卸売価格で古着をご購入いただけます。
+
+== 3 shop/louise-sapporo.html LOUISE chars=178 rate=0.30
+FIELDS 店名=LOUISE | エリア=北海道 すすきの | 住所=札幌市中央区南4条西5丁目 アイビル2 | 営業時間=公式情報でご確認ください | 公式SNS・サイト=Instagram @louise_used_clothing | 地図=Googleマップで見る
+PARAS LOUISEは北海道・すすきのエリアの古着屋です。すすきの近くの南4条西5丁目にある古着屋。公式Instagramでは6周年セールや、古いTシャツをトートバッグに作り替える取り組みを発信している。リメイクやシルクスクリーンを取り入れた企画も行う店だ。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/louise_used_clothing/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 4 shop/mimizuku-onomichi.html 古着屋ミミズク chars=178 rate=0.30
+FIELDS 店名=古着屋ミミズク | エリア=広島県 尾道 | 住所=広島県尾道市三軒家町2-5 | 営業時間=12:00〜18:00・不定休 | 公式SNS・サイト=公式Instagram | 地図=Googleマップで見る
+PARAS 古着屋ミミズクは広島県・尾道エリアの古着屋です。広島県尾道市三軒家町2-5、JR尾道駅北口から徒歩3分の古着屋ミミズク。1960〜70年代のヴィンテージワンピースを中心に、バッグや地元作家のアクセサリーも扱います。営業は12時から18時、不定休です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/mimizuku_vintage/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 5 shop/mushroom-yahiko.html mushroom chars=178 rate=0.30
+FIELDS 店名=mushroom | エリア=新潟県 弥彦 | 住所=新潟県西蒲原郡弥彦村弥彦1108-1 | 営業時間=11:00〜18:00、水曜定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS mushroomは新潟県・弥彦エリアの古着屋です。西蒲原郡弥彦村弥彦1108-1のヴィンテージクロージングストア。アメリカ古着を中心に、デニムやワーク、ミリタリーなどを扱う。営業時間は11:00〜18:00、水曜定休。万代から弥彦へ移転した店舗です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://vintage-mushroom.net/ :: 200 https://vintage-mushroom.net/ TITLE=岰 mushroom(ޥå롼)ơ󥰥ȥ DESC=ơŹإޥå롼٤Ǥꥫ뤤ƤΥƥ㤤դۤʤ򤴾Ҳ𤷤ƤޤSHOP NEWS(ե֥)ˤƿǺ档ڥȥ졼ɡ㤤⤪ڤˤ䤤碌
+
+== 6 shop/offhouse-nara-kashiwagi.html オフハウス奈良柏木店 chars=178 rate=0.30
+FIELDS 店名=オフハウス奈良柏木店 | エリア=奈良県 奈良 | 住所=奈良県奈良市柏木町456-1 | 営業時間=10:00〜20:00（年中無休） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS オフハウス奈良柏木店は奈良県・奈良エリアの古着屋です。奈良市柏木町、国道24号沿いの総合リユース店。衣料品やブランドバッグ、靴、家具・家電まで幅広く扱い、買取も行う。営業は10:00〜20:00で年中無休、駐車場1100台の奈良パワーシティ内にある。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.hardoff.co.jp/shop/detail/?p=103077 :: 200 https://www.hardoff.co.jp/shop/detail/?p=103077 TITLE=オフハウス奈良柏木店 | 中古品の買取・販売ならハードオフ(楽器・家電・家具など取扱商品多数のリサイクルショップ) DESC=身の回りのモノの中古品を扱うオフハウス奈良柏木店の紹介ページです。住所・営業時間などの基本情報や、取扱商品・内観写真・店長コメントなどを掲載しております。ぜひ個性豊かな店舗の魅力をご覧ください。
+
+== 7 shop/old-rocket-oshu.html 古着天国 OLD ROCKET chars=178 rate=0.30
+FIELDS 店名=古着天国 OLD ROCKET | エリア=岩手県 奥州 | 住所=奥州市水沢真城柿ノ木下59-3 | 営業時間=平日12:00〜18:00、土日11:00〜18:00／水・木曜定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS 古着天国 OLD ROCKETは岩手県・奥州エリアの古着屋です。奥州市水沢真城柿ノ木下59-3に構える地元の古着専門店で、アメリカ買付の入荷も発信する。平日12:00〜18:00・土日11:00〜18:00、水・木曜定休。公式Instagramあり。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/furugi_paradise.oldrocket/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 8 shop/part-of-town-isesaki.html PART OF TOWN chars=178 rate=0.30
+FIELDS 店名=PART OF TOWN | エリア=群馬県 伊勢崎 | 住所=群馬県伊勢崎市田中町78-1 東1F | 営業時間=12:00〜19:00（定休日は公式情報でご確認ください） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS PART OF TOWNは群馬県・伊勢崎エリアの古着屋です。伊勢崎市田中町にある古着セレクトショップです。一点ずつ選んだ古着やヴィンテージ品とオリジナルアイテムを展開し、営業時間は12:00〜19:00です。オンラインショップでも商品を確認できます。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://partofown.official.ec/ :: 200 https://partofown.official.ec/ TITLE=PART OF TOWN DESC=大胆不敵なセレクトで“異種格闘技戦〃的に楽しむVintge Shop12時〜18時(金曜〜日曜は19時まで)⁡『古着ステーション/古ステ』毎週末インスタライブにて配信中‼️アーカイブから過去の配信も是非ご覧下さい。合わせ方、サイズ感、素材や素材感その他で気になる点がございましたら下記Instagramのビデオチャットにてリモートで丁寧にご説明させていただきます。『Instagram』https://www.instagram.com/partoftown_vintageclothing/ECサイトに限らず、Inst
+
+== 9 shop/shamrock-kashiwa.html 古着屋 SHAMROCK chars=178 rate=0.30
+FIELDS 店名=古着屋 SHAMROCK | エリア=千葉県 柏市 | 住所=柏市旭町1-7-3 飯塚ビル1F | 営業時間=平日12:00〜19:00、土日祝11:00〜19:00／月曜休 | 公式SNS・サイト=公式サイト | 地図=Googleマップで見る
+PARAS 古着屋 SHAMROCKは千葉県・柏市エリアの古着屋です。1997年から柏駅南口近くで営業する老舗で、アメリカのデッドストック古着やアンティーク雑貨を扱う。1950年代のボーリングシャツなど時代をまたぐ品も並ぶ。アメリカ製中心の革靴の品揃えも特徴だ。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT http://www.shamrock-web.com/ :: 200 http://www.shamrock-web.com/ TITLE=柏 古着屋 SHAMROCK (ユーズド ＆ ビンテージ古着 革靴 古靴) DESC=柏の古着屋シャムロック。状態の良いアメリカ古着やデッドストックを豊富に在庫。また古靴 革靴は常時100足以上在庫しております。
+
+== 10 shop/antonio-inage.html Antonio chars=179 rate=0.30
+FIELDS 店名=Antonio | エリア=千葉県 稲毛 | 住所=公式情報で確認してください | 営業時間=公式情報でご確認ください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS Antonioは千葉県・稲毛エリアの古着屋です。稲毛エリアのヴィンテージ＆ユーズド古着店。公式オンラインでは80年代PENDLETONや90年代Polo Ralph Lauren、70年代Levi's、ミリタリー系などを掲載し、店頭販売も案内している。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://antonio.official.ec/ :: 200 https://antonio.official.ec/ TITLE=Antonio Vintage & Used Clothing DESC=古着屋Antonioはアメリカやヨーロッパなどから一点一点バイヤーがピックしたアイテムをラインナップ／ストリート、ミリタリー、ワーク、スポーツといったグッドレギュラーや40sヴィンテージといった他では見かけないアイテムなどもございます／お店はJR稲毛駅から徒歩6分、京成稲毛駅から徒歩2分のところにあり店長アントニオクニヲが皆さまのお越しを心よりお待ちしております
+
+== 11 shop/cobbles-kurashiki.html COBBLES chars=179 rate=0.30
+FIELDS 店名=COBBLES | エリア=岡山県 倉敷駅前 | 住所=倉敷市鶴形1-3-1 井上ビル2F | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS COBBLESは岡山県・倉敷駅前エリアの古着屋です。80〜00年代のUSAヴィンテージやストリートブランドを扱い、2025年7月に実店舗を開いた倉敷駅近くの店。倉敷市鶴形1-3-1井上ビル2F、営業日・時間は公式Instagramのカレンダーで要確認。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/cobbles_online/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 12 shop/furugi-souko-yonezawa.html 古着倉庫 米沢店 chars=179 rate=0.30
+FIELDS 店名=古着倉庫 米沢店 | エリア=山形県 米沢 | 住所=山形県米沢市中田町514-1 | 営業時間=平日12:00〜20:00・土日祝11:00〜20:00・不定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS 古着倉庫 米沢店は山形県・米沢エリアの古着屋です。米沢市中田町514-1にあるアメリカ古着中心の倉庫型大型店で、毎週の入荷が特徴です。平日12:00〜20:00、土日祝11:00〜20:00営業と案内され、臨時店休は公式Instagramで要確認です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/furugisouko2017/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 13 shop/overheat-nishinomiya.html OVERHEAT chars=179 rate=0.30
+FIELDS 店名=OVERHEAT | エリア=兵庫県 西宮・中須佐町 | 住所=西宮市中須佐町8-33 | 営業時間=13:00〜20:00（水曜定休） | 公式SNS・サイト=オンラインショップ | 地図=Googleマップで見る
+PARAS OVERHEATは兵庫県・西宮・中須佐町エリアの古着屋です。阪神西宮駅から徒歩圏、中須佐町にあるアメリカ古着の店。オーナーがアメリカで直接買い付ける1970〜90年代中心のミリタリーやワーク、ヴィンテージデニムが並ぶ。13:00〜20:00、水曜定休。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://overheat0105.thebase.in/ :: 200 https://overheat0105.thebase.in/ TITLE=OVERHEAT DESC=兵庫県西宮市にある古着屋OVERHEATです。
+
+== 14 shop/press-suzuka.html 古着屋PRESS 鈴鹿店 chars=179 rate=0.30
+FIELDS 店名=古着屋PRESS 鈴鹿店 | エリア=三重県 鈴鹿 | 住所=三重県鈴鹿市中江島町18-20 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS 古着屋PRESS 鈴鹿店は三重県・鈴鹿エリアの古着屋です。鈴鹿市中江島町の古着屋で、国内外の古着を豊富に並べ、ダックジャケットやスウェットなどの入荷を公式Instagramで発信する。営業時間は12時から19時と案内され、定休日は公式情報で確認したい。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/furugiya_press/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 15 shop/raggate-vintage-neyagawa.html RAGGATE VINTAGE 寝屋川 chars=179 rate=0.30
+FIELDS 店名=RAGGATE VINTAGE 寝屋川 | エリア=大阪府 寝屋川 | 住所=寝屋川市池田3-8-12 | 営業時間=24時間営業 | 公式SNS・サイト=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS RAGGATE VINTAGE 寝屋川は大阪府・寝屋川エリアの古着屋です。ロサンゼルス直輸入の古着約5,000着を無人・セルフ会計で24時間買える寝屋川の店。寝屋川市池田3-8-12、24時間営業、定休日なし。公式SNSは要確認で、来店前に確認したい。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+
+== 16 shop/second-street.html セカンドストリート chars=179 rate=0.30
+FIELDS 店名=セカンドストリート | エリア=全国 全国 | 住所=公式情報で確認してください | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS セカンドストリートは全国に展開するリユースショップです。全国990店舗を展開するリユースショップ。洋服・バッグ・靴などの古着やブランド品の買取・販売を行い、店舗形態により品ぞろえが異なる。住所・営業時間は店舗ごとに異なるため公式の店舗検索で確認したい。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.2ndstreet.jp/shop/search :: ERR HTTPError HTTP Error 403: Forbidden
+
+== 17 shop/us-tokyo-sangenjaya.html US TOKYO chars=179 rate=0.30
+FIELDS 店名=US TOKYO | エリア=東京都 三軒茶屋 | 住所=世田谷区代沢4-16-22 中里ビル1階 | 営業時間=14:00〜20:00、水曜定休 | 公式SNS・サイト=公式オンラインストア | 地図=Googleマップで見る
+PARAS US TOKYOは東京都・三軒茶屋エリアの古着屋です。世田谷区代沢4-16-22の中里ビル1階にある古着店です。USA製ワーク・ミリタリーやオリジナルファティーグが自慢で、公式オンラインストアも運営しています。営業は14時から20時まで、水曜定休です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://shop.us2000.jp/ :: 200 https://shop.us2000.jp/ TITLE=US() ONLINE SHOPUS2000.JP DESC=US() ONLINE SHOPϸɤΥݡȥ쥯ȥåסUSʥˡۤĤͥåȥåԥ󥰥ȡ
+
+== 18 shop/zushi-oyabe.html ZUSHI chars=179 rate=0.30
+FIELDS 店名=ZUSHI | エリア=富山県 小矢部 | 住所=富山県小矢部市埴生1177 | 営業時間=Instagram DMによる予約制（当日連絡可） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS ZUSHIは富山県・小矢部エリアの古着屋です。小矢部市埴生の隠れ家古着ショップで、オーナーがセレクトしたアメリカ古着を中心に扱い、90年代のスウェットやTシャツ、ニットなどが並びます。来店はInstagramのDMによる予約制です。当日連絡も可能です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/zushi_used_store/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 19 shop/beck-ueda.html BECK 上田本店 chars=180 rate=0.29
+FIELDS 店名=BECK 上田本店 | エリア=長野県 上田 | 住所=長野県上田市常田3-1-16 林ビル1F | 営業時間=平日12:00〜19:00／土日祝11:00〜19:00（定休日は公式情報で要確認） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS BECK 上田本店は長野県・上田エリアの古着屋です。上田市常田の古着屋で、ストリート系とアメリカ古着を中心に扱う。数千点規模の品ぞろえから一点物を探せるほか、コーディネート相談もできるという。土日祝は平日より早く開くため、週末の古着巡りに組み込みやすい。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/p/DaNgDlIpxWP/ :: 200 https://www.instagram.com/p/DaNgDlIpxWP/ TITLE=Instagram DESC=「. いつもBECKにお越し下さり ありがとうございます。 . この度、人材育成の為 7月より全店舗の定休日改定を行います。 以下をご確認頂きご理解賜ります様宜しくお願い致します。 . ☀︎新定休日☀︎ 上田本店→月曜日 小諸店→火曜日 長野店→月、火、水曜日 買付け等で変更せざるを得ない時、また、定休日が祝日の場合はその都度ストーリー等で告知させて頂きますのでご確認頂けますと幸いでございます。 . 急な告知になりご不便をおかけ致しまして申し訳ございません。 . 今後共、何卒BECKを宜しくお願い致します。 . 店
+
+== 20 shop/black-hand-oyama.html BLACK HAND chars=180 rate=0.29
+FIELDS 店名=BLACK HAND | エリア=栃木県 小山 | 住所=栃木県小山市暁3丁目4-1 パールハイツ103 | 営業時間=12:00〜20:00・月曜定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS BLACK HANDは栃木県・小山エリアの古着屋です。小山市暁3丁目、間々田駅近くに2026年4月オープンしたアメカジ・バイカー系の古着店。60〜90年代のUSヴィンテージやワークウェア、ミリタリー、レザーが中心で、12:00〜20:00・月曜定休です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/black.hand411/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 21 shop/boundary243-okayama.html Boundary243 chars=180 rate=0.29
+FIELDS 店名=Boundary243 | エリア=岡山県 中山下 | 住所=岡山県岡山市北区中山下1-7-1 篠原ビル102 | 営業時間=13:00〜20:00（定休日は公式情報でご確認ください） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS Boundary243は岡山県・中山下エリアの古着屋です。状態の良いヴィンテージ＆ユーズド古着を扱い、公式オンラインでも品揃えを確認できる店です。岡山市北区中山下1-7-1、13:00〜20:00、定休日は公式情報でご確認ください。公式サイトがあります。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.boundary243.com/ :: 200 https://www.boundary243.com/ TITLE=Boundary 243 DESC=岡山市の古着屋 Boundary243です。海外買い付けのヴィンテージ古着とUSEDアイテムを多数取り扱っております。
+
+== 22 shop/charcoal-gifu.html CHARCOAL chars=180 rate=0.29
+FIELDS 店名=CHARCOAL | エリア=岐阜県 岐阜市日ノ出町 | 住所=岐阜県岐阜市日ノ出町1丁目12-2 | 営業時間=月・金・土・日 12:00〜19:00／火・水・木曜定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS CHARCOALは岐阜県・岐阜市日ノ出町エリアの古着屋です。岐阜市日ノ出町、柳ケ瀬にある古着店で、メンズとレディースのused＆vintage衣料に加え、インテリアや家具、雑貨も扱います。営業は月・金・土・日の12時から19時で、火曜から木曜は定休です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/charcoal.used.vintage/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 23 shop/chum-kumagaya.html chum chars=180 rate=0.29
+FIELDS 店名=chum | エリア=埼玉県 熊谷 | 住所=熊谷市弥生2-62 ダイクラビル2F | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト | 地図=Googleマップで見る
+PARAS chumは埼玉県・熊谷エリアの古着屋です。熊谷市弥生2丁目のダイクラビル2階にある、メンズ・レディース古着店です。公式通販ではヴィンテージやオールドスクール、ワーク・ミリタリーなど幅広く扱います。営業時間と定休日は公式Instagramでご確認ください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT http://chum1979.com/ :: 200 https://chum1979.com/ TITLE=Υ󥺡ǥθ岰Chumʥ DESC=ΥChumʥ󥺡ǥθ岰ˡTġХå쥶塼ξʪߤ䡣ơ֥ɤޤ·ƤޤMIX夳ʤǥͥȤǤĤϤ
+
+== 24 shop/desertsnow-koriyama.html デザートスノー郡山 chars=180 rate=0.29
+FIELDS 店名=デザートスノー郡山 | エリア=福島県 郡山 | 住所=公式情報でご確認ください | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS デザートスノー郡山は福島県・郡山エリアの古着屋です。郡山市にある古着店で、公式Instagram（@desertsnow_koriyama）ではヨーロッパ・アメリカのヴィンテージや韓国古着を紹介している。営業時間・定休日・番地は公式情報でご確認ください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/desertsnow_koriyama :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 25 shop/emil-tomakomai.html Emil chars=180 rate=0.29
+FIELDS 店名=Emil | エリア=北海道 苫小牧 | 住所=苫小牧市東開町3丁目10-6 | 営業時間=12:00〜20:00／不定休（公式Instagramで要確認） | 公式SNS・サイト=Instagram @emil_s43 | 地図=Googleマップで見る
+PARAS Emilは北海道・苫小牧エリアの古着屋です。2025年5月4日に苫小牧市東開町の住宅街で開いた、ガレージを改装した古着屋。アメリカ古着を中心に、リーバイスやラルフローレン、ペンドルトン、ミリタリー、映画・アニメTシャツなどを扱う。駐車場は2〜3台分ある。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/emil_s43/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 26 shop/sixhelmets-esaka.html sixhelmets chars=180 rate=0.29
+FIELDS 店名=sixhelmets | エリア=大阪府 江坂 | 住所=吹田市江の木町30-23 | 営業時間=10:30〜20:00 | 公式SNS・サイト=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS sixhelmetsは大阪府・江坂エリアの古着屋です。バイカー系アメリカンヴィンテージを扱う江坂の専門店で、ライダー好みの一点物が並ぶ。吹田市江の木町30-23、10:30〜20:00、定休日要確認。公式サイトあり、公式SNSは公式情報でご確認ください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+
+== 27 shop/time-traveler-kakamigahara.html 古着屋TIME TRAVELER chars=180 rate=0.29
+FIELDS 店名=古着屋TIME TRAVELER | エリア=岐阜県 各務原 | 住所=岐阜県各務原市各務おがせ町9丁目209-1 101 | 営業時間=平日13:00〜19:00、土日11:00〜19:00／木曜定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS 古着屋TIME TRAVELERは岐阜県・各務原エリアの古着屋です。各務原市各務おがせ町にあるヴィンテージショップで、ミリタリーとアートTを軸に、店舗・オンライン・イベントで展開しています。営業は平日13時から19時、土日11時から19時で木曜定休です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://timetraveler.base.ec/ :: 200 https://timetraveler.base.ec/ TITLE=古着屋TIME TRAVELER DESC=#古着屋TIME TRAVELER (タイムトラベラー)岐阜県公安委員会古物商許可証番号：第531040001533号当店は、素敵なUSA古着中心に、EUROまでヴィンテージ＆グッドレギュラー＆ミリタリーなどなどの古着を幅広く取り扱っております。また5000点以上の在庫の中からご提案してまいります。リアル店舗は2023年8月オープン！！
+
+== 28 shop/yolo-vintage-nishinomiya.html YOLO vintage chars=180 rate=0.29
+FIELDS 店名=YOLO vintage | エリア=兵庫県 西宮・南昭和町 | 住所=西宮市南昭和町8-8 コモ西宮103 | 営業時間=公式情報でご確認ください | 公式SNS・サイト=Instagram @yoloandco_vintage | 地図=Googleマップで見る
+PARAS YOLO vintageは兵庫県・西宮・南昭和町エリアの古着屋です。阪急西宮北口駅から徒歩5分、南昭和町にあるヴィンテージ古着店。イタリア買付のニットなど、ヴィンテージアイテムを公式SNSで紹介している。営業時間・定休日は公式Instagramで要確認。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/yoloandco_vintage/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 29 shop/amerique-sapporo.html Amérique chars=181 rate=0.29
+FIELDS 店名=Amérique | エリア=北海道 円山 | 住所=札幌市中央区大通西24丁目1-1 リラハイツ円山公園1F | 営業時間=公式情報で確認してください | 公式SNS・サイト=Instagram @amerique_sapporo2 | 地図=Googleマップで見る
+PARAS Amériqueは北海道・円山エリアの古着屋です。円山公園エリアで、古着に器・民族の布・カゴ・木彫りなど手仕事の品を並べる店。店主は約10年ヨーロッパのヴィンテージに携わり、道外へ買い付けに出かける。住まいの中で使うことを想定した、物語のある品に出会える。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/amerique_sapporo2/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 30 shop/furugiya-mix-amagasaki.html 古着屋mix chars=181 rate=0.29
+FIELDS 店名=古着屋mix | エリア=兵庫県 尼崎・阪神尼崎 | 住所=兵庫県尼崎市神田中通4-109 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS 古着屋mixは兵庫県・尼崎・阪神尼崎エリアの古着屋です。阪神尼崎の商店街内にある古着屋で、神田中通4-109に位置します。低価格の衣類やバッグ、小物などが並ぶ店として紹介されています。営業時間は10時から19時、木曜定休とされますが公式情報でご確認ください / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+
+== 31 shop/keizo-soko-namerikawa.html KEIZO倉庫 chars=181 rate=0.29
+FIELDS 店名=KEIZO倉庫 | エリア=富山県 滑川 | 住所=富山県滑川市追分3575 | 営業時間=公式情報でご確認ください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS KEIZO倉庫は富山県・滑川エリアの古着屋です。滑川市追分の築約50年の倉庫を改装した店で、アメリカ中心の古着やアンティーク雑貨を販売し、KEIZO酒場も併設しています。ニットやスウェット、長袖シャツなどが並びます。営業日時は公式SNSで確認してください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/garagekeizo/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 32 shop/lighter-tsukaguchi.html Lighter chars=181 rate=0.29
+FIELDS 店名=Lighter | エリア=兵庫県 尼崎・塚口 | 住所=尼崎市南塚口町2-35-17 塚口ビル1F | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式オンラインショップ | 地図=Googleマップで見る
+PARAS Lighterは兵庫県・尼崎・塚口エリアの古着屋です。阪急塚口駅から徒歩約5分、JR塚口駅から約10分にあるラルフローレン専門の古着屋。PoloやRRL、Polo Sportなど系列ブランドをメンズ中心に扱い、買取も案内する。11:00〜19:00と掲載。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://lighter.theshop.jp/ :: 200 https://lighter.theshop.jp/ TITLE=Lighter DESC=Ralph Laurenブランド専門で取り扱いをしております、兵庫県尼崎市にある古着屋です。阪急塚口駅から徒歩5分。大阪梅田駅から電車で約10分。
+
+== 33 shop/notime-nagano.html NOTIME長野店 chars=181 rate=0.29
+FIELDS 店名=NOTIME長野店 | エリア=長野県 長野 | 住所=長野県長野市北尾張部7-1 | 営業時間=24時間営業（年中無休） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS NOTIME長野店は長野県・長野エリアの古着屋です。長野市北尾張部の24時間営業の無人古着屋。毎月アメリカやタイで買い付けたレギュラー古着が中心で、ヴィンテージも並ぶ。アメカジの定番が多く、春夏3,000〜5,000円、秋冬4,000〜8,000円が中心。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://avend.co.jp/shop/ :: 200 https://avend.co.jp/shop/ TITLE=NOTIME・SELFURUGI 店舗一覧 - 株式会社AVEND DESC=無人古着屋NOTIME・SELFURUGIの全店舗一覧。北海道から九州まで地域別に、住所・営業時間・入店方法（LINE認証かそのまま入店か）をまとめています。
+
+== 34 shop/peaks-koshigaya.html PEAKS chars=181 rate=0.29
+FIELDS 店名=PEAKS | エリア=埼玉県 越谷 | 住所=越谷市越ヶ谷1-1-12 エガワプラザ2F | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式Instagram @peaks_vintage | 地図=Googleマップで見る
+PARAS PEAKSは埼玉県・越谷エリアの古着屋です。越谷市越ヶ谷のエガワプラザ2階にある古着屋で、アメリカで直接買い付けた古着を扱います。サイズや状態にこだわってセレクトしたTシャツなどが紹介されています。公式Instagramは@peaks_vintageです。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://instagram.com/peaks_vintage :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 35 shop/selfish-clothing-store.html Selfish Clothing Store chars=181 rate=0.29
+FIELDS 店名=Selfish Clothing Store | エリア=徳島県 北島 | 住所=徳島県板野郡藍住町矢上北分31 | 営業時間=週替わり告知（公式Instagramで確認） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS Selfish Clothing Storeは徳島県・北島エリアの古着屋です。藍住町矢上北分にある古着屋で、アメカジやストリートを中心に常時300着以上を扱い、アロハシャツやバンドTシャツも揃います。営業時間は週ごとに公式Instagramで告知されます。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/sel_fish_088/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 36 shop/timomocy-kure.html TIMOMOCY chars=181 rate=0.29
+FIELDS 店名=TIMOMOCY | エリア=広島県 呉・中通り | 住所=広島県呉市中通2丁目3-18 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS TIMOMOCYは広島県・呉・中通りエリアの古着屋です。呉市中通にあるアメリカ古着を豊富に扱う古着屋で、メンズ・レディースともに対応しています。店前にはハンドメイドTシャツやグッズの自販機も設置されています。営業時間などの最新情報は公式情報でご確認ください / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT http://timomocy.blog115.fc2.com/ :: 200 http://timomocy.blog115.fc2.com/ TITLE=トップページ - これでいいのか！？古着屋ティモモシィー！！from 広島 DESC=古着屋ティモモシィーの日々、商品紹介を中心にゆる～いブログです。実店舗は広島県呉市にあります。
+
+== 37 shop/nishikaigan-anchor-hiroshima.html 西海岸ANCHOR 広島店 chars=181 rate=0.00
+FIELDS エリア=広島県・立町 | 住所=広島県広島市中区立町2-4 サンタックビル1F | 営業時間=11:00〜20:00 | 主なジャンル=アメリカ古着・ストリート | 公式案内=公式サイト／公式SNS
+PARAS トップ ＞ 広島県の古着屋 ＞ 西海岸ANCHOR 広島店 / 立町電停すぐのサンタックビル1階にある古着屋西海岸グループの広島店。広い店内にアメリカ古着とストリート系のアイテムが並び、価格も手に取りやすい水準が中心です。中心部でまず物量を見たいときや、古着に慣れていない人の入門店として使いやすい一軒です。チェーン店のため当サイトではこの1店舗として掲載しています。
+EXT https://nisikaigan.com/ :: 200 https://nisikaigan.com/ TITLE= DESC=
+
+== 38 shop/bek-ogaki.html 古着屋 BEK chars=182 rate=0.29
+FIELDS 店名=古着屋 BEK | エリア=岐阜県 大垣 | 住所=岐阜県大垣市静里町1150 | 営業時間=12:00〜19:00／不定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS 古着屋 BEKは岐阜県・大垣エリアの古着屋です。大垣市静里町にある古着店で、2026年5月16日にオープンし、1990年代のLevi's 501など年代を感じる古着を紹介しています。営業は12時から19時で不定休のため、来店前に公式SNSで確認してください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/bek__used/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 39 shop/bell-store-kokura.html BELL STORE chars=182 rate=0.29
+FIELDS 店名=BELL STORE | エリア=福岡県 北九州市小倉北区馬借 | 住所=北九州市小倉北区馬借2-1-20 千代ビル101 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS BELL STOREは福岡県・北九州市小倉北区馬借エリアの古着屋です。北九州市小倉北区馬借にある古着とアンティーク雑貨の店。店主がカナダ・アメリカ・ヨーロッパへ買い付けに行き、現地で選んだ古着を並べています。コーヒーを楽しめるカフェバーとしての顔も持ちます。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+
+== 40 shop/desire-store-takaoka.html DESIRE STORE chars=182 rate=0.29
+FIELDS 店名=DESIRE STORE | エリア=富山県 高岡 | 住所=富山県高岡市清水町2-3-41 | 営業時間=公式情報でご確認ください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS DESIRE STOREは富山県・高岡エリアの古着屋です。高岡市清水町の国道156号沿いにある店で、1990年代以降のデザイン性の高い古着と、手作業で作るオリジナル革製品を提案しています。ストリートやグランジの雰囲気のメンズ古着やユニセックス商品も揃います。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://desire-store.com/ :: ERR HTTPError HTTP Error 401: Unauthorized
+
+== 41 shop/nowayhome-katsutadai.html NOWAYHOME chars=182 rate=0.29
+FIELDS 店名=NOWAYHOME | エリア=千葉県 勝田台 | 住所=公式情報で確認してください | 営業時間=公式情報でご確認ください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS NOWAYHOMEは千葉県・勝田台エリアの古着屋です。八千代市勝田台の古着屋。公式オンラインではUSA製ヴィンテージやL.L.Bean、Patagonia、Polo Ralph Lauren、Carhartt、軍物などを掲載している。店前駐車場の案内もある。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT http://www.nowayhome.jp/ :: 200 https://www.nowayhome.jp/ TITLE=八千代の古着屋｜NOWAYHOME（ノーウェイホーム） DESC=千葉県八千代市の古着屋。勝田台駅から徒歩５分。無料駐車場有。ミリタリーやファイヤーキングを販売。通販可能。
+
+== 42 shop/odda-soka.html 古着屋ODDA chars=182 rate=0.29
+FIELDS 店名=古着屋ODDA | エリア=埼玉県 草加 | 住所=草加市金明町379-3 | 営業時間=11:00〜19:00（定休日は公式Instagramで要確認） | 公式SNS・サイト=公式Instagram @furugiya_odda | 地図=Googleマップで見る
+PARAS 古着屋ODDAは埼玉県・草加エリアの古着屋です。草加市金明町にある古着屋で、2026年2月21日にMAJOR埼玉草加店から店名を変えてリニューアルオープンしました。新田駅が最寄りで、営業時間は11時から19時です。SNSフォローで10％オフの案内があります。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/furugiya_odda/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 43 shop/parer-ayase.html PARER 綾瀬店 chars=182 rate=0.29
+FIELDS 店名=PARER 綾瀬店 | エリア=東京都 綾瀬 | 住所=足立区東綾瀬1-26-7 | 営業時間=14:00〜21:00（定休日は公式Instagramで要確認） | 公式SNS・サイト=公式Instagram @parer.ayase | 地図=Googleマップで見る
+PARAS PARER 綾瀬店は東京都・綾瀬エリアの古着屋です。欧州買い付けでStone IslandやC.P. Company等を扱い、リメイクにも注力。住所：足立区東綾瀬1-26-7、14:00〜21:00、定休日要確認、Instagram @parer.ayase / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/parer.ayase/ :: ERR HTTPError HTTP Error 429: Too Many Requests
+
+== 44 shop/petrichor-matsumoto.html Petrichor chars=182 rate=0.29
+FIELDS 店名=Petrichor | エリア=長野県 松本市大手 | 住所=長野県松本市大手2-5-19 | 営業時間=平日13:00〜19:00、土日祝11:00〜19:00、水曜定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS Petrichorは長野県・松本市大手エリアの古着屋です。長野県松本市大手2-5-19のPetrichorは、アメリカ仕入れのメンズ・レディース古着に焼き菓子やアクセサリーを合わせる店。平日13:00〜19:00、土日祝11:00〜19:00、水曜定休です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.instagram.com/petrichor_matsumoto/ :: ERR HTTPError HTTP Error 429: Too Many Requests
