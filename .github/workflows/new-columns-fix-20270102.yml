@@ -1,0 +1,62 @@
+name: new-columns-fix-20270102
+on: {push: {paths: ['.github/workflows/new-columns-fix-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,os,json,html
+          from collections import Counter
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read()
+          clean=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          FIX={'column/closed-day-opening-data.html':'古着屋の定休日・開店時刻を実測集計','column/first-shop-anchor.html':'初心者の1軒目はアンカー店で決める','column/total-cost-budget.html':'古着の予算は値札で終わらない','column/shop-page-reading-data.html':'店舗ページの読み方を実測で考える'}
+          rep=[]
+          for f,short in FIX.items():
+           t=rd(f);t2=t.replace('ブランド中古相場・価格推移の見方',short)
+           open(f,'w',encoding='utf-8').write(t2);rep.append(f'BREAD {f} changed={t!=t2}')
+          def data(fn):
+           t=rd(fn);m=re.search(r'(?:var|let|const)\s+DATA\s*=\s*',t)
+           return json.JSONDecoder().raw_decode(t[m.end():])[0] if m else []
+          for fn in ['index.html','shops.html']:
+           try:
+            d=data(fn);rep.append(f'DATA {fn} entries={len(d)} fields={len(d[0]) if d else 0} sample={str(d[0])[:300]}')
+            slugs=[]
+            for x in d:
+             for v in x:
+              if isinstance(v,str) and re.fullmatch(r'[a-z0-9][a-z0-9-]*',v): slugs.append(v)
+            rep.append(f' sluglike unique={len(set(slugs))}')
+           except Exception as e: rep.append(f'DATA {fn} ERR {e}')
+          shopfiles={os.path.basename(f)[:-5] for f in glob.glob('shop/*.html')}
+          rep.append(f'SHOPFILES {len(shopfiles)}')
+          d=data('index.html')
+          # slug is likely a field; find field with most values in shopfiles
+          for i in range(max(len(x) for x in d)):
+           vals=[str(x[i]) for x in d if i<len(x)]
+           hit=sum(1 for v in vals if v in shopfiles)
+           if hit>100: rep.append(f' field{i} shopfile_hits={hit} unique={len(set(vals))} ex={vals[:3]}')
+          # numbers displayed across site
+          pats=[r'1,?7\d\d\s*店舗',r'1,?7\d\d\s*店',r'全国\s*1,?7\d\d',r'全\s*3\d\d\s*本',r'3\d\d\s*本']
+          cnt=Counter();examples={}
+          for f in glob.glob('**/*.html',recursive=True):
+           if f.startswith('.github'): continue
+           t=rd(f)
+           for p in pats:
+            for m in re.finditer(p,t):
+             k=m.group(0);cnt[k]+=1;examples.setdefault(k,[]).append(f)
+          rep.append('NUMBERS '+str(cnt.most_common(40)))
+          for k,v in cnt.most_common(20): rep.append(f' NUMEX {k} {sorted(set(v))[:8]}')
+          cols=glob.glob('column/*.html');rep.append(f'COLFILES {len(cols)}')
+          c=rd('column.html');rep.append(f'COLUMNHTML cards={len(re.findall(chr(60)+"article",c))} links={len(set(re.findall("column/[a-z0-9-]+\\.html",c)))}')
+          s=rd('sitemap.xml');rep.append(f'SITEMAP loc={s.count(chr(60)+"loc>")} col={len(set(re.findall("column/[a-z0-9-]+\\.html",s)))} shop={len(set(re.findall("shop/[a-z0-9-]+\\.html",s)))}')
+          for fn in sorted(glob.glob('genre/*.html')):
+           t=rd(fn);nums=re.findall(r'(\d+)店',clean(re.search(r'<title>(.*?)</title>',t,re.S).group(1)) if '<title>' in t else '')
+           rep.append(f'GENRE {fn} title_nums={nums} shoplinks={len(set(re.findall("shop/[a-z0-9-]+\\.html",t)))}')
+          open('numbers-audit-report.txt','w',encoding='utf-8').write('\n'.join(rep));print('\n'.join(rep))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A;git diff --cached --quiet || git commit -m '新規コラムのパンくず修正と数字監査 2027-01-02'
+          git pull --rebase origin main || true;git push
