@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: card audit
+      - name: final cleanup
         run: |
           python3 - <<'PY'
           import re,glob,os,html,json,collections
@@ -32,42 +32,63 @@ jobs:
             if isinstance(v,list) and len(v)>=4 and v[1] in prefs:out.append(v);i+=j
             else:i+=2
            return out
-          E={e[0].lower():e for e in entries('index.html')}
-          shopnames={}
+          E=entries('index.html');byname={e[0].lower():e for e in E}
+          slug2name={}
           for f in glob.glob('shop/*.html'):
            h=re.search(r'<h1>(.*?)</h1>',rd(f),re.S)
-           if h:shopnames[html.unescape(strip(h.group(1))).lower()]=os.path.basename(f)[:-5]
+           if h:slug2name[os.path.basename(f)[:-5]]=html.unescape(strip(h.group(1)))
           CARD=re.compile(r'<article class="card"[^>]*>.*?</article>',re.S)
           def slugof(c):
            m=re.search(r'shop/([a-z0-9-]+)\.html',c);return m.group(1) if m else None
-          def cname(c):
-           m=re.search(r'<h3><a href="[^"]+">(.*?)</a>',c,re.S);return html.unescape(strip(m.group(1))) if m else ''
-          files=['area/kanagawa-kamakura.html','area/kanagawa-kamakura-hase.html','area/kanagawa-fujisawa.html','area/tokyo-kichijoji.html','area/tokyo-shinjuku.html','tokyo.html','kanagawa.html']
-          for f in files:
-           t=rd(f);cards=CARD.findall(t);changed=0;issues=[]
-           for c in cards:
-            n=cname(c)
-            if not any(k in c for k in ['鎌倉','藤沢','吉祥寺','新宿']) and f in ['tokyo.html','kanagawa.html']:continue
-            slug=slugof(c);pm=re.search(r'<p>(.*?)</p>',c,re.S);plen=len(strip(pm.group(1))) if pm else 0
-            if not slug or not os.path.exists('shop/'+slug+'.html') or plen<120:
-             issues.append((n,slug,plen))
-             e=E.get(n.lower());real=shopnames.get(n.lower())
-             if e and real:
-              new=re.sub(r'shop/[a-z0-9-]+\.html','shop/'+real+'.html',c)
-              if pm and plen<120:new=new.replace(pm.group(0),'<p>'+html.escape(e[3][:180])+'</p>',1)
-              if new!=c:t=t.replace(c,new,1);changed+=1
+          # expand short cards in target area/pref pages using slug->name->DATA desc
+          for f in ['area/kanagawa-kamakura.html','area/kanagawa-kamakura-hase.html','area/kanagawa-fujisawa.html','area/tokyo-kichijoji.html','area/tokyo-shinjuku.html','tokyo.html','kanagawa.html']:
+           t=rd(f);changed=0
+           for c in CARD.findall(t):
+            slug=slugof(c);pm=re.search(r'<p>(.*?)</p>',c,re.S)
+            if not slug or not pm or len(strip(pm.group(1)))>=120:continue
+            name=slug2name.get(slug,'');e=byname.get(name.lower())
+            if e and any(k in e[2] for k in ['鎌倉','藤沢','吉祥寺','新宿']):
+             new=c.replace(pm.group(0),'<p>'+html.escape(e[3][:180])+'</p>',1)
+             t=t.replace(c,new,1);changed+=1
            if changed:wr(f,t)
-           A(f+' cards='+str(len(cards))+' issues='+str(issues)+' fixed='+str(changed))
-          # column tables for these areas
-          for f in glob.glob('column/*kamakura*.html')+glob.glob('column/*fujisawa*.html')+glob.glob('column/*kichijoji*.html')+glob.glob('column/*shinjuku*.html'):
-           t=rd(f);td=re.findall(r'<td><a href="\.\./shop/([a-z0-9-]+)\.html">([^<]+)</a>',t)
-           A(f+' td='+str(len(td))+' missingfile='+str([(s,n) for s,n in td if not os.path.exists('shop/'+s+'.html')]))
-          wr('card-audit.txt','\n'.join(R));print('\n'.join(R))
+           A(f+' expanded='+str(changed))
+          # shinjuku column table to 11 inside first table
+          f='column/shinjuku-recommend.html';t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1])
+          td=re.findall(r'<td><a href="\.\./shop/([a-z0-9-]+)\.html">([^<]+)</a>',t);uniq={x[0] for x in td}
+          A('SHINJUKU title='+title+' td='+str(len(uniq)))
+          if len(uniq)<11:
+           rows=[r for r in re.findall(r'<tr>.*?</tr>',t,re.S) if '../shop/' in r];template=rows[-1] if rows else '<tr><td><a href="../shop/x.html">x</a></td><td>新宿</td><td></td></tr>'
+           name2slug={v.lower():k for k,v in slug2name.items()};added=[]
+           for e in [x for x in E if '新宿' in x[2]]:
+            if len(uniq)>=11:break
+            slug=name2slug.get(e[0].lower())
+            if not slug or slug in uniq:continue
+            r=re.sub(r'href="\.\./shop/[a-z0-9-]+\.html"','href="../shop/'+slug+'.html"',template,count=1)
+            r=re.sub(r'(<td><a href="[^"]+">).*?(</a>)',lambda m:m.group(1)+html.escape(e[0])+m.group(2),r,count=1,flags=re.S)
+            cells=re.findall(r'<td>.*?</td>',r,re.S)
+            if len(cells)>=3:
+             r=r.replace(cells[1],'<td>'+html.escape(e[2])+'</td>',1);r=r.replace(cells[2],'<td>'+html.escape(e[3][:80])+'</td>',1)
+            added.append(r);uniq.add(slug)
+           if added and '</table>' in t:
+            t=t.replace('</table>','\n'.join(added)+'</table>',1);wr(f,t)
+           A('SHINJUKU td now='+str(len(uniq))+' added='+str(len(added)))
+          # summary verify
+          A('DATA total='+str(len(E))+' shopsDATA='+str(len(entries('shops.html')))+' columnFiles='+str(len(glob.glob('column/*.html')))+' areaFiles='+str(len(glob.glob('area/*.html'))))
+          t=rd('column.html');A('COLUMN cards='+str(len(CARD.findall(t))))
+          dup=[]
+          for f in glob.glob('*.html')+glob.glob('area/*.html')+glob.glob('genre/*.html'):
+           if f=='tag.html':continue
+           ss=[slugof(c) for c in CARD.findall(rd(f)) if slugof(c)];d=[k for k,v in collections.Counter(ss).items() if v>1]
+           if d:dup.append((f,d))
+          A('DUPCARDS '+str(dup))
+          for a in glob.glob('fix-report*.txt')+['new-shops.txt','card-audit.txt']:
+           if os.path.exists(a):os.remove(a)
+          wr('final-report.txt','\n'.join(R));print('\n'.join(R))
           PY
       - name: Commit
         run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '鎌倉・藤沢・吉祥寺・新宿 カードリンク監査修正'
+          git diff --cached --quiet || git commit -m '数字整合性 最終整理・カード拡充'
           git push
