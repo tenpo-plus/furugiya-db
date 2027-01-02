@@ -1,0 +1,25 @@
+name: audit-fix5-20270102
+on: {push: {paths: ['.github/workflows/audit-fix5-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import glob,re
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read();wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          cnt=[]
+          for f in glob.glob('**/*',recursive=True):
+           if not re.search(r'\.(html|js|css|txt|xml)$',f) or '.github' in f:continue
+           s=rd(f);s2=s.replace('全1,724店舗','全1,728店舗').replace('中野の古着屋10選','中野の古着屋15選')
+           if s2!=s:wr(f,s2);cnt.append(f)
+          print('label files',len(cnt))
+          t=rd('area/tokyo-nakano.html');t=t.replace('古着屋11店','古着屋15店');wr('area/tokyo-nakano.html',t)
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '中野15店・総数1728表記残り修正 2027-01-02'
+          git pull --rebase origin main || true;git push
