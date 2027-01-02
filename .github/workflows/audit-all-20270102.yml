@@ -1,0 +1,102 @@
+name: audit-all-20270102
+on: {push: {paths: ['.github/workflows/audit-all-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,glob,json,html
+          from collections import Counter,defaultdict
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read();wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          clean=lambda s:html.unescape(re.sub(r'<[^>]+>',' ',s))
+          rep=[];dec=json.JSONDecoder()
+          def var(t,n):
+           m=re.search(r'(?:var|let|const)\s+'+n+r'\s*=\s*',t);return dec.raw_decode(t[m.end():])[0] if m else None
+          def shoparts(t):return sum(1 for x in re.findall(r'<article\b.*?</article>',t,re.S) if 'Googleマップ' in x or '店舗ページ' in x)
+          def h1cnt(t):
+           m=re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S);h=clean(m.group(1)) if m else ''
+           mm=re.search(r'（(\d+)店）',h);return h.strip(),int(mm.group(1)) if mm else None
+          # prefectures actual
+          pref={}
+          for f in sorted(glob.glob('*.html')):
+           h,n=h1cnt(rd(f));m=re.match(r'(.+?[都道府県])の古着屋',h)
+           if m and n:pref[m.group(1)]=(f,n,shoparts(rd(f)))
+          rep.append(f'PREFECTURES actual {len(pref)}: '+', '.join(f'{k}={v[1]}(art{v[2]})' for k,v in pref.items()))
+          # top before snippets
+          idx=rd('index.html')
+          for kw in ['PREFECTURES','東京都','神奈川県']:
+           i=idx.find(kw);rep.append(f'INDEX snippet {kw}: '+re.sub(r'\s+',' ',clean(idx[i:i+1200]))[:500] if i>=0 else f'INDEX no {kw}')
+          # fix pref counts everywhere: name（num） and name（num店）outside own page heading handled same value
+          changed=Counter()
+          for f in glob.glob('**/*.html',recursive=True):
+           t=rd(f);o=t
+           for name,(pf,n,arts) in pref.items():
+            t=re.sub(re.escape(name)+r'（\d+）',f'{name}（{n}）',t)
+            t=re.sub(re.escape(name)+r'\((\d+)\)',f'{name}({n})',t)
+           if t!=o:wr(f,t);changed[f]+=1
+          rep.append(f'PREF count fix files={len(changed)}')
+          # totals
+          for fn in ['index.html','shops.html']:
+           d=var(rd(fn),'DATA');sp=var(rd(fn),'SHOP_PAGES')
+           miss=[x[0] for x in d if x[0]+'|'+x[2] not in sp] if d and sp else []
+           rep.append(f'{fn} DATA={len(d) if d else None} SHOP_PAGES={len(sp) if sp else None} no_page={len(miss)} {miss[:10]}')
+          total=len(var(rd('shops.html'),'DATA'))
+          cnt=0
+          for f in glob.glob('**/*.html',recursive=True):
+           t=rd(f);t2=re.sub(r'全[\d,]+店舗',f'全{total:,}店舗',t)
+           if t2!=t:wr(f,t2);cnt+=1
+          rep.append(f'total shops label ->{total} files={cnt}')
+          # sagamihara card force blue: strip style attr entirely
+          t=rd('kanagawa.html');m=re.search(r'<a\b[^>]*href="area/kanagawa-sagamihara\.html"[^>]*>',t)
+          if m:
+           tag=re.sub(r'\sstyle="[^"]*"','',m.group(0));tag=re.sub(r"\sstyle='[^']*'",'',tag)
+           tag=tag.replace('<a ','<a style="background:linear-gradient(135deg,#1d4ed8,#38bdf8);" ',1)
+           wr('kanagawa.html',t[:m.start()]+tag+t[m.end():]);rep.append(f'sagamihara card tag={tag[:250]}')
+          # area/genre actual vs top links
+          for kind in ['area','genre']:
+           actual={}
+           for f in sorted(glob.glob(kind+'/*.html')):
+            h,n=h1cnt(rd(f));actual[f]=(shoparts(rd(f)),n,h)
+           mism=[]
+           for href,inner in re.findall(r'<a\b[^>]*href="('+kind+r'/[^"]+\.html)"[^>]*>(.*?)</a>',idx,re.S):
+            cm=re.search(r'(\d+)店',clean(inner))
+            if cm and href in actual and int(cm.group(1))!=(actual[href][0] or actual[href][1]):mism.append((href,cm.group(1),actual[href]))
+           rep.append(f'TOP {kind} files={len(actual)} card_mismatch={mism}')
+           rep.append(f'{kind} h1_vs_articles='+str([(f,v) for f,v in actual.items() if v[1] and v[0] and v[0]!=v[1]][:40]))
+          # columns
+          cols=sorted(glob.glob('column/*.html'))
+          rep.append(f'COLUMN files={len(cols)}')
+          if os.path.exists('column.html'):
+           ct=rd('column.html');rep.append('column.html numbers: '+str(re.findall(r'全\s*[\d,]+\s*本|\d+\s*本|\d+\s*件',clean(ct))[:30]))
+           links=set(re.findall(r'href="(column/[^"]+\.html)"',ct));rep.append(f'column.html links={len(links)} missing_from_list={sorted(set(cols)-links)[:20]} broken_in_list={sorted(links-set(cols))[:20]}')
+          # sitemap
+          sm=rd('sitemap.xml');locs=[re.sub(r'^https://furugiya-db\.com/?','',u) or 'index.html' for u in re.findall(r'<loc>([^<]+)</loc>',sm)]
+          htmlfiles=sorted(glob.glob('**/*.html',recursive=True))
+          rep.append(f'SITEMAP locs={len(locs)} dup={len(locs)-len(set(locs))} html={len(htmlfiles)} not_in_sitemap={sorted(set(htmlfiles)-set(locs))[:60]} sitemap_no_file={sorted(set(locs)-set(htmlfiles))[:60]}')
+          # broken internal links + duplicate shop cards
+          broken=Counter();dup=[]
+          for f in htmlfiles:
+           t=rd(f);base=os.path.dirname(f)
+           for href in re.findall(r'href="([^"]+)"',t):
+            if href.startswith(('http','mailto:','tel:','#','javascript:','data:')):continue
+            p=href.split('#')[0].split('?')[0]
+            if not p:continue
+            target=os.path.normpath(os.path.join(base,p)) if not p.startswith('/') else p[1:]
+            if p.endswith('/'):target=os.path.join(target,'index.html')
+            if not os.path.exists(target):broken[(f,href)]+=1
+           if '/' not in f or f.startswith('area/'):
+            shops=re.findall(r'href="(?:\.\./)?(shop/[^"]+\.html)"',t);c=Counter(shops)
+            d=[(k,v) for k,v in c.items() if v>1]
+            if d:dup.append((f,d[:10],len(d)))
+          rep.append(f'BROKEN internal={sum(broken.values())} kinds={len(broken)} {list(broken.items())[:60]}')
+          rep.append(f'DUP shop cards pages={len(dup)} {dup[:40]}')
+          wr('audit-all-report.txt',chr(10).join(rep));print(chr(10).join(rep))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '都道府県件数・総数表記修正と全体整合性監査 2027-01-02'
+          git pull --rebase origin main || true;git push
