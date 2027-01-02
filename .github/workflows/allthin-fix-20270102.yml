@@ -1,0 +1,26 @@
+name: allthin-fix-20270102
+on:
+  push:
+    paths: ['.github/workflows/allthin-fix-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix knock wording
+        run: |
+          python3 - <<'PY'
+          f='shop/knock-on-wood-handa.html'
+          s=open(f,encoding='utf-8').read()
+          s=s.replace('Leeのアイディア?ではなく、古着と雑貨を一緒に見られる店として紹介されています。','古着と雑貨を一緒に見られる店として紹介されています。')
+          open(f,'w',encoding='utf-8').write(s)
+          PY
+      - name: commit
+        run: |
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add shop/knock-on-wood-handa.html
+          git diff --cached --quiet || git commit -m 'KNOCK ON WOOD文面を修正 2027-01-02'
+          git push
