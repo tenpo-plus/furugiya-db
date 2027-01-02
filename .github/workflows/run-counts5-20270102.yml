@@ -1,0 +1,55 @@
+name: run-counts5-20270102
+on:
+  push:
+    paths: ['.github/workflows/run-counts5-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix listed counts in columns
+        run: |
+          python3 - <<'PY'
+          import re,glob,os
+          R=[]
+          def rd(p): return open(p,encoding='utf-8',errors='ignore').read()
+          def wr(p,s): open(p,'w',encoding='utf-8').write(s)
+          def strip(s): return re.sub(r'<[^>]+>','',s)
+          def headline(p):
+              if not os.path.exists(p): return None
+              m=re.search(r'<h1[^>]*>(.*?)</h1>',rd(p),re.S); h=strip(m.group(1)) if m else ''
+              mm=re.search(r'（(\d+)店）',h) or re.search(r'(\d+)店',h)
+              return int(mm.group(1)) if mm else None
+          for f in sorted(glob.glob('column/*.html')):
+              s=rd(f); o=s; target=None
+              for href in re.findall(r'href="(\.\./area/[^"#]+\.html)"',s):
+                  target=headline(os.path.normpath(os.path.join('column',href)))
+                  if target: break
+              if target:
+                  s=re.sub(r'エリアの古着屋一覧（\d+店）',f'エリアの古着屋一覧（{target}店）',s)
+                  s=re.sub(r'掲載\d+店から',f'掲載{target}店から',s)
+                  s=re.sub(r'エリア掲載\d+店',f'エリア掲載{target}店',s)
+              if s!=o: wr(f,s); R.append(f'{f} listed->{target}')
+          # column.html cards 掲載X店 via column area target
+          cf='column.html'; s=rd(cf)
+          def card(m):
+              blk=m.group(0); href=re.search(r'href="(column/[^"]+\.html)"',blk)
+              if not href or not os.path.exists(href.group(1)): return blk
+              cs=rd(href.group(1))
+              for h2 in re.findall(r'href="(\.\./area/[^"#]+\.html)"',cs):
+                  t=headline(os.path.normpath(os.path.join('column',h2)))
+                  if t: blk=re.sub(r'掲載\d+店',f'掲載{t}店',blk); break
+              return blk
+          s2=re.sub(r'<article.*?</article>',card,s,flags=re.S)
+          if s2!=s: wr(cf,s2); R.append('column.html listed')
+          wr('counts5-report.txt','\n'.join(R)); print('\n'.join(R))
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Fix listed shop counts in columns"
+          git push
