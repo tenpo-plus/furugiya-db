@@ -1,0 +1,41 @@
+name: audit-fix3-20270102
+on: {push: {paths: ['.github/workflows/audit-fix3-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html,textwrap
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read();wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          clean=lambda s:html.unescape(re.sub(r'<[^>]+>',' ',s))
+          rep=[]
+          # broken ../column from root pages
+          fixed=[]
+          for f in glob.glob('*.html'):
+           t=rd(f);t2=t.replace('href="../column/','href="column/')
+           if t2!=t:wr(f,t2);fixed.append(f)
+          rep.append(f'broken ../column fixed files={fixed}')
+          # sitemap remove google verification
+          sm=rd('sitemap.xml');sm2=re.sub(r'<url><loc>https://furugiya-db\.com/google[^<]*</loc>.*?</url>','',sm)
+          wr('sitemap.xml',sm2);rep.append(f'sitemap locs {sm.count("<loc>")}->{sm2.count("<loc>")}')
+          # prefecture actual list + index numbers
+          pref=[]
+          for f in sorted(glob.glob('*.html')):
+           m=re.search(r'<h1[^>]*>(.*?)</h1>',rd(f),re.S);h=clean(m.group(1)).strip() if m else ''
+           mm=re.match(r'(.+?[都道府県])の古着屋（(\d+)店）',h)
+           if mm:pref.append((mm.group(1),int(mm.group(2)),f))
+          rep.append('PREF actual: '+', '.join(f'{a}{b}' for a,b,c in pref))
+          idx=clean(rd('index.html'))
+          rep.append('INDEX pref numbers: '+str([(a,re.findall(re.escape(a)+r'[^0-9]{0,12}(\d+)',idx)[:4]) for a,b,c in pref]))
+          out=[]
+          for line in rep:out+=textwrap.wrap(line,110) or ['']
+          wr('audit-fix3-report.txt',chr(10).join(out));print(chr(10).join(out))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'リンク切れ../column修正・sitemap検証ファイル除外 2027-01-02'
+          git pull --rebase origin main || true;git push
