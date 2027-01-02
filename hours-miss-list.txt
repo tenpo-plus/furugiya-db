@@ -1,0 +1,131 @@
+SHOPS total=1745 miss_time=130 no_hourfield=25 unconfirmed_field=11 official_urls=37 actionable=7
+M0 shop/21garage-wakayama.html 21garage HOUR=公開情報で確認できていないため、来店前に電話でご確認ください EXT=
+M1 shop/3peace-chigasaki.html 古着屋 3peace 本店 HOUR=公式情報で確認してください EXT=
+M2 shop/3store-hachioji.html 3store HOUR=公式情報でご確認ください EXT=https://www.instagram.com/3store.used/
+M3 shop/abocado-nipponbashi.html ABOCADO HOUR=公式情報でご確認ください EXT=https://abocado.jp/
+M4 shop/against-the-vintage-ito.html AGAINST THE VINTAGE HOUR=2027年1月9日グランドオープン予定。営業時間・休みは公式Instagramで案内（来店前確認推奨） EXT=https://www.instagram.com/against_the_vintage/
+M5 shop/ai-yutenji.html 愛 HOUR=公式情報で確認してください EXT=
+M6 shop/ak-edat-motosumiyoshi.html aK.Edat HOUR=公式情報で確認してください EXT=http://ak-tokyo.com/ , https://www.instagram.com/ak2015_3/
+M7 shop/akabana-vintage-chatan.html AKABANA Vintage Clothing Store HOUR=公式情報で確認してください EXT=https://www.instagram.com/akabana_vintage_clothing_store/
+M8 shop/amerique-sapporo.html Amérique HOUR=公式情報で確認してください EXT=https://www.instagram.com/amerique_sapporo2/
+M9 shop/amoeba-takaoka.html amoeba HOUR=公式情報でご確認ください EXT=https://amoeba-jp.net/
+M10 shop/anchor-vintage-motomachi.html AnchoR Vintage HOUR=公式情報で確認してください EXT=https://anchor-vintage.ocnk.net/product-list
+M11 shop/antonio-inage.html Antonio HOUR=公式情報でご確認ください EXT=https://antonio.official.ec/
+M12 shop/aoihitsuji-takamatsu.html 青い羊 for Vintage Lovers HOUR=公式情報で確認してください EXT=https://www.instagram.com/aoihitsuji/
+M13 shop/babylon-zoo-nakamozu.html BABYLON ZOO HOUR= EXT=https://babylonzoo.thebase.in/
+M14 shop/becky-used-room-minami.html Becky Used Room HOUR= EXT=
+M15 shop/bomber-himeji.html BOMBER HOUR=公式情報で要確認（2027年1月本オープン・予約制の案内あり） EXT=https://www.instagram.com/furugiyabomber/
+M16 shop/bronco-himeji.html Bronco HOUR=公式情報でご確認ください EXT=https://www.instagram.com/bronco_h_h/
+M17 shop/calle-shingu.html 古着屋カジェ HOUR=公式情報でご確認ください EXT=https://www.instagram.com/cafeflordemariacalle/
+M18 shop/chocaito-ise.html CHOCAiTO -a vintage boutique- HOUR=平日11:00〜／土日祝13:00〜（閉店時刻は公式情報で要確認）・水曜定休 EXT=https://chocaito.official.ec/
+M19 shop/choose-yokkaichi.html choose HOUR= EXT=
+M20 shop/chop-noda.html 古着屋Chop HOUR=公式情報で確認してください EXT=
+M21 shop/chord-kitakami.html chord HOUR=公式情報で確認してください EXT=https://www.instagram.com/chord_kitakami/ , https://chord.theshop.jp/about
+M22 shop/cisco-mini-shimokitazawa.html シスコmini下北沢 HOUR=公式情報で確認してください EXT=https://www.instagram.com/cisco__shimokita/
+M23 shop/cobbles-kurashiki.html COBBLES HOUR=公式情報で確認してください EXT=https://www.instagram.com/cobbles_online/
+M24 shop/cosmo-shinsekai.html 古着屋COSMO HOUR=公式情報でご確認ください EXT=
+M25 shop/cultuart-hatch-fukui.html Cultuart Hatch HOUR= EXT=
+M26 shop/dada-takamatsu.html dada HOUR=公式情報で確認してください EXT=
+M27 shop/detour-oyama.html DETOUR HOUR=公式情報で確認してください EXT=https://detour2022.stores.jp/
+M28 shop/drops-yamagata.html Drops HOUR= EXT=http://bibi0325.exblog.jp/
+M29 shop/east-tokushima.html EAST HOUR=営業時間は公式SNS等で来店前にご確認ください EXT=
+M30 shop/egch-juso.html egch HOUR=公式情報でご確認ください EXT=https://egch.hatenablog.com/
+M31 shop/eni-odasakae.html ENI HOUR=18:00以降〜22:00頃＋α（不定期、公式Instagramで要確認） EXT=https://www.instagram.com/used_eniine/
+M32 shop/falconiya-ishigaki.html ファルコニ屋 HOUR=公式情報で確認してください EXT=https://www.instagram.com/falcony_ya_ishigaki/
+M33 shop/fire-factory-yasu.html FIRE FACTORY HOUR=2026年12月19・20日「Final Business」告知以降の営業は未確認（公式Instagram @firefactory1 で要確認） EXT=
+M34 shop/frasco-horie.html frasco HOUR=公式情報でご確認ください EXT=
+M35 shop/freeway-susukino.html FREEWAY HOUR=実店舗休業中・来店不可（WEB STOREは営業中、再開予定は公式サイトで要確認） EXT=https://www.freewayjapan.com/
+M36 shop/fugs-americamura.html 古着屋Fugs HOUR=公式情報で確認してください EXT=
+M37 shop/fukuyasan-itami.html 服屋さん HOUR=15:00〜翌5:00（年中無休） EXT=https://fukuyasan-hyogo.com/
+M38 shop/fun-kokura.html FUN HOUR=公式情報で確認してください EXT=https://www.instagram.com/fun_kokura
+M39 shop/furugi-cafe-99.html 古着とカフェ99 HOUR=営業日・時間は公式SNSで都度案内 EXT=https://www.threads.com/@hi_11ko
+M40 shop/furugiya-sode-nirasaki.html 古着屋 sode HOUR=公式情報で確認してください EXT=https://www.instagram.com/p/DeGRWCamvs1/
+M41 shop/futame-kirishima.html 不為 HOUR=公式情報で確認してください EXT=https://www.instagram.com/futame_/
+M42 shop/garakuta-nagasaki.html GARAKUTA（長崎・住吉町） HOUR=公式情報でご確認ください EXT=https://garakuta-vintage.square.site/
+M43 shop/gogo-clothing-store-oita.html gogo clothing store HOUR=13:00頃〜19:00頃 EXT=https://www.instagram.com/gogo_clothing_store/
+M44 shop/goran-hokkaido.html GORAN HOUR= EXT=
+M45 shop/gotoju-tokushima.html 古着屋 gotoju HOUR=公式情報でご確認ください EXT=https://www.instagram.com/used_vintage_gotoju/
+M46 shop/gyo-isahaya.html 業（諫早） HOUR= EXT=https://www.instagram.com/gyo_vintage/
+M47 shop/hanamiduki-motosumiyoshi.html 無人古着屋 華海月 byステルナ 元住吉 HOUR=公式情報で確認してください EXT=https://www.instagram.com/mujin_hanamiduki/
+M48 shop/hand-me-ups-shimanto.html 古着屋HAND ME UPs HOUR= EXT=https://www.instagram.com/hand_me_ups_kochi/ , https://tsuku2.jp/handmeups_ennoen
+M49 shop/hodo-matsudo.html 古着屋HODO HOUR=公式情報で確認してください EXT=
+M50 shop/how-niigata.html how HOUR= EXT=https://www.instagram.com/how.clothing.store/
+M51 shop/huskies-shimokitazawa.html Huskies HOUR=公式情報で確認してください EXT=
+M52 shop/hut-vintage-tsu.html HUT VINTAGE HOUR=公式情報でご確認ください EXT=https://hutvintage.base.shop/
+M53 shop/ishikawa-alps-minamialps.html Ishikawa Alps HOUR=公式情報で確認してください EXT=https://ishikawaalps.base.shop/
+M54 shop/itsujitsu-kitasenju.html 壱日 HOUR=公式情報でご確認ください EXT=https://www.instagram.com/itu_jitu/
+M55 shop/jiun-akita.html 時運 HOUR= EXT=
+M56 shop/kakaci-uji.html KaKaCi HOUR=公式情報でご確認ください EXT=https://0120seekbird.thebase.in/
+M57 shop/key-to-the-city-aomori.html KEY to the CITY BOUTIQUE HOUR= EXT=
+M58 shop/land-muroran.html LAND USA CLOTHES & SHOES HOUR= EXT=
+M59 shop/liber-kagoshima.html 古着屋Liber HOUR=公式情報でご確認ください EXT=https://www.instagram.com/_liber__kagoshima/
+M60 shop/lingling-worldport-kamakura.html LiNGLiNG WORLDPORT 鎌倉 HOUR=公式情報でご確認ください EXT=https://lingling.theshop.jp/ , https://www.instagram.com/lingling_kamakura/
+M61 shop/link-karasuma.html Link HOUR= EXT=https://linkkyoto.thebase.in/
+M62 shop/lombre-belle-tsuru.html ロンブルベル HOUR=公式情報で確認してください EXT=https://www.instagram.com/p/DhQI07Yzj-M/
+M63 shop/made-in-tiger-akita.html 古着屋 Made in Tiger HOUR= EXT=
+M64 shop/manana-tsu.html Antique & Cafe manana HOUR=14:00開店とする掲載が多いが閉店時刻に差あり（公式Instagramで要確認） EXT=https://linktr.ee/manana_select
+M65 shop/mars-otsu.html MAR'S（soul bar mars） HOUR=月・火・木 20:00〜翌2:00／金・土 21:00〜翌2:00（Googleマップ掲載） EXT=https://www.facebook.com/marsusc/
+M66 shop/mellow-classic-kimachi.html Mellow Classic 木町店 HOUR=公式情報で確認してください EXT=https://www.instagram.com/p/DS95sZ4EjC7/
+M67 shop/mill-tenmonkan.html MILL kagoshima HOUR=公式情報で確認してください EXT=https://www.instagram.com/millkagoshima/
+M68 shop/mummy-brown-matsue.html MUMMY BROWN HOUR=公式情報でご確認ください EXT=https://mummybrown.jimdofree.com/
+M69 shop/new-policy-ekoda.html NEW POLICY HOUR=公式情報でご確認ください EXT=https://www.instagram.com/newpolicy_/
+M70 shop/newport-vintage-yutenji.html Newport Vintage HOUR=公式情報でご確認ください EXT=
+M71 shop/not-a-mots.html NOT A MOT'S HOUR=公式情報で確認してください EXT=https://www.instagram.com/notamots
+M72 shop/ogg-izumi.html OGG HOUR= EXT=
+M73 shop/oneandone-furukawa.html ONEandONE HOUR= EXT=
+M74 shop/orb-yachiyodai.html 古着屋Orb 八千代台店 HOUR=公式情報でご確認ください EXT=https://www.instagram.com/orb_vintage/
+M75 shop/ossington-misato.html OSSINGTON used&vintage HOUR=公式情報で確認してください EXT=http://shop.ossington-cpt.com/
+M76 shop/ours-kitajima.html ours HOUR= EXT=
+M77 shop/overs-kochi.html 古着屋オーバーズ 高知店 HOUR=公式情報で確認してください EXT=https://www.instagram.com/overs_kochi/
+M78 shop/owl-tagajo.html 古着屋アウル HOUR= EXT=
+M79 shop/palms-hamamatsu.html Vintage Clothing Store PALMS HOUR=公式情報でご確認ください EXT=https://www.instagram.com/palms_vintage/
+M80 shop/panorama-nishinomiya.html 古着屋 PANORAMA HOUR=公式情報でご確認ください EXT=https://panorama-usedshop.hp.peraichi.com/
+M81 shop/papillon-vintage-fukuyama.html パピヨン ヴィンテージ HOUR= EXT=https://www.instagram.com/papillon.vintage.fukuyama/
+M82 shop/pat-nagasaki.html PAT HOUR=営業日・時間は公式Instagramの月替わりカレンダーで要確認（13時開店の投稿あり） EXT=https://www.instagram.com/pat_nagasaki/
+M83 shop/pearl-yakuin.html Pearl HOUR=12:30頃〜20:00頃（公式サイト案内） EXT=https://www.instagram.com/madame.pearl/
+M84 shop/perry-naha.html 古着屋PERRY HOUR=公式情報でご確認ください EXT=https://www.instagram.com/perry.okinawa/
+M85 shop/rags-tokushima.html R.A.G.S HOUR= EXT=
+M86 shop/rattle-snake-kochi.html 古着屋 Rattle Snake HOUR=公式情報でご確認ください EXT=https://www.instagram.com/rattlesnake_used/
+M87 shop/re-late-furumachi.html 古着屋RE:LATE 古町店 HOUR= EXT=https://www.instagram.com/relate_niigata/
+M88 shop/redlight-obihiro.html RedLight HOUR=公式情報で確認してください EXT=https://redlightsp.kawaiishop.jp/categories/5121964/6
+M89 shop/riku-tosu.html RIKU used clothing store HOUR=公式情報で確認してください EXT=https://www.instagram.com/riku_used_clothing_store/
+M90 shop/rilou-nagahama.html RiLOU used & vintage HOUR=公式情報で確認してください EXT=https://www.instagram.com/rilou_nghm/
+M91 shop/rock-steady-takamatsu.html ROCK STEADY HOUR=公式情報で確認してください EXT=https://www.instagram.com/rocksteady_photo/
+M92 shop/rsize-hiyoshi.html あーるさいず 日吉駅前店 HOUR=公式情報でご確認ください EXT=https://www.instagram.com/rsize_hiyoshi/
+M93 shop/rushout-amerikamura.html RUSHOUT 大阪アメリカ村店 HOUR=公式情報で確認してください EXT=
+M94 shop/saiteiya-yokosuka.html さいてい屋 衣笠店 HOUR=公式情報で確認してください EXT=https://www.instagram.com/disconchi.discootoko/?hl=ja
+M95 shop/sakaguchi-kanoya.html 古着SAKAGUCHI HOUR=公式情報で確認してください EXT=http://shop-sakaguchi.com/
+M96 shop/second-street.html セカンドストリート HOUR=公式情報で確認してください EXT=https://www.2ndstreet.jp/shop/search
+M97 shop/seedon-juso.html SEEDON HOUR=公式情報でご確認ください EXT=
+M98 shop/seesaw-hirosaki.html SEESAW HOUR=13:00開店（閉店は20:00／21:00で情報が割れるため要確認）・火曜定休 EXT=https://seesaw0923.base.shop/
+M99 shop/selfish-clothing-store.html Selfish Clothing Store HOUR=週替わり告知（公式Instagramで確認） EXT=https://www.instagram.com/sel_fish_088/
+M100 shop/selfish-kitajima.html Selfish HOUR= EXT=
+M101 shop/she-so-furumachi.html she so HOUR=公式情報でご確認ください EXT=https://sheso0428.thebase.in/
+M102 shop/sinus-akita.html SINUS. HOUR=公式情報でご確認ください EXT=https://sinus60.thebase.in/
+M103 shop/solatium-hirai.html ソラティウム HOUR=営業時間は公式SNS等で来店前にご確認ください EXT=
+M104 shop/spike-shimokitazawa.html SPiKe HOUR=平日12:00〜、土日祝11:00〜（閉店時刻は20:00／20:30と案内が割れるため公式情報で要確認） EXT=
+M105 shop/step-tokushima-ochihama.html リユースショップSTEP HOUR=公式情報でご確認ください EXT=https://www.instagram.com/step_reuse
+M106 shop/straysheep-mito.html STRAYSHEEP 水戸 HOUR= EXT=https://www.stray-sheep.com/web-shop
+M107 shop/summer-step-shiki.html Summer Step HOUR=公式情報で確認してください EXT=https://www.instagram.com/summerstep_kazu/
+M108 shop/sun-child-takasaki.html SUN CHILD HOUR=公式情報でご確認ください EXT=https://www.instagram.com/sunchild0000/
+M109 shop/suzukino-inage.html SUZUKINO HOUR=公式情報で確認してください EXT=https://suzukin0.theshop.jp/
+M110 shop/tadow-iwaki.html 辿う HOUR=日曜・祝日のみ営業と公式告知（2026年8月から当面。営業時間は要確認） EXT=https://www.instagram.com/tadow_furugi/
+M111 shop/tao-hachimantai.html TAO HOUR=営業時間は公式SNS等で来店前にご確認ください EXT=
+M112 shop/the-coast-general-store-zushi.html The Coast General Store HOUR=公式情報で確認してください EXT=https://www.instagram.com/the_coast_generalstore/
+M113 shop/the-other-osu.html the other HOUR=13:00〜（閉店時刻はInstagramストーリーで告知） EXT=https://www.instagram.com/theother_oosu/
+M114 shop/ticking-store-zushi.html TICKING STORE HOUR=公式情報で確認してください EXT=https://www.instagram.com/ticking_store/
+M115 shop/tong-poo-utsunomiya.html Tong-Poo HOUR=公式情報でご確認ください EXT=
+M116 shop/too-tsuruga.html 拾 too HOUR= EXT=
+M117 shop/top-of-the-hill-machida.html Top of the Hill 町田 HOUR=公式情報でご確認ください EXT=
+M118 shop/tramp-miyakojima.html TRAMP HOUR=公式情報でご確認ください EXT=https://www.instagram.com/tramp_miyakojima/
+M119 shop/ugla-omura.html Ugla パンと古着と本 HOUR=公式情報でご確認ください EXT=https://ugla.stores.jp/
+M120 shop/umc-sakata.html 古着屋UMC HOUR= EXT=
+M121 shop/veje-nishinomiya.html veje HOUR=公式情報で確認してください EXT=https://veje.jp/
+M122 shop/warm-and-fuzzy-nara.html warm and fuzzy HOUR=公式情報で確認してください EXT=https://www.instagram.com/warm.and.fuzzy.works/
+M123 shop/woodpart-mito.html Woodpart HOUR=公式情報でご確認ください EXT=https://www.instagram.com/woodpart.furugiya/
+M124 shop/yolo-vintage-nishinomiya.html YOLO vintage HOUR=公式情報でご確認ください EXT=https://www.instagram.com/yoloandco_vintage/
+M125 shop/you-look-good-kyoto.html YOU LOOK GOOD HOUR=公式情報で確認してください EXT=https://youlookgood.thebase.in/
+M126 shop/ys-used-clothing-inuyama.html 古着屋 Y's HOUR=営業時間は公式SNS等で来店前にご確認ください EXT=
+M127 shop/yurt-camp-laboratory.html YURT CAMP LABORATORY HOUR=公式情報でご確認ください EXT=https://www.instagram.com/yurt_camp_lab/
+M128 shop/yutori-fukuoka.html 古着屋yutori 福岡店 HOUR=公式情報でご確認ください EXT=
+M129 shop/zushi-oyabe.html ZUSHI HOUR=Instagram DMによる予約制（当日連絡可） EXT=https://www.instagram.com/zushi_used_store/
