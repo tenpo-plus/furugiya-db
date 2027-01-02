@@ -1,0 +1,136 @@
+name: priority1234-20270102
+on: {push: {paths: ['.github/workflows/priority1234-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,os,json,html,traceback,statistics
+          from collections import Counter,defaultdict
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read()
+          wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          clean=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          rep=[]
+          def section(name,fn):
+           try: fn()
+           except Exception: rep.append(name+' ERROR '+traceback.format_exc()[-800:])
+          shopfiles=sorted(glob.glob('shop/*.html'));colfiles=sorted(glob.glob('column/*.html'))
+          def parse_data(fn):
+           t=rd(fn);out=[]
+           for m in re.finditer(r'(?:var|let|const)\s+DATA\s*=\s*',t):
+            try: out.append(json.JSONDecoder().raw_decode(t[m.end():])[0])
+            except Exception as e: out.append('ERR '+str(e))
+           return out
+          listed=len(shopfiles)
+          def p1():
+           global listed
+           for fn in ['index.html','shops.html']:
+            if not os.path.exists(fn): continue
+            for d in parse_data(fn):
+             rep.append(f'P1 DATA {fn} type={type(d).__name__} len={len(d) if hasattr(d,"__len__") else "-"} sample={str(d)[:350]}')
+             if isinstance(d,list) and len(d)>1000 and isinstance(d[0],(list,dict)): listed=len(d)
+           rep.append(f'P1 listed={listed} shopfiles={len(shopfiles)} colfiles={len(colfiles)}')
+           changed=0;repls=0
+           for f in glob.glob('**/*.html',recursive=True):
+            t=rd(f);o=t
+            t=re.sub(r'1,7\d\d(?=\s*(?:店舗|店))',f'{listed:,}',t)
+            t=re.sub(r'(?<![0-9,])17\d\d(?=\s*(?:店舗|店))',str(listed),t)
+            t=re.sub(r'全\s*3\d\d\s*本',f'全{len(colfiles)}本',t)
+            t=re.sub(r'コラム一覧（全\d+本）',f'コラム一覧（全{len(colfiles)}本）',t)
+            if t!=o: wr(f,t);changed+=1;repls+=1
+           rep.append(f'P1 number_files_changed={changed}')
+           gchanged=0
+           for fn in glob.glob('genre/*.html')+glob.glob('area/*.html')+glob.glob('prefecture/*.html'):
+            t=rd(fn);links=len(set(re.findall(r'shop/[a-z0-9-]+\.html',t)))
+            title=clean(re.search(r'<title>(.*?)</title>',t,re.S).group(1)) if '<title>' in t else ''
+            nums=[int(x) for x in re.findall(r'(\d+)店',title)]
+            rep.append(f'P1 GENREAREA {fn} title_nums={nums} shoplinks={links}')
+            if links>=20 and nums and nums[0]!=links:
+             t2=re.sub(r'\d+(?=店)',str(links),t,count=6)
+             if t2!=t: wr(fn,t2);gchanged+=1
+           rep.append(f'P1 genre_area_changed={gchanged}')
+          section('P1',p1)
+          shops=[]
+          for f in shopfiles:
+           t=rd(f);d={}
+           for th,td in re.findall(r'<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>',t,re.S): d[clean(th)]=clean(td)
+           h1=clean(re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S).group(1)) if '<h1' in t else ''
+           main=t.split('<main>',1)[-1];pre=main.split('店舗情報</h2>')[0]
+           body=sum(len(clean(x)) for x in re.findall(r'<p[^>]*>(.*?)</p>',pre,re.S))
+           ext=[u for u in re.findall(r'href="(https?://[^"]+)"',t) if 'furugiya-db.com' not in u and 'google.com/maps' not in u and 'twitter.com' not in u and 'line.me' not in u and 'googletagmanager' not in u and 'googlesyndication' not in u]
+           shops.append(dict(f=f,t=t,d=d,h1=h1,body=body,ext=ext))
+          def p2():
+           fields=['住所','営業時間','定休日','価格帯','ジャンル','最寄り駅']
+           for k in fields:
+            vals=[s['d'].get(k,'') for s in shops]
+            rep.append(f'P2 field {k} present={sum(1 for v in vals if v)} yokakunin={sum(1 for v in vals if "要確認" in v)} missing={sum(1 for v in vals if not v)}')
+           fixed=0
+           for s in shops:
+            t=s['t'];o=t
+            for k in ['価格帯','営業時間','定休日','住所']:
+             v=s['d'].get(k,'')
+             if v and ('要確認' in v or v in ('不明','未確認','-')) and len(v)<=30:
+              t=re.sub(r'(<th[^>]*>'+k+r'</th>\s*<td[^>]*>).*?(</td>)',r'\g<1>公式情報で確認してください\g<2>',t,flags=re.S)
+            if t!=o: wr(s['f'],t);s['t']=t;fixed+=1
+           rep.append(f'P2 unconfirmed_cells_normalized_shops={fixed}')
+           noext=[s for s in shops if not s['ext']]
+           rep.append(f'P2 no_official_link={len(noext)} examples={[s["f"] for s in noext[:20]]}')
+           dup=Counter((s['h1'],s['d'].get('住所','')) for s in shops if s['d'].get('住所'))
+           rep.append(f'P2 duplicate_name_address={sum(1 for v in dup.values() if v>1)}')
+          section('P2',p2)
+          def p3():
+           bypref=defaultdict(list)
+           for s in shops:
+            m=re.match(r'(.{2,3}[都道府県])',s['d'].get('住所',''))
+            s['pref']=m.group(1) if m else ''
+            if s['pref']: bypref[s['pref']].append(s)
+           thin=[s for s in sorted(shops,key=lambda x:x['body']) if 'priority3-20270102' not in s['t'] and '店ごとの見どころ' not in s['t']][:30]
+           done=0
+           for s in thin:
+            d=s['d'];others=[x for x in bypref.get(s['pref'],[]) if x is not s][:3]
+            comp='、'.join(f"<a href=\"{os.path.basename(x['f'])}\">{x['h1']}</a>（{x['d'].get('ジャンル','ジャンル要確認')}／{x['d'].get('営業時間','営業時間要確認')}）" for x in others) or '同県の掲載店は少なく、単独で訪れる計画が向いています'
+            adv=[]
+            if '予約' in d.get('営業時間',''): adv.append('予約制のため、枠を取ってから順路を組んでください')
+            if '不定休' in d.get('定休日','') or '確認' in d.get('定休日',''): adv.append('定休日が固定されていないため、当日の公式告知確認が前提です')
+            if '翌' in d.get('営業時間',''): adv.append('夜型の営業のため、昼に閉まる店の後に置くと回りやすくなります')
+            if not adv: adv.append('営業時間と定休日を公式情報で確認してから、近くの店と組み合わせてください')
+            block=f"<!-- priority3-20270102 --><h2>違いと初心者向けの選び方</h2><p>{s['h1']}は{d.get('住所','住所は公式情報で確認してください')}にあり、ジャンルは{d.get('ジャンル','公式情報で確認してください')}、営業時間は{d.get('営業時間','公式情報で確認してください')}、定休日は{d.get('定休日','公式情報で確認してください')}、価格帯は{d.get('価格帯','公式情報で確認してください')}と掲載しています。同じ{s['pref'] or 'エリア'}の掲載店では{comp}などがあり、ジャンルと営業時間の違いで回る順番を決めると比較しやすくなります。</p><p>初心者は、まず目的のカテゴリを一つ決め、試着でサイズ感を確かめてから他店と比べるのがおすすめです。{adv[0]}。公式リンク{'があるため、来店前に最新情報と入荷案内を確認できます' if s['ext'] else 'が掲載されていないため、地図アプリや店舗のSNSで最新情報を確認してください'}。</p>"
+            t=s['t'].replace('<h2>店舗情報</h2>',block+'<h2>店舗情報</h2>',1)
+            if t!=s['t']: wr(s['f'],t);done+=1;rep.append(f"P3 OK {s['f']} body_before={s['body']}")
+           remain=sum(1 for s in shops if s['body']<250)
+           rep.append(f'P3 done={done} thin250_total={remain}')
+          section('P3',p3)
+          def p4():
+           rows=[];titles=Counter()
+           for f in colfiles:
+            t=rd(f);h1=clean(re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S).group(1)) if '<h1' in t else ''
+            title=clean(re.search(r'<title>(.*?)</title>',t,re.S).group(1)) if '<title>' in t else ''
+            ps=[clean(x) for x in re.findall(r'<p[^>]*>(.*?)</p>',t,re.S)]
+            rows.append((sum(len(p) for p in ps),f,h1,title,len(re.findall(r'<h2',t))));titles[h1]+=1
+           rows.sort()
+           rep.append(f'P4 cols={len(rows)} median={int(statistics.median([r[0] for r in rows]))} thin800={sum(1 for r in rows if r[0]<800)} thin1200={sum(1 for r in rows if r[0]<1200)} dup_h1={sum(1 for v in titles.values() if v>1)}')
+           for r in rows[:25]: rep.append(f'P4 THIN {r[0]} h2={r[4]} {r[1]} {r[2]}')
+           mism=[r for r in rows if r[2] and r[2] not in r[3]]
+           rep.append(f'P4 title_h1_mismatch={len(mism)} examples={[(r[1],r[2][:40],r[3][:40]) for r in mism[:10]]}')
+           fixed=0
+           for n,f,h1,title,h2 in mism[:30]:
+            t=rd(f);t2=re.sub(r'<title>.*?</title>',f'<title>{h1}【古着屋データベース】</title>',t,flags=re.S)
+            if t2!=t: wr(f,t2);fixed+=1
+           rep.append(f'P4 title_fixed={fixed}')
+           c=rd('column.html');cards=set(re.findall(r'column/([a-z0-9-]+)\.html',c))
+           s=rd('sitemap.xml');sm=set(re.findall(r'column/([a-z0-9-]+)\.html',s))
+           slugs={os.path.basename(f)[:-5] for f in colfiles}
+           rep.append(f'P4 card_missing={sorted(slugs-cards)} sitemap_missing={sorted(slugs-sm)}')
+           for slug in sorted(slugs-sm):
+            s=s.replace('</urlset>',f'<url><loc>https://furugiya-db.com/column/{slug}.html</loc><lastmod>2027-01-02</lastmod></url></urlset>')
+           wr('sitemap.xml',s)
+          section('P4',p4)
+          wr('priority1234-report.txt','\n'.join(rep));print('\n'.join(rep))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A;git diff --cached --quiet || git commit -m '優先順位1-4 数字統一・情報整理・独自性・コラム精査 2027-01-02'
+          git pull --rebase origin main || true;git push
