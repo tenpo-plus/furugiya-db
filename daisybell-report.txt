@@ -1,0 +1,11 @@
+deleted shop/daisybell-fukushima.html
+index.html DATA removed ['DAISYBELL', '福島県', '福島']
+fukushima.html card removed
+kami.html DATA removed ['DAISYBELL', '福島県', '福島']
+meguri.html DATA removed ['DAISYBELL', '福島県', '福島']
+shops.html DATA removed ['DAISYBELL', '福島県', '福島']
+genre/ladies.html card removed
+genre/vintage.html card removed
+index.html DATA=1718 Fukushima=20 DAISYBELL=True
+shops.html DATA=1718 Fukushima=20 DAISYBELL=True
+fukushima cards=20
