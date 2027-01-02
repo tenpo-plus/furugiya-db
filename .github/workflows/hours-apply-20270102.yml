@@ -26,7 +26,7 @@ jobs:
               h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S); name=text(h1.group(1)) if h1 else ''
               addr=cell(s,'住所') or ''
               maps=re.findall(r'href=["\']([^"\']*(?:google\.[^"\']*maps|maps\.google|goo\.gl/maps|maps\.app\.goo)[^"\']*)',s)
-              url=html.unescape(maps[0]) if maps else 'https://www.google.com/maps/search/?api=1&query='+urllib.parse.quote(name+' '+addr)
+              url='https://www.google.com/maps/search/?api=1&query='+urllib.parse.quote(name+' '+addr)
               targets.append((f,name,addr,url))
           print('targets',len(targets),flush=True)
           DAYS='月火水木金土日'
@@ -35,7 +35,7 @@ jobs:
               u=urllib.parse.quote(url,safe=':/?&=+%')
               u+=('&' if '?' in u else '?')+'hl=ja&gl=jp'
               try:
-                  p=subprocess.run([chrome,'--headless=new','--no-sandbox','--disable-gpu','--lang=ja-JP','--accept-lang=ja-JP,ja','--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36','--window-size=1280,900','--virtual-time-budget=14000','--dump-dom',u],capture_output=True,text=True,timeout=70)
+                  p=subprocess.run([chrome,'--headless=new','--no-sandbox','--disable-gpu','--lang=ja-JP','--accept-lang=ja-JP,ja','--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36','--window-size=1280,900','--virtual-time-budget=22000','--dump-dom',u],capture_output=True,text=True,timeout=70)
                   data=p.stdout
               except Exception as e:
                   return (f,name,addr,None,f'error {e}')
@@ -82,9 +82,9 @@ jobs:
           lines=[f'targets={len(targets)} applied={len(applied)} skipped={len(skipped)}']
           lines+=['APPLIED '+f'{f} | {n} | {h}' for f,n,h in applied]
           lines+=['SKIP '+f'{f} | {n} | {st}' for f,n,st in skipped]
-          open('hours-apply-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          open('hours-apply2-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
           print(lines[0])
           PY
       - run: |
           git config user.name actions-user; git config user.email actions@github.com
-          git add shop/*.html hours-apply-report.txt; git commit -m 'hours from google maps 2027-01-02' || echo nochange; git push
+          git add shop/*.html hours-apply2-report.txt; git commit -m 'hours from google maps 2027-01-02' || echo nochange; git push
