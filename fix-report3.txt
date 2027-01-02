@@ -1,0 +1,68 @@
+PREF 愛知県 DATA=58 cards=58
+PREF 秋田県 DATA=20 cards=20
+PREF 青森県 DATA=21 cards=21
+DEDUP chiba.html ['nope-motoyawata', 'gleeful-terracemall-matsudo', 'antonio-inage']
+PREF 千葉県 DATA=27 cards=26
+PREF 愛媛県 DATA=20 cards=20
+PREF 福井県 DATA=21 cards=21
+DEDUP fukuoka.html ['yutori-fukuoka']
+PREF 福岡県 DATA=43 cards=43
+PREF 福島県 DATA=21 cards=20
+PREF 岐阜県 DATA=21 cards=21
+PREF 群馬県 DATA=21 cards=21
+PREF 広島県 DATA=35 cards=35
+PREF 北海道 DATA=41 cards=41
+PREF 兵庫県 DATA=40 cards=40
+PREF 茨城県 DATA=21 cards=21
+PREF 石川県 DATA=22 cards=22
+PREF 岩手県 DATA=21 cards=21
+PREF 香川県 DATA=23 cards=23
+PREF 鹿児島県 DATA=20 cards=20
+PREF 神奈川県 DATA=156 cards=156
+PREF 高知県 DATA=19 cards=19
+PREF 熊本県 DATA=27 cards=27
+PREF 京都府 DATA=31 cards=31
+PREF 三重県 DATA=20 cards=20
+PREF 宮城県 DATA=36 cards=36
+PREF 宮崎県 DATA=21 cards=21
+PREF 長野県 DATA=21 cards=21
+PREF 長崎県 DATA=21 cards=21
+PREF 奈良県 DATA=20 cards=20
+PREF 新潟県 DATA=26 cards=26
+PREF 大分県 DATA=20 cards=20
+PREF 岡山県 DATA=20 cards=20
+PREF 沖縄県 DATA=23 cards=23
+PREF 大阪府 DATA=83 cards=83
+PREF 佐賀県 DATA=19 cards=19
+PREF 埼玉県 DATA=31 cards=31
+PREF 滋賀県 DATA=22 cards=22
+PREF 島根県 DATA=20 cards=20
+PREF 静岡県 DATA=22 cards=22
+PREF 栃木県 DATA=21 cards=21
+PREF 徳島県 DATA=20 cards=20
+PREF 東京都 DATA=394 cards=394
+PREF 鳥取県 DATA=20 cards=20
+PREF 富山県 DATA=21 cards=21
+PREF 和歌山県 DATA=20 cards=20
+PREF 山形県 DATA=20 cards=20
+PREF 山口県 DATA=23 cards=23
+DEDUP yamanashi.html ['picrews-vintage-clothing-kofu', 'yurt-camp-laboratory', 'beyond-that-clothing-hokuto']
+PREF 山梨県 DATA=25 cards=25
+FILL genre/amekaji.html +1 ['Léon Shinjuku']
+GENRE amekaji title=459 cards=459
+GENRE brand title=248 cards=248
+FILL genre/denim.html +1 ['SPiCe']
+GENRE denim title=120 cards=120
+FILL genre/euro.html +1 ['Zootie']
+GENRE euro title=215 cards=215
+FILL genre/ladies.html +4 ['flower ルミネエスト新宿店', 'iti vintage clothing & humor', 'Zootie', 'FLAMINGO 吉祥寺店']
+GENRE ladies title=270 cards=270
+GENRE military title=197 cards=197
+GENRE sneaker title=134 cards=134
+GENRE street title=144 cards=144
+FILL genre/vintage.html +3 ['MAISON DE VII', 'BRING 新宿店', 'flower ルミネエスト新宿店']
+GENRE vintage title=719 cards=719
+LINKS columnUniq=355 areaUniq=144
+COLUMN cards=355 cats={'エリアガイド': 157, 'スニーカー': 11, 'モデルコース': 15, '買い方入門': 23, 'ケア・お手入れ': 8, '予算・価格': 11, 'アイテム選び': 28, 'サイズ・試着': 5, '古着の知識': 14, '売り方・買取': 7, 'バッグ鑑定': 21, 'ブランド知識': 23, '時計・ジュエリー鑑定': 14} regs={'関東': 56, '中国・四国': 11, '北海道・東北': 23, '中部': 17, '近畿': 19, '九州・沖縄': 13}
+COLBUTTONS []
+DUPCARDS []
