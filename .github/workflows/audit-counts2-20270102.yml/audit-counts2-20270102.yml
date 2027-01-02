@@ -1,0 +1,168 @@
+name: audit-counts2-20270102
+on:
+  push:
+    paths: ['.github/workflows/audit-counts2-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit and fix counts
+        run: |
+          python3 - <<'PY'
+          import re,glob,os,collections,html
+          R=[];fixes=[]
+          def rd(p): return open(p,encoding='utf-8',errors='ignore').read()
+          def wr(p,s): open(p,'w',encoding='utf-8').write(s)
+          def strip(s): return re.sub(r'<[^>]+>','',s)
+          # DATA parse
+          pat=re.compile(r"\[\s*['\"]([^'\"]+)['\"]\s*,\s*['\"]([^'\"]+?(?:都|道|府|県))['\"]\s*,\s*['\"]([^'\"]*)['\"]")
+          data={}
+          for f in ['index.html','shops.html']:
+              data[f]=pat.findall(rd(f)); R.append(f'DATA {f}={len(data[f])}')
+          total=len(data['index.html'])
+          R.append('DATA names diff index-shops='+str(sorted(set(x[0] for x in data['index.html'])-set(x[0] for x in data['shops.html']))[:20]))
+          R.append('DATA names diff shops-index='+str(sorted(set(x[0] for x in data['shops.html'])-set(x[0] for x in data['index.html']))[:20]))
+          prefdata=collections.Counter(x[1] for x in data['index.html'])
+          areadata=collections.Counter((x[1],x[2]) for x in data['index.html'])
+          R.append('DATA pref sum='+str(sum(prefdata.values()))+' prefs='+str(len(prefdata)))
+          # prefecture pages: root html with h1 N店 and pref name
+          prefpage={}
+          for f in glob.glob('*.html'):
+              s=rd(f); m=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S)
+              if not m: continue
+              h=strip(m.group(1)); mm=re.search(r'(.+?(?:都|道|府|県))の古着屋[^0-9]*(\d+)店',h)
+              if mm: prefpage[mm.group(1)]=(f,int(mm.group(2)))
+          R.append(f'pref pages={len(prefpage)} headline sum={sum(v[1] for v in prefpage.values())}')
+          for p in sorted(set(prefdata)|set(prefpage)):
+              d=prefdata.get(p); h=prefpage.get(p,(None,None))[1]
+              if d!=h: R.append(f'PREF MISMATCH {p} DATA={d} headline={h} file={prefpage.get(p)}')
+          # area pages
+          areahead={}; areameas={}
+          for f in sorted(glob.glob('area/*.html')):
+              s=rd(f); m=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S); h=strip(m.group(1)) if m else ''
+              mm=re.search(r'(\d+)店',h); head=int(mm.group(1)) if mm else None; areahead[f]=head
+              arts=re.findall(r'<article.*?</article>',s,re.S)
+              shoparts=[a for a in arts if ('shop/' in a or 'google.com/maps' in a or 'maps/search' in a)]
+              links=set(re.findall(r'href="(?:\.\./)?(shop/[^"]+\.html)"',s))
+              areameas[f]=(len(shoparts),len(links))
+              if head is not None and head!=len(shoparts):
+                  R.append(f'AREA MISMATCH {f} headline={head} shoparticles={len(shoparts)} distinctshoplinks={len(links)} h1={h[:60]}')
+          R.append(f'area pages={len(areahead)}')
+          # stale nationwide / column total
+          tot_s=f'{total:,}'
+          for f in glob.glob('**/*.html',recursive=True):
+              s=rd(f); o=s
+              s=re.sub(r'全1,7\d\d店舗',f'全{tot_s}店舗',s)
+              s=re.sub(r'全国1,7\d\d店舗',f'全国{tot_s}店舗',s)
+              s=s.replace('355本中','356本中')
+              if s!=o: wr(f,s); fixes.append(f'nationwide/columntotal {f}')
+          # Nakano special: add MOS RED + 4 to table, renumber extras
+          nf='column/nakano-recommend.html'; s=rd(nf)
+          area=rd('area/tokyo-nakano.html')
+          mos='M.O.S RED'; moslink='../shop/mos-red-nakano.html'; mosdesc='赤系のアイテムに絞った色専門の古着屋。BLUE・GREENと並ぶM.O.Sの色別店舗で、赤を軸にシャツや小物を探せる。'
+          mm=re.search(r'<article.*?</article>',area,re.S)
+          for a in re.findall(r'<article.*?</article>',area,re.S):
+              if 'M.O.S RED' in a:
+                  lk=re.search(r'href="(?:\.\./)?(shop/[^"]+)"',a)
+                  if lk: moslink='../'+lk.group(1)
+                  txt=html.unescape(strip(a)); txt=re.sub(r'\s+',' ',txt)
+                  R.append('MOSRED card='+txt[:300]+' link='+moslink)
+          if 'without end</a></td>' not in s and '>without end<' not in s.split('店ごとの違い')[0]:
+              rows=[(11,'without end','../shop/without-end-higashinakano.html','東中野・落合。国産ブランド、アメカジ、ストリートをメンズ中心に扱い、スニーカーも探しやすい。'),(12,'古着屋ポイズンフロッグ','../shop/poison-frog-saginomiya.html','鷺宮。アメリカ古着、ヴィンテージ、ミリタリー、キャラクターTシャツ。金〜日営業。'),(13,'RIVER RIVER 薬師あいロード店','../shop/river-river-yakushi-ai-road.html','薬師あいロードの24時間無人古着屋。状態と清潔感にこだわったメンズ・レディース。'),(14,'BAZZSTORE 沼袋店','../shop/bazzstore-numabukuro.html','沼袋駅南口すぐ。ブランド古着、バッグ、アクセサリーと買取受付。12:00〜22:00。'),(15,mos,moslink,mosdesc)]
+              rowhtml=''.join(f'<tr><td>{n}</td><td><a href="{u}">{name}</a></td><td>{d}</td></tr>' for n,name,u,d in rows)
+              # insert before closing tbody/table of first table
+              s2=re.sub(r'(</tbody>)',rowhtml+r'\1',s,count=1)
+              if s2==s: s2=re.sub(r'(</table>)',rowhtml+r'\1',s,count=1)
+              s=s2; fixes.append('nakano table +5 rows')
+          # renumber extra h3s and add MOS RED section before 中野を回るコツ h2
+          for i,name in enumerate(['without end','古着屋ポイズンフロッグ','RIVER RIVER 薬師あいロード店','BAZZSTORE 沼袋店'],11):
+              s=s.replace(f'<h3>{name}</h3>',f'<h3>{i}. {name}</h3>')
+          if '15. M.O.S RED' not in s:
+              sec=f'<h3>15. M.O.S RED</h3><p>{mosdesc}中野ブロードウェイ周辺のM.O.S BLUE（青）・GREEN（緑）と色で回り分けると、同じ系統でも見え方が変わります。営業日は公式案内で確認してください。</p><p><a href="{moslink}">M.O.S REDの店舗ページを見る</a></p>'
+              s=re.sub(r'(<h2[^>]*>中野を回るコツ)',sec+r'\1',s,count=1); fixes.append('nakano MOS RED section')
+          reps=[('古着屋10選','古着屋15選'),('おすすめ古着屋10選','おすすめ古着屋15選'),('目的別早見表（10店）','目的別早見表（15店）'),('掲載11店から10店を厳選','掲載15店すべてを紹介'),('10店を厳選','15店を紹介'),('10店すべて','15店すべて'),('この記事の10店','この記事の15店'),('一覧（11店）','一覧（15店）'),('追加で押さえたい4店と目的別の選び方','追加で押さえたい5店と目的別の選び方')]
+          for a,b in reps: s=s.replace(a,b)
+          wr(nf,s); fixes.append('nakano labels 15')
+          # heading image files referenced by nakano (svg text)
+          for src in re.findall(r'<img[^>]+src="([^"]+)"',s):
+              p=os.path.normpath(os.path.join('column',src))
+              R.append('nakano img '+src+' -> '+p+' exists='+str(os.path.exists(p)))
+              if p.endswith('.svg') and os.path.exists(p):
+                  t=rd(p); t2=t.replace('10選','15選')
+                  if t2!=t: wr(p,t2); fixes.append('nakano svg '+p)
+          if '古着屋10選' in s: R.append('NAKANO still 10選 in html (inline image?)')
+          # Other columns audit/fix
+          colfix={}
+          for f in sorted(glob.glob('column/*.html')):
+              s=rd(f); o=s
+              h1m=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S); h1=strip(h1m.group(1)) if h1m else ''
+              nm=re.search(r'(\d+)選',h1)
+              # area/pref target headline for 掲載X店
+              target=None
+              for href in re.findall(r'href="(\.\./(?:area/[^"#]+|[^"/#]+\.html))"',s):
+                  p=os.path.normpath(os.path.join('column',href))
+                  if p in areahead and areahead[p]: target=areahead[p]; break
+              if target:
+                  s2=re.sub(r'掲載\d+店',f'掲載{target}店',s)
+                  if s2!=s: fixes.append(f'{f} 掲載->{target}'); s=s2
+              if not nm: 
+                  if s!=o: wr(f,s)
+                  continue
+              n=int(nm.group(1))
+              tables=re.findall(r'<table.*?</table>',s,re.S)
+              rows=0
+              if tables:
+                  rows=len(re.findall(r'<tr',tables[0]))- (1 if '<th' in tables[0] else 0)
+              numbered=len(re.findall(r'<h3[^>]*>\s*\d+[\.．]',s))
+              hay=re.findall(r'目的別早見表（(\d+)店）',s)
+              featured=rows if (hay and rows>0) else (numbered if numbered>0 else n)
+              alts=re.findall(r'alt="[^"]*?(\d+)選',s)
+              strict=re.findall(r'(\d+)店(?:を)?厳選',s)
+              if featured!=n or any(int(x)!=featured for x in hay+alts+strict):
+                  R.append(f'COLUMN {f} title={n}選 tableRows={rows} numberedH3={numbered} hayami={hay} alt={alts} strict={strict} featured={featured} h1={h1[:70]}')
+              if featured and featured!=n:
+                  # replace in title/h1/meta/breadcrumb/img alt/heading-image text patterns only
+                  s=re.sub(r'(<title>[^<]*?)'+str(n)+r'選',r'\g<1>'+str(featured)+'選',s)
+                  s=re.sub(r'(<h1[^>]*>.*?)'+str(n)+r'選',r'\g<1>'+str(featured)+'選',s,flags=re.S)
+                  s=s.replace(f'古着屋{n}選',f'古着屋{featured}選')
+                  colfix[f]=(n,featured); fixes.append(f'{f} title {n}->{featured}')
+              # align hayami/strict/this-article counts to featured
+              s=re.sub(r'目的別早見表（\d+店）',f'目的別早見表（{featured}店）',s)
+              s=re.sub(r'\d+店(を)?厳選',f'{featured}店\\1厳選',s)
+              s=re.sub(r'この記事の\d+店',f'この記事の{featured}店',s)
+              s=re.sub(r'\d+店すべてを1日',f'{featured}店すべてを1日',s)
+              if s!=o: wr(f,s)
+          # column.html cards: align per linked column
+          cf='column.html'; s=rd(cf); o=s
+          def cardfix(m):
+              blk=m.group(0); href=re.search(r'href="(column/[^"]+\.html)"',blk)
+              if not href: return blk
+              f=href.group(1)
+              if f=='column/nakano-recommend.html':
+                  blk=blk.replace('10店厳選','15店を紹介').replace('10選','15選')
+              elif f in colfix:
+                  n,feat=colfix[f]; blk=blk.replace(f'{n}選',f'{feat}選'); blk=re.sub(r'\d+店(を)?厳選',f'{feat}店\\1厳選',blk)
+              # 掲載X店 via column target
+              cs=rd(f) if os.path.exists(f) else ''
+              for href2 in re.findall(r'href="(\.\./(?:area/[^"#]+))"',cs):
+                  p=os.path.normpath(os.path.join('column',href2))
+                  if p in areahead and areahead[p]:
+                      blk=re.sub(r'掲載\d+店',f'掲載{areahead[p]}店',blk); break
+              return blk
+          s=re.sub(r'<article.*?</article>',cardfix,s,flags=re.S)
+          s=s.replace('355本中','356本中')
+          if s!=o: wr(cf,s); fixes.append('column.html cards')
+          R.append('FIXES '+str(len(fixes))); R+=fixes
+          wr('counts2-report.txt','\n'.join(R))
+          print('\n'.join(R[:200]))
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Audit and fix shop counts in columns and sitewide"
+          git push
