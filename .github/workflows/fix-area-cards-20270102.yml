@@ -14,11 +14,11 @@ jobs:
           clean=lambda s:html.unescape(re.sub(r'<[^>]+>',' ',s)).split()
           rep=[];actual={}
           for af in sorted(glob.glob('area/*.html')):
-           t=rd(af);arts=len(re.findall(r'<article[ >]',t))
+           t=rd(af);arts=sum(1 for x in re.findall(r'<article\b.*?</article>',t,re.S) if 'Googleマップ' in x or '店舗ページ' in x)
            m=re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S);h=' '.join(clean(m.group(1))) if m else ''
            mm=re.search(r'（(\d+)店）',h);h1=int(mm.group(1)) if mm else None
            actual[af]=(arts,h1,h)
-           if h1 is not None and arts and h1!=arts:rep.append(f'AREA_H1_MISMATCH {af} h1={h1} articles={arts}')
+           if h1 is not None and arts and h1!=arts:rep.append(f'AREA_H1_MISMATCH {af} h1={h1} shop_articles={arts}')
           def section(t):
            m=re.search(r'エリアから探す.*?</h2>',t,re.S)
            if not m:return None
@@ -31,10 +31,8 @@ jobs:
            t=rd(pf);s=section(t)
            if not s:continue
            a,b=s;sec=t[a:b];orig=sec
-           # remove plain text links added previously
            sec2=re.sub(r'<p class="area-guide-links">.*?</p>','',sec,flags=re.S)
            if sec2!=sec:rep.append(f'REMOVE_TEXTLINK {pf}');sec=sec2
-           # clone card for sagamihara / kichijoji if missing as card
            for target,name in [('area/kanagawa-sagamihara.html','相模原'),('area/tokyo-kichijoji.html','吉祥寺')]:
             if pf==target.split('/')[1].split('-')[0]+'.html' and target not in sec:
              cs=cards(sec);assert cs,pf
@@ -43,12 +41,10 @@ jobs:
              cnt=actual[target][0] or actual[target][1]
              clone=clone.replace(src.group(1),target).replace(oldname,name)
              clone=re.sub(r'\d+店',f'{cnt}店',clone,count=1)
-             # strip any background photo so it is a plain color card like neighbours
              clone=re.sub(r'background-image\s*:[^;"}]+;?','',clone)
              clone=re.sub(r'<img[^>]*>','',clone)
              sec=sec[:cs[0].start()]+clone+sec[cs[0].start():]
              rep.append(f'CARD_ADD {pf} {name} {cnt}店 clone_from={src.group(1)} html={clone[:300]}')
-           # fix counts of all area cards in section (reverse order)
            for m in reversed(cards(sec)):
             href,inner=m.group(1),m.group(2);toks=clean(inner)
             cm=re.search(r'(\d+)店',inner)
@@ -57,19 +53,18 @@ jobs:
             if cnt and int(cm.group(1))!=cnt:
              newinner=inner[:cm.start()]+f'{cnt}店'+inner[cm.end():]
              sec=sec[:m.start(2)]+newinner+sec[m.end(2):];fixed+=1
-             rep.append(f'CARD_FIX {pf} {href} {toks} {cm.group(1)}->{cnt} (articles={arts} h1={h1})')
+             rep.append(f'CARD_FIX {pf} {href} {toks} {cm.group(1)}->{cnt} (shop_articles={arts} h1={h1})')
            if sec!=orig:
             t=t[:a]+sec+t[b:];wr(pf,t)
-          # kanagawa intro hiratsuka count
           t=rd('kanagawa.html');cnt=actual.get('area/kanagawa-hiratsuka.html',(None,None))[0]
           if cnt:
            t2=re.sub(r'平塚（\d+店）',f'平塚（{cnt}店）',t,count=1)
            rep.append(f'kanagawa intro hiratsuka->{cnt} changed={t2!=t}');wr('kanagawa.html',t2)
-          rep.insert(0,f'cards_checked={total} cards_fixed={fixed}')
+          rep.insert(0,f'v2 cards_checked={total} cards_fixed={fixed}')
           wr('area-cards-report.txt',chr(10).join(rep));print(chr(10).join(rep))
           PY
       - run: |
           git config user.name actions-user;git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '相模原・吉祥寺エリアカード化とエリアカード店数修正 2027-01-02'
+          git diff --cached --quiet || git commit -m 'エリアカード店数を店舗カード実測で再修正 2027-01-02'
           git pull --rebase origin main || true;git push
