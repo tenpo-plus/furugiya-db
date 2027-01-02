@@ -1,0 +1,8 @@
+shop/21garage-wakayama.html | 21garage | status=200 len=203397 final=https://www.google.com/maps/search/?api=1&query=21garage+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E5%92%8C%E6%AD%8C%E5%B1%B1%E5%B8%82%E6%B9%8A4-2-11
+shop/2h4u-ise.html | 2H4Ü -Second Hand For You- | status=200 len=204691 final=https://www.google.com/maps/search/?api=1&query=2H4%C3%9C%20-Second%20Hand%20For%20You-%20%E4%B8%89%E9%87%8D%E7%9C%8C%20%E4%BC%8A%E5%8B%A2
+shop/2nd-life-ginowan.html | 2nd LIFE | status=200 len=203227 final=https://www.google.com/maps/search/?api=1&query=2nd%20LIFE%20%E6%B2%96%E7%B8%84%E7%9C%8C%E5%AE%9C%E9%87%8E%E6%B9%BE%E5%B8%82%E5%A4%A7%E5%B1%B12-15-20
+shop/38clothing.html | 38CLOTHING | status=200 len=206801 final=https://www.google.com/maps/search/?api=1&query=38CLOTHING%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E5%8C%97%E5%8C%BA%E5%8C%9719%E6%9D%A1%E8%A5%BF5%E4%B8%81%E7%9B%AE1-35%20%E3%83%A1%E3%82%BE%
+shop/3peace-chigasaki.html | 古着屋 3peace 本店 | status=200 len=203402 final=https://www.google.com/maps/search/?api=1&query=%E5%8F%A4%E7%9D%80%E5%B1%8B%203peace%20%E6%9C%AC%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%20%E8%8C%85%E3%83%B6%E5%B4%8E
+shop/3store-hachioji.html | 3store | status=200 len=204502 final=https://www.google.com/maps/search/?api=1&query=3store%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%85%AB%E7%8E%8B%E5%AD%90%E5%B8%82%E6%9D%B1%E7%94%BA6-9%20%E5%85%AB%E6%A0%84%E3%83%93%E3%83%AB
+shop/55055-saga.html | 古着屋55055 | status=200 len=204100 final=https://www.google.com/maps/search/?api=1&query=%E5%8F%A4%E7%9D%80%E5%B1%8B55055%20
+shop/707-koenji.html 707 ERROR 'ascii' codec can't encode characters in position 34-36: ordinal not in range(128)
