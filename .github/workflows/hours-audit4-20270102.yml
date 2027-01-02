@@ -1,0 +1,72 @@
+name: hours-audit4-20270102
+on:
+  push:
+    paths: ['.github/workflows/hours-audit4-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe official common paths
+        run: |
+          python3 - <<'PY'
+          import re,html,urllib.request,urllib.parse,concurrent.futures
+          def strip(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S|re.I)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          TIME=re.compile(r'\d{1,2}[:：時]\d{0,2}\s*[〜~～\-–—]\s*\d{1,2}[:：時]')
+          entries=[]
+          for line in open('hours-miss-list.txt',encoding='utf-8'):
+              m=re.match(r'M\d+ (shop/\S+) (.*?) HOUR=(.*?) EXT=(.*)',line.strip())
+              if not m: continue
+              ext=[u.strip() for u in m.group(4).split(' , ') if u.strip() and 'instagram.com' not in u]
+              if ext: entries.append((m.group(1),m.group(2),ext))
+          PATHS=['/law','/about','/shop','/access','/contact','/pages/about','/pages/shop','/company','/info','/terms','/about-us','/store']
+          jobs=[]
+          for f,name,ext in entries:
+              for u in ext:
+                  p=urllib.parse.urlparse(u); origin=f'{p.scheme}://{p.netloc}'
+                  for path in PATHS: jobs.append((f,origin+path))
+          jobs=sorted(set(jobs))
+          def fetch(job):
+              f,u=job
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=5) as r:
+                      final=r.geturl(); data=r.read(400000).decode('utf-8','ignore')
+                  t=strip(data); out=[]
+                  for mm in TIME.finditer(t):
+                      sn=t[max(0,mm.start()-90):mm.start()+130]
+                      if re.search(r'営業|定休|OPEN|Open|open|平日|土日|祝日|曜日|close|Close|CLOSE|StoreHour',sn) and sn not in out: out.append(sn)
+                      if len(out)>=3: break
+                  return f,final,out
+              except Exception:
+                  return f,u,[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=30) as ex:
+              results=list(ex.map(fetch,jobs))
+          by={}
+          for f,final,out in results:
+              for sn in out: by.setdefault(f,[]).append((final,sn))
+          names={f:n for f,n,e in entries}
+          ls=[f'entries={len(entries)} probed={len(jobs)} shops_with_hits={len(by)}']
+          for f in sorted(by):
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              fields={strip(a):strip(b) for a,b in re.findall(r'<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>',s,flags=re.S)}
+              ls.append(f"\nB {f} {names[f]} FIELDS="+' | '.join(f'{k}={v}' for k,v in fields.items()))
+              seen=set()
+              for final,sn in by[f]:
+                  if sn in seen: continue
+                  seen.add(sn); ls.append(f'HIT {final} :: {sn}')
+                  if len(seen)>=6: break
+          open('hours-actionable2.txt','w',encoding='utf-8').write('\n'.join(ls)+'\n')
+          print(ls[0])
+          PY
+      - name: commit report
+        run: |
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add hours-actionable2.txt
+          git diff --cached --quiet || git commit -m '営業時間公式定型ページ監査 2027-01-02'
+          git push
