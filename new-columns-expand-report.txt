@@ -1,0 +1,4 @@
+OK column/closed-day-opening-data.html bodychars=1857
+OK column/first-shop-anchor.html bodychars=1497
+OK column/total-cost-budget.html bodychars=1462
+OK column/shop-page-reading-data.html bodychars=1510
