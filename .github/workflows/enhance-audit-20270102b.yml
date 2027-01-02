@@ -1,0 +1,61 @@
+name: enhance audit 2027-01-02b
+on:
+  push:
+    paths: ['.github/workflows/enhance-audit-20270102b.yml']
+permissions: {contents: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html,collections
+          def text(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def docs(pat):
+           out=[]
+           for f in sorted(glob.glob(pat)):
+            s=open(f,encoding='utf-8',errors='ignore').read()
+            body=re.sub(r'<script.*?</script>|<style.*?</style>|<nav.*?</nav>|<header.*?</header>|<footer.*?</footer>','',s,flags=re.S|re.I)
+            m=re.search(r'<article.*?</article>',body,re.S|re.I) or re.search(r'<main.*?</main>',body,re.S|re.I)
+            if m: body=m.group(0)
+            blocks=[]
+            for tag,inner in re.findall(r'<(h2|h3|p|li|td|th)[^>]*>(.*?)</\1>',body,re.S|re.I):
+             t=text(inner)
+             if len(t)<4 or t in blocks: continue
+             if t.startswith(('目次','読了','著者：','関連コラム','取扱い店','まだ取扱い','紐づけには','古着の街から','このテーマの店','← コラム','スニーカー部門に戻る')): continue
+             blocks.append(t)
+            full=' '.join(blocks)
+            h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I)
+            out.append(dict(f=f,chars=len(full.replace(' ','')),sents=[x.strip() for x in re.split(r'(?<=。)',full) if len(x.strip())>=20],title=text(h1.group(1)) if h1 else '',raw=s,blocks=blocks))
+           freq=collections.Counter()
+           for d in out:
+            for x in set(d['sents']): freq[x]+=1
+           for d in out: d['boiler']=round(100*sum(len(x) for x in d['sents'] if freq[x]>=4)/max(1,d['chars']),1)
+           return out
+          cols=docs('column/*.html'); shops=docs('shop/*.html')
+          L=[]
+          L.append(f"COL total={len(cols)} lt1500={sum(d['chars']<1500 for d in cols)} boiler30={sum(d['boiler']>=30 for d in cols)}")
+          L.append('COL_SHORTEST40')
+          for d in sorted(cols,key=lambda d:d['chars'])[:40]: L.append(f"{d['f']} c={d['chars']} b={d['boiler']} {d['title']}")
+          L.append('COL_BOILER_TOP40')
+          for d in sorted(cols,key=lambda d:-d['boiler'])[:40]: L.append(f"{d['f']} c={d['chars']} b={d['boiler']} {d['title']}")
+          L.append(f"SHOP total={len(shops)} boiler20={sum(d['boiler']>=20 for d in shops)} boiler40={sum(d['boiler']>=40 for d in shops)}")
+          L.append('SHOP_BOILER_TOP60')
+          for d in sorted(shops,key=lambda d:-d['boiler'])[:60]:
+           links=[u for u in re.findall(r'href=[\"\'](https?://[^\"\']+)',d['raw']) if 'furugiya-db.com' not in u and 'google' not in u and 'wikipedia' not in u]
+           L.append(f"{d['f']} c={d['chars']} b={d['boiler']} {d['title']} | {' '.join(d['blocks'][:6])[:300]} | LINKS {' '.join(links[:3])}")
+          def cell(s,label):
+           m=re.search(r'<th[^>]*>\s*'+label+r'\s*</th>\s*<td[^>]*>(.*?)</td>',s,re.S)
+           return text(m.group(1)) if m else ''
+          miss=[d for d in shops if not re.search(r'\d{1,2}[:：]\d{2}',cell(d['raw'],'営業時間'))]
+          L.append(f'HOURS_MISSING={len(miss)}')
+          for d in miss:
+           links=[u for u in re.findall(r'href=[\"\'](https?://[^\"\']+)',d['raw']) if 'furugiya-db.com' not in u and 'google' not in u and 'wikipedia' not in u]
+           L.append(f"{d['f']} {d['title']} addr={cell(d['raw'],'住所')} hourscell={cell(d['raw'],'営業時間')} LINKS {' '.join(links[:3])}")
+          open('enhance-audit-20270102b.txt','w',encoding='utf-8').write('\n'.join(L)+'\n')
+          print('\n'.join(L[:5]))
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add enhance-audit-20270102b.txt; git commit -m 'enhance audit report 2027-01-02b' || echo nochange; git push
