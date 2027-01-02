@@ -12,44 +12,24 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,glob,os,collections
+          import re
           def rd(p):return open(p,encoding='utf-8',errors='ignore').read()
-          reg={'fukui':'中部','kagoshima':'九州・沖縄','kochi':'中国・四国','kofu':'中部','kumamoto':'九州・沖縄','matsuyama':'中国・四国','naha':'九州・沖縄','nakameguro':'関東','nakazakicho':'近畿','nara':'近畿','niigata-furumachi':'中部','oita':'九州・沖縄','okayama':'中国・四国','takamatsu':'中国・四国','tokushima':'中国・四国','toyama':'中部','wakayama':'近畿','yutenji':'関東'}
-          t=rd('column.html');R=[];fixed=0
-          for slug,region in reg.items():
-           href='column/'+slug+'-recommend.html'
-           # find card opening tag before first href occurrence that lacks data-category
-           for m in re.finditer(re.escape('href="'+href+'"'),t):
-            start=t.rfind('<article',0,m.start())
-            if start<0:start=t.rfind('<div',0,m.start())
-            end=t.find('>',start)
-            tag=t[start:end]
-            if 'data-category' not in tag:
-             newtag=tag+' data-category="エリアガイド" data-region="'+region+'"'
-             t=t[:start]+newtag+t[end:];fixed+=1;R.append('FIXED '+href+' '+region+' tag='+tag[:120])
-            break
-          R.append('fixed='+str(fixed))
-          cats=collections.Counter(x[0] for x in re.findall(r'data-category="([^"]+)"[^>]*>.*?href="(column/[^"#]+\.html)"',t,re.S))
-          regs=collections.Counter(x[0] for x in re.findall(r'data-region="([^"]+)"[^>]*>.*?href="(column/[^"#]+\.html)"',t,re.S))
-          R.append('CATS '+str(dict(cats))+' sum='+str(sum(cats.values())))
-          R.append('REGIONS '+str(dict(regs))+' sum='+str(sum(regs.values())))
-          for name,cnt in list(cats.items())+list(regs.items()):
-           t2=re.sub(re.escape(name)+r'（[0-9]+）',name+'（'+str(cnt)+'）',t)
-           if t2!=t:R.append('BUTTON '+name+' -> '+str(cnt));t=t2
-          i=t.find('\\g<1>')
-          R.append('BROKEN_CTX '+re.sub(r'\s+',' ',t[max(0,i-200):i+500]))
-          open('column.html','w',encoding='utf-8').write(t)
-          # sitemap shop coverage
-          sm=rd('sitemap.xml') if os.path.exists('sitemap.xml') else ''
-          shops=set(os.path.basename(f) for f in glob.glob('shop/*.html'))
-          inmap=set(re.findall(r'shop/([^/<]+\.html)',sm))
-          R.append(f"SITEMAP shop_files={len(shops)} in_sitemap={len(shops&inmap)} missing={sorted(shops-inmap)[:20]}")
-          open('counts-fix.txt','w',encoding='utf-8').write('\n'.join(R))
-          print('\n'.join(R))
+          t=rd('column.html');R=[]
+          area=set(x[1] for x in re.findall(r'data-category="エリアガイド"[^>]*>.*?href="(column/[^"#]+\.html)"',t,re.S))
+          withreg=set(x[1] for x in re.findall(r'data-region="([^"]+)"[^>]*>.*?href="(column/[^"#]+\.html)"',t,re.S))
+          R.append('AREA_NO_REGION '+str(sorted(area-withreg)))
+          for f in sorted(area-withreg):
+           tt=re.search(r'<title>(.*?)</title>',rd(f),re.S);R.append(f+' '+(tt.group(1)[:60] if tt else ''))
+          for m in re.finditer(r'data-cat',t):
+           ctx=re.sub(r'\s+',' ',t[m.start()-80:m.start()+220])
+           if 'dataset' in ctx or 'cat' in ctx:R.append('JS '+ctx)
+          R.append('REGION_BUTTONS '+str(re.findall(r'<button[^>]*data-region="([^"]*)"[^>]*>([^<]*)</button>',t)))
+          open('counts-audit5.txt','w',encoding='utf-8').write('\n'.join(R[:60]))
+          print('\n'.join(R[:60]))
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m 'エリアガイド18本に分類・地域属性追加、ボタン数整合'
+          git diff --cached --quiet || git commit -m '地域未設定エリアガイド確認レポート'
           git push
