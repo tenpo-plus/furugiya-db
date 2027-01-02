@@ -1,0 +1,68 @@
+name: sitemap-sync-20270102
+on:
+  push:
+    paths: ['.github/workflows/sitemap-sync-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,collections,xml.etree.ElementTree as ET
+          BASE='https://furugiya-db.com'
+          files=[]; excluded=[]
+          for root,dirs,fs in os.walk('.'):
+              dirs[:]=[d for d in dirs if d not in ('.git','.github') and not d.startswith('.')]
+              for fn in fs:
+                  if not fn.endswith('.html'): continue
+                  p=os.path.relpath(os.path.join(root,fn),'.')
+                  if fn=='404.html' or fn.startswith('google'):
+                      excluded.append(p+' (special)'); continue
+                  txt=open(p,encoding='utf-8',errors='ignore').read(8000)
+                  if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex',txt,re.I) or re.search(r'<meta[^>]+noindex[^>]+name=["\']robots',txt,re.I):
+                      excluded.append(p+' (noindex)'); continue
+                  files.append(p)
+          def url(p):
+              if p=='index.html': return BASE+'/'
+              if p.endswith('/index.html'): return BASE+'/'+p[:-len('index.html')]
+              return BASE+'/'+p
+          actual={url(p):p for p in files}
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          entries=re.findall(r'<url>\s*<loc>(.*?)</loc>(?:\s*<lastmod>(.*?)</lastmod>)?\s*</url>',sm)
+          before=len(entries); locs=[e[0].strip() for e in entries]
+          dup=[u for u,c in collections.Counter(locs).items() if c>1]
+          kept={}; removed=[]
+          for loc,lm in entries:
+              loc=loc.strip()
+              norm=BASE+'/' if loc in (BASE+'/index.html',BASE) else (loc[:-len('index.html')] if loc.endswith('/index.html') else loc)
+              if norm not in actual:
+                  removed.append(loc); continue
+              if norm in kept: continue
+              kept[norm]=lm.strip() if lm else '2027-01-02'
+          added=sorted(set(actual)-set(kept))
+          for u in added: kept[u]='2027-01-02'
+          out=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          for u in sorted(kept):
+              out.append('<url>'); out.append(f'<loc>{u}</loc>'); out.append(f'<lastmod>{kept[u]}</lastmod>'); out.append('</url>')
+          out.append('</urlset>')
+          open('sitemap.xml','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          ET.parse('sitemap.xml')
+          lines=[f'before={before} after={len(kept)} actual_html={len(files)} added={len(added)} removed_nonexistent_or_noncanonical={len(removed)} duplicate_urls={len(dup)} excluded={len(excluded)}']
+          lines.append('ADDED '+' '.join(added))
+          lines.append('REMOVED '+' '.join(sorted(set(removed))))
+          lines.append('DUPLICATES '+' '.join(sorted(dup)))
+          lines.append('EXCLUDED '+' '.join(sorted(excluded)))
+          bydir=collections.Counter((u[len(BASE)+1:].split('/')[0] or '(root)') for u in kept)
+          lines.append('BYDIR '+str(dict(sorted(bydir.items()))))
+          open('sitemap-sync-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add sitemap.xml sitemap-sync-report.txt
+          git commit -m "sitemap.xmlを実ファイルと照合して同期" || echo nochange
+          git push
