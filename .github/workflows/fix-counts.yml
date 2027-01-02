@@ -148,7 +148,7 @@ jobs:
             A(f'COLTITLE2 {f} {phrase}->{newphrase}')
           # verify links/column
           t=rd('links.html');A(f'LINKS columnUniq={len(set(re.findall(r"column/([a-z0-9-]+)\\.html",t)))} areaUniq={len(set(re.findall(r"area/([a-z0-9-]+)\\.html",t)))}')
-          t=rd('column.html');A(f'COLUMN cards={len(CARD.findall(t))} cats={dict(collections.Counter(re.findall(r"data-category=\\"([^\\"]*)\\"",t)))} regs={dict(collections.Counter(re.findall(r"data-region=\\"([^\\"]*)\\"",t)))}')
+          
           A('COLBUTTONS '+str(re.findall(r'>([^<>]*\(\d+\))<',t)[:30]))
           dup=[]
           for f in glob.glob('*.html')+glob.glob('area/*.html')+glob.glob('genre/*.html'):
