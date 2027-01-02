@@ -1,62 +1,42 @@
-cards_checked=150 cards_fixed=18
-AREA_H1_MISMATCH area/akita-akita.html h1=9 articles=10
-AREA_H1_MISMATCH area/aomori-aomori.html h1=9 articles=10
-AREA_H1_MISMATCH area/chiba-kisarazu.html h1=1 articles=3
-AREA_H1_MISMATCH area/chiba-matsudo.html h1=1 articles=3
-AREA_H1_MISMATCH area/ehime-imabari.html h1=2 articles=4
-AREA_H1_MISMATCH area/ehime-niihama.html h1=0 articles=3
-AREA_H1_MISMATCH area/hiroshima-onomichi.html h1=2 articles=3
-AREA_H1_MISMATCH area/hokkaido-susukino.html h1=1 articles=3
-AREA_H1_MISMATCH area/ibaraki-mito.html h1=11 articles=12
-AREA_H1_MISMATCH area/iwate-morioka.html h1=9 articles=10
-AREA_H1_MISMATCH area/iwate-oshu.html h1=3 articles=5
-AREA_H1_MISMATCH area/kagawa-takamatsu.html h1=20 articles=21
-AREA_H1_MISMATCH area/kochi-kochi.html h1=16 articles=17
-AREA_H1_MISMATCH area/kyoto-teramachi.html h1=3 articles=4
-AREA_H1_MISMATCH area/mie-suzuka.html h1=2 articles=3
-AREA_H1_MISMATCH area/mie-tsu.html h1=3 articles=5
-AREA_H1_MISMATCH area/miyagi-furukawa.html h1=1 articles=3
-AREA_H1_MISMATCH area/miyagi-honcho.html h1=5 articles=6
-AREA_H1_MISMATCH area/nagasaki-nagasaki.html h1=5 articles=6
-AREA_H1_MISMATCH area/niigata-furumachi.html h1=13 articles=14
-AREA_H1_MISMATCH area/saga-saga.html h1=6 articles=7
-AREA_H1_MISMATCH area/saitama-kawagoe.html h1=3 articles=4
-AREA_H1_MISMATCH area/shiga-omihachiman.html h1=4 articles=5
-AREA_H1_MISMATCH area/shiga-ritto.html h1=2 articles=3
-AREA_H1_MISMATCH area/shimane-izumo.html h1=6 articles=8
-AREA_H1_MISMATCH area/shizuoka-hamamatsu.html h1=5 articles=6
-AREA_H1_MISMATCH area/tochigi-oyama.html h1=2 articles=4
-AREA_H1_MISMATCH area/tochigi-utsunomiya.html h1=11 articles=12
-AREA_H1_MISMATCH area/tokushima-tokushima.html h1=15 articles=18
-AREA_H1_MISMATCH area/tokyo-kitasenju.html h1=1 articles=3
-AREA_H1_MISMATCH area/tokyo-koenji.html h1=76 articles=79
-AREA_H1_MISMATCH area/tokyo-machida.html h1=16 articles=17
-AREA_H1_MISMATCH area/tokyo-sangenjaya.html h1=2 articles=3
-AREA_H1_MISMATCH area/tokyo-shimokitazawa.html h1=65 articles=68
-AREA_H1_MISMATCH area/tottori-yonago-shi.html h1=6 articles=7
-AREA_H1_MISMATCH area/wakayama-wakayama.html h1=12 articles=13
-AREA_H1_MISMATCH area/yamagata-sakata.html h1=1 articles=4
-AREA_H1_MISMATCH area/yamagata-yamagata.html h1=7 articles=8
-CARD_FIX guide.html area/tokyo-koenji.html ['高円寺（76店）'] 76->79 (articles=79 h1=76)
-CARD_FIX guide.html area/tokyo-shimokitazawa.html ['下北沢（65店）'] 65->68 (articles=68 h1=65)
-CARD_FIX kagawa.html area/kagawa-takamatsu.html ['高松（16店）'] 16->21 (articles=21 h1=20)
-REMOVE_TEXTLINK kanagawa.html
-CARD_ADD kanagawa.html 相模原 13店 clone_from=area/kanagawa-kamakura.html html=<a class="area-card" href="area/kanagawa-sagamihara.html" style="background:linear-gradient(135deg,#2EC4B6,#1FA396)"><span class="ac-pref">神奈川県</span><span class="ac-name">相模原</span><span class="ac-note">13店</span></a>
-CARD_FIX kanagawa.html area/kanagawa-kamakura-hase.html ['神奈川県', '鎌倉(長谷)', '3店'] 3->4 (articles=4 h1=4)
-CARD_FIX kanagawa.html area/kanagawa-fujisawa.html ['神奈川県', '藤沢', '7店'] 7->10 (articles=10 h1=10)
-CARD_FIX kanagawa.html area/kanagawa-kamakura.html ['神奈川県', '鎌倉', '9店'] 9->11 (articles=11 h1=11)
-CARD_FIX kanagawa.html area/kanagawa-hiratsuka.html ['神奈川県', '平塚', '8店'] 8->11 (articles=11 h1=11)
-CARD_FIX kochi.html area/kochi-kochi.html ['高知（16店）'] 16->17 (articles=17 h1=16)
-CARD_FIX kyoto.html area/kyoto-gokomachi.html ['京都府', '御幸町', '5店'] 5->6 (articles=6 h1=6)
-CARD_FIX miyagi.html area/miyagi-sendai-ekimae.html ['宮城県', '仙台駅前', '4店'] 4->3 (articles=3 h1=3)
-CARD_FIX nara.html area/nara-nara.html ['奈良（14店）'] 14->13 (articles=13 h1=13)
-CARD_FIX saitama.html area/saitama-kawagoe.html ['川越（3店）'] 3->4 (articles=4 h1=3)
-CARD_FIX shizuoka.html area/shizuoka-hamamatsu.html ['浜松（5店）'] 5->6 (articles=6 h1=5)
-REMOVE_TEXTLINK tokyo.html
-CARD_ADD tokyo.html 吉祥寺 18店 clone_from=area/tokyo-harajuku.html html=<a class="area-card" href="area/tokyo-kichijoji.html" style="background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/harajuku.jpg) center/cover"><span class="ac-pref">東京都</span><span class="ac-name">吉祥寺</span><span class="ac-note">18店</span></a>
-CARD_FIX tokyo.html area/tokyo-ikebukuro.html ['東京都', '池袋', '4店'] 4->12 (articles=12 h1=12)
-CARD_FIX tokyo.html area/tokyo-machida.html ['東京都', '町田', '15店'] 15->17 (articles=17 h1=16)
-CARD_FIX tokyo.html area/tokyo-koenji.html ['東京都', '高円寺', '76店'] 76->79 (articles=79 h1=76)
-CARD_FIX tokyo.html area/tokyo-shimokitazawa.html ['東京都', '下北沢', '65店'] 65->68 (articles=68 h1=65)
-CARD_FIX yamaguchi.html area/yamaguchi-shimonoseki.html ['下関市（4店）'] 4->3 (articles=3 h1=3)
-kanagawa intro hiratsuka->11 changed=True
+v2 cards_checked=150 cards_fixed=4
+AREA_H1_MISMATCH area/akita-akita.html h1=9 shop_articles=10
+AREA_H1_MISMATCH area/aomori-aomori.html h1=9 shop_articles=10
+AREA_H1_MISMATCH area/chiba-kisarazu.html h1=1 shop_articles=3
+AREA_H1_MISMATCH area/chiba-matsudo.html h1=1 shop_articles=3
+AREA_H1_MISMATCH area/ehime-imabari.html h1=2 shop_articles=4
+AREA_H1_MISMATCH area/ehime-niihama.html h1=0 shop_articles=3
+AREA_H1_MISMATCH area/hiroshima-onomichi.html h1=2 shop_articles=3
+AREA_H1_MISMATCH area/hokkaido-susukino.html h1=1 shop_articles=3
+AREA_H1_MISMATCH area/ibaraki-mito.html h1=11 shop_articles=12
+AREA_H1_MISMATCH area/iwate-morioka.html h1=9 shop_articles=10
+AREA_H1_MISMATCH area/iwate-oshu.html h1=3 shop_articles=5
+AREA_H1_MISMATCH area/kagawa-takamatsu.html h1=20 shop_articles=21
+AREA_H1_MISMATCH area/kochi-kochi.html h1=16 shop_articles=17
+AREA_H1_MISMATCH area/kyoto-teramachi.html h1=3 shop_articles=4
+AREA_H1_MISMATCH area/mie-suzuka.html h1=2 shop_articles=3
+AREA_H1_MISMATCH area/mie-tsu.html h1=3 shop_articles=5
+AREA_H1_MISMATCH area/miyagi-furukawa.html h1=1 shop_articles=3
+AREA_H1_MISMATCH area/miyagi-honcho.html h1=5 shop_articles=6
+AREA_H1_MISMATCH area/nagasaki-nagasaki.html h1=5 shop_articles=6
+AREA_H1_MISMATCH area/niigata-furumachi.html h1=13 shop_articles=14
+AREA_H1_MISMATCH area/saga-saga.html h1=6 shop_articles=7
+AREA_H1_MISMATCH area/saitama-kawagoe.html h1=3 shop_articles=4
+AREA_H1_MISMATCH area/shiga-omihachiman.html h1=4 shop_articles=5
+AREA_H1_MISMATCH area/shiga-ritto.html h1=2 shop_articles=3
+AREA_H1_MISMATCH area/shimane-izumo.html h1=6 shop_articles=8
+AREA_H1_MISMATCH area/shizuoka-hamamatsu.html h1=5 shop_articles=6
+AREA_H1_MISMATCH area/tochigi-oyama.html h1=2 shop_articles=4
+AREA_H1_MISMATCH area/tochigi-utsunomiya.html h1=11 shop_articles=12
+AREA_H1_MISMATCH area/tokushima-tokushima.html h1=15 shop_articles=18
+AREA_H1_MISMATCH area/tokyo-kitasenju.html h1=1 shop_articles=3
+AREA_H1_MISMATCH area/tokyo-machida.html h1=16 shop_articles=17
+AREA_H1_MISMATCH area/tokyo-sangenjaya.html h1=2 shop_articles=3
+AREA_H1_MISMATCH area/tottori-yonago-shi.html h1=6 shop_articles=7
+AREA_H1_MISMATCH area/wakayama-wakayama.html h1=12 shop_articles=13
+AREA_H1_MISMATCH area/yamagata-sakata.html h1=1 shop_articles=4
+AREA_H1_MISMATCH area/yamagata-yamagata.html h1=7 shop_articles=8
+CARD_FIX guide.html area/tokyo-koenji.html ['高円寺（79店）'] 79->76 (shop_articles=76 h1=76)
+CARD_FIX guide.html area/tokyo-shimokitazawa.html ['下北沢（68店）'] 68->65 (shop_articles=65 h1=65)
+CARD_FIX tokyo.html area/tokyo-koenji.html ['東京都', '高円寺', '79店'] 79->76 (shop_articles=76 h1=76)
+CARD_FIX tokyo.html area/tokyo-shimokitazawa.html ['東京都', '下北沢', '68店'] 68->65 (shop_articles=65 h1=65)
+kanagawa intro hiratsuka->11 changed=False
