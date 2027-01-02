@@ -1,0 +1,31 @@
+BEFORE shops=1745 lt250=246 rate20=264 rate40=19 selected=25
+OK shop/maar-imabari.html chars 172->408 rate 0.31->0.13
+OK shop/mouille-kanazawa.html chars 172->419 rate 0.31->0.13
+OK shop/casanova-vintage-omotesando.html chars 172->414 rate 0.00->0.00
+OK shop/vintage-qoo-tokyo-omotesando.html chars 172->437 rate 0.00->0.00
+OK shop/decor-okayama.html chars 173->424 rate 0.31->0.12
+OK shop/detour-oyama.html chars 173->409 rate 0.31->0.13
+OK shop/eternity-okayama.html chars 173->400 rate 0.31->0.13
+OK shop/furugiya-w-kainan.html chars 173->416 rate 0.31->0.13
+OK shop/panorama-nishinomiya.html chars 173->407 rate 0.31->0.13
+OK shop/rocket-tennodai.html chars 173->411 rate 0.31->0.13
+OK shop/seidenki-atami.html chars 173->404 rate 0.31->0.13
+OK shop/capri-kyoto.html chars 174->394 rate 0.30->0.13
+OK shop/etcetera-tokyo-joetsu.html chars 174->408 rate 0.30->0.13
+OK shop/fueiho-boogie-kakuozan.html chars 174->425 rate 0.30->0.12
+OK shop/furugi-no-2f-ichinomiya.html chars 174->380 rate 0.30->0.14
+OK shop/ruruli-koenji.html chars 297->561 rate 0.33->0.17
+OK shop/big-time-koenji.html chars 301->538 rate 0.33->0.18
+OK shop/journey-kyodo.html chars 174->384 rate 0.30->0.14
+OK shop/not-a-mots.html chars 174->401 rate 0.30->0.13
+OK shop/octet-akashi.html chars 174->376 rate 0.30->0.14
+OK shop/one-way-out-iwade.html chars 174->386 rate 0.30->0.14
+OK shop/parer-kitakoshigaya.html chars 174->406 rate 0.30->0.13
+OK shop/spacemoth-kobe.html chars 174->397 rate 0.30->0.13
+OK shop/upperupper-ebisu.html chars 174->403 rate 0.30->0.13
+OK shop/calle-shingu.html chars 175->405 rate 0.30->0.13
+AFTER shops=1745 lt250=223 rate20=241 rate40=19 median=441
+REMAIN lt250_next=shop/chop-noda.html:175, shop/cinco-puntos-okayama.html:175, shop/cozy-south-fuji.html:175, shop/easychic-koenji.html:175, shop/erotic-jiyugaoka.html:175, shop/fun-kokura.html:175, shop/gould-gotokuji.html:175, shop/jam-kyoto-sanjo.html:175, shop/kosanji-drop-yokkaichi.html:175, shop/meta-kyoto.html:175, shop/ner-joetsu.html:175, shop/ofton-nishiogikubo.html:175, shop/seedon-juso.html:175, shop/sunnydayz-imabari.html:175, shop/timeless-vault-kasukabe.html:175
+REMAIN rate_top=shop/chop-noda.html:0.30:175, shop/cinco-puntos-okayama.html:0.30:175, shop/cozy-south-fuji.html:0.30:175, shop/easychic-koenji.html:0.30:175, shop/erotic-jiyugaoka.html:0.30:175, shop/fun-kokura.html:0.30:175, shop/gould-gotokuji.html:0.30:175, shop/jam-kyoto-sanjo.html:0.30:175, shop/kosanji-drop-yokkaichi.html:0.30:175, shop/meta-kyoto.html:0.30:175, shop/ner-joetsu.html:0.30:175, shop/ofton-nishiogikubo.html:0.30:175, shop/seedon-juso.html:0.30:175, shop/sunnydayz-imabari.html:0.30:175, shop/timeless-vault-kasukabe.html:0.30:175
+SITEMAP total=2264 commits_today_incl_workflows=408 changed_html_today=1192 changed_in_sitemap=1110 updated_to_today=874 already_today=236 reverted_false_today=4 final_today_lastmod=1110
+REVERTED shop/koichi-saga.html:2027-01-01 shop/kura-yurihama.html:2027-01-01 shop/log-yonago.html:2027-01-01 shop/new-york-joe-kichijoji.html:2027-01-01
