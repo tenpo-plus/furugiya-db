@@ -1,0 +1,37 @@
+manual_and_auto_changed=5 norow_auto=0 norow_total=30
+shop/secondstreet-sapporo-tanukikoji.html 10:00～21:00 https://ko.2ndstreet.jp/shop/details?shopsId=30536
+shop/55055-saga.html 13:00～18:00（営業日は公式Instagramのカレンダーで確認） https://www.instagram.com/saga_furugi_55055/
+shop/instinkt-sasebo.html 11:00～20:00 https://www.instagram.com/instinkt_clothes/
+shop/jicca-nobeoka.html 11:00～18:00 https://page.line.me/384gkosj
+shop/albatross-koenji.html 平日 12:30～19:30（土日祝は公式Instagramで確認） https://www.instagram.com/albatross_koenji/
+NOROW_SHOPS
+shop/707-koenji.html | 707 | https://707.base.ec/
+shop/babylon-zoo-nakamozu.html | BABYLON ZOO | https://babylonzoo.thebase.in/
+shop/becky-used-room-minami.html | Becky Used Room | 
+shop/choose-yokkaichi.html | choose | 
+shop/cultuart-hatch-fukui.html | Cultuart Hatch | 
+shop/drops-yamagata.html | Drops | http://bibi0325.exblog.jp/
+shop/goran-hokkaido.html | GORAN | 
+shop/gyo-isahaya.html | 業（諫早） | https://www.instagram.com/gyo_vintage/
+shop/hand-me-ups-shimanto.html | 古着屋HAND ME UPs | https://www.instagram.com/hand_me_ups_kochi/ https://tsuku2.jp/handmeups_ennoen
+shop/how-niigata.html | how | https://www.instagram.com/how.clothing.store/
+shop/jiun-akita.html | 時運 | 
+shop/key-to-the-city-aomori.html | KEY to the CITY BOUTIQUE | 
+shop/king-tsu.html | KING | 
+shop/land-muroran.html | LAND USA CLOTHES & SHOES | 
+shop/link-karasuma.html | Link | https://linkkyoto.thebase.in/
+shop/made-in-tiger-akita.html | 古着屋 Made in Tiger | 
+shop/nonky-sano.html | nonky ragshop 佐野店 | https://www.instagram.com/nonky_sano/
+shop/ogg-izumi.html | OGG | 
+shop/oneandone-furukawa.html | ONEandONE | 
+shop/ours-kitajima.html | ours | 
+shop/owl-tagajo.html | 古着屋アウル | 
+shop/papillon-vintage-fukuyama.html | パピヨン ヴィンテージ | https://www.instagram.com/papillon.vintage.fukuyama/
+shop/rags-tokushima.html | R.A.G.S | 
+shop/re-late-furumachi.html | 古着屋RE:LATE 古町店 | https://www.instagram.com/relate_niigata/
+shop/recycle-boutique-abc-nakano.html | リサイクルブティックABC 中野店 | 
+shop/selfish-kitajima.html | Selfish | 
+shop/straysheep-mito.html | STRAYSHEEP 水戸 | https://www.stray-sheep.com/web-shop
+shop/too-tsuruga.html | 拾 too | 
+shop/trefac-style-nakano-minamiguchi.html | トレファクスタイル 中野南口店 | 
+shop/umc-sakata.html | 古着屋UMC | 
