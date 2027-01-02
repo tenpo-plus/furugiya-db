@@ -1,0 +1,75 @@
+name: thin-audit2-20270102
+on: {push: {paths: ['.github/workflows/thin-audit2-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html,statistics
+          from collections import Counter
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read()
+          clean=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          paras=lambda s:[clean(x) for x in re.findall(r'<p[^>]*>(.*?)</p>',s,re.S) if clean(x)]
+          shops=[];heads=Counter()
+          for f in sorted(glob.glob('shop/*.html')):
+           t=rd(f)
+           for h in re.findall(r'<h2[^>]*>(.*?)</h2>',t,re.S): heads[clean(h)[:20]]+=1
+           main=t.split('<main>',1)[-1]
+           pre=main.split('店舗情報</h2>')[0]
+           ps=paras(pre)
+           h1=clean(re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S).group(1)) if '<h1' in t else ''
+           ext=[u for u in re.findall(r'href="(https?://[^"]+)"',t) if 'furugiya-db.com' not in u and 'google.com/maps' not in u and 'twitter.com' not in u and 'line.me' not in u and 'googletagmanager' not in u and 'googlesyndication' not in u]
+           tbl=''
+           m=re.search(r'<table>(.*?)</table>',main,re.S)
+           if m: tbl=clean(m.group(1))[:320]
+           guide=''
+           if 'shop-guide-box' in t: guide=' / '.join(paras(t.split('shop-guide-box')[-1]))[:280]
+           shops.append(dict(f=f,h1=h1,ps=ps,n=sum(len(p) for p in ps),ext=ext[:3],tbl=tbl,guide=guide,yok=t.count('要確認')))
+          sent=Counter()
+          for s in shops:
+           for x in set(re.split('。',''.join(s['ps']))):
+            if len(x)>=15: sent[x]+=1
+          for s in shops:
+           parts=[x for x in re.split('。',''.join(s['ps'])) if len(x)>=15]
+           s['tmpl']=round(100*sum(len(x) for x in parts if sent[x]>=10)/max(1,sum(len(x) for x in parts)))
+          rep=['HEADS '+str(heads.most_common(12))]
+          ns=sorted(s['n'] for s in shops)
+          rep.append(f"SHOPS {len(shops)} lead+about+rec median={statistics.median(ns)} min={ns[0]} p10={ns[len(ns)//10]} p25={ns[len(ns)//4]} max={ns[-1]}")
+          for th in [250,350,450,550,700]: rep.append(f" body<{th}: {sum(1 for n in ns if n<th)}")
+          for th in [20,40,60]: rep.append(f" tmpl>={th}%: {sum(1 for s in shops if s['tmpl']>=th)}")
+          rep.append('DUP SENT '+str([(c,x[:80]) for x,c in sent.most_common(20) if c>=5]))
+          thin=sorted(shops,key=lambda s:(s['n'],-s['tmpl']))
+          rep.append('== THIN 90 ==')
+          for s in thin[:90]: rep.append(f"{s['n']} {s['tmpl']}% yok={s['yok']} p={len(s['ps'])} {s['f']} {s['h1']} ext={s['ext']}")
+          rep.append('== HIGH TMPL 50 ==')
+          for s in sorted(shops,key=lambda s:(-s['tmpl'],s['n']))[:50]: rep.append(f"{s['n']} {s['tmpl']}% {s['f']} {s['h1']}")
+          rep.append('== DETAIL THIN 40 ==')
+          for s in thin[:40]:
+           rep.append(f"--- {s['f']} {s['h1']} n={s['n']} tmpl={s['tmpl']}% ext={s['ext']}")
+           rep.append('TBL '+s['tbl'])
+           rep.append('PS '+' / '.join(s['ps']))
+           rep.append('GUIDE '+s['guide'])
+          cols=[]
+          for f in sorted(glob.glob('column/*.html')):
+           t=rd(f);ps=[p for p in paras(t) if '営業時間・定休日などは変更' not in p]
+           h1=clean(re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S).group(1)) if '<h1' in t else ''
+           cols.append((sum(len(p) for p in ps),len(ps),len(re.findall(r'<h2',t)),f,h1,ps))
+          cs=sorted(c[0] for c in cols)
+          rep.append(f"COLUMNS {len(cols)} median={statistics.median(cs)} min={cs[0]} p10={cs[len(cs)//10]}")
+          for th in [800,1200,2000]: rep.append(f" col<{th}: {sum(1 for n in cs if n<th)}")
+          rep.append('== COL THIN 60 ==')
+          for c in sorted(cols)[:60]: rep.append(f"{c[0]} p={c[1]} h2={c[2]} {c[3]} {c[4]}")
+          rep.append('== COL DETAIL 12 ==')
+          for c in sorted(cols)[:12]:
+           rep.append(f"--- {c[3]} {c[4]} n={c[0]}")
+           rep.append(' / '.join(c[5])[:1500])
+          open('thin-audit2-report.txt','w',encoding='utf-8').write('\n'.join(rep))
+          print('\n'.join(rep[:15]))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A;git diff --cached --quiet || git commit -m '薄い内容の実測監査v2 2027-01-02'
+          git pull --rebase origin main || true;git push
