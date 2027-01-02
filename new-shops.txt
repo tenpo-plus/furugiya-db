@@ -1,5 +1,0 @@
-AREAFILES {'鎌倉': ['area/kanagawa-kamakura.html', 'area/kanagawa-kamakura-hase.html'], '藤沢': ['area/kanagawa-fujisawa.html'], '吉祥寺': ['area/tokyo-kichijoji.html'], '新宿': ['area/tokyo-shinjuku.html']}
-TEMPLATE main=True table=True
-EXISTING 56 CREATED 0 []
-SKIPPED 0 []
-SHOPS DATA 1719->1719
