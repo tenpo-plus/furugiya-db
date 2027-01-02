@@ -12,19 +12,18 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,os,glob
+          import re,collections,os,glob
           t=open('column.html',encoding='utf-8').read()
-          R=[]
-          for slug in ['harajuku-ladies','osu-beginner']:
-           i=t.find('href="column/'+slug+'.html"')
-           R.append(slug+' CTX '+re.sub(r'\s+',' ',t[max(0,i-500):i+100]))
+          regs=collections.Counter(re.findall(r'data-region="([^"]+)"',t))
+          cats=collections.Counter(re.findall(r'data-category="([^"]+)"',t))
+          R=['REGIONS_RAW '+str(dict(regs))+' sum='+str(sum(regs.values())),'CATS_RAW '+str(dict(cats))+' sum='+str(sum(cats.values()))]
           for f in glob.glob('counts-*.txt'):os.remove(f)
-          open('counts-ctx.txt','w',encoding='utf-8').write('\n'.join(R))
+          open('counts-done.txt','w',encoding='utf-8').write('\n'.join(R))
           print('\n'.join(R))
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m 'カードHTML確認レポート'
+          git diff --cached --quiet || git commit -m '地域数最終確認・監査ファイル削除'
           git push
