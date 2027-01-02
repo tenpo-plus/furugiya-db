@@ -1,0 +1,37 @@
+name: audit-shop-20270102
+on: {push: {paths: ['.github/workflows/audit-shop-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,glob,html
+          out=[];rd=lambda f:open(f,encoding='utf-8',errors='ignore').read()
+          shops=sorted(glob.glob('shop/*.html'));slugs={os.path.basename(f)[:-5] for f in shops}
+          out.append(f'shop_files={len(shops)}')
+          smshop=re.findall(r'/shop/([A-Za-z0-9_\-]+)\.html',rd('sitemap.xml'))
+          out.append(f'sitemap_shop={len(smshop)} distinct={len(set(smshop))} missing={sorted(set(smshop)-slugs)} not_in={sorted(slugs-set(smshop))}')
+          idx=rd('index.html')
+          for m in list(re.finditer(r'SHOP_PAGES',idx))[:12]:out.append('CTX '+idx[max(0,m.start()-100):m.start()+300].replace(chr(10),' '))
+          ish=re.findall(r'shop/([A-Za-z0-9_\-]+)\.html',idx);out.append(f'index_shop_refs={len(ish)} distinct={len(set(ish))}')
+          linked=set()
+          for f in glob.glob('*.html')+glob.glob('area/*.html')+glob.glob('genre/*.html'):
+           if f!='index.html':linked.update(re.findall(r'shop/([A-Za-z0-9_\-]+)\.html',rd(f)))
+          out.append(f'unlinked={len(slugs-linked)} '+','.join(sorted(slugs-linked)))
+          rows=[]
+          for f in shops:
+           t=rd(f);txt=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S)));txt=re.sub(r'\s+',' ',txt)
+           h=re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S);h=html.unescape(re.sub(r'<[^>]+>','',h.group(1))).strip() if h else ''
+           rows.append((len(txt),os.path.basename(f),h,'table' if '<table' in t else 'NOTABLE','gmap' if 'google.com/maps' in t or 'Googleマップ' in t else 'NOGMAP','insta' if 'instagram' in t.lower() else 'NOINSTA'))
+          rows.sort();out.append('THIN150');out+= [str(r) for r in rows[:150]]
+          out.append(f"lt800={sum(r[0]<800 for r in rows)} lt1200={sum(r[0]<1200 for r in rows)} notable={sum(r[3]=='NOTABLE' for r in rows)} nogmap={sum(r[4]=='NOGMAP' for r in rows)}")
+          for kw in ['koichi','03yard','alconne','skrova','daisybell']:out.append(f'KW {kw} {[f for f in shops if kw in f.lower()]} sm={[s for s in smshop if kw in s.lower()]}')
+          open('audit-shop-20270102.txt','w',encoding='utf-8').write(chr(10).join(out))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add audit-shop-20270102.txt;git diff --cached --quiet || git commit -m '店舗ページ監査結果 2027-01-02'
+          git pull --rebase origin main || true;git push
