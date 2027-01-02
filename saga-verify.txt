@@ -1,0 +1,25 @@
+index.html DATA=1718 KANA=156 SAGA_AREA=1 dup=[]
+index.html SAGA_NAMES ['無人古着屋 BLUE PEANUTS', 'KAERUFamily 小田急相模原店', 'LaughField', 'The Dope Hangout', '古着屋drifters', '古着83 相模原店']
+shops.html DATA=1718 KANA=156 SAGA_AREA=1 dup=[]
+shops.html SAGA_NAMES ['無人古着屋 BLUE PEANUTS', 'KAERUFamily 小田急相模原店', 'LaughField', 'The Dope Hangout', '古着屋drifters', '古着83 相模原店']
+index.html {'liberty-hashimoto': 2, 'meme-nishihashimoto': 2, 'trefacstyle-hashimoto': 2, '2ndstreet-sagamihara-hashimoto': 2, '2ndstreet-sagamihara-hikarigaoka': 2, '2ndstreet-sagamihara-fuchinobe': 2, 'trefacstyle-sagamiono': 2}
+shops.html {'liberty-hashimoto': 2, 'meme-nishihashimoto': 2, 'trefacstyle-hashimoto': 2, '2ndstreet-sagamihara-hashimoto': 2, '2ndstreet-sagamihara-hikarigaoka': 2, '2ndstreet-sagamihara-fuchinobe': 2, 'trefacstyle-sagamiono': 2}
+kanagawa.html {'liberty-hashimoto': 1, 'meme-nishihashimoto': 0, 'trefacstyle-hashimoto': 0, '2ndstreet-sagamihara-hashimoto': 0, '2ndstreet-sagamihara-hikarigaoka': 0, '2ndstreet-sagamihara-fuchinobe': 0, 'trefacstyle-sagamiono': 0}
+genre/vintage.html {'liberty-hashimoto': 1, 'meme-nishihashimoto': 1, 'trefacstyle-hashimoto': 0, '2ndstreet-sagamihara-hashimoto': 0, '2ndstreet-sagamihara-hikarigaoka': 0, '2ndstreet-sagamihara-fuchinobe': 0, 'trefacstyle-sagamiono': 0}
+genre/brand.html {'liberty-hashimoto': 0, 'meme-nishihashimoto': 0, 'trefacstyle-hashimoto': 1, '2ndstreet-sagamihara-hashimoto': 0, '2ndstreet-sagamihara-hikarigaoka': 0, '2ndstreet-sagamihara-fuchinobe': 0, 'trefacstyle-sagamiono': 1}
+genre/street.html {'liberty-hashimoto': 0, 'meme-nishihashimoto': 0, 'trefacstyle-hashimoto': 0, '2ndstreet-sagamihara-hashimoto': 1, '2ndstreet-sagamihara-hikarigaoka': 1, '2ndstreet-sagamihara-fuchinobe': 1, 'trefacstyle-sagamiono': 0}
+area/kanagawa-sagamihara.html {'liberty-hashimoto': 1, 'meme-nishihashimoto': 1, 'trefacstyle-hashimoto': 1, '2ndstreet-sagamihara-hashimoto': 1, '2ndstreet-sagamihara-hikarigaoka': 1, '2ndstreet-sagamihara-fuchinobe': 1, 'trefacstyle-sagamiono': 1}
+column/sagamihara-recommend.html {'liberty-hashimoto': 1, 'meme-nishihashimoto': 1, 'trefacstyle-hashimoto': 1, '2ndstreet-sagamihara-hashimoto': 1, '2ndstreet-sagamihara-hikarigaoka': 1, '2ndstreet-sagamihara-fuchinobe': 1, 'trefacstyle-sagamiono': 1}
+column.html {'liberty-hashimoto': 0, 'meme-nishihashimoto': 0, 'trefacstyle-hashimoto': 0, '2ndstreet-sagamihara-hashimoto': 0, '2ndstreet-sagamihara-hikarigaoka': 0, '2ndstreet-sagamihara-fuchinobe': 0, 'trefacstyle-sagamiono': 0}
+sitemap.xml {'liberty-hashimoto': 1, 'meme-nishihashimoto': 1, 'trefacstyle-hashimoto': 1, '2ndstreet-sagamihara-hashimoto': 1, '2ndstreet-sagamihara-hikarigaoka': 1, '2ndstreet-sagamihara-fuchinobe': 1, 'trefacstyle-sagamiono': 1}
+COLUMN_FILES=356 AREA_FILES=146 SHOP_FILES=1741
+vintage unique=719 title=ヴィンテージ古着の古着屋719店｜地域別・都道府県別一覧【古着屋データベース】
+brand unique=248 title=ブランド古着の古着屋248店｜地域別・都道府県別一覧【古着屋データベース】
+street unique=144 title=ストリート古着の古着屋144店｜地域別・都道府県別一覧【古着屋データベース】
+liberty-hashimoto p=6 len=7244
+meme-nishihashimoto p=10 len=7503
+trefacstyle-hashimoto p=10 len=7671
+2ndstreet-sagamihara-hashimoto p=10 len=7670
+2ndstreet-sagamihara-hikarigaoka p=10 len=7750
+2ndstreet-sagamihara-fuchinobe p=10 len=7684
+trefacstyle-sagamiono p=10 len=7798
