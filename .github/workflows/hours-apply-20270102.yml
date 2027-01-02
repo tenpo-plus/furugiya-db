@@ -1,0 +1,90 @@
+name: hours apply google maps 2027-01-02
+on:
+  push:
+    paths: ['.github/workflows/hours-apply-20270102.yml']
+permissions: {contents: write}
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: |
+          python3 - <<'PY'
+          import re,html,urllib.parse,subprocess,shutil,glob,concurrent.futures,collections
+          chrome=shutil.which('google-chrome')
+          def text(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def cell(s,label):
+              m=re.search(r'<th[^>]*>\s*'+label+r'\s*</th>\s*<td[^>]*>(.*?)</td>',s,re.S)
+              return text(m.group(1)) if m else None
+          targets=[]
+          for f in sorted(glob.glob('shop/*.html')):
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              hours=cell(s,'営業時間')
+              if hours and re.search(r'\d{1,2}[:：]\d{2}',hours): continue
+              h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S); name=text(h1.group(1)) if h1 else ''
+              addr=cell(s,'住所') or ''
+              maps=re.findall(r'href=["\']([^"\']*(?:google\.[^"\']*maps|maps\.google|goo\.gl/maps|maps\.app\.goo)[^"\']*)',s)
+              url=html.unescape(maps[0]) if maps else 'https://www.google.com/maps/search/?api=1&query='+urllib.parse.quote(name+' '+addr)
+              targets.append((f,name,addr,url))
+          print('targets',len(targets),flush=True)
+          DAYS='月火水木金土日'
+          def fetch(t):
+              f,name,addr,url=t
+              u=urllib.parse.quote(url,safe=':/?&=+%')
+              u+=('&' if '?' in u else '?')+'hl=ja&gl=jp'
+              try:
+                  p=subprocess.run([chrome,'--headless=new','--no-sandbox','--disable-gpu','--lang=ja-JP','--accept-lang=ja-JP,ja','--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36','--window-size=1280,900','--virtual-time-budget=14000','--dump-dom',u],capture_output=True,text=True,timeout=70)
+                  data=p.stdout
+              except Exception as e:
+                  return (f,name,addr,None,f'error {e}')
+              txt=re.sub(r'<script.*?</script>|<style.*?</style>',' ',data,flags=re.S)
+              txt=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',txt))).strip()
+              entries=re.findall(r'([月火水木金土日])曜日\s*(定休日|24\s*時間営業|(?:\d{1,2}時\d{2}分～\d{1,2}時\d{2}分[、,]?\s*)+)',txt)
+              seen={}
+              for d,v in entries:
+                  if d not in seen: seen[d]=v.strip(' 、,')
+                  if len(seen)==7: break
+              if len(seen)>=5: return (f,name,addr,seen,'ok')
+              if '閉業' in txt[:3000]: return (f,name,addr,None,'closed-candidate')
+              return (f,name,addr,None,f'no-hours entries={len(entries)} head={txt[:160]}')
+          results=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+              for i,r in enumerate(ex.map(fetch,targets)):
+                  results.append(r)
+                  if i%50==0: print(i,r[0],r[4],flush=True)
+          def fmt(seen):
+              groups=collections.OrderedDict()
+              for d in DAYS:
+                  if d in seen: groups.setdefault(seen[d],[]).append(d)
+              parts=[]; closed=[]
+              for v,ds in groups.items():
+                  if v=='定休日': closed=ds; continue
+                  vv=re.sub(r'(\d{1,2})時(\d{2})分',r'\1:\2',v).replace('～','-').replace('、','・')
+                  parts.append(vv if len(ds)==7 else '・'.join(ds)+' '+vv)
+              return '／'.join(parts),closed
+          applied=[]; skipped=[]
+          for f,name,addr,seen,status in results:
+              if not seen: skipped.append((f,name,status)); continue
+              hours,closed=fmt(seen)
+              if not hours: skipped.append((f,name,'all-closed')); continue
+              s=open(f,encoding='utf-8').read(); orig=s
+              disp=hours+(f"（{'・'.join(closed)}曜定休日）" if closed else '')
+              if not re.search(r'<th[^>]*>\s*営業時間\s*</th>',s): skipped.append((f,name,'no-hours-row')); continue
+              s=re.sub(r'(<th[^>]*>\s*営業時間\s*</th>\s*<td[^>]*>).*?(</td>)',r'\g<1>'+disp+r'\g<2>',s,flags=re.S,count=1)
+              if closed and re.search(r'<th[^>]*>\s*定休日\s*</th>',s):
+                  s=re.sub(r'(<th[^>]*>\s*定休日\s*</th>\s*<td[^>]*>).*?(</td>)',r'\g<1>'+'・'.join(c+'曜' for c in closed)+r'\g<2>',s,flags=re.S,count=1)
+              s=re.sub(r'最終更新日：[^<]{0,20}','最終更新日：2027年1月2日',s,count=1)
+              s=re.sub(r'("dateModified"\s*:\s*")[^"]+(")',r'\g<1>2027-01-02\g<2>',s)
+              if s!=orig:
+                  open(f,'w',encoding='utf-8').write(s); applied.append((f,name,disp))
+          lines=[f'targets={len(targets)} applied={len(applied)} skipped={len(skipped)}']
+          lines+=['APPLIED '+f'{f} | {n} | {h}' for f,n,h in applied]
+          lines+=['SKIP '+f'{f} | {n} | {st}' for f,n,st in skipped]
+          open('hours-apply-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print(lines[0])
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add shop/*.html hours-apply-report.txt; git commit -m 'hours from google maps 2027-01-02' || echo nochange; git push
