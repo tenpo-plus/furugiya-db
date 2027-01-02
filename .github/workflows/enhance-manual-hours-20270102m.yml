@@ -1,0 +1,71 @@
+name: enhance manual hours audit 2027-01-02m
+on:
+  push:
+    paths: ['.github/workflows/enhance-manual-hours-20270102m.yml']
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html,urllib.request,urllib.parse,concurrent.futures
+          y=open('.github/workflows/enhance-next25-20270102l.yml',encoding='utf-8').read()
+          code=y.split("<<'PY'",1)[1].split('\n          PY',1)[0]
+          code='\n'.join(x[10:] if x.startswith('          ') else x for x in code.splitlines())
+          exec(code[code.index('def norm'):code.index('jobs=[]')])
+          MANUAL={
+          'shop/secondstreet-sapporo-tanukikoji.html':('10:00～21:00','https://ko.2ndstreet.jp/shop/details?shopsId=30536'),
+          'shop/55055-saga.html':('13:00～18:00（営業日は公式Instagramのカレンダーで確認）','https://www.instagram.com/saga_furugi_55055/'),
+          'shop/instinkt-sasebo.html':('11:00～20:00','https://www.instagram.com/instinkt_clothes/'),
+          'shop/jicca-nobeoka.html':('11:00～18:00','https://page.line.me/384gkosj'),
+          'shop/albatross-koenji.html':('平日 12:30～19:30（土日祝は公式Instagramで確認）','https://www.instagram.com/albatross_koenji/'),
+          }
+          changed=set(); notes=[]
+          def apply(f,val,src):
+              s=open(f,encoding='utf-8').read(); cur=cell(s)
+              label=val+' (2027-01-02公式確認)'
+              if cur is not None:
+                  if re.search(r'\d{1,2}:\d{2}',cur): return False
+                  if ('定休' in cur or '不定休' in cur) and val not in cur: label=label+' / '+cur
+                  ns=re.sub(r'(<th[^>]*>\s*営業時間\s*</th>\s*<td[^>]*>).*?(</td>)',r'\g<1>'+label+r'\g<2>',s,count=1,flags=re.S)
+              else:
+                  row=f'<tr><th>営業時間</th><td>{label}</td></tr>'
+                  m=re.search(r'<tr[^>]*>\s*<th[^>]*>\s*定休日',s)
+                  if m: ns=s[:m.start()]+row+s[m.start():]
+                  elif '</table>' in s: ns=s.replace('</table>',row+'</table>',1)
+                  else: return False
+              if ns!=s:
+                  open(f,'w',encoding='utf-8').write(ns); changed.add(f); notes.append(f'{f} {val} {src}'); return True
+              return False
+          for f,(v,src) in MANUAL.items(): apply(f,v,src)
+          jobs=[]; norow=[]
+          for f in sorted(glob.glob('shop/*.html')):
+              s=open(f,encoding='utf-8').read()
+              if cell(s) is not None: continue
+              name=text(re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S).group(1)) if re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S) else f
+              links=[u for u in re.findall(r'href=["\'](https?://[^"\']+)',s) if not any(x in u for x in ['furugiya-db.com','google.','mercari.com','wikipedia','line.me','goo.gl','maps.','youtube.com'])]
+              norow.append(f'{f} | {name} | '+' '.join(links[:3]))
+              if links: jobs.append((f,links))
+          def work(job):
+              f,links=job; r=official(links); return (f,r[0],r[1]) if r else (f,None,'')
+          with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex: results=list(ex.map(work,jobs))
+          auto=0
+          for f,val,src in results:
+              if val and apply(f,val,src): auto+=1
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          for f in sorted(changed):
+              url='https://furugiya-db.com/'+f
+              sm=re.sub(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',r'\g<1>2027-01-02\g<2>',sm,count=1)
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          open('enhance-manual-hours-20270102m.txt','w',encoding='utf-8').write(f'manual_and_auto_changed={len(changed)} norow_auto={auto} norow_total={len(norow)}\n'+'\n'.join(notes+['NOROW_SHOPS']+norow)+'\n')
+          print(len(changed),auto,len(norow))
+          y=open('.github/workflows/enhance-final-20270102e.yml',encoding='utf-8').read()
+          code=y.split("<<'PY'",1)[1].split('\n          PY',1)[0]
+          code='\n'.join(x[10:] if x.startswith('          ') else x for x in code.splitlines())
+          exec(code.replace('enhance-final-20270102e.txt','enhance-final5-20270102m.txt'))
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add shop sitemap.xml enhance-manual-hours-20270102m.txt enhance-final5-20270102m.txt; git commit -m 'manual official hours, norow shops, audit 2027-01-02' || echo nochange; git push
