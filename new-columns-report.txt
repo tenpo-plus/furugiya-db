@@ -1,0 +1,9 @@
+STATS {'N': 1745, 'closed_n': 1196, 'futei': 205, 'mukyu': 115, 'closed_yok': 229, 'days': {'月': 68, '火': 122, '水': 197, '木': 115, '金': 21, '土': 5, '日': 188}, 'hours_n': 1473, 'buckets': {'10時以前': 109, '11時台': 307, '12時台': 527, '13時台': 355, '14時台': 120, '15時以降': 55}, 'yoyaku': 11, 'h24': 30, 'yoru': 3, 'hours_yok': 367, 'price_n': 1167, 'price_yok': 40, 'yok': 886, 'ext': 1520, 'med': 430, 'thin250': 290}
+OK column/closed-day-opening-data.html chars=1180
+OK column/first-shop-anchor.html chars=877
+OK column/total-cost-budget.html chars=871
+OK column/shop-page-reading-data.html chars=867
+COLUMNHTML total=363 cards_added=4
+SITEMAP loc=2357
+index.html updated
+links.html updated
