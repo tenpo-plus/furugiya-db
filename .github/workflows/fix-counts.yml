@@ -12,37 +12,53 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,glob,json,collections,os
+          import re,json,glob,os
           def rd(p):return open(p,encoding='utf-8',errors='ignore').read()
+          def wr(p,t):open(p,'w',encoding='utf-8').write(t)
+          shops=[('古着屋LIBERTY','liberty-hashimoto','神奈川県相模原市緑区橋本3-19-20 303','ヴィンテージ'),('古着屋meme','meme-nishihashimoto','神奈川県相模原市緑区西橋本1-25-13','ヴィンテージ'),('トレファクスタイル橋本店','trefacstyle-hashimoto','神奈川県相模原市緑区橋本3-13 パークスクエア1F','ブランド'),('セカンドストリート相模原橋本店','2ndstreet-sagamihara-hashimoto','神奈川県相模原市緑区橋本8-3-1','ストリート'),('セカンドストリート相模原光が丘店','2ndstreet-sagamihara-hikarigaoka','神奈川県相模原市中央区光が丘1-15-1','ストリート'),('セカンドストリート相模原淵野辺店','2ndstreet-sagamihara-fuchinobe','神奈川県相模原市中央区淵野辺4-32-13','ストリート'),('トレファクスタイル相模大野店','trefacstyle-sagamiono','神奈川県相模原市南区相模大野4-5-5 相模大野ロビーファイブD棟1F','ブランド')]
+          area=rd('area/kanagawa-sagamihara.html')
+          descs={}
+          for name,slug,addr,g in shops:
+           m=re.search(r'<article class=.card.><h2><a href=.\.\./shop/'+slug+r'\.html.>'+re.escape(name)+r'</a></h2><span class=.area.>相模原</span><p>(.*?)</p>',area,re.S)
+           descs[slug]=m.group(1) if m else name+'。相模原の古着屋。'
           prefs=set('北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 全国'.split())
-          def entries(f):
-           t=rd(f);dec=json.JSONDecoder();out=[];i=0
+          R=[]
+          for fname in ['index.html','shops.html']:
+           t=rd(fname);dec=json.JSONDecoder();i=0;names=set();anchor=None;alen=5
            while True:
             i=t.find('["',i)
             if i<0:break
             try:v,j=dec.raw_decode(t[i:])
             except Exception:i+=2;continue
-            if isinstance(v,list) and len(v)>=4 and v[1] in prefs:out.append(v);i+=j
+            if isinstance(v,list) and len(v)>=4 and v[1] in prefs:
+             names.add(v[0])
+             if v[0]=='LaughField':anchor=i+j;alen=len(v)
+             i+=j
             else:i+=2
-           return out
-          R=[]
-          for f in ['index.html','shops.html']:
-           e=entries(f);R.append(f"{f} DATA={len(e)} KANA={sum(1 for x in e if x[1]=='神奈川県')} SAGA_AREA={sum(1 for x in e if x[2]=='相模原')} dup={[k for k,c in collections.Counter((x[0],x[2]) for x in e).items() if c>1]}")
-           R.append(f+" SAGA_NAMES "+str([x[0] for x in e if '相模原' in x[2]+x[4] or '相模大野' in x[2]]))
-          slugs=['liberty-hashimoto','meme-nishihashimoto','trefacstyle-hashimoto','2ndstreet-sagamihara-hashimoto','2ndstreet-sagamihara-hikarigaoka','2ndstreet-sagamihara-fuchinobe','trefacstyle-sagamiono']
-          for f in ['index.html','shops.html','kanagawa.html','genre/vintage.html','genre/brand.html','genre/street.html','area/kanagawa-sagamihara.html','column/sagamihara-recommend.html','column.html','sitemap.xml']:
-           t=rd(f);R.append(f+' '+str({s:t.count(s) for s in slugs}))
-          R.append(f"COLUMN_FILES={len(glob.glob('column/*.html'))} AREA_FILES={len(glob.glob('area/*.html'))} SHOP_FILES={len(glob.glob('shop/*.html'))}")
-          for g in ['vintage','brand','street']:
-           t=rd('genre/'+g+'.html');R.append(g+' unique='+str(len(set(re.findall(r'href="(?:\.\./)?(shop/[^"#]+\.html)"',t))))+' title='+re.search(r'<title>(.*?)</title>',t,re.S).group(1)[:60])
-          for s in slugs:
-           t=rd('shop/'+s+'.html');R.append(s+' p='+str(len(re.findall(r'<p>',t)))+' len='+str(len(t)))
-          open('saga-verify.txt','w',encoding='utf-8').write('\n'.join(R))
+           missing=[s for s in shops if s[0] not in names]
+           if missing and anchor:
+            entries=[]
+            for name,slug,addr,g in missing:
+             e=[name,'神奈川県','相模原',descs[slug],addr]
+             if alen>5:e.append([g])
+             entries.append(json.dumps(e,ensure_ascii=False))
+            t=t[:anchor]+','+','.join(entries)+t[anchor:];R.append(fname+' DATA added '+str(len(missing))+' alen='+str(alen))
+           wr(fname,t)
+          kana=rd('kanagawa.html')
+          add=''
+          for name,slug,addr,g in shops:
+           if slug not in kana:add+=f"<article class='card'><h3><a href='shop/{slug}.html'>{name}</a></h3><span class='area'>相模原</span><p>{descs[slug]}</p></article>"
+          if add:
+           m=re.search(r'<article class="card"[^>]*>(?:(?!</article>).)*?laughfield-sagamiono.*?</article>',kana,re.S)
+           kana=kana[:m.end()]+add+kana[m.end():];R.append('kanagawa cards added')
+          wr('kanagawa.html',kana)
+          for f in glob.glob('saga-*.txt'):os.remove(f)
+          open('saga-fix.txt','w',encoding='utf-8').write('\n'.join(R))
           print('\n'.join(R))
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '相模原追加検証レポート'
+          git diff --cached --quiet || git commit -m '相模原7店を検索DATAと神奈川カードへ補完'
           git push
