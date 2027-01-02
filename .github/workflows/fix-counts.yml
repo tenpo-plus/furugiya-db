@@ -11,15 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: audit3
+      - name: fix counts
         run: |
           python3 - <<'PY'
           import re,glob,os,collections,json,html
           def rd(p):
            try:return open(p,encoding='utf-8',errors='ignore').read()
            except Exception:return ''
+          def wr(p,t):open(p,'w',encoding='utf-8').write(t)
           def strip(s):return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)).strip()
-          O=[];A=O.append
+          R=[];A=R.append
           prefs='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split()
           def entries(f):
            t=rd(f);dec=json.JSONDecoder();out=[];i=0
@@ -31,55 +32,247 @@ jobs:
             if isinstance(v,list) and len(v)>=4 and v[1] in prefs:out.append(v);i+=j
             else:i+=2
            return out
-          E=entries('index.html');S=entries('shops.html')
-          A(f'DATA index={len(E)} shops={len(S)} len6={[e for e in E if len(e)==6][:3]}')
-          ek={(e[0],e[1],e[2]) for e in E};sk={(e[0],e[1],e[2]) for e in S}
-          A(f'SHOPSMISSING {sorted(ek-sk)} EXTRA {sorted(sk-ek)}')
-          # shop genre tags
-          gmap=collections.defaultdict(list);slugname={}
+          E=entries('index.html');TOTAL=len(E);prefcount=collections.Counter(e[1] for e in E)
+          A(f'BEFORE total表示1719 DATA={TOTAL} shopsDATA={len(entries("shops.html"))} pref合計={sum(prefcount.values())} columnFiles={len(glob.glob("column/*.html"))} areaFiles={len(glob.glob("area/*.html"))}')
+          # slug map by shop h1 and cards
+          name2slug={};slug2name={}
           for f in glob.glob('shop/*.html'):
-           t=rd(f);h=re.search(r'<h1>(.*?)</h1>',t,re.S);name=html.unescape(strip(h.group(1))) if h else ''
-           slugname[os.path.basename(f)[:-5]]=name
-           m=re.search(r'<th>ジャンル</th><td>(.*?)</td>',t,re.S)
-           if m:
-            for g in strip(m.group(1)).split('・'):gmap[g.strip()].append(os.path.basename(f)[:-5])
-          A('SHOPGENRES '+str({k:len(v) for k,v in gmap.items()}))
-          for kw in ['子供服','キッズ','ハイブランド','スニーカー']:
-           A(f'DATAKW {kw} {sum(1 for e in E if kw in e[3])} {[e[0] for e in E if kw in e[3]][:40]}')
-          for f in ['coordinate-kids.html','highbrand.html','highbrand-shops.html','genre/sneaker.html']:
-           t=rd(f);links=re.findall(r'(?:\.\./)?shop/([a-z0-9-]+)\.html',t)
-           A(f'PAGE {f} shoplinks={len(links)} uniq={len(set(links))} dup={[k for k,v in collections.Counter(links).items() if v>1]} title={strip((re.search(r"<title>(.*?)</title>",t,re.S) or [None,""])[1])}')
-           A(' SNIP '+strip(t)[strip(t).find('30店')-120:strip(t).find('30店')+200] if '30店' in strip(t) else strip(t)[strip(t).find('36店')-120:strip(t).find('36店')+200])
+           h=re.search(r'<h1>(.*?)</h1>',rd(f),re.S);n=html.unescape(strip(h.group(1))) if h else ''
+           slug=os.path.basename(f)[:-5];slug2name[slug]=n;name2slug.setdefault(n,[]).append(slug)
+          def slugfor(e):
+           c=name2slug.get(e[0],[])
+           return c[0] if c else None
+          CARD=re.compile(r'<article class="card"[^>]*>.*?</article>',re.S)
+          def cardhref(c):
+           m=re.search(r'href="([^"]+)"',c);return m.group(1) if m else ''
+          def cardname(c):
+           m=re.search(r'<h3><a href="[^"]+">(.*?)</a>',c,re.S);return html.unescape(strip(m.group(1))) if m else ''
+          def makecard(template,e,prefix):
+           slug=slugfor(e)
+           if not slug:return None
+           c=template
+           c=re.sub(r'href="[^"]*shop/[a-z0-9-]+\.html"',f'href="{prefix}shop/{slug}.html"',c,count=1)
+           c=re.sub(r'(<h3><a href="[^"]+">).*?(</a>)',lambda m:m.group(1)+html.escape(e[0])+m.group(2),c,count=1,flags=re.S)
+           c=re.sub(r'(<span class="area">).*?(</span>)',lambda m:m.group(1)+html.escape(e[1]+'・'+e[2])+m.group(2),c,count=1,flags=re.S)
+           c=re.sub(r'(<p>).*?(</p>)',lambda m:m.group(1)+html.escape(e[3][:140])+m.group(2),c,count=1,flags=re.S)
+           return c
+          def dedup(t,label):
+           seen=set();removed=[]
+           def rep(m):
+            h=cardhref(m.group(0))
+            if h in seen:removed.append(h);return ''
+            seen.add(h);return m.group(0)
+           t2=CARD.sub(rep,t)
+           if removed:A(f'DUPCARD {label} removed={removed}')
+           return t2
+          def addcards(f,candidates,prefix,target=None):
+           t=dedup(rd(f),f);cards=CARD.findall(t)
+           if not cards:return t,0
+           names={cardname(c) for c in cards};hrefs={cardhref(c) for c in cards};added=[]
+           for e in candidates:
+            if target and len(cards)+len(added)>=target:break
+            if e[0] in names:continue
+            c=makecard(cards[-1],e,prefix)
+            if not c or cardhref(c) in hrefs:continue
+            added.append(c);names.add(e[0]);hrefs.add(cardhref(c))
+           if added:
+            idx=t.rfind('</article>')+len('</article>');t=t[:idx]+'\n'+'\n'.join(added)+t[idx:]
+            A(f'ADDCARD {f} +{len(added)} {[cardname(c) for c in added]}')
+           return t,len(added)
+          # prefecture pages
+          prefmap={'aichi':'愛知県','akita':'秋田県','aomori':'青森県','chiba':'千葉県','ehime':'愛媛県','fukui':'福井県','fukuoka':'福岡県','fukushima':'福島県','gifu':'岐阜県','gunma':'群馬県','hiroshima':'広島県','hokkaido':'北海道','hyogo':'兵庫県','ibaraki':'茨城県','ishikawa':'石川県','iwate':'岩手県','kagawa':'香川県','kagoshima':'鹿児島県','kanagawa':'神奈川県','kochi':'高知県','kumamoto':'熊本県','kyoto':'京都府','mie':'三重県','miyagi':'宮城県','miyazaki':'宮崎県','nagano':'長野県','nagasaki':'長崎県','nara':'奈良県','niigata':'新潟県','oita':'大分県','okayama':'岡山県','okinawa':'沖縄県','osaka':'大阪府','saga':'佐賀県','saitama':'埼玉県','shiga':'滋賀県','shimane':'島根県','shizuoka':'静岡県','tochigi':'栃木県','tokushima':'徳島県','tokyo':'東京都','tottori':'鳥取県','toyama':'富山県','wakayama':'和歌山県','yamagata':'山形県','yamaguchi':'山口県','yamanashi':'山梨県'}
+          for slug,pref in prefmap.items():
+           f=slug+'.html';t=rd(f)
+           # remove cards of other-pref shops (saitama old-green-takasaki etc) if name in DATA with different pref
+           datanames={e[0]:e[1] for e in E}
+           def rep(m):
+            n=cardname(m.group(0))
+            if n in datanames and datanames[n]!=pref:A(f'WRONGPREF {f} remove {n}({datanames[n]})');return ''
+            return m.group(0)
+           wr(f,CARD.sub(rep,t))
+           t,_=addcards(f,[e for e in E if e[1]==pref],'')
+           n=len(CARD.findall(t));title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1])
+           A(f'PREF {pref} DATA={prefcount[pref]} cards={n} title={title[:60]}')
+           # fix title/h1 count: replace N店 in title and h1 with n
+           t=re.sub(r'(<title>[^<]*?)\d+店',lambda m:m.group(1)+str(n)+'店',t,count=1)
+           t=re.sub(r'(<h1>[^<]*?)\d+店',lambda m:m.group(1)+str(n)+'店',t,count=1)
+           wr(f,t)
+          # area pages: expected by title, candidates same pref (from breadcrumb/cards) + area label match
+          for f in sorted(glob.glob('area/*.html')):
+           t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1]);m=re.search(r'(\d+)店',title)
+           if not m:continue
+           target=int(m.group(1));cards=CARD.findall(t)
+           if len(cards)>=target:
+            t2=dedup(t,f)
+            if t2!=t:wr(f,t2)
+            continue
+           # pref: most common DATA pref of card names
+           datanames={e[0]:e for e in E};cp=[datanames[cardname(c)][1] for c in cards if cardname(c) in datanames]
+           pref=collections.Counter(cp).most_common(1)[0][0] if cp else None
+           label=re.sub(r'の古着屋.*','',title);label=re.sub(r'^.*?｜','',label)
+           cand=[e for e in E if e[1]==pref and (e[2] in label or label in e[2] or e[2] in title)]
+           cand+= [e for e in E if e[1]==pref and e not in cand]
+           t2,_=addcards(f,cand,'../',target=target);n=len(CARD.findall(t2))
+           A(f'AREA {f} title={target} cards {len(cards)}->{n} pref={pref} label={label}')
+           if n!=target:
+            t2=re.sub(r'(<title>[^<]*?)\d+店',lambda mm:mm.group(1)+str(n)+'店',t2,count=1)
+            t2=re.sub(r'(<h1>[^<]*?)\d+店',lambda mm:mm.group(1)+str(n)+'店',t2,count=1)
+           wr(f,t2)
+          # genre pages
+          genrekw={'amekaji':['アメカジ'],'brand':['ブランド'],'denim':['デニム'],'euro':['ヨーロッパ','ユーロ'],'ladies':['レディース'],'military':['ミリタリー'],'sneaker':['スニーカー'],'street':['ストリート'],'vintage':['ヴィンテージ']}
+          for g,kws in genrekw.items():
+           f=f'genre/{g}.html';t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1]);m=re.search(r'(\d+)店',title);target=int(m.group(1)) if m else 0
+           cand=[e for e in E if any(k in e[3] for k in kws)]
+           t2,_=addcards(f,cand,'../',target=target);n=len(CARD.findall(t2))
+           A(f'GENRE {g} title={target} cards={n} kwDATA={len(cand)}')
+           if n!=target:
+            t2=re.sub(r'(<title>[^<]*?)\d+店',lambda mm:mm.group(1)+str(n)+'店',t2,count=1)
+            t2=re.sub(r'(<h1>[^<]*?)\d+店',lambda mm:mm.group(1)+str(n)+'店',t2,count=1)
+           wr(f,t2)
+          # shops.html insert missing DATA entries
+          S=entries('shops.html');sk={(e[0],e[1],e[2]) for e in S};missing=[e for e in E if (e[0],e[1],e[2]) not in sk]
+          if missing:
+           t=rd('shops.html');pos=t.find('["')
+           ins=','.join(json.dumps(e,ensure_ascii=False) for e in missing)+','
+           t=t[:pos]+ins+t[pos:];wr('shops.html',t);A(f'SHOPS DATA {len(S)}->{len(entries("shops.html"))} inserted={len(missing)}')
+          # column recommend tables
+          for f in sorted(glob.glob('column/*.html')):
+           t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1]);h=re.search(r'(\d+)選',title)
+           if not h or 'yasui' in f:continue
+           N=int(h.group(1));td=re.findall(r'<td><a href="\.\./shop/([a-z0-9-]+)\.html">([^<]+)</a>',t)
+           if not td:continue
+           uniq={x[0] for x in td}
+           if len(uniq)>N:
+            phrase=title.split('｜')[0];newphrase=re.sub(r'\d+選',str(len(uniq))+'選',phrase)
+            for ff in [f,'column.html','links.html','zukan.html']:
+             tt=rd(ff)
+             if phrase in tt:wr(ff,tt.replace(phrase,newphrase))
+            t=rd(f);t=t.replace(f'おすすめ{N}店',f'おすすめ{len(uniq)}店').replace(f'{N}店厳選',f'{len(uniq)}店厳選')
+            wr(f,t);A(f'COLTITLE {f} {N}選->{len(uniq)}選 td={len(uniq)}');continue
+           if len(uniq)==N:continue
+           datanames={e[0]:e for e in E};cp=[datanames[html.unescape(n)][1] for s,n in td if html.unescape(n) in datanames]
+           pref=collections.Counter(cp).most_common(1)[0][0] if cp else None
+           rows=re.findall(r'<tr>.*?</tr>',t,re.S);row=[r for r in rows if '../shop/' in r]
+           if not row:continue
+           template=row[-1];added=[]
+           for e in [x for x in E if x[1]==pref]:
+            if len(uniq)+len(added)>=N:break
+            slug=slugfor(e)
+            if not slug or slug in uniq or e[0] in [html.unescape(n) for s,n in td]:continue
+            r=re.sub(r'href="\.\./shop/[a-z0-9-]+\.html"',f'href="../shop/{slug}.html"',template,count=1)
+            r=re.sub(r'(<td><a href="[^"]+">).*?(</a>)',lambda mm:mm.group(1)+html.escape(e[0])+mm.group(2),r,count=1,flags=re.S)
+            cells=re.findall(r'<td>.*?</td>',r,re.S)
+            if len(cells)>=3:
+             r=r.replace(cells[1],f'<td>{html.escape(e[2])}</td>',1)
+             r=r.replace(cells[2],f'<td>{html.escape(e[3][:80])}</td>',1)
+            added.append(r);uniq.add(slug)
+           if added:
+            idx=t.rfind('</tr>')
+            # insert before closing of table containing last shop row: use last shop row end
+            last=max(t.rfind(r) for r in row);end=last+len(row[-1]) if t[last:last+len(row[-1])]==row[-1] else idx
+            t=t[:end]+'\n'+'\n'.join(added)+t[end:];wr(f,t)
+           A(f'COLTABLE {f} N={N} td {len(td)}->{len(uniq)} added={len(added)} pref={pref}')
+          # column.html: add kichijoji card, fix desc numbers, category/region
           t=rd('column.html')
-          A('COLCAT '+str(collections.Counter(re.findall(r'data-category="([^"]*)"',t))))
-          A('COLREGION '+str(collections.Counter(re.findall(r'data-region="([^"]*)"',t))))
-          A('COLBUTTONS '+str(re.findall(r'<button[^>]*>([^<]*\(\d+\))</button>',t)))
-          A('STAMPJS '+rd('assets/column-stamp.js')[:1200])
-          for pat in ['224本','207本','221本','210本','212','主要エリア14','14ガイド','15エリア','エリア144']:
-           hits=[f for f in glob.glob('**/*.html',recursive=True)+glob.glob('assets/*') if pat in rd(f)]
-           A(f'PAT {pat} {hits[:30]}')
-          for f in ['zukan.html','links.html','index.html','data.html']:
-           t=rd(f);cl=set(re.findall(r'column/([a-z0-9-]+)\.html',t));al=set(re.findall(r'area/([a-z0-9-]+)\.html',t))
-           A(f'LINKS {f} columnuniq={len(cl)} areauniq={len(al)} title={strip((re.search(r"<title>(.*?)</title>",t,re.S) or [None,""])[1])[:120]}')
-          t=rd('index.html')
-          A('MECCA '+str([strip(x)[:160] for x in re.findall(r'<button[^>]*mecca-card[^>]*>(.*?)</button>',t,re.S)]))
-          sec=t[t.find('AREA GUIDE'):t.find('AREA GUIDE')+6000];A('AREAGUIDESEC links='+str(re.findall(r'href="([^"]+)"',sec))+' '+strip(sec)[:800])
-          sec=t[t.find('ENGLISH GUIDE'):t.find('ENGLISH GUIDE')+6000];A('ENSEC links='+str(re.findall(r'href="([^"]+)"',sec))+' '+strip(sec)[:500])
-          # hiroshima column table
-          t=rd('column/hiroshima-recommend.html');A('HIRO td='+str(re.findall(r'<td><a href="\.\./shop/([a-z0-9-]+)\.html">([^<]+)</a>',t)))
-          A('HIRO h2='+str(re.findall(r'<h2[^>]*>(.*?)</h2>',t,re.S)))
-          # sitemap
-          t=rd('sitemap.xml');locs=re.findall(r'<loc>https://furugiya-db.com/([^<]*)</loc>',t)
-          A(f'SITEMAP n={len(locs)} dup={[k for k,v in collections.Counter(locs).items() if v>1]} kichijoji={[x for x in locs if "kichijoji" in x]}')
-          for d in ['shop','column','area','genre','en']:
-           files={d+'/'+os.path.basename(x) for x in glob.glob(d+'/*.html')};A(f'SITEMAP {d} files={len(files)} missing={sorted(files-set(locs))[:20]}')
-          open('audit3.txt','w',encoding='utf-8').write('\n'.join(O))
-          print(len(O))
+          if 'column/kichijoji-recommend.html' not in t or 'data-category' not in t.split('column/kichijoji-recommend.html')[0][-200:]:
+           arts=CARD.findall(t);template=None
+           for c in arts:
+            if 'shinjuku-recommend' in c or 'asagaya' in c:template=c;break
+           template=template or arts[0]
+           card=template
+           card=re.sub(r'data-category="[^"]*"','data-category="エリアガイド"',card)
+           if 'data-region' in card:card=re.sub(r'data-region="[^"]*"','data-region="関東"',card)
+           else:card=card.replace('data-category="エリアガイド"','data-category="エリアガイド" data-region="関東"')
+           card=re.sub(r'href="column/[a-z0-9-]+\.html"','href="column/kichijoji-recommend.html"',card)
+           card=re.sub(r'(<h3><a href="[^"]+">).*?(</a>)',r'\g<1>吉祥寺の古着屋18選\g<2>',card,count=1,flags=re.S)
+           card=re.sub(r'(<p>).*?(</p>)',r'\g<1>吉祥寺の古着屋を18店厳選。初心者の1軒目と目的別に巡るエリアガイド。\g<2>',card,count=1,flags=re.S)
+           first=t.find('<article class="card"');t=t[:first]+card+'\n'+t[first:]
+           A('COLCARD kichijoji added')
+          # fix card desc 厳選 numbers to title N
+          def fixdesc(m):
+           c=m.group(0);hm=re.search(r'(\d+)選',strip(c))
+           if hm:c=re.sub(r'\d+店(厳選|を厳選)',hm.group(1)+r'店\1',c)
+           return c
+          t=CARD.sub(fixdesc,t)
+          # assign data-region to area cards missing it, by pref mentioned in column file
+          regionmap={}
+          for p in prefs:
+           regionmap[p]='北海道・東北' if p in prefs[:7] else '関東' if p in prefs[7:14] else '中部' if p in prefs[14:24] else '近畿' if p in prefs[24:30] else '中国・四国' if p in prefs[30:39] else '九州・沖縄'
+          def addregion(m):
+           c=m.group(0)
+           if 'data-category="エリアガイド"' in c and 'data-region' not in c:
+            href=cardhref(c);slug=href.split('/')[-1].replace('.html','');ct=rd(f'column/{slug}.html')
+            found=[p for p in prefs if p in ct]
+            if found:c=c.replace('data-category="エリアガイド"',f'data-category="エリアガイド" data-region="{regionmap[found[0]]}"')
+           return c
+          t=CARD.sub(addregion,t)
+          cats=collections.Counter(re.findall(r'data-category="([^"]*)"',t));regs=collections.Counter(re.findall(r'data-region="([^"]*)"',t))
+          A(f'COLCAT after {dict(cats)} sum={sum(cats.values())} REGION {dict(regs)} sum={sum(regs.values())}')
+          for name,n in list(cats.items())+list(regs.items()):
+           t=re.sub(re.escape(name)+r'\s*\(\d+\)',f'{name} ({n})',t)
+           t=re.sub(re.escape(name)+r'（\d+）',f'{name}（{n}）',t)
+          wr('column.html',t)
+          # global number replacements
+          files=glob.glob('*.html')+glob.glob('area/*.html')+glob.glob('genre/*.html')+glob.glob('column/*.html')+glob.glob('en/*.html')+glob.glob('shop/*.html')+glob.glob('assets/*.js')+['README.md','sitemap.xml']
+          for f in files:
+           t=rd(f);o=t
+           t=t.replace('1,719','1,718').replace('1719店舗','1718店舗').replace('1719店','1718店')
+           t=t.replace('エリア144','エリア145').replace('144エリア','145エリア')
+           t=t.replace('全224本','全355本').replace('224本','355本')
+           t=re.sub(r'(全国|全)1,660店舗',r'\g<1>1,718店舗',t);t=t.replace('1,668店舗','1,718店舗').replace('1668店舗','1718店舗')
+           if t!=o:wr(f,t)
+          A('GLOBAL 1719->1718, エリア144->145, 224本->355本')
+          # zukan 221->210 (linked columns), links column total + add missing links
+          t=rd('zukan.html');n=len(set(re.findall(r'column/([a-z0-9-]+)\.html',t)))
+          wr('zukan.html',t.replace('221本',f'{n}本'));A(f'ZUKAN 221本->{n}本')
+          t=rd('links.html')
+          if 'area/tokyo-kichijoji.html' not in t:
+           m=re.search(r'<a href="area/tokyo-shinjuku\.html">[^<]*</a>',t)
+           if m:t=t[:m.end()]+' <a href="area/tokyo-kichijoji.html">吉祥寺</a>'+t[m.end():]
+          colfiles=sorted(os.path.basename(x)[:-5] for x in glob.glob('column/*.html'))
+          linked=set(re.findall(r'column/([a-z0-9-]+)\.html',t));missing=[c for c in colfiles if c not in linked]
+          if missing:
+           items=' '.join(f'<a href="column/{c}.html">{html.escape(strip((re.search(r"<title>(.*?)</title>",rd("column/"+c+".html"),re.S) or [None,c])[1]).split("｜")[0])}</a>' for c in missing)
+           t=t.replace('</main>',f'<section><h2>コラム全355本（追加分）</h2><p>{items}</p></section></main>',1) if '</main>' in t else t+items
+          t=re.sub(r'コラム一覧（全\d+本）','コラム一覧（全355本）',t);t=re.sub(r'コラム全\d+本','コラム全355本',t)
+          wr('links.html',t);A(f'LINKS area144->145 column linked {len(linked)}->{len(set(re.findall(r"column/([a-z0-9-]+)\\.html",rd("links.html"))))} added={len(missing)}')
+          # stamp slugs expand to all columns
+          f='assets/column-stamp.js';t=rd(f);m=re.search(r'var SLUGS=\[(.*?)\];',t,re.S)
+          if m:
+           old=re.findall(r'"([^"]+)"',m.group(1));new=sorted(set(old)|set(colfiles))
+           t=t[:m.start()]+'var SLUGS=['+', '.join(json.dumps(x) for x in new)+'];'+t[m.end():];wr(f,t);A(f'STAMP {len(old)}->{len(new)}')
+          # index mecca/guide counts + Kyoto label
+          t=rd('index.html');mecca=re.findall(r'<button[^>]*mecca-card[^>]*>(.*?)</button>',t,re.S)
+          A(f'MECCA {len(mecca)} {[strip(x) for x in mecca]}')
+          t=t.replace('主要エリア14ガイド',f'主要エリア{len(mecca)}ガイド').replace('14ガイド',f'{len(mecca)}ガイド')
+          t=t.replace('京都の古着屋（6店）','京都の古着屋（12店）').replace('京都（6店）','京都（12店）')
+          wr('index.html',t)
+          # sitemap dedup
+          t=rd('sitemap.xml');seen=set();removed=[]
+          def srep(m):
+           loc=re.search(r'<loc>([^<]+)</loc>',m.group(0))
+           if loc and loc.group(1) in seen:removed.append(loc.group(1));return ''
+           if loc:seen.add(loc.group(1))
+           return m.group(0)
+          t=re.sub(r'<url>.*?</url>',srep,t,flags=re.S);wr('sitemap.xml',t);A(f'SITEMAP dup removed={removed}')
+          # verify
+          t=rd('column.html');A(f'VERIFY columnCards={len(CARD.findall(t))} columnFiles={len(colfiles)}')
+          for f in ['coordinate-kids.html','highbrand-shops.html','genre/sneaker.html']:
+           links=re.findall(r'shop/([a-z0-9-]+)\.html',rd(f));A(f'VERIFY {f} uniqShopLinks={len(set(links))}')
+          dupfiles=[]
+          for f in glob.glob('*.html')+glob.glob('area/*.html')+glob.glob('genre/*.html'):
+           hs=[cardhref(c) for c in CARD.findall(rd(f))];d=[k for k,v in collections.Counter(hs).items() if v>1]
+           if d:dupfiles.append((f,d))
+          A(f'VERIFY dupCards={dupfiles}')
+          for a in ['audit-counts.txt','audit2.txt','audit3.txt']:
+           if os.path.exists(a):os.remove(a)
+          wr('fix-report.txt','\n'.join(R))
+          print('\n'.join(R))
           PY
       - name: Commit
         run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '数字整合性 追加監査'
+          git diff --cached --quiet || git commit -m '数字整合性 修正（1718店舗・コラム355本・カード補完）'
           git push
