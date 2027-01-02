@@ -1,0 +1,96 @@
+name: hours-audit3-20270102
+on:
+  push:
+    paths: ['.github/workflows/hours-audit3-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: deep audit official hours
+        run: |
+          python3 - <<'PY'
+          import re,glob,html,urllib.request,urllib.parse,concurrent.futures,collections
+          def strip(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S|re.I)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          TIME=re.compile(r'\d{1,2}[:：時]\d{0,2}\s*[〜~～\-–—]\s*\d{1,2}[:：時]')
+          shops=[]
+          for f in sorted(glob.glob('shop/*.html')):
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              fields={strip(a):strip(b) for a,b in re.findall(r'<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>',s,flags=re.S)}
+              h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,flags=re.S)
+              cut=len(s)
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  m=re.search(pat,s)
+                  if m: cut=min(cut,m.start())
+              paras=[strip(p) for p in re.findall(r'<p[^>]*>(.*?)</p>',s[:cut],flags=re.S) if strip(p)]
+              hour=''
+              for k,v in fields.items():
+                  if k.strip()=='営業時間': hour=v
+              ext=[]
+              for u in re.findall(r'href=["\'](https?://[^"\' ]+)',s):
+                  if any(x in u for x in ['furugiya-db.com','google.','maps','twitter.com','x.com/share','line.me','facebook.com/sharer','github']): continue
+                  if u not in ext: ext.append(u)
+              shops.append(dict(f=f,name=strip(h1.group(1)) if h1 else '',fields=fields,paras=paras,hour=hour,ext=ext,has=bool(TIME.search(hour+' '+' '.join(paras)))))
+          miss=[x for x in shops if not x['has']]
+          def get(u):
+              req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+              with urllib.request.urlopen(req,timeout=8) as r:
+                  return r.geturl(),r.read(500000).decode('utf-8','ignore')
+          def snips(t):
+              out=[]
+              for m in TIME.finditer(t):
+                  sn=t[max(0,m.start()-90):m.start()+130]
+                  if re.search(r'営業|定休|OPEN|Open|open|平日|土日|祝日|曜日|close|Close|CLOSE',sn) and sn not in out: out.append(sn)
+                  if len(out)>=4: break
+              return out
+          def crawl(u):
+              res=[]
+              try:
+                  final,data=get(u); res.append((final,snips(strip(data))))
+                  links=[]
+                  for href,txt in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',data,flags=re.S|re.I):
+                      lab=strip(txt)+' '+href
+                      if re.search(r'about|shop|access|company|contact|info|店舗|アクセス|会社|概要|お問い合わせ|特商|law',lab,re.I):
+                          full=urllib.parse.urljoin(final,html.unescape(href))
+                          if urllib.parse.urlparse(full).netloc==urllib.parse.urlparse(final).netloc and full not in links: links.append(full)
+                  for l in links[:5]:
+                      try:
+                          f2,d2=get(l); ss=snips(strip(d2))
+                          if ss: res.append((f2,ss))
+                      except Exception: pass
+              except Exception as e:
+                  res.append((u,[f'ERR {type(e).__name__}']))
+              return u,res
+          urls=sorted(set(u for x in miss for u in x['ext'] if 'instagram.com' not in u))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
+              fetched=dict(ex.map(crawl,urls))
+          act=[]
+          for x in miss:
+              hits=[]
+              for u in x['ext']:
+                  for final,ss in fetched.get(u,[]):
+                      for sn in ss:
+                          if not sn.startswith('ERR'): hits.append((final,sn))
+              if hits: act.append((x,hits))
+          head=f"SHOPS total={len(shops)} miss_time={len(miss)} no_hourfield={sum(not x['hour'] for x in miss)} unconfirmed_field={sum('確認でき' in x['hour'] or '要確認' in x['hour'] for x in miss)} official_urls={len(urls)} actionable={len(act)}"
+          ls=[head]
+          for x,hits in act:
+              ls.append(f"\nA {x['f']} {x['name']} FIELDS="+' | '.join(f"{k}={v}" for k,v in x['fields'].items()))
+              for final,sn in hits[:5]: ls.append(f"HIT {final} :: {sn}")
+          open('hours-actionable.txt','w',encoding='utf-8').write('\n'.join(ls)+'\n')
+          ls2=[head]
+          for i,x in enumerate(miss): ls2.append(f"M{i} {x['f']} {x['name']} HOUR={x['hour']} EXT={' , '.join(x['ext'][:3])}")
+          open('hours-miss-list.txt','w',encoding='utf-8').write('\n'.join(ls2)+'\n')
+          print(head)
+          PY
+      - name: commit reports
+        run: |
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add hours-actionable.txt hours-miss-list.txt
+          git diff --cached --quiet || git commit -m '営業時間欠落の公式深掘り監査 2027-01-02'
+          git push
