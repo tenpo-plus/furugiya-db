@@ -1,0 +1,41 @@
+name: fix-kichijoji-text2-20270102
+on: {push: {paths: ['.github/workflows/fix-kichijoji-text2-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,html
+          from collections import Counter
+          rd=lambda f:open(f,encoding='utf-8').read();wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          clean=lambda s:html.unescape(re.sub(r'<[^>]+>','',s)).strip()
+          T={
+          'shop/dracaena-kichijoji.html':('南町1-15-7重川ビル1階で、アメリカヴィンテージのセレクトで知られるdracaena吉祥寺本店。','ダイヤ街のNORTH店と本店を比べると、同じ系列でも売り場の空気の違いが見えてきます。本店ではアメリカヴィンテージを軸に、年代や状態をじっくり見比べたい日に時間を割くのがおすすめです。','営業時間と定休日は情報源で分かれるため、Instagram @dracaena_kichijoji の最新投稿で当日の案内を確かめてから向かいましょう。'),
+          'shop/new-york-joe-exchange-kichijoji.html':('南町1-15-14で、手頃な価格帯の古着が幅広く揃うNEW YORK JOE EXCHANGE吉祥寺店。','交換システムで知られる系列らしく、買うだけでなく手持ちの服を持ち込む相談も含めて使える店です。吉祥寺巡りの途中で、価格帯の基準を掴む一軒としても重宝します。','営業は12時から20時と案内されています。交換や買取を考えている場合は、受付の条件を公式案内で先に読んでおくと店頭で迷いません。'),
+          }
+          for f,(op,p3,p4) in T.items():
+           t=rd(f)
+           t=re.sub(r'(<p>)[^<]*?は東京都・吉祥寺エリアの古着屋です。',r'\g<1>'+op,t,count=1)
+           t=re.sub(r'<p>営業時間・定休日などは変更される場合があるため、.*?</p>',f'<p>{p3}</p><p>{p4}</p>',t,count=1,flags=re.S)
+           wr(f,t);print('rewrote',f)
+          area=rd('area/tokyo-kichijoji.html');files=[]
+          for h in re.findall(r'href="(?:\.\./)?(shop/[^"]+\.html)"',area):
+           if h not in files:files.append(h)
+          c=Counter();where={}
+          for f in files:
+           m=re.search(r'について</h2>(.*?)<h2[^>]*>店舗情報',rd(f),re.S)
+           for p in re.findall(r'<p>(.*?)</p>',m.group(1),re.S) if m else []:
+            for s in clean(p).split('。'):
+             s=s.strip()
+             if len(s)>=15:c[s]+=1;where.setdefault(s,[]).append(f)
+          rep=[f'files={len(files)}','repeated>=2:']+[f'{n}x {s} :: {where[s]}' for s,n in c.most_common() if n>=2]
+          wr('kichijoji-text-report2.txt',chr(10).join(rep));print(chr(10).join(rep))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '吉祥寺残り2店の定型文書き換え 2027-01-02'
+          git pull --rebase origin main || true;git push
