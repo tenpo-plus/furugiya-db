@@ -1,0 +1,31 @@
+BEFORE shops=1745 lt250=223 rate20=241 rate40=19 selected=25
+OK shop/chop-noda.html chars 175->427 rate 0.30->0.12
+OK shop/cinco-puntos-okayama.html chars 175->412 rate 0.30->0.13
+OK shop/cozy-south-fuji.html chars 175->393 rate 0.30->0.13
+OK shop/easychic-koenji.html chars 175->413 rate 0.30->0.13
+OK shop/erotic-jiyugaoka.html chars 175->421 rate 0.30->0.13
+OK shop/fun-kokura.html chars 175->420 rate 0.30->0.13
+OK shop/gould-gotokuji.html chars 175->394 rate 0.30->0.13
+OK shop/jam-kyoto-sanjo.html chars 175->413 rate 0.30->0.13
+OK shop/kosanji-drop-yokkaichi.html chars 175->414 rate 0.30->0.13
+OK shop/meta-kyoto.html chars 175->394 rate 0.30->0.13
+OK shop/ner-joetsu.html chars 175->386 rate 0.30->0.14
+OK shop/ofton-nishiogikubo.html chars 175->380 rate 0.30->0.14
+OK shop/seedon-juso.html chars 175->405 rate 0.30->0.13
+OK shop/sunnydayz-imabari.html chars 175->407 rate 0.30->0.13
+OK shop/timeless-vault-kasukabe.html chars 175->403 rate 0.30->0.13
+OK shop/usagi-yamagata.html chars 175->410 rate 0.30->0.13
+OK shop/alright-akita.html chars 176->410 rate 0.30->0.13
+OK shop/becky-used-room.html chars 176->399 rate 0.30->0.13
+OK shop/branch-himeji.html chars 176->417 rate 0.30->0.13
+OK shop/cabaret-okazaki.html chars 176->400 rate 0.30->0.13
+OK shop/chapels-kurobe.html chars 176->387 rate 0.30->0.14
+OK shop/eat-gifu.html chars 176->398 rate 0.30->0.13
+OK shop/famo-johnsontown.html chars 176->411 rate 0.30->0.13
+OK shop/flow-matsumoto.html chars 176->390 rate 0.30->0.14
+OK shop/fukuuro-meidaimae.html chars 176->416 rate 0.30->0.13
+AFTER shops=1745 lt250=198 rate20=216 rate40=19 median=441
+REMAIN lt250_next=shop/glean-kisarazu.html:176, shop/gulim-isesaki.html:176, shop/hinome-ueda.html:176, shop/hipbone-slim-okayama.html:176, shop/kaede-chofu.html:176, shop/maison-de-vii-daikanyama.html:176, shop/neoteny-kuramae.html:176, shop/shushubell-sendai.html:176, shop/suzukino-inage.html:176, shop/tokyo-furugi-ogaki.html:176, shop/you-look-good-kyoto.html:176, shop/ama-fukuya-himeji.html:177, shop/clout-ashiya.html:177, shop/gleeful-kashiwa.html:177, shop/gracier-ekoda.html:177
+REMAIN rate_top=shop/glean-kisarazu.html:0.30:176, shop/gulim-isesaki.html:0.30:176, shop/hinome-ueda.html:0.30:176, shop/hipbone-slim-okayama.html:0.30:176, shop/kaede-chofu.html:0.30:176, shop/neoteny-kuramae.html:0.30:176, shop/shushubell-sendai.html:0.30:176, shop/suzukino-inage.html:0.30:176, shop/tokyo-furugi-ogaki.html:0.30:176, shop/you-look-good-kyoto.html:0.30:176, shop/ama-fukuya-himeji.html:0.30:177, shop/clout-ashiya.html:0.30:177, shop/gleeful-kashiwa.html:0.30:177, shop/gracier-ekoda.html:0.30:177, shop/junintoiro-takaoka.html:0.30:177
+SITEMAP total=2264 commits_today_incl_workflows=412 changed_html_today=1209 changed_in_sitemap=1127 updated_to_today=17 already_today=1110 reverted_false_today=0 final_today_lastmod=1127
+REVERTED 
