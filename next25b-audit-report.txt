@@ -1,0 +1,128 @@
+SHOPS total=1745 lt250=223 rate20=241 rate40=19 median=441 selected=25
+
+== 1 shop/chop-noda.html 古着屋Chop chars=175 rate=0.30
+FIELDS 店名=古着屋Chop | エリア=千葉県 野田 | 住所=千葉県野田市柏寺606-1 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式LINE | 地図=Googleマップで見る
+PARAS 古着屋Chopは千葉県・野田エリアの古着屋です。千葉県野田市柏寺606-1にある古着屋チョップ。古着や靴、バッグ、服飾小物、雑貨などを買取・販売し、駐車場もあります。公式LINEの営業時間は11時から19時で、定休日は公式情報でご確認ください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://page.line.me/klk0221l https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%A4%E7%9D%80%E5%B1%8BChop%20%E5%8D%83%E8%91%89%E7%9C%8C%E9%87%8E%E7%94%B0%E5%B8%82%E6%9F%8F%E5%AF%BA606-1
+
+== 2 shop/cinco-puntos-okayama.html シンコ・プントス chars=175 rate=0.30
+FIELDS 店名=シンコ・プントス | エリア=岡山県 十日市 | 住所=岡山市北区十日市西町7-8 | 営業時間=12:00〜21:00 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS シンコ・プントスは岡山県・十日市エリアの古着屋です。アメリカから直接仕入れたスタンダードなアメカジとレザーシューズが主軸の古着店。岡山市北区十日市西町7-8、12:00〜21:00、定休日は公式情報でご確認ください。公式Instagramあり。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B7%E3%83%B3%E3%82%B3%E3%83%BB%E3%83%97%E3%83%B3%E3%83%88%E3%82%B9%20%E5%B2%A1%E5%B1%B1%E5%B8%82%E5%8C%97%E5%8C%BA%E5%8D%81%E6%97%A5%E5%B8%82%E8%A5%BF%E7%94%BA7-8 https://www.instagram.com/cincopuntos__okayama_/
+
+== 3 shop/cozy-south-fuji.html COZY SOUTH chars=175 rate=0.30
+FIELDS 店名=COZY SOUTH | エリア=静岡県 富士 | 住所=静岡県富士市富士町17-5 田中ビル1F | 営業時間=12:00〜19:00目安、不定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS COZY SOUTHは静岡県・富士エリアの古着屋です。静岡県富士市富士町17-5田中ビル1FのCOZY SOUTHは、アメリカで買い付けたヴィンテージ衣料や雑貨・家具を扱うCOZYの店舗。営業は12:00〜19:00目安、不定休とされています。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT http://used-cozy.sblo.jp/ https://www.google.com/maps/search/?api=1&amp;query=COZY%20SOUTH%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E5%AF%8C%E5%A3%AB%E5%B8%82%E5%AF%8C%E5%A3%AB%E7%94%BA17-5%20%E7%94%B0%E4%B8%AD%E3%83%93%E3%83%AB1F
+
+== 4 shop/easychic-koenji.html easychic chars=175 rate=0.30
+FIELDS 店名=easychic | エリア=東京都 高円寺 | 住所=東京都杉並区高円寺南4-11-1 メゾン寿106 | 営業時間=月〜金14:00〜21:00、土・日13:00〜20:00（公式情報で要確認） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS easychicは東京都・高円寺エリアの古着屋です。阿佐ヶ谷から高円寺南へ移転した古着屋で、アメリカを中心に海外で厳選した一点物を扱います。伝統衣装やレギュラー古着を取り入れやすいセレクトが特徴です。営業時間は公式Instagramで要確認です / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://easychic.thebase.in/ https://www.google.com/maps/search/?api=1&amp;query=easychic%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E9%AB%98%E5%86%86%E5%AF%BA%E5%8D%974-11-1%20%E3%83%A1%E3%82%BE%E3%83%B3%E5%AF%BF106
+
+== 5 shop/erotic-jiyugaoka.html EROTIC chars=175 rate=0.30
+FIELDS 店名=EROTIC | エリア=東京都 自由が丘 | 住所=世田谷区奥沢5-40-12 南国ビル1F | 営業時間=14:00–21:00 | 公式SNS・サイト=Instagram @erotic_jiyugaoka | 地図=Googleマップで見る
+PARAS EROTICは東京都・自由が丘エリアの古着屋です。ヨーロッパ買い付けのアーカイブ古着とドメスティック新作を扱う店。世田谷区奥沢5-40-12 南国ビル1F、14:00–21:00、不定休、Instagramは@erotic_jiyugaoka。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&query=EROTIC%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E5%A5%A5%E6%B2%A25-40-12%20%E5%8D%97%E5%9B%BD%E3%83%93%E3%83%AB1F https://www.instagram.com/erotic_jiyugaoka/
+
+== 6 shop/fun-kokura.html FUN chars=175 rate=0.30
+FIELDS 店名=FUN | エリア=福岡県 北九州市小倉北区京町 | 住所=北九州市小倉北区京町1丁目6-1 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS FUNは福岡県・北九州市小倉北区京町エリアの古着屋です。小倉北区京町の古着屋。アメリカで買い付けたヴィンテージ古着やアンティーク雑貨、インポート品、子ども服を扱い、メンズ・レディースともに展開。STANDARD CALIFORNIAも取り扱う。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&amp;query=FUN%20%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%B8%82%E5%B0%8F%E5%80%89%E5%8C%97%E5%8C%BA%E4%BA%AC%E7%94%BA1%E4%B8%81%E7%9B%AE6-1 https://www.instagram.com/fun_kokura
+
+== 7 shop/gould-gotokuji.html Gould chars=175 rate=0.30
+FIELDS 店名=Gould | エリア=東京都 豪徳寺 | 住所=世田谷区豪徳寺1-35-3 | 営業時間=13:00〜20:00 | 公式SNS・サイト=Instagram @gould.gotokuji | 地図=Googleマップで見る
+PARAS Gouldは東京都・豪徳寺エリアの古着屋です。店主が年3〜4回米国で買い付ける、70年代ヒッピーから90年代まで幅広い店。住所：世田谷区豪徳寺1-35-3、13:00〜20:00、定休日要確認、Instagram @gould.gotokuji / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&query=Gould%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E8%B1%AA%E5%BE%B3%E5%AF%BA1-35-3 https://www.instagram.com/gould.gotokuji/
+
+== 8 shop/jam-kyoto-sanjo.html 古着屋 JAM 京都店 chars=175 rate=0.30
+FIELDS 店名=古着屋 JAM 京都店 | エリア=京都府 河原町(三条・四条) | 住所=京都市中京区弁慶石町51 RYODEN京都ビル2階 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS 古着屋 JAM 京都店は京都府・河原町(三条・四条)エリアの古着屋です。京都・三条にある古着屋JAM VINTAGE&SELECT京都三条店。公式説明ではインポート古着＆アンティーク雑貨専門店とされ、河原町エリアで古着を探す際の大型候補になる。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://jamtrading.jp/f/shop-list/shop-06 https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%A4%E7%9D%80%E5%B1%8B%20JAM%20%E4%BA%AC%E9%83%BD%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%BC%81%E6%85%B6%E7%9F%B3%E7%94%BA51%20RYODEN%E4%BA%AC%E9%83%BD%E3%83%93%E3%83%AB2%E9%9A%8E
+
+== 9 shop/kosanji-drop-yokkaichi.html kosanji.drop chars=175 rate=0.30
+FIELDS 店名=kosanji.drop | エリア=三重県 四日市市赤堀 | 住所=三重県四日市市赤堀1-9-7 | 営業時間=金・土・日・月13:00〜17:00／火・水・木曜定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS kosanji.dropは三重県・四日市市赤堀エリアの古着屋です。四日市市赤堀でコーヒーと古着を楽しめる店で、メンズ中心の古着と自家焙煎コーヒーを扱う。金曜から月曜の13時から17時営業と案内され、臨時休業は公式Instagramで確認したい。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&amp;query=kosanji.drop%20%E4%B8%89%E9%87%8D%E7%9C%8C%E5%9B%9B%E6%97%A5%E5%B8%82%E5%B8%82%E8%B5%A4%E5%A0%801-9-7 https://www.instagram.com/kosanji_drop/
+
+== 10 shop/meta-kyoto.html META chars=175 rate=0.30
+FIELDS 店名=META | エリア=京都府 二条 | 住所=京都市中京区麩屋町通二条下ル尾張町225 第二ふや町ビル301 | 営業時間=14:00〜21:00 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS METAは京都府・二条エリアの古着屋です。京都市中京区麩屋町通二条下ル尾張町225・第二ふや町ビル301のUsed＆Select店。METAPHYSICAをはじめ国内外ブランドの古着・セレクトを扱い、公式案内では14:00〜21:00営業です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT http://meta.main.jp/blog/blog-1233/ https://www.google.com/maps/search/?api=1&amp;query=META%20%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E9%BA%A9%E5%B1%8B%E7%94%BA%E9%80%9A%E4%BA%8C%E6%9D%A1%E4%B8%8B%E3%83%AB%E5%B0%BE%E5%BC%B5%E7%94%BA225%20%E7%AC%AC%E4%BA%8C%E3%81%B5%E3%82%84%E7%94%BA%E3%83%93%E3%83%AB301
+
+== 11 shop/ner-joetsu.html NER 上越店 chars=175 rate=0.30
+FIELDS 店名=NER 上越店 | エリア=新潟県 上越 | 住所=新潟県上越市本町2-1-10 1F | 営業時間=13:00〜19:00、水・木曜定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS NER 上越店は新潟県・上越エリアの古着屋です。上越市本町2-1-10 1F。高田・本町通りの町家で、アメリカで買い付けたデザイン古着を中心に扱う。営業時間は13:00〜19:00、水・木曜定休。帽子やアクセサリーも並ぶ、男女向けの古着店です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://ner.thebase.in/ https://www.google.com/maps/search/?api=1&amp;query=NER%20%E4%B8%8A%E8%B6%8A%E5%BA%97%20%E6%96%B0%E6%BD%9F%E7%9C%8C%E4%B8%8A%E8%B6%8A%E5%B8%82%E6%9C%AC%E7%94%BA2-1-10%201F
+
+== 12 shop/ofton-nishiogikubo.html オフトン chars=175 rate=0.30
+FIELDS 店名=オフトン | エリア=東京都 西荻窪 | 住所=杉並区西荻北2-1-3 シャトルマンション301 | 営業時間=13:00–18:00 | 公式SNS・サイト=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS オフトンは東京都・西荻窪エリアの古着屋です。2026年にリニューアルしたレディース古着店。杉並区西荻北2-1-3 シャトルマンション301、13:00–18:00、定休日・公式SNSは公式情報でご確認ください。来店前に最新情報の確認がおすすめ。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%95%E3%83%88%E3%83%B3%20%E6%9D%89%E4%B8%A6%E5%8C%BA%E8%A5%BF%E8%8D%BB%E5%8C%972-1-3%20%E3%82%B7%E3%83%A3%E3%83%88%E3%83%AB%E3%83%9E%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3301
+
+== 13 shop/seedon-juso.html SEEDON chars=175 rate=0.30
+FIELDS 店名=SEEDON | エリア=大阪府 十三 | 住所=大阪市淀川区十三本町2-2-16エスパシオン十三ビル702 | 営業時間=公式情報でご確認ください | 公式SNS・サイト=公式情報でご確認ください | 地図=Googleマップで見る
+PARAS SEEDONは大阪府・十三エリアの古着屋です。アポイント制のセレクト古着屋で、ファイヤーマンジャケットやカーゴパンツなど個性派が並ぶ。大阪市淀川区十三本町2-2-16エスパシオン十三ビル702、営業時間・定休日・SNS要確認。公式BASEあり。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&query=SEEDON%20%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B7%80%E5%B7%9D%E5%8C%BA%E5%8D%81%E4%B8%89%E6%9C%AC%E7%94%BA2-2-16%E3%82%A8%E3%82%B9%E3%83%91%E3%82%B7%E3%82%AA%E3%83%B3%E5%8D%81%E4%B8%89%E3%83%93%E3%83%AB702
+
+== 14 shop/sunnydayz-imabari.html Sunnydayz chars=175 rate=0.30
+FIELDS 店名=Sunnydayz | エリア=愛媛県 今治 | 住所=愛媛県今治市常盤町4丁目5-4 1FC | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS Sunnydayzは愛媛県・今治エリアの古着屋です。今治市常盤町の古着と雑貨の店で、1970〜90年代のシャツやジャケット、スウェットなどの入荷紹介が中心。年代物のカジュアルアイテムを探す今治エリアの候補で、営業日時は公式情報でご確認ください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&amp;query=Sunnydayz%20%E6%84%9B%E5%AA%9B%E7%9C%8C%E4%BB%8A%E6%B2%BB%E5%B8%82%E5%B8%B8%E7%9B%A4%E7%94%BA4%E4%B8%81%E7%9B%AE5-4%201FC https://www.instagram.com/sunny_dayz_vintage/
+
+== 15 shop/timeless-vault-kasukabe.html TiMeless VAULT chars=175 rate=0.30
+FIELDS 店名=TiMeless VAULT | エリア=埼玉県 春日部 | 住所=春日部市大場870-1 瀬尾ビル1F | 営業時間=月〜金15:30〜20:00、土日13:00〜20:00、不定休・完全予約制 | 公式SNS・サイト=公式オンラインストア | 地図=Googleマップで見る
+PARAS TiMeless VAULTは埼玉県・春日部エリアの古着屋です。春日部市大場にある完全予約制の古着店で、ヴィンテージバンドTシャツを中心に扱います。平日は15時30分から20時、土日は13時から20時まで営業します。来店には事前予約が必要です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://shop.timeless-vault.jp/ https://www.google.com/maps/search/?api=1&amp;query=TiMeless%20VAULT%20%E6%98%A5%E6%97%A5%E9%83%A8%E5%B8%82%E5%A4%A7%E5%A0%B4870-1%20%E7%80%AC%E5%B0%BE%E3%83%93%E3%83%AB1F
+
+== 16 shop/usagi-yamagata.html USAGI chars=175 rate=0.30
+FIELDS 店名=USAGI | エリア=山形県 山形 | 住所=山形県山形市薬師町1-9-5 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS USAGIは山形県・山形エリアの古着屋です。山形市薬師町に2026年12月に開いた新しい古着屋。1940年代のヴィンテージからハイブランドのアーカイブまでを扱い、タイなどでの買い付け品も並ぶ。キャッシュレス決済のみのため支払い方法に注意したい。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&amp;query=USAGI%20%E5%B1%B1%E5%BD%A2%E7%9C%8C%E5%B1%B1%E5%BD%A2%E5%B8%82%E8%96%AC%E5%B8%AB%E7%94%BA1-9-5 https://www.instagram.com/usagi_used_yamagata/
+
+== 17 shop/alright-akita.html 古着屋Alright chars=176 rate=0.30
+FIELDS 店名=古着屋Alright | エリア=秋田県 秋田 | 住所=秋田市中通2-8-1 フォンテAKITA2F | 営業時間=施設営業9:30〜20:00（店舗単独は公式情報でご確認ください） | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS 古着屋Alrightは秋田県・秋田エリアの古着屋です。秋田駅直結フォンテAKITA内の手頃なアメリカ古着の店で、レギュラー中心。秋田市中通2-8-1フォンテAKITA2F、施設営業9:30〜20:00、定休日は施設準拠で要確認。公式LINEあり。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://page.line.me/jhq0363o https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%A4%E7%9D%80%E5%B1%8BAlright%20%E7%A7%8B%E7%94%B0%E5%B8%82%E4%B8%AD%E9%80%9A2-8-1%20%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86AKITA2F
+
+== 18 shop/becky-used-room.html Becky Used Room chars=176 rate=0.30
+FIELDS 店名=Becky Used Room | エリア=徳島県 美波 | 住所=徳島県海部郡美波町奥河内字寺前79-1 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS Becky Used Roomは徳島県・美波エリアの古着屋です。美波町奥河内にある、オーバーサイズのアメカジ古着約350着を扱う古着屋です。昼呑みBARも兼ねており、お酒を飲みながら古着を選べます。土日祝はイベント出店で臨時休業の場合があります。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&amp;query=Becky%20Used%20Room%20%E5%BE%B3%E5%B3%B6%E7%9C%8C%E6%B5%B7%E9%83%A8%E9%83%A1%E7%BE%8E%E6%B3%A2%E7%94%BA%E5%A5%A5%E6%B2%B3%E5%86%85%E5%AD%97%E5%AF%BA%E5%89%8D79-1 https://www.instagram.com/becky_used_room/
+
+== 19 shop/branch-himeji.html BRANCH chars=176 rate=0.30
+FIELDS 店名=BRANCH | エリア=兵庫県 姫路・紺屋町 | 住所=姫路市紺屋町92 | 営業時間=公式情報で確認してください | 公式SNS・サイト=Instagram @branch_himeji | 地図=Googleマップで見る
+PARAS BRANCHは兵庫県・姫路・紺屋町エリアの古着屋です。姫路・紺屋町にある2フロアの古着屋。1階はレディースセレクトと雑貨、2階はオーナーがアメリカで買い付けたUSED＆VINTAGEが並ぶ。通常営業は12:00〜19:00、定休日は公式で要確認。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&query=BRANCH%20%E5%A7%AB%E8%B7%AF%E5%B8%82%E7%B4%BA%E5%B1%8B%E7%94%BA92 https://www.instagram.com/branch_himeji/
+
+== 20 shop/cabaret-okazaki.html CABARET chars=176 rate=0.30
+FIELDS 店名=CABARET | エリア=愛知県 岡崎 | 住所=愛知県岡崎市康生通東2-45 | 営業時間=公式情報で確認してください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS CABARETは愛知県・岡崎エリアの古着屋です。岡崎市康生通東にある、2000年創業の老舗古着屋です。東岡崎駅から徒歩圏で、ヴィンテージからレギュラー古着まで幅広く扱います。営業日や時間は変更があるため、来店前に公式Instagramで要確認です / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&amp;query=CABARET%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%B2%A1%E5%B4%8E%E5%B8%82%E5%BA%B7%E7%94%9F%E9%80%9A%E6%9D%B12-45 https://www.instagram.com/cabaret_okazaki
+
+== 21 shop/chapels-kurobe.html CHAPELS chars=176 rate=0.30
+FIELDS 店名=CHAPELS | エリア=富山県 黒部 | 住所=富山県黒部市荻生13-3・1F | 営業時間=公式情報でご確認ください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS CHAPELSは富山県・黒部エリアの古着屋です。黒部市荻生の住宅地にある古着店で、ヨーロッパの古着を中心にメンズとレディースをセレクトしています。レザーバッグやメガネなどの服飾雑貨、アクセサリーも扱います。営業日時は公式SNSで確認してください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&amp;query=CHAPELS%20%E5%AF%8C%E5%B1%B1%E7%9C%8C%E9%BB%92%E9%83%A8%E5%B8%82%E8%8D%BB%E7%94%9F13-3%E3%83%BB1F https://www.instagram.com/chapels_jp/
+
+== 22 shop/eat-gifu.html eat chars=176 rate=0.30
+FIELDS 店名=eat | エリア=岐阜県 岐阜市八幡町 | 住所=岐阜県岐阜市八幡町8 ながらビル1F | 営業時間=公式情報でご確認ください | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS eatは岐阜県・岐阜市八幡町エリアの古着屋です。岐阜市八幡町のながらビル1階にある古着店で、西海岸で買い付けた1930年代から90年代のアメリカ古着を中心に扱います。シューズやキャップなどの小物も並びます。営業日時は公式SNSで確認してください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.eatshop.jp/ https://www.google.com/maps/search/?api=1&amp;query=eat%20%E5%B2%90%E9%98%9C%E7%9C%8C%E5%B2%90%E9%98%9C%E5%B8%82%E5%85%AB%E5%B9%A1%E7%94%BA8%20%E3%81%AA%E3%81%8C%E3%82%89%E3%83%93%E3%83%AB1F
+
+== 23 shop/famo-johnsontown.html FAMO chars=176 rate=0.30
+FIELDS 店名=FAMO | エリア=埼玉県 ジョンソンタウン | 住所=入間市東町1-1088-43（住所表記は公式Instagramで要確認） | 営業時間=10:30〜18:30、水曜・第1木曜休業（公式情報で要確認） | 公式SNS・サイト=公式Instagram @famo_iruma | 地図=Googleマップで見る
+PARAS FAMOは埼玉県・ジョンソンタウンエリアの古着屋です。入間市東町のジョンソンタウンにある、アメリカンカジュアルの古着と雑貨の店です。日本とアメリカで仕入れた古着やキャップ、靴、ステッカーなどを扱い、買取も行っています。水曜と第1木曜が休業日です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&amp;query=FAMO%20%E5%85%A5%E9%96%93%E5%B8%82%E6%9D%B1%E7%94%BA1-1088-43%EF%BC%88%E4%BD%8F%E6%89%80%E8%A1%A8%E8%A8%98%E3%81%AF%E5%85%AC%E5%BC%8FInstagram%E3%81%A7%E8%A6%81%E7%A2%BA%E8%AA%8D%EF%BC%89 https://www.instagram.com/famo_iruma/
+
+== 24 shop/flow-matsumoto.html FLOW. chars=176 rate=0.30
+FIELDS 店名=FLOW. | エリア=長野県 松本市大手 | 住所=長野県松本市大手3丁目4-13 | 営業時間=13:00〜19:00、木曜・金曜定休 | 公式SNS・サイト=公式サイト・SNS | 地図=Googleマップで見る
+PARAS FLOW.は長野県・松本市大手エリアの古着屋です。長野県松本市大手3-4-13のFLOW.は、80〜90年代の柄物やアニマル柄を中心に提案する古着店で、リメイクやオリジナルも扱う。営業は13:00〜19:00、木曜・金曜定休。駐車場はありません。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.flow-mn.com/ https://www.google.com/maps/search/?api=1&amp;query=FLOW.%20%E9%95%B7%E9%87%8E%E7%9C%8C%E6%9D%BE%E6%9C%AC%E5%B8%82%E5%A4%A7%E6%89%8B3%E4%B8%81%E7%9B%AE4-13
+
+== 25 shop/fukuuro-meidaimae.html フクウロ 明大前店 chars=176 rate=0.30
+FIELDS 店名=フクウロ 明大前店 | エリア=東京都 明大前 | 住所=世田谷区松原1-38-6 小野ビルNo.2 | 営業時間=11:00–20:00 | 公式SNS・サイト=Instagram @fukuuro.meidaimae | 地図=Googleマップで見る
+PARAS フクウロ 明大前店は東京都・明大前エリアの古着屋です。ハイブランド中心にブランド古着の買取・販売を行う店。世田谷区松原1-38-6 小野ビルNo.2、11:00–20:00、水・土曜定休、Instagramは@fukuuro.meidaimae。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+EXT https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%AF%E3%82%A6%E3%83%AD%20%E6%98%8E%E5%A4%A7%E5%89%8D%E5%BA%97%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E6%9D%BE%E5%8E%9F1-38-6%20%E5%B0%8F%E9%87%8E%E3%83%93%E3%83%ABNo.2 https://www.instagram.com/fukuuro.meidaimae/
+
+SITEMAP total=2264 today_lastmod=1110 commits_today=410 changed_html_today=1192 changed_in_sitemap=1110 changed_but_not_today=0 today_but_not_changed=0
