@@ -1,0 +1,39 @@
+name: enhance fix30 and audit 2027-01-02j
+on:
+  push:
+    paths: ['.github/workflows/enhance-fix30-20270102j.yml']
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          changed=[]
+          f='column/route-nakazakicho.html'; s=open(f,encoding='utf-8').read()
+          add='<h2>中崎町の路地をゆっくり回るコツ</h2><p>大阪・中崎町は、梅田の喧騒から少し離れた路地に小さな店が点在するエリアです。大通り沿いを歩くだけでは見落としやすいので、気になる店を地図に落としてから、路地を折り返すように回る計画が向いています。古い町家を改装した店も多く、入口の雰囲気と店内のジャンルが一致しないこともあるため、看板だけで判断せず一度入ってみる価値があります。</p><p>週末の午後はカフェや雑貨店も混み合うので、古着を中心に回るなら午前中から昼過ぎが動きやすい時間帯です。梅田へ戻る途中で大型店と比較できるのも中崎町の強みで、専門店で見つけた一点の価格感を確かめ直せます。営業日が限られる店もあるため、出発前に公式SNSで当日の案内を確認し、休みの店を順路から外しておくと無駄足を防げます。</p>'
+          if add[:30] not in s:
+              m=re.search(r'<h2[^>]*>\s*関連コラム',s)
+              assert m, 'no related heading'
+              s=s[:m.start()]+add+'\n'+s[m.start():]
+              s=re.sub(r'最終更新日：\d{4}年\d{1,2}月\d{1,2}日','最終更新日：2027年1月2日',s,count=1)
+              open(f,'w',encoding='utf-8').write(s); changed.append(f)
+          f='shop/gleeful-terracemall-matsudo.html'; s=open(f,encoding='utf-8').read()
+          ns=s.replace('12:00～20:00 (2027-01-02公式確認)','10:00～20:00 (2027-01-02公式確認)')
+          if ns!=s: open(f,'w',encoding='utf-8').write(ns); changed.append(f)
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          for f in changed:
+              url='https://furugiya-db.com/'+f
+              sm=re.sub(r'(<loc>'+re.escape(url)+r'</loc><lastmod>)[^<]+(</lastmod>)',r'\g<1>2027-01-02\g<2>',sm,count=1)
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          print('changed',changed)
+          y=open('.github/workflows/enhance-final-20270102e.yml',encoding='utf-8').read()
+          code=y.split("<<'PY'",1)[1].split('\n          PY',1)[0]
+          code='\n'.join(x[10:] if x.startswith('          ') else x for x in code.splitlines())
+          exec(code.replace('enhance-final-20270102e.txt','enhance-final3-20270102j.txt'))
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add column shop sitemap.xml enhance-final3-20270102j.txt; git commit -m 'fix nakazakicho and gleeful hours, audit 2027-01-02' || echo nochange; git push
