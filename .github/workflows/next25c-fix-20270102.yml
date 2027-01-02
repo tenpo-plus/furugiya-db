@@ -1,0 +1,26 @@
+name: next25c-fix-20270102
+on:
+  push:
+    paths: ['.github/workflows/next25c-fix-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix hinome wording
+        run: |
+          python3 - <<'PY'
+          f='shop/hinome-ueda.html'
+          s=open(f,encoding='utf-8').read()
+          s=s.replace('長野市ではなく上田市中央3-5-7','上田市中央3-5-7')
+          open(f,'w',encoding='utf-8').write(s)
+          PY
+      - name: commit
+        run: |
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add shop/hinome-ueda.html
+          git diff --cached --quiet || git commit -m 'ヒノメ文面を修正 2027-01-02'
+          git push
