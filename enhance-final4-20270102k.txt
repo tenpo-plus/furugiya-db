@@ -1,0 +1,51 @@
+COL total=363 lt1500=65 boiler30=10
+SHOP total=1745 boiler20=105 boiler40=0 hours_missing=152
+sitemap_today=1327
+COL_SHORTEST15
+column/osu-osusume.html c=1314 b=14.5
+column/spring-summer.html c=1314 b=0.0
+column/repair.html c=1315 b=0.0
+column/student-budget.html c=1316 b=0.0
+column/vintage-storage.html c=1320 b=0.0
+column/brands.html c=1327 b=0.0
+column/furugiya-map-guide.html c=1332 b=0.0
+column/amekaji.html c=1334 b=0.0
+column/brand-authenticity-check.html c=1334 b=9.9
+column/furugiya-chikaku.html c=1334 b=0.0
+column/sukajan.html c=1342 b=0.0
+column/route-kyoto.html c=1345 b=5.7
+column/sendai-recommend.html c=1346 b=5.6
+column/kyoto-recommend.html c=1349 b=10.3
+column/mens-furugi.html c=1351 b=0.0
+COL_BOILER_TOP15
+column/nagasaki-recommend.html c=1994 b=31.2
+column/sapporo-susukino-recommend.html c=1497 b=31.1
+column/osu-beginner.html c=1359 b=31.0
+column/shiga-ritto-recommend.html c=1588 b=31.0
+column/hokkaido-asahikawa-recommend.html c=1498 b=30.8
+column/yamaguchi-shimonoseki-recommend.html c=1524 b=30.8
+column/koenji-beginner.html c=1948 b=30.6
+column/fukuoka-imaizumi-recommend.html c=2084 b=30.5
+column/route-shimokitazawa.html c=1487 b=30.5
+column/nagoya-yabacho-recommend.html c=1526 b=30.4
+column/yamagata-sakata-recommend.html c=1577 b=29.8
+column/mie-suzuka-recommend.html c=1568 b=29.7
+column/miyagi-furukawa-recommend.html c=1422 b=29.6
+column/nagano-matsumoto-recommend.html c=2218 b=29.6
+column/saitama-kawaguchi-recommend.html c=1896 b=29.6
+SHOP_BOILER_TOP15
+shop/frank-kisarazu.html c=732 b=33.7
+shop/cof-yokote.html c=736 b=33.6
+shop/ragtag-shinjuku.html c=652 b=33.6
+shop/leon-shinjuku.html c=654 b=33.5
+shop/bup-daisen.html c=741 b=33.3
+shop/kindal-shinjuku.html c=660 b=33.2
+shop/trefacstyle-sagamiono.html c=766 b=33.2
+shop/2ndstreet-sagamihara-hikarigaoka.html c=769 b=33.0
+shop/komehyo-shinjuku.html c=664 b=33.0
+shop/kinji-sayama.html c=958 b=32.9
+shop/kinji-uriwari.html c=956 b=32.9
+shop/acidhouse-kitakami.html c=755 b=32.7
+shop/nope-motoyawata.html c=755 b=32.7
+shop/kinji-kishiwada.html c=968 b=32.5
+shop/furugiya107-akashi.html c=763 b=32.4
