@@ -11,123 +11,65 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Kichijoji Shinjuku add shops
+      - name: fix breadcrumb DATA footer
         run: |
           python3 - <<'PY'
-          import re,glob,os,json,urllib.parse
+          import re,glob,json
           def rd(p):
            try:return open(p,encoding='utf-8',errors='ignore').read()
            except Exception:return ''
           def wr(p,s):open(p,'w',encoding='utf-8').write(s)
-          def q(s):return urllib.parse.quote(s)
-          def S(slug,name,area,addr,short,hours,genres,desc,feat,url,label):return dict(slug=slug,name=name,area=area,addr=addr,short=short,hours=hours,genres=genres,desc=desc,feat=feat,url=url,label=label)
-          K='吉祥寺';J='新宿'
-          SHOPS=[
-          S('jam-kichijoji','古着屋JAM VINTAGE&SELECT 吉祥寺店',K,'東京都武蔵野市吉祥寺南町1-15-4 ANDO BLD.TRES 2F','吉祥寺南町1-15-4 ANDO BLD.TRES 2F','11:00〜20:00（12月31日・1月1日休み）',['アメカジ','ヴィンテージ'],'吉祥寺駅南口から徒歩約3分、2026年2月に開いたJAMの吉祥寺店。海外買付のグッドレギュラーからヴィンテージまで幅広く、初心者でもサイズや年代を見比べやすい大型店です。','公式店舗ページで住所・電話・営業時間を確認できるため、初めての吉祥寺巡りの起点にしやすい一軒です。定番のアメカジを軸に、少し変わった一点物も混ざるので、目的を決めずに歩く日にも向きます。','https://jamtrading.jp/f/shop-list/shop-53','公式店舗ページ'),
-          S('flamingo-kichijoji','FLAMINGO 吉祥寺店',K,'東京都武蔵野市吉祥寺南町1-17-9 メゾンブランカB棟2F','吉祥寺南町1-17-9 メゾンブランカB棟2F','平日12:00〜21:00／土日祝11:00〜21:00',['アメカジ','ユーロ','レディース'],'井の頭公園へ向かう南口側、ビルの2階にあるフラミンゴ吉祥寺店。アメリカとヨーロッパの古着をメンズ・レディースとも扱い、夜21時まで見られるのが強みです。','系列のフロリダ世界支店と合わせて回ると、南口と北口で色の違うラックを見比べられます。リメイクや小物も含め、普段着に足しやすい一点を探す人に向きます。','https://www.instagram.com/flamingo_kichijoji/','Instagram @flamingo_kichijoji'),
-          S('harajuku-chicago-kichijoji','原宿シカゴ 吉祥寺店',K,'東京都武蔵野市吉祥寺本町2-13-6 Q&KビルB1F','吉祥寺本町2-13-6 Q&KビルB1F','11:00〜20:00（1月1日休み）',['アメカジ','ユーロ'],'東急裏の地下にある原宿シカゴ吉祥寺店。日本・アメリカ・ヨーロッパの古着に雑貨や着物・和装まで加わり、ジャンルを横断して掘れる老舗チェーンの一軒です。','11時開店で午前から動けるため、12時開店が多い吉祥寺では貴重な早い一軒目になります。和装や小物まで見たい人は、服だけの店と分けて時間を取るのがおすすめです。','https://www.chicago.co.jp/','公式サイト'),
-          S('safari-kichijoji-nakadori','SAFARI 吉祥寺 中道通り店',K,'東京都武蔵野市吉祥寺本町2-12-2 仲田ビル1F','吉祥寺本町2-12-2 仲田ビル1F','12:00〜20:00',['ヴィンテージ','アメカジ','ブランド古着'],'中道通り沿い、仲田ビル1階のSAFARI吉祥寺中道通り店。アメリカンヴィンテージを軸にワークやアウトドア、スニーカーまで扱う、北口側の本命級です。','南口のなない橋店とは別に、こちらは中道通り巡りの軸になります。年代物の質を見たい人は、価格だけでなく生地やリペアの状態まで確認しながら選ぶと満足度が上がります。','https://e-safari.co.jp/store/','公式サイト'),
-          S('ragtag-kichijoji','RAGTAG 吉祥寺店',K,'東京都武蔵野市吉祥寺南町1-8-6 カーサカルム吉祥寺1F','吉祥寺南町1-8-6 カーサカルム吉祥寺1F','11:00〜20:00（年末年始休）',['ブランド古着','レディース'],'吉祥寺駅南口から徒歩約2分、ブランド古着の買取・販売を行うRAGTAG吉祥寺店。デザイナーズやインポートを状態表記付きで見比べられます。','大手チェーンは吉祥寺ではこの1店舗を代表として掲載します。買取も併設するので、探すのと手放すのを一度に相談したい人にも便利です。','https://www.ragtag.jp/real-store/0000000014','公式店舗ページ'),
-          S('amber-lion-kichijoji','AMBER LION',K,'東京都武蔵野市吉祥寺南町1-15-5','吉祥寺南町1-15-5','12:00〜20:00',['アメカジ','ヴィンテージ'],'南町1-15の並びにあるアメカジ古着店AMBER LION。ベーシックで丁寧なセレクトと小物の充実が特徴で、大人から子どもまで見やすい店です。','JAMやdracaena本店、itiが近い南口の密集地帯にあり、短い移動で複数店を比較できます。定番のシャツやデニムを落ち着いて選びたい日に向きます。','https://www.instagram.com/kichijoji.amberlion/','Instagram @kichijoji.amberlion'),
-          S('zootie-kichijoji','Zootie',K,'東京都武蔵野市吉祥寺本町2-26-12','吉祥寺本町2-26-12','12:00〜19:00（無休）',['ユーロ','ヴィンテージ','レディース'],'1996年スタート、イギリスを中心に1940〜70年代のヨーロッパヴィンテージを扱うZootie。メンズ・レディースとも質の高い服が揃う中道通り奥の名店です。','公式Aboutに歴史・住所・営業時間が明記され、英国物のトラッドやコートを探す目的がはっきりした人に刺さります。19時閉店のため、北口巡りでは早めに組み込むのが安全です。','http://zootie-styling.com/?mode=f2','公式サイト'),
-          S('garnish-kichijoji','garnish',K,'東京都武蔵野市吉祥寺本町4-1-2','吉祥寺本町4-1-2','13:00〜19:00',['ヴィンテージ','レディース'],'中道通りの奥、本町4-1-2のgarnish。1940〜70年代のアメリカ古着を中心に、家具・照明・食器・キルトなど生活雑貨まで並ぶ世界観の濃い一軒です。','服だけでなく部屋の空気まで古い時代に寄せたい人に向きます。駅から少し歩く分、目的を持って訪ねると発見が多く、13時開店に合わせて北口の後半に置くのがおすすめです。','https://www.instagram.com/garnish_vintage/','Instagram @garnish_vintage'),
-          S('step-ahead-kichijoji-parco','STEP AHEAD 吉祥寺PARCO店',K,'東京都武蔵野市吉祥寺本町1-5-1 吉祥寺PARCO本館6F','吉祥寺本町1-5-1 吉祥寺PARCO本館6F','10:00〜20:00（PARCO営業に準ずる）',['アメカジ','ヴィンテージ'],'吉祥寺PARCO本館6階のSTEP AHEAD。アメリカ買付の古着をレギュラーからヴィンテージまで揃え、館内なので雨の日でも回りやすい駅近店です。','10時開店は吉祥寺でも早く、午前の最初の一軒に最適です。PARCO公式フロアガイドで入居と電話を確認できるため、休館日だけ事前に見ておけば安心です。','https://kichijoji.parco.jp/shop/detail/?cd=028662','吉祥寺PARCO公式'),
-          S('iti-kichijoji','iti vintage clothing & humor',K,'東京都武蔵野市吉祥寺南町1-15-3','吉祥寺南町1-15-3','平日12:00〜21:00／土日11:00〜21:00',['ヴィンテージ','レディース'],'南町1-15-3、2022年4月オープンのiti。ヴィンテージ衣料にジュエリーやラグ、花瓶など一点物の雑貨が混ざり、レディースフロアも持つ店です。','公式Instagramの投稿に住所と営業時間が繰り返し明記され、入荷の雰囲気も掴みやすい一軒です。グラフィックTやドレス、スカートなど柄物で差をつけたい人に向きます。','https://www.instagram.com/iti_vintage_humor/','Instagram @iti_vintage_humor'),
-          S('orfeo-kichijoji','Orfeo',K,'東京都武蔵野市吉祥寺南町1-8-11 弥生ビル2F','吉祥寺南町1-8-11 弥生ビル2F','12:00〜20:00',['ヴィンテージ','ユーロ','レディース'],'公園口近くの弥生ビル2階、Orfeo。1900〜90年代のアンティークや欧米ヴィンテージ、デッドストックを、新品とも合わせやすい状態で扱います。','ミリタリーやワークを女性にも取り入れやすく提案する幅が魅力です。RAGTAG吉祥寺店とも近く、南口でブランド古着とヴィンテージを続けて見比べられます。','https://www.instagram.com/orfeo1kichijoji/','Instagram @orfeo1kichijoji'),
-          S('little-brothers-kichijoji','Little Brothers 吉祥寺店',K,'東京都武蔵野市吉祥寺南町1-16-11 荻上ビル','吉祥寺南町1-16-11 荻上ビル','11:00〜20:00',['アメカジ','古着'],'南町1-16-11荻上ビルのLittle Brothers吉祥寺店。アメリカ・カナダ仕入れのベーシックから個性的なデザインまで、手頃な価格で探せる店です。','同じ建物周辺に複数店が集まるため、移動より試着に時間を使えます。ポップなプリントや色物で古着らしい楽しさを足したい初心者にも入りやすい一軒です。','https://www.instagram.com/littlebrothers_kichijoji/','Instagram @littlebrothers_kichijoji'),
-          S('onigunso-kichijoji','オニグンソー',K,'東京都武蔵野市吉祥寺本町1-28-3 ジャルダン吉祥寺117','吉祥寺本町1-28-3 ジャルダン吉祥寺117','11:30〜20:00（日曜〜19:00、月・木・金休みの場合あり）',['アメカジ','古着'],'本町1-28-3ジャルダン吉祥寺117のオニグンソー。アメリカから独自輸入する古着とアメリカン雑貨が所狭しと並ぶ、秘密基地のような老舗です。','服だけでなく企業物やトイ、インテリア雑貨まで宝探しが続きます。営業日が限られるため、公式サイトやSNSで開店日を確認してから北東側へ足を延ばすのがおすすめです。','http://www.onigunso.jp/','公式サイト'),
-          S('boogie-kichijoji','Boogie',K,'東京都武蔵野市吉祥寺本町1-20-15 東永ビル2F','吉祥寺本町1-20-15 東永ビル2F','平日14:00〜21:00／土日13:00〜21:00',['アメカジ','古着'],'東永ビル2階、2017年オープンのBoogie。年代に縛られず面白いと思ったものを選ぶ個性派で、グッドレギュラー中心にユニークな一点が並びます。','開店が遅めで夜21時まで開くため、仕事帰りや夕方からの北口巡りに組み込みやすい店です。公式ブログとInstagramで入荷や休みを確認してから訪ねると安心です。','https://www.instagram.com/boogie_used_clothing/','Instagram @boogie_used_clothing'),
-          S('dracaena-north-kichijoji','dracaena NORTH 吉祥寺ダイヤ街店',K,'東京都武蔵野市吉祥寺本町1-8-1','吉祥寺本町1-8-1','11:00〜21:00（定休日なし）',['ヴィンテージ','アメカジ','ストリート'],'吉祥寺駅北口から徒歩約1分、ダイヤ街のdracaena NORTH。複数フロアにUSEDとヴィンテージが並び、21時まで開く使い勝手の良い北口店です。','南口の本店とは立地も営業時間も違うため、駅の南北で使い分けられます。スポーツブランドやレギュラー古着を幅広く見たい人の北口の起点になります。','https://www.instagram.com/dracaena_north/','Instagram @dracaena_north'),
-          S('florida-sekaishiten-kichijoji','フロリダ 世界支店',K,'東京都武蔵野市吉祥寺本町2-13-11 アイビルB1F','吉祥寺本町2-13-11 アイビルB1F','平日12:00〜21:00／土日祝11:00〜21:00',['アメカジ','ユーロ','レディース'],'東急裏、アイビル地下1階のフロリダ世界支店。約90坪の広いフロアにUS古着を中心とした実直な古着が並び、毎月の入れ替えも楽しみな店です。','原宿シカゴ吉祥寺店と同じ13番の並びにあり、地下同士をはしごできます。南口のFLAMINGOと合わせると、系列の色の違いも見比べられます。','https://www.instagram.com/florida_sekaishiten/','Instagram @florida_sekaishiten'),
-          S('ragtag-shinjuku','RAGTAG 新宿店',J,'東京都新宿区新宿3-32-10 T&Tビル4F','新宿3-32-10 T&Tビル4F','11:00〜20:00（年末年始休）',['ブランド古着','レディース'],'新宿三丁目、T&Tビル4階のRAGTAG新宿店。デザイナーズやインポートのブランド古着を、状態や難点の表記付きで見比べられる大型店です。','公式店舗ページで住所・電話・営業時間を確認でき、ブランド古着の初心者でも選びやすい一軒です。マルイアネックス店とは別に、新宿ではこの店を代表として掲載します。','https://www.ragtag.jp/real-store/0000000007','公式店舗ページ'),
-          S('kindal-shinjuku','カインドオル 新宿店',J,'東京都新宿区新宿3-28-2 ルナージュビル1・2F','新宿3-28-2 ルナージュビル1・2F','12:00〜21:00（定休日なし）',['ブランド古着','ストリート'],'新宿三丁目駅A5出口近くのカインドオル新宿店。国内デザイナーズからインポート、ストリートまでフロアで分けて並ぶブランド古着の大型店です。','夜21時まで開き、仕事帰りにも寄りやすいのが強みです。人気ブランドからアーカイブまで層が厚く、三丁目で相場観を掴む起点になります。','https://www.instagram.com/kind_shinjuku/','Instagram @kind_shinjuku'),
-          S('2nd-street-shinjuku','セカンドストリート 新宿店',J,'東京都新宿区新宿3-31-2','新宿3-31-2','11:00〜21:00（買取受付〜20:30）',['ブランド古着','古着'],'新宿3-31-2のセカンドストリート新宿店。アメカジからブランドまで横断する大型リユースで、在庫量と手頃さから新宿巡りの1軒目に向きます。','大手チェーンは新宿ではこの1店舗を代表として掲載し、2号店は見送ります。公式店舗ページで年末年始の営業も案内されるため、来店前の確認がしやすい店です。','https://www.2ndstreet.jp/shop/details?shopsId=31213','公式店舗ページ'),
-          S('komehyo-shinjuku','KOMEHYO SHINJUKU',J,'東京都新宿区新宿3-19-4 MLJビル1〜4F','新宿3-19-4 MLJビル1〜4F','11:00〜20:00',['ブランド古着'],'新宿3-19-4 MLJビルのKOMEHYO SHINJUKU。衣料やバッグに加え時計・宝飾まで扱う大型ブランドリユースで、状態の良いラグジュアリーを狙えます。','古着というより高級リユースの位置づけで、ハイブランドの一点をきちんと選びたい人向けです。近隣のWOMEN・MENとは分けず、新宿ではこの1店舗を代表として掲載します。','https://komehyo.jp/kaitori/shop/shinjuku','公式サイト'),
-          S('leon-shinjuku','Léon Shinjuku',J,'東京都新宿区新宿6-13-4 櫻井ビル1F','新宿6-13-4 櫻井ビル1F','12:00〜20:00（月曜休み）',['アメカジ','ヴィンテージ'],'文化センター通り沿い、櫻井ビル1階のLéon Shinjuku。人気ブランドのUS古着やアメカジ定番を手頃に揃え、初心者でも選びやすい個人店です。','御苑前・一丁目の個人店エリアにあり、Fuzzやbluesisと合わせて回れます。公式オンラインショップで扱う商材の雰囲気も事前に掴めます。','https://leonvintages.base.shop/','公式オンラインショップ'),
-          S('desertsnow-lumine-est-shinjuku','DESERT SNOW ルミネエスト新宿店',J,'東京都新宿区新宿3-38-1 ルミネエスト新宿5F','新宿3-38-1 ルミネエスト新宿5F','平日11:00〜21:00／土日祝10:30〜21:00',['アメカジ','ヴィンテージ'],'新宿駅東口直結、ルミネエスト新宿5階のDESERT SNOW。厳選したUSヴィンテージや古着セレクトを、駅ビル内で天候に左右されず見られます。','ルミネ公式フロアガイドで営業時間と電話を確認できるため、待ち合わせついでや雨の日にも組み込みやすい一軒です。初めての新宿古着巡りの入口にも向きます。','https://www.lumine.ne.jp/est/floorguide/detail/index_scd-002077.html','ルミネ公式フロアガイド'),
-          S('flower-lumine-est-shinjuku','flower ルミネエスト新宿店',J,'東京都新宿区新宿3-38-1 ルミネエスト新宿4F','新宿3-38-1 ルミネエスト新宿4F','平日11:00〜21:00／土日祝10:30〜21:00',['レディース','ヴィンテージ'],'ルミネエスト新宿4階のflower。1993年にレディースヴィンテージショップとして生まれ、バイヤーが一点ずつ買い付けたUSEDとオリジナルを提案します。','2026年9月に3階から4階へ移転リニューアルした公式情報があり、現在のフロアで確認できます。ガーリーで大人っぽい着こなしを探す人の新宿東口の軸になります。','https://www.lumine.ne.jp/est/floorguide/detail/index_scd-003452.html','ルミネ公式フロアガイド'),
-          S('bring-shinjuku','BRING 新宿店',J,'東京都新宿区新宿3-28-1 新宿アドヴァンスビル1・2階B号','新宿3-28-1 新宿アドヴァンスビル1・2階B号','12:00〜20:00（買取11:30〜19:30、不定休）',['ブランド古着','ストリート'],'新宿3-28-1のBRING新宿店。ブランド古着やシルバーアクセサリー、スニーカーの買取・販売を行い、メンズブランドやヴィンテージ・アーカイブにも強い店です。','公式店舗ページに住所・営業時間・買取時間が明記され、探すのと手放すのを一度に相談できます。カインドオル新宿店とも近く、三丁目のブランド巡りに組み込めます。','https://kaitorisatei.info/bring-shinjuku','公式店舗ページ')]
-          EXIST=[dict(slug='dracaena-kichijoji',name='dracaena 吉祥寺本店',area=K,addr='東京都武蔵野市吉祥寺南町1-15-7 重川ビル1F',desc='アメリカヴィンテージ中心のセレクトで知られる吉祥寺南口の店。南町1-15-7重川ビル1Fにあり、近隣のJAMやAMBER LION、itiと合わせて短い移動で見比べられます。営業時間は公式Instagramで確認してください。'),dict(slug='new-york-joe-exchange-kichijoji',name='NEW YORK JOE EXCHANGE 吉祥寺店',area=K,addr='東京都武蔵野市吉祥寺南町1-15-14',desc='幅広い古着が手頃な価格帯で揃う吉祥寺南口の人気店。南町1-15-14、12:00〜20:00営業で、買取や交換の仕組みも含めて初心者が入りやすい一軒です。来店前に公式情報を確認してください。')]
-          tpl=rd('shop/forest-vintage-yuigahama.html');head0=tpl.split('</head>')[0];header=tpl.split('<body class="shop-page">')[1].split('<main>')[0];footer='<footer'+tpl.split('<footer',1)[1] if '<footer' in tpl else '</body></html>'
-          for s in SHOPS:
-           url='https://furugiya-db.com/shop/'+s['slug']+'.html';head=head0
-           head=re.sub(r'<title>.*?</title>','<title>'+s['name']+'｜'+s['area']+'の古着屋｜古着屋データベース</title>',head)
-           head=re.sub(r'(<meta name="description" content=")[^"]*',r'\g<1>'+s['desc'][:150],head)
-           head=re.sub(r'(<link rel="canonical" href=")[^"]*',r'\g<1>'+url,head)
-           head=re.sub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>'+s['name']+'｜'+s['area']+'の古着屋｜古着屋データベース',head)
-           head=re.sub(r'(<meta property="og:description" content=")[^"]*',r'\g<1>'+s['desc'][:150],head)
-           head=re.sub(r'(<meta property="og:url" content=")[^"]*',r'\g<1>'+url,head)
-           head=head.replace('Forest vintage',s['name']).replace('https://furugiya-db.com/shop/forest-vintage-yuigahama.html',url)
-           head=re.sub(r'"description":"[^"]*','"description":"'+s['desc'][:150],head,count=1)
-           head=re.sub(r'"streetAddress":"[^"]*','"streetAddress":"'+s['short'],head)
-           paras=[s['name']+'は'+s['area']+'エリアの古着屋です。'+s['desc']+'住所は'+s['addr']+'、営業時間は'+s['hours']+'です（2027-01-02確認）。',s['feat'],s['area']+'で回る場合は、開店時刻の早い店から始めて、ジャンルの違う店を続けて見ると相場観が掴みやすくなります。'+s['name']+'は'+'・'.join(s['genres'])+'を探す目的で組み込むと、近隣店との違いがはっきりします。試着ではサイズ表記だけでなく、肩幅・着丈・生地の傷みまで確認しましょう。','営業時間・定休日・在庫は変わることがあるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。Googleマップで入口の位置を先に押さえておくと、ビルの階数や路地の入口で迷いにくくなります。']
-           rows=[('店名',s['name']),('エリア','東京都 '+s['area']),('住所',s['addr']),('営業時間',s['hours']),('ジャンル','・'.join(s['genres'])),('公式サイト・SNS','<a href="'+s['url']+'" target="_blank" rel="noopener">'+s['label']+'</a>')]
-           col='kichijoji-recommend' if s['area']==K else 'shinjuku-recommend'
-           main='<main>\n<nav><a href="../index.html">トップ</a> ＞ <a href="../tokyo.html">東京都の古着屋</a> ＞ <a href="../area/tokyo-'+('kichijoji' if s['area']==K else 'shinjuku')+'.html">'+s['area']+'の古着屋</a> ＞ '+s['name']+'</nav>\n<h1>'+s['name']+'</h1>\n<div>'+''.join('<a class="genre-btn" href="../index.html?q='+q(g)+'">'+g+'</a>' for g in s['genres'])+'</div>\n<h2>'+s['name']+'について</h2>\n'+''.join('<p>'+p+'</p>\n' for p in paras)+'<h2>店舗情報</h2>\n<table>'+''.join('<tr><th>'+k+'</th><td>'+v+'</td></tr>' for k,v in rows)+'<tr><th>地図</th><td><a href="https://www.google.com/maps/search/?api=1&query='+q(s['name']+' '+s['addr'])+'" target="_blank" rel="noopener">Googleマップで見る</a></td></tr></table>\n<p>※営業時間などは変更される場合があります。来店前に公式情報でご確認ください（2027-01-02確認）。</p>\n<h2>あわせて読みたい</h2>\n<div class="rel"><a href="../area/tokyo-'+('kichijoji' if s['area']==K else 'shinjuku')+'.html">'+s['area']+'の古着屋一覧</a><a href="../tokyo.html">東京都の古着屋一覧</a><a href="../column/'+col+'.html">'+s['area']+'の古着屋コラム</a><a href="../index.html">全国の古着屋を検索する</a></div>\n</main>\n'
-           wr('shop/'+s['slug']+'.html',head+'</head><body class="shop-page">'+header+main+footer)
-          def card(s,prefix):
-           return '<article class="card"><h3><a href="'+prefix+s['slug']+'.html">'+s['name']+'</a></h3><span class="area">'+s['area']+'</span><p>'+s['desc']+'住所：'+s['addr']+'。'+('営業時間：'+s['hours']+'。' if 'hours' in s else '')+'来店前に公式情報で最新情報をご確認ください。</p><a href="https://www.google.com/maps/search/?api=1&query='+q(s['name']+' '+s['addr'])+'" target="_blank" rel="noopener">Googleマップで開く</a></article>'
-          def insert_after(t,slug,html):
-           if html.split('"')[3] in t:return t
-           m=re.search(r'<article[^>]*>(?:(?!</article>).)*?'+slug+r'(?:(?!</article>).)*?</article>',t,re.S)
-           return t[:m.end()]+html+t[m.end():] if m else t
-          t=rd('tokyo.html')
-          for s in SHOPS:
-           if s['slug'] not in t:t=insert_after(t,'dracaena-kichijoji' if s['area']==K else 'dc-bank-shinjuku',card(s,'shop/'))
-          t=t.replace('吉祥寺の古着屋（2店）','吉祥寺の古着屋（18店）').replace('新宿の古着屋（3店）','新宿の古着屋（11店）')
-          t=re.sub(r'(<span class="ac-name">吉祥寺</span><span class="ac-note">)2店',r'\g<1>18店',t);t=re.sub(r'(<span class="ac-name">新宿</span><span class="ac-note">)3店',r'\g<1>11店',t)
-          if 'kichijoji-recommend' not in t:t=t.replace('column/shinjuku-recommend.html','column/kichijoji-recommend.html">▶ 吉祥寺の古着屋18選｜初心者の1軒目と目的別に巡る</a></p><p style="background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px"><a href="column/shinjuku-recommend.html',1)
-          wr('tokyo.html',t)
-          area_j=rd('area/tokyo-shinjuku.html')
-          for s in [x for x in SHOPS if x['area']==J]:
-           if s['slug'] not in area_j:area_j=area_j.replace('<h2>東京都の他のエリア</h2>',card(s,'../shop/')+'<h2>東京都の他のエリア</h2>',1)
-          for a,b in [('新宿の古着屋（3店）','新宿の古着屋（11店）'),('新宿の古着屋3店','新宿の古着屋11店'),('古着屋を3店掲載','古着屋を11店掲載'),('エリアには3店','エリアには11店'),('掲載は3店と少なめですが','掲載は11店となり'),('古着屋3店を一覧','古着屋11店を一覧'),('新宿の古着屋3選','新宿の古着屋11選')]:area_j=area_j.replace(a,b)
-          wr('area/tokyo-shinjuku.html',area_j)
-          ak=rd('area/tokyo-shinjuku.html')
-          ak=re.sub(r'<article[^>]*>(?:(?!</article>).)*?</article>','',ak,flags=re.S)
-          ak=ak.replace('新宿','吉祥寺').replace('shinjuku','kichijoji').replace('DC-BANK、Fuzz、bluesis','古着屋JAM、FLAMINGO、SAFARI、Zootie')
-          for a,b in [('吉祥寺の古着屋（11店）','吉祥寺の古着屋（18店）'),('吉祥寺の古着屋11店','吉祥寺の古着屋18店'),('古着屋を11店掲載','古着屋を18店掲載'),('エリアには11店','エリアには18店'),('掲載は11店となり','掲載は18店となり'),('古着屋11店を一覧','古着屋18店を一覧'),('吉祥寺の古着屋11選','吉祥寺の古着屋18選')]:ak=ak.replace(a,b)
-          cards=''.join(card(s,'../shop/') for s in EXIST+[x for x in SHOPS if x['area']==K])
-          ak=ak.replace('<h2>東京都の他のエリア</h2>',cards+'<h2>東京都の他のエリア</h2>',1)
-          wr('area/tokyo-kichijoji.html',ak)
-          for f in ['index.html','shops.html']:
-           t=rd(f)
-           for s in SHOPS:
-            if s['name'] not in t:
-             entry=json.dumps([s['name'],'東京都',s['area'],s['desc'],s['short']],ensure_ascii=False)
-             m=re.search(r'\["MAISON DE VII"[^\]]*\],?',t)
-             if m:t=t[:m.end()]+entry+','+t[m.end():]
-           wr(f,t)
-          col_head=head0
-          col_head=re.sub(r'<title>.*?</title>','<title>吉祥寺の古着屋18選｜初心者の1軒目と目的別に巡る｜古着屋データベース</title>',col_head)
-          col_head=col_head.replace('Forest vintage','吉祥寺の古着屋18選').replace('https://furugiya-db.com/shop/forest-vintage-yuigahama.html','https://furugiya-db.com/column/kichijoji-recommend.html')
-          rows=''.join('<tr><td><a href="../shop/'+s['slug']+'.html">'+s['name']+'</a></td><td>'+s['area']+'</td><td>'+s['desc'][:80]+'</td></tr>' for s in EXIST+[x for x in SHOPS if x['area']==K])
-          body='<main><nav><a href="../index.html">トップ</a> ＞ <a href="../column.html">コラム</a> ＞ 吉祥寺の古着屋18選</nav><h1>吉祥寺の古着屋18選｜初心者の1軒目と目的別に巡る</h1><p>吉祥寺は南口の七井橋通り周辺と、北口のダイヤ街・中道通りに古着屋が分かれます。このコラムでは当サイト掲載の18店を実数でまとめ、初心者の1軒目と目的別の入り口を示します。営業時間は変わるため、来店前に各店の公式情報を確認してください。</p><h2>初心者の1軒目</h2><p>まず物量と入りやすさなら<a href="../shop/jam-kichijoji.html">古着屋JAM吉祥寺店</a>、駅ビルで早く始めるなら<a href="../shop/step-ahead-kichijoji-parco.html">STEP AHEAD吉祥寺PARCO店</a>、ブランド古着なら<a href="../shop/ragtag-kichijoji.html">RAGTAG吉祥寺店</a>が入り口になります。南口で続けて回るならdracaena本店、AMBER LION、iti、NEW YORK JOE EXCHANGEを同じ並びで比較できます。</p><h2>目的別</h2><p>アメカジ・ヴィンテージはSAFARI中道通り店、dracaena NORTH、FLAMINGO、フロリダ世界支店。ヨーロッパ古着はZootieとOrfeo。レディースや柄物はiti、garnish、FLAMINGO。和装や雑貨まで見るなら原宿シカゴ、アメリカ雑貨の宝探しならオニグンソー、夜まで見るならBoogieとFLAMINGOが候補です。</p><h2>掲載18店一覧</h2><table>'+rows+'</table><h2>回る順番の目安</h2><p>午前は10時開店のSTEP AHEADか11時開店のJAM・RAGTAG・原宿シカゴから始め、昼に南口の密集地帯、午後は北口の中道通りへ移る流れが無理がありません。Zootieとgarnishは19時閉店のため、北口では早めに組み込みましょう。</p><p><a href="../area/tokyo-kichijoji.html">吉祥寺の古着屋一覧（18店）</a>／<a href="../tokyo.html">東京都の古着屋一覧</a>／<a href="shinjuku-recommend.html">新宿の古着屋11選</a></p></main>'
-          wr('column/kichijoji-recommend.html',col_head+'</head><body class="shop-page">'+header+body+footer)
-          t=rd('column/shinjuku-recommend.html')
-          if 'ragtag-shinjuku' not in t:
-           extra='<section><h2>追加掲載店（実数11店）</h2><p>新宿の掲載は既存3店に8店を加えた11店です。初心者の1軒目は<a href="../shop/2nd-street-shinjuku.html">セカンドストリート新宿店</a>か<a href="../shop/desertsnow-lumine-est-shinjuku.html">DESERT SNOWルミネエスト新宿店</a>、ブランド古着はRAGTAG・カインドオル・KOMEHYO・BRING、レディースはflower、御苑前の個人店はLéonを目的別に選んでください。</p><ul>'+''.join('<li><a href="../shop/'+s['slug']+'.html">'+s['name']+'</a>：'+s['desc'][:70]+'</li>' for s in SHOPS if s['area']==J)+'</ul><p><a href="../area/tokyo-shinjuku.html">新宿の古着屋一覧（11店）</a>／<a href="kichijoji-recommend.html">吉祥寺の古着屋18選</a></p></section>'
-           t=t.replace('</article>',extra+'</article>',1) if '</article>' in t else t.replace('</main>',extra+'</main>',1)
-          t=t.replace('新宿の古着屋3選','新宿の古着屋11選').replace('新宿の古着屋3店','新宿の古着屋11店')
-          wr('column/shinjuku-recommend.html',t)
-          for f in ['column.html','links.html']:
-           t=rd(f)
-           if 'kichijoji-recommend' not in t and '</main>' in t:t=t.replace('</main>','<p><a href="column/kichijoji-recommend.html">吉祥寺の古着屋18選｜初心者の1軒目と目的別に巡る</a></p><p><a href="column/shinjuku-recommend.html">新宿の古着屋11選</a></p></main>',1);wr(f,t)
-          sm=rd('sitemap.xml')
-          for u in ['shop/'+s['slug']+'.html' for s in SHOPS]+['area/tokyo-kichijoji.html','column/kichijoji-recommend.html']:
-           if u not in sm:sm=sm.replace('</urlset>','<url><loc>https://furugiya-db.com/'+u+'</loc><lastmod>2027-01-02</lastmod></url></urlset>')
-          wr('sitemap.xml',sm)
-          for f in glob.glob('**/*.html',recursive=True):
-           t=rd(f);o=t;t=t.replace('1,695','1,719').replace('1695','1719').replace('全1,684店舗','全1,719店舗').replace('1,684店舗','1,719店舗').replace('コラム一覧（全223本）','コラム一覧（全224本）').replace('コラム354本','コラム355本').replace('全354本','全355本')
-           if f=='index.html':t=t.replace('370件','394件')
+          SLUGS=['jam-kichijoji','flamingo-kichijoji','harajuku-chicago-kichijoji','safari-kichijoji-nakadori','ragtag-kichijoji','amber-lion-kichijoji','zootie-kichijoji','garnish-kichijoji','step-ahead-kichijoji-parco','iti-kichijoji','orfeo-kichijoji','little-brothers-kichijoji','onigunso-kichijoji','boogie-kichijoji','dracaena-north-kichijoji','florida-sekaishiten-kichijoji','ragtag-shinjuku','kindal-shinjuku','2nd-street-shinjuku','komehyo-shinjuku','leon-shinjuku','desertsnow-lumine-est-shinjuku','flower-lumine-est-shinjuku','bring-shinjuku']
+          for slug in SLUGS+['../column/kichijoji-recommend']:
+           p=('shop/'+slug+'.html') if not slug.startswith('.') else 'column/kichijoji-recommend.html'
+           t=rd(p);t=t.replace('神奈川県','東京都').replace('kanagawa.html','tokyo.html');wr(p,t)
+          for f in glob.glob('assets/*.js')+glob.glob('assets/*.json'):
+           t=rd(f);o=t;t=t.replace('1,684','1,719').replace('1684','1719').replace('全223本','全224本')
            if t!=o:wr(f,t)
-          rep=['shopfiles='+str(len(glob.glob('shop/*.html'))),'new_in_tokyo='+str(sum(rd('tokyo.html').count(s['slug']) for s in SHOPS)),'new_in_index='+str(sum(rd('index.html').count(s['name']) for s in SHOPS)),'kichijoji_area_cards='+str(rd('area/tokyo-kichijoji.html').count('class="card"')),'shinjuku_area_new='+str(sum(rd('area/tokyo-shinjuku.html').count(s['slug']) for s in SHOPS if s['area']==J)),'sitemap_new='+str(sum(rd('sitemap.xml').count(s['slug']) for s in SHOPS)),'column_k='+str(rd('column/kichijoji-recommend.html').count('../shop/')),'column_j_new='+str(sum(rd('column/shinjuku-recommend.html').count(s['slug']) for s in SHOPS if s['area']==J))]
-          wr('kichijoji-shinjuku-report.txt',chr(10).join(rep)+chr(10));print(rep)
+          names={}
+          for slug in SLUGS:
+           t=rd('shop/'+slug+'.html');m=re.search(r'<h1>(.*?)</h1>',t,re.S);a=re.search(r'<th>住所</th><td>(.*?)</td>',t);ar=re.search(r'<th>エリア</th><td>東京都 (.*?)</td>',t);g=re.search(r'<th>ジャンル</th><td>(.*?)</td>',t)
+           if m:names[m.group(1)]=(slug,a.group(1) if a else '',ar.group(1) if ar else '',g.group(1).split('・') if g else [])
+          sample=None
+          for f in ['index.html','shops.html']:
+           t=rd(f);m=re.search(r'\["MAISON DE VII"(?:[^\[\]]|\[[^\]]*\])*\]',t)
+           if m:
+            try:sample=json.loads(m.group(0))
+            except Exception as e:print('sample parse',e,m.group(0)[:300])
+           if sample:break
+          print('SAMPLE',sample)
+          if sample and len(sample)>5:
+           slug_i=[i for i,v in enumerate(sample) if isinstance(v,str) and 'shop/' in v]
+           genre_i=[i for i,v in enumerate(sample) if isinstance(v,list)]
+           for f in ['index.html','shops.html']:
+            t=rd(f)
+            for name,(slug,addr,area,genres) in names.items():
+             pat=r'\['+re.escape(json.dumps(name,ensure_ascii=False))+r'(?:[^\[\]]|\[[^\]]*\])*\]'
+             def rep(mm):
+              try:e=json.loads(mm.group(0))
+              except Exception:return mm.group(0)
+              if len(e)>=len(sample):return mm.group(0)
+              while len(e)<len(sample):e.append([] if isinstance(sample[len(e)],list) else (0 if isinstance(sample[len(e)],(int,float)) else ''))
+              for i in slug_i:e[i]='shop/'+slug+'.html' if 'shop/' in sample[i] else slug
+              for i in genre_i:e[i]=genres
+              return json.dumps(e,ensure_ascii=False)
+             t=re.sub(pat,rep,t,count=1)
+            wr(f,t)
+          p='assets/wear-shops.json';t=rd(p)
+          try:
+           data=json.loads(t)
+           lst=data if isinstance(data,list) else data.get('shops',[])
+           have={x[0] for x in lst if isinstance(x,list) and x}
+           for name,(slug,addr,area,genres) in names.items():
+            if name not in have:lst.append([name,'東京都',area,addr,'shop/'+slug+'.html'])
+           wr(p,json.dumps(data,ensure_ascii=False))
+           print('wear',len(lst))
+          except Exception as e:print('wear err',e)
           PY
       - name: Commit
         run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '吉祥寺18店・新宿11店へ強化 24店追加'
+          git diff --cached --quiet || git commit -m '吉祥寺・新宿 修正 DATA詳細リンク・パンくず'
           git push
