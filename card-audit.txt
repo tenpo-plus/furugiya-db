@@ -1,0 +1,12 @@
+area/kanagawa-kamakura.html cards=11 issues=[('', 'butter-vintage-kamakura', 93), ('', 'lotus-vintage-kamakura', 107), ('', 'lucky-kamakura', 106), ('', 'arzach-kamakura', 92), ('', 'chapter-vintage-kamakura', 100), ('', 'hundreds-and-thousands-kamakura', 94), ('', 'lingling-worldport-kamakura', 96), ('', 'zaimokuza-harrys-kamakura', 99)] fixed=0
+area/kanagawa-kamakura-hase.html cards=4 issues=[('', 'segal-kamakura-hase', 95), ('', 'bent-kamakura-hase', 98)] fixed=0
+area/kanagawa-fujisawa.html cards=10 issues=[('', 'fripe-and-co-fujisawa', 94), ('', 'lafayette-fujisawa', 106), ('', 'resacca-fujisawa', 98)] fixed=0
+area/tokyo-kichijoji.html cards=18 issues=[] fixed=0
+area/tokyo-shinjuku.html cards=11 issues=[('', 'fuzz-shinjuku', 101)] fixed=0
+tokyo.html cards=394 issues=[('DC-BANK', 'dc-bank-shinjuku', 97), ('Fuzz', 'fuzz-shinjuku', 115), ('bluesis', 'bluesis-shinjuku', 99), ('dracaena 吉祥寺本店', 'dracaena-kichijoji', 117), ('NEW YORK JOE EXCHANGE 吉祥寺店', 'new-york-joe-kichijoji', 106), ('Ambition', 'ambition-takadanobaba', 100)] fixed=3
+kanagawa.html cards=156 issues=[('Hundreds & Thousands', 'hundreds-and-thousands-kamakura', 108), ('LiNGLiNG WORLDPORT 鎌倉', 'lingling-worldport-kamakura', 110), ('ZAIMOKUZA HARRYS', 'zaimokuza-harrys-kamakura', 113), ('Butter Vintage KAMAKURA', 'butter-vintage-kamakura', 107), ('レッドライトヨコハマ', 'red-light-yokohama-kamakura', 95), ('ARZACH KAMAKURA', 'arzach-kamakura', 106), ('Chapter vintage', 'chapter-vintage-kamakura', 114), ('Emi General Store', 'emi-general-store-fujisawa', 107), ('RE:LOOM', 'reloom-fujisawa', 114), ('SEGAL 藤沢店', 'segal-fujisawa', 103), ('creep', 'creep-fujisawa', 102), ('Fripe and Co.', 'fripe-and-co-fujisawa', 108), ('ReSacca USED&VINTAGE', 'resacca-fujisawa', 112), ('SEGAL 鎌倉店', 'segal-kamakura-hase', 109), ('Bent', 'bent-kamakura-hase', 112), ('JAKS GARAGE', 'jaks-garage-tsujido', 111), ('CIRCUS VINTAGE', 'circus-vintage-kamakura-gokurakuji', 105), ('古着屋 Ancient', 'furugiya-ancient-ofuna', 117)] fixed=2
+column/kamakura-recommend.html td=11 missingfile=[]
+column/kamakura-hase-recommend.html td=4 missingfile=[]
+column/fujisawa-recommend.html td=10 missingfile=[]
+column/kichijoji-recommend.html td=18 missingfile=[]
+column/shinjuku-recommend.html td=3 missingfile=[]
