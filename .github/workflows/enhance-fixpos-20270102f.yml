@@ -1,0 +1,27 @@
+name: enhance fix position 2027-01-02f
+on:
+  push:
+    paths: ['.github/workflows/enhance-fixpos-20270102f.yml']
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          files=[x.strip() for x in open('enhance-col-20270102c.txt',encoding='utf-8').read().splitlines()[1:] if x.strip()]
+          moved=[]
+          for f in files:
+           s=open(f,encoding='utf-8').read()
+           m=re.search(r'(<nav[^>]*>)(\s*<h2>(?!関連コラム|次に読む).*?</p>\s*</p>\s*)(<h2[^>]*>\s*(?:関連コラム|次に読む))',s,re.S)
+           if not m: continue
+           add=m.group(2); s=s[:m.start()]+add+'\n'+m.group(1)+m.group(3)+s[m.end():]
+           open(f,'w',encoding='utf-8').write(s); moved.append(f)
+          open('enhance-fixpos-20270102f.txt','w',encoding='utf-8').write('moved='+str(len(moved))+'\n'+'\n'.join(moved)+'\n')
+          print(moved)
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add column enhance-fixpos-20270102f.txt; git commit -m 'move column additions into article body 2027-01-02' || echo nochange; git push
