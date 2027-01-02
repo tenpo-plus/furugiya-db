@@ -1,0 +1,36 @@
+name: audit-fix4-20270102
+on: {push: {paths: ['.github/workflows/audit-fix4-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob
+          rd=lambda f:open(f,encoding='utf-8',errors='ignore').read();wr=lambda f,t:open(f,'w',encoding='utf-8').write(t)
+          t=rd('kanagawa.html')
+          # remove blue style from intro link, apply to area-card only
+          t=t.replace('<a style="background:linear-gradient(135deg,#1d4ed8,#38bdf8);" href="area/kanagawa-sagamihara.html">相模原（13店）</a>','<a href="area/kanagawa-sagamihara.html">相模原（13店）</a>')
+          m=re.search(r'<a\b[^>]*class="area-card"[^>]*href="area/kanagawa-sagamihara\.html"[^>]*>',t) or re.search(r'<a\b[^>]*href="area/kanagawa-sagamihara\.html"[^>]*class="area-card"[^>]*>',t)
+          print('card tag before',m.group(0) if m else None)
+          if m:
+           tag=re.sub(r'\sstyle="[^"]*"','',m.group(0))
+           tag=tag.replace('<a ','<a style="background:linear-gradient(135deg,#1d4ed8,#38bdf8);" ',1)
+           t=t[:m.start()]+tag+t[m.end():];print('card tag after',tag)
+          wr('kanagawa.html',t)
+          cnt=[]
+          for f in glob.glob('**/*',recursive=True):
+           if not re.search(r'\.(html|js|css|txt|xml)$',f) or '.github' in f:continue
+           try:s=rd(f)
+           except:continue
+           s2=s.replace('全1,718店舗','全1,724店舗').replace('全355本','全356本')
+           if s2!=s:wr(f,s2);cnt.append(f)
+          print('label fix files',len(cnt),cnt[:20])
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '相模原カード青背景付け直し・総数表記修正 2027-01-02'
+          git pull --rebase origin main || true;git push
