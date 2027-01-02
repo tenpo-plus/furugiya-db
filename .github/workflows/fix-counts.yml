@@ -12,30 +12,22 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,glob,collections
+          import re,glob,os
           def rd(p):return open(p,encoding='utf-8',errors='ignore').read()
-          def strip(s):return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)).strip()
-          R=[]
-          R.append('DAISYBELL '+str([f for f in glob.glob('**/*.html',recursive=True) if 'DAISYBELL' in rd(f).upper()]))
           t=rd('column.html')
-          # buttons with data-cat
-          btns=re.findall(r'<button[^>]*data-cat="([^"]*)"[^>]*>(.*?)</button>',t,re.S)
-          R.append('BUTTONS '+str([(a,strip(b)) for a,b in btns]))
-          # cards: elements with data-category and href nearby
-          cards=re.findall(r'data-category="([^"]+)"[^>]*>.*?href="(column/[^"#]+\.html)"',t,re.S)
-          R.append(f"CARDS_CAT total={len(cards)} unique={len(set(x[1] for x in cards))} {dict(collections.Counter(x[0] for x in cards))}")
-          cards2=re.findall(r'href="(column/[^"#]+\.html)"[^>]*data-category="([^"]+)"',t)
-          R.append(f"CARDS_CAT2 total={len(cards2)} {dict(collections.Counter(x[1] for x in cards2))}")
-          regs=re.findall(r'data-region="([^"]+)"[^>]*>.*?href="(column/[^"#]+\.html)"',t,re.S)
-          R.append(f"CARDS_REGION total={len(regs)} unique={len(set(x[1] for x in regs))} {dict(collections.Counter(x[0] for x in regs))}")
-          # all numbers with 本 in column.html raw
-          R.append('HON '+str(collections.Counter(re.findall(r'([0-9]+)本',t))))
-          open('counts-audit3.txt','w',encoding='utf-8').write('\n'.join(R))
+          cards=set(x[1] for x in re.findall(r'data-category="([^"]+)"[^>]*>.*?href="(column/[^"#]+\.html)"',t,re.S))
+          allf=set('column/'+os.path.basename(f) for f in glob.glob('column/*.html'))
+          R=['MISSING '+str(sorted(allf-cards))]
+          for f in sorted(allf-cards):
+           tt=re.search(r'<title>(.*?)</title>',rd(f),re.S);R.append(f+" "+(tt.group(1)[:70] if tt else ''))
+          i=t.find('\\g<1>')
+          R.append('BROKEN_CTX '+re.sub(r'\s+',' ',t[max(0,i-300):i+300]))
+          open('counts-audit4.txt','w',encoding='utf-8').write('\n'.join(R))
           print('\n'.join(R))
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m 'コラム分類確認レポート'
+          git diff --cached --quiet || git commit -m '未分類コラム特定レポート'
           git push
