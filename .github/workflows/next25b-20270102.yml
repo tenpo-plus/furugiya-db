@@ -1,0 +1,129 @@
+name: next25b-20270102
+on:
+  push:
+    paths: ['.github/workflows/next25b-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: edit next25b shops and sitemap
+        run: |
+          python3 - <<'PY'
+          import re,glob,html,collections,statistics,subprocess,datetime
+          MARK=['thin20-20270102','priority3-20270102','next30-20270102','next25-20270102','next25b-20270102']
+          TEXTS={
+          'shop/chop-noda.html':('野田・中野台で買取も相談できる古着屋Chop','古着屋Chopは野田市中野台606-1にあり、古着や靴、バッグ、服飾小物、雑貨などを買取・販売すると紹介されています。売る側と買う側の両方で使える店なので、クローゼット整理のついでに次の服を探す流れが作りやすいのが特徴です。駐車場がある点も、荷物を持って訪れる人には助かります。','公式LINEでは11時から19時の営業案内が見られ、定休日は公式情報で確認するよう掲載されています。買取を考えている品がある場合は、持ち込む前にLINEで取扱いカテゴリを確かめておくと、中野台まで運んだ荷物が無駄になりません。'),
+          'shop/cinco-puntos-okayama.html':('岡山・十日市でアメカジとレザーシューズを','シンコ・プントスは岡山市北区十日市西町7-8にあり、アメリカから直接仕入れたスタンダードなアメカジとレザーシューズが主軸の古着店と紹介されています。服だけでなく足元まで含めてアメリカらしい組み立てを考えられる点が、十日市まで足を運ぶ理由になります。','営業は12時から21時で、公式Instagramへの案内があります。夜21時まで開いているため、岡山駅周辺で夕方から回る日程にも入れやすく、レザーシューズはサイズと革の状態を実物で確かめる時間を確保して訪れるのがおすすめです。'),
+          'shop/cozy-south-fuji.html':('富士・富士町でアメリカ買付の姉妹店を','COZY SOUTHは富士市富士町17-5、田中ビル1階にあり、アメリカで買い付けたヴィンテージ衣料や雑貨を扱うCOZYの姉妹店と紹介されています。単独店ではなく姉妹店という位置づけのため、本店側と品揃えの違いを比べる楽しみがあります。','営業は12時から19時が目安で、不定休と案内されています。富士市内で回る日は、公式ブログやSNSでその日の開店を確認してから富士町へ向かい、ヴィンテージ衣料のサイズ感を試す余裕を持って訪れてください。'),
+          'shop/easychic-koenji.html':('高円寺へ移転したアメリカ中心の一点物セレクト','easychicは高円寺南4-11-1、メゾン寿106にあり、阿佐ヶ谷から高円寺へ移転した古着屋と紹介されています。アメリカを中心に海外で厳選した一点物を扱い、ユーロ古着を取り入れないセレクトという方針が明確なため、好みが合う人には棚の密度が高く感じられる店です。','月曜から金曜は14時から21時、土日は13時から20時と掲載され、営業案内は公式Instagramで要確認とされています。高円寺の他店と回る際は、平日なら午後から、週末なら早めの時間に組み込むと無理がありません。'),
+          'shop/erotic-jiyugaoka.html':('自由が丘で欧州アーカイブと新作を並べて見る','EROTICは世田谷区奥沢5-40-12、南国ビル1階にあり、ヨーロッパ買付けのアーカイブ古着とドメスティックの新作を扱うと紹介されています。年代物と今のブランドを同じ視点で比べられるため、古着だけでは決め切れないコーディネートの答えを探しやすい店です。','営業は14時から21時、不定休で、Instagramは@erotic_jiyugaokaと案内されています。自由が丘散策の後半に置きやすい時間帯なので、来店前に投稿で開店日を確かめ、アーカイブ品の状態をじっくり見る時間を確保してください。'),
+          'shop/fun-kokura.html':('小倉・京町で家族分まで見られるインポート古着','FUNは北九州市小倉北区京町1丁目6-1にあり、アメリカで買い付けたヴィンテージ古着やアンティーク雑貨、インポート品、子供服を扱い、メンズとレディースにも展開すると紹介されています。STANDARD CALIFORNIAも取り扱うとされ、古着と現行の空気感を行き来できる構成です。','営業時間は公式情報で確認するよう案内されています。小倉の中心部で買い物をする日は、公式Instagramで入荷や営業の様子を見てから京町へ向かうと、家族それぞれの目的に合わせて棚を見る順序を決めやすくなります。'),
+          'shop/gould-gotokuji.html':('豪徳寺で70年代ヒッピーから90年代まで','Gouldは世田谷区豪徳寺1-35-3にあり、店主が年に3〜4回米国で買い付け、70年代ヒッピーから90年代まで幅広く扱うと紹介されています。年代の幅が広い分、同じアメリカ古着でもシルエットや色使いの違いを一店で比べられます。','営業は13時から20時、定休日は要確認で、Instagramは@gould.gotokujiです。豪徳寺へ向かう前に投稿で開店を確かめ、狙う年代を一つ決めてから棚を見ると、幅広い品揃えの中でも選びやすくなります。'),
+          'shop/jam-kyoto-sanjo.html':('京都・三条のビル2階でインポート古着を','古着屋JAM京都店は京都市中京区弁慶石町51、RYODEN京都ビル2階にあり、京都・三条にあるJAM VINTAGE&SELECT京都三条店として、インポート古着やアンティーク雑貨を扱うと紹介されています。河原町と三条の間という立地で、京都の古着巡りの軸に置きやすい店です。','営業時間は公式情報で確認するよう案内されています。2階の店舗なので、弁慶石町の住所をメモしてから向かい、公式サイトの店舗案内で営業情報を確かめておくと、河原町側の他店との回り方も組み立てやすくなります。'),
+          'shop/kosanji-drop-yokkaichi.html':('四日市・赤堀でメンズ古着と自家焙煎コーヒーを','kosanji.dropは四日市市赤堀1-9-7にあり、メンズ古着と自家焙煎コーヒーを扱う店と紹介されています。服を選ぶ時間にコーヒーの要素が加わるため、試着で迷ったときに一息つきながら考えられる、地域に根ざした雰囲気が魅力です。','営業は金曜・土曜・日曜・月曜の13時から17時、火曜・水曜・木曜定休と掲載されています。開いている曜日と時間が限られるので、四日市で予定を立てる際は週末の午後にkosanji.dropを固定し、公式Instagramで変更がないか確認してください。'),
+          'shop/meta-kyoto.html':('京都・二条でUsedとSelectを横断するMETA','METAは京都市中京区尾張町225、第二ふや町ビル301にあるUsed&Select店と紹介されています。METAPHYSICAをはじめ国内外のブランドを扱うとされ、古着の一点物とセレクトの視点を同じフロアで比べられます。','営業は14時から21時と案内されています。ビルの301号室という立地のため、住所を確かめてから向かうことが大切です。午後から夜までの時間帯なので、京都市内の他店を見た後にMETAで仕上げの一着を探す回り方も合います。'),
+          'shop/ner-joetsu.html':('上越・本町でデザイン古着と小物を男女で','NER上越店は上越市本町2-1-10の1階にあり、アメリカで買い付けたデザイン古着を扱い、帽子やアクセサリーも並ぶ男女向けの古着屋と紹介されています。服だけでなく小物まで含めて選べるため、コーディネートの完成度を上げる買い方ができます。','営業は13時から19時、水曜と木曜が定休です。上越市内で回る日は定休日を避け、公式オンラインストアで雰囲気を先に見てから本町へ向かうと、現地で探すアイテムの優先順位を決めやすくなります。'),
+          'shop/ofton-nishiogikubo.html':('西荻窪でリニューアルしたレディース古着を','オフトンは杉並区西荻北2-1-3、シャトルマンション301にあり、2026年にリニューアルしたレディース古着店と紹介されています。西荻窪という落ち着いた街のマンション一室で、女性向けの古着をじっくり選べる点が個性です。','営業は13時から18時と掲載されています。閉店が18時と早めなので、西荻窪散策ではオフトンを午後の早い時間に置き、シャトルマンション301という部屋番号をメモしてから向かうと迷わずに済みます。'),
+          'shop/seedon-juso.html':('十三で予約制の個性派セレクトSEEDON','SEEDONは大阪市淀川区十三本町2-2-16、エスパシオン十三ビル702にあるアポイント制のセレクト古着店で、ファイヤーマンジャケットやカーゴパンツなど個性派の品揃えと紹介されています。予約して訪れる形式のため、目的のジャンルを伝えたうえで実物を見る準備ができます。','営業時間や定休日は公式SNSで要確認、公式BASEへの案内もあります。十三へ向かう前にアポイントの取り方を公式情報で確かめ、気になるアイテムの在庫感をオンラインで見てから予約するのが確実です。'),
+          'shop/sunnydayz-imabari.html':('今治・常盤町で70〜90年代のカジュアルを','Sunnydayzは今治市常盤町4丁目5-4、1FCにあり、1970〜90年代のシャツやジャケット、スウェットなどの入荷紹介が中心で、年代物のカジュアルアイテムを探す店と紹介されています。シャツの柄やスウェットの色味など、日常着に年代感を足す選び方が似合います。','営業日は公式情報で確認するよう案内されています。今治で回る日は公式Instagramの入荷投稿を見てから常盤町へ向かい、気になる年代のアイテムが残っているか、実物でサイズを確かめる前提で訪れてください。'),
+          'shop/timeless-vault-kasukabe.html':('春日部で予約して見るバンドTシャツのVault','TiMeless VAULTは春日部市中央670-1、潮見ビル1階にある完全予約制の古着店で、ヴィンテージバンドTシャツを中心に扱うと紹介されています。予約制だからこそ、バンド名や年代、プリントの状態といった細部を落ち着いて確認できる店です。','月曜から金曜は15時30分から20時、土日は13時から20時で、来店には事前予約が必要です。公式オンラインストアで気になるTシャツを見つけてから予約し、春日部へ向かう日程を先に固めるのが、この店に合った使い方です。'),
+          'shop/usagi-yamagata.html':('山形・薬師町で40年代からハイブランドまで','USAGIは山形市薬師町1-9-5にあり、2026年1月に山形市薬師町へ開いた新しい古着屋で、1940年代のヴィンテージからハイブランドのアーカイブまで、カジュアルからドレスまで幅広く扱うと紹介されています。年代と格の両端を一店で見比べられる点が新店らしい強みです。','営業時間は公式情報で確認するよう案内されています。山形市内で回る日は公式Instagramで開店日を確かめ、ヴィンテージとハイブランドのどちらを主目的にするか決めてから薬師町へ向かうと選びやすくなります。'),
+          'shop/alright-akita.html':('秋田駅前フォンテAKITAでレギュラー古着を','古着屋Alright秋田店は秋田市中通2-8-1、フォンテAKITA2階にあり、秋田駅前の商業施設内にあるアメリカ古着の店で、レギュラー中心の品揃えと紹介されています。駅前で用事を済ませるついでに立ち寄れるため、秋田市内での買い物の合間に組み込みやすい立地です。','営業は施設営業に合わせて9時30分から20時、店舗単独の時間は公式情報で要確認とされ、公式LINEへの案内もあります。午前から見られる数少ない古着店として、秋田駅周辺の予定の最初に置く使い方が向いています。'),
+          'shop/becky-used-room.html':('美波でオーバーサイズのアメカジ約350着とBAR','Becky Used Roomは徳島県美波町阿部字宇等79-1にあり、オーバーサイズのアメカジ古着を約350着扱い、昼はBARも兼ねると紹介されています。ゆったりしたシルエットを前提に選べるため、普段のサイズより大きめの着こなしを試したい人に向く店です。','土日はイベント出店で臨時休業する場合があると案内されています。美波町まで足を延ばす前に公式Instagramで当日の営業を確かめ、イベント出店と重ならない日を選ぶことが空振りを避ける近道です。'),
+          'shop/branch-himeji.html':('姫路・紺屋町の2フロアでレディースとUSEDを','BRANCHは姫路市紺屋町92にあり、1階はレディースセレクトと雑貨、2階はオーナーがアメリカで買い付けたUSED&VINTAGEが並ぶ2フロアの古着屋と紹介されています。フロアごとに性格が違うため、女性向けのセレクトとアメリカ買付の一点物を分けて見られます。','営業は12時から19時、定休日は公式情報で要確認とされ、Instagramは@branch_himejiです。姫路で回る日は投稿で休みでないことを確かめ、1階と2階のどちらに時間を割くか決めてから紺屋町へ向かってください。'),
+          'shop/cabaret-okazaki.html':('岡崎・康生通で2000年創業の老舗古着屋','CABARETは岡崎市康生通東2-45にあり、2000年創業の老舗古着屋で、東岡崎駅から徒歩圏内、ヴィンテージからレギュラー古着まで幅広く扱うと紹介されています。長く続く店ならではの在庫の厚みを前提に、年代物と日常着の両方を探せます。','営業時間は公式Instagramで要確認と案内されています。東岡崎駅から歩く日程では、来店前に投稿で開店時間を確かめ、ヴィンテージの状態確認に時間を割けるよう、岡崎滞在の前半にCABARETを置くのがおすすめです。'),
+          'shop/chapels-kurobe.html':('黒部の住宅街でヨーロッパ古着とレザーを','CHAPELSは黒部市荻生13-3・1階にあり、住宅街にある古着店で、ヨーロッパの古着を中心にメンズとレディースをセレクトし、レザーアイテムや服飾雑貨、アクセサリーも扱うと紹介されています。欧州らしい素材感と小物の組み合わせを楽しめる店です。','営業日は公式SNSで要確認と案内されています。黒部市内は移動に車を使う場面も多いため、出発前に公式Instagramで開店日を確かめ、荻生の住所をナビに入れてから向かうと確実です。'),
+          'shop/eat-gifu.html':('岐阜・八幡町で西海岸買付の30〜90年代を','eatは岐阜市八幡町にある古着店で、西海岸で買い付けた1930年代から90年代のアメリカ古着を中心に、シューズやキャップなどの小物も扱うと紹介されています。年代の幅が広いため、同じアメリカ古着でも戦前寄りの作りと90年代のラフさを比べられます。','営業時間は公式情報で確認するよう案内されています。岐阜市内で回る日は公式サイトで店舗情報を確かめてから八幡町へ向かい、狙う年代を絞って棚を見ると、幅広い在庫の中でも目的の品にたどり着きやすくなります。'),
+          'shop/famo-johnsontown.html':('ジョンソンタウンで日本とアメリカの古着雑貨を','FAMOは入間市ジョンソンタウン1088-43にあり、日本とアメリカの古着や靴、ステッカー、雑貨などを扱う店と紹介されています。ジョンソンタウンという場所自体の雰囲気と合わせて、服だけでなく小物や紙ものまで眺める楽しみがあります。','営業は10時30分から18時30分、水曜と第1木曜が休業日で、Instagramは@famo_iruma、住所表記は公式Instagramで要確認とされています。午前から開いているため、ジョンソンタウン散策の早い時間に組み込みやすい店です。'),
+          'shop/flow-matsumoto.html':('松本・大手で柄物とアニマル、リメイクを','FLOW.は松本市大手3丁目4-13にあり、80〜90年代の柄物やアニマルを中心に提案する古着店で、リメイクやオリジナルも扱うと紹介されています。無地の定番ではなく、柄の主張でコーディネートを作りたい人に向くセレクトです。','営業は13時から19時、木曜と金曜が定休で、駐車場があると案内されています。松本市内で車で回る日は定休日を避け、公式サイトで最新の案内を確認してから大手へ向かうと、駐車場の利用も含めて計画しやすくなります。'),
+          'shop/fukuuro-meidaimae.html':('明大前でハイブランド中心の買取と販売を','フクウロ明大前店は世田谷区松原1-38-6、小野ビルNo.2にあり、ハイブランドを中心にブランド古着の買取と販売を行うと紹介されています。売りたい品の相談と、次に着るブランド古着探しを同じ店で進められる点が、明大前という生活圏に合っています。','営業は11時から20時、水曜と土曜が定休で、Instagramは@fukuuro.meidaimaeです。土曜が休みという点は見落としやすいので、週末に訪れる場合は日曜に回し、買取希望品がある場合は事前に取扱いブランドを確かめてください。'),
+          }
+          def strip(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+              return html.unescape(re.sub(r'<[^>]+>',' ',s)).strip()
+          def paras(s):
+              cut=len(s)
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  m=re.search(pat,s)
+                  if m: cut=min(cut,m.start())
+              return [strip(p) for p in re.findall(r'<p[^>]*>(.*?)</p>',s[:cut],flags=re.S) if strip(p)]
+          def load():
+              shops=[]
+              for f in sorted(glob.glob('shop/*.html')):
+                  s=open(f,encoding='utf-8',errors='ignore').read(); ps=paras(s)
+                  shops.append(dict(file=f,paras=ps,chars=len(''.join(ps)),marker=any(x in s for x in MARK)))
+              cnt=collections.Counter()
+              for sh in shops:
+                  for sent in set(x.strip() for p in sh['paras'] for x in p.split('。') if len(x.strip())>8): cnt[sent]+=1
+              for sh in shops:
+                  dup=sum(len(x.strip())+1 for p in sh['paras'] for x in p.split('。') if cnt[x.strip()]>=10)
+                  sh['rate']=dup/sh['chars'] if sh['chars'] else 0
+              return shops
+          before={x['file']:x for x in load()}
+          lines=[f"BEFORE shops={len(before)} lt250={sum(x['chars']<250 for x in before.values())} rate20={sum(x['rate']>=.2 for x in before.values())} rate40={sum(x['rate']>=.4 for x in before.values())} selected={len(TEXTS)}"]
+          for f,(head,p1,p2) in TEXTS.items():
+              s=open(f,encoding='utf-8').read()
+              assert 'next25b-20270102' not in s, f
+              block=f"<!-- next25b-20270102 --><h2>{html.escape(head)}</h2><p>{html.escape(p1)}</p><p>{html.escape(p2)}</p>"
+              pos=None
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  m=re.search(pat,s)
+                  if m: pos=m.start(); break
+              if pos is None: pos=s.rfind('</main>')
+              s=s[:pos]+block+s[pos:]
+              s=re.sub(r'(最終更新日[^0-9]{0,10})\d{4}年\d{1,2}月\d{1,2}日',r'\g<1>2027年1月2日',s)
+              open(f,'w',encoding='utf-8').write(s)
+          after={x['file']:x for x in load()}
+          for f in TEXTS:
+              lines.append(f"OK {f} chars {before[f]['chars']}->{after[f]['chars']} rate {before[f]['rate']:.2f}->{after[f]['rate']:.2f}")
+          rem=[x for x in after.values() if not x['marker']]
+          lines.append(f"AFTER shops={len(after)} lt250={sum(x['chars']<250 for x in after.values())} rate20={sum(x['rate']>=.2 for x in after.values())} rate40={sum(x['rate']>=.4 for x in after.values())} median={int(statistics.median([x['chars'] for x in after.values()]))}")
+          lines.append('REMAIN lt250_next='+', '.join(f"{x['file']}:{x['chars']}" for x in sorted([x for x in rem if x['chars']<250],key=lambda x:x['chars'])[:15]))
+          lines.append('REMAIN rate_top='+', '.join(f"{x['file']}:{x['rate']:.2f}:{x['chars']}" for x in sorted(rem,key=lambda x:-x['rate'])[:15]))
+          out=subprocess.check_output(['git','log','--pretty=format:COMMIT\t%H\t%cI','--name-only'],text=True)
+          jst=datetime.timezone(datetime.timedelta(hours=9)); today='2027-01-02'
+          changed=set(TEXTS); last_before={}; cur=None; commits=0
+          for line in out.splitlines():
+              if line.startswith('COMMIT\t'):
+                  _,sha,iso=line.split('\t'); cur=datetime.datetime.fromisoformat(iso).astimezone(jst).date().isoformat()
+                  if cur==today: commits+=1
+              elif line.strip() and cur:
+                  f=line.strip()
+                  if cur==today and f.endswith('.html'): changed.add(f)
+                  elif cur!=today and f not in last_before: last_before[f]=cur
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          def tofile(loc):
+              p=loc.replace('https://furugiya-db.com','')
+              return 'index.html' if p in ('','/') else p.lstrip('/')
+          updated=already=reverted=0; reverted_list=[]
+          def repl(m):
+              global updated,already,reverted
+              loc,lm=m.group(1),m.group(2); f=tofile(loc)
+              if f in changed:
+                  if lm==today: already+=1
+                  else: updated+=1
+                  return f"<loc>{loc}</loc>\n<lastmod>{today}</lastmod>"
+              if lm==today and f in last_before:
+                  reverted+=1; reverted_list.append(f"{f}:{last_before[f]}")
+                  return f"<loc>{loc}</loc>\n<lastmod>{last_before[f]}</lastmod>"
+              return m.group(0)
+          sm2=re.sub(r'<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>',repl,sm)
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          final=re.findall(r'<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>',sm2)
+          lines.append(f"SITEMAP total={len(final)} commits_today_incl_workflows={commits} changed_html_today={len(changed)} changed_in_sitemap={sum(tofile(l) in changed for l,_ in final)} updated_to_today={updated} already_today={already} reverted_false_today={reverted} final_today_lastmod={sum(lm==today for _,lm in final)}")
+          lines.append('REVERTED '+' '.join(reverted_list))
+          open('next25b-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - name: commit
+        run: |
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add shop sitemap.xml next25b-report.txt
+          git diff --cached --quiet || git commit -m '店舗ページ次の25店を独自文で加筆しsitemap更新日を実変更分に修正 2027-01-02'
+          git push
