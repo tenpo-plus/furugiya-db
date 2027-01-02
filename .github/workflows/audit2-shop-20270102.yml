@@ -1,0 +1,54 @@
+name: audit2-shop-20270102
+on: {push: {paths: ['.github/workflows/audit2-shop-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,glob,html,json
+          out=[];rd=lambda f:open(f,encoding='utf-8',errors='ignore').read()
+          idx=rd('index.html');dec=json.JSONDecoder()
+          def getvar(name):
+           m=re.search(r'var '+name+r'\s*=\s*',idx)
+           if not m:return None
+           try:
+            v,j=dec.raw_decode(idx[m.end():]);return v
+           except Exception as e:out.append(name+' decode err '+str(e));return None
+          sp=getvar('SHOP_PAGES');out.append(f'SHOP_PAGES entries={len(sp) if sp else None} distinct_urls={len(set(sp.values())) if sp else None}')
+          for name in ['DATA','SHOPS','SHOP_DATA','ALL_SHOPS','ITEMS']:
+           v=getvar(name);out.append(f'{name} type={type(v).__name__} len={len(v) if hasattr(v,"__len__") else None} sample={str(v[:2])[:500] if isinstance(v,list) else ""}')
+          data=getvar('DATA')
+          if isinstance(data,list):
+           miss=[]
+           for d in data:
+            if isinstance(d,list) and len(d)>2 and sp is not None and (d[0]+'|'+str(d[2])) not in sp and d[0] not in sp:miss.append(d)
+           out.append(f'DATA_no_shop_page={len(miss)}')
+           for d in miss:out.append('MISS '+str(d)[:600])
+          out.append('AREA_FILES '+','.join(sorted(glob.glob('area/*.html'))))
+          areas=['下北沢','高円寺','原宿','中目黒','中野','中崎町','アメリカ村','大須','大名']
+          for a in areas:
+           rows=[]
+           for f in glob.glob('shop/*.html'):
+            t=rd(f)
+            if a not in t:continue
+            txt=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S))))
+            h=re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S);h=html.unescape(re.sub(r'<[^>]+>','',h.group(1))).strip() if h else ''
+            rows.append((len(txt),os.path.basename(f),h))
+           rows.sort();out.append(f'AREA {a} total_mention={len(rows)} thin_lt1300={sum(r[0]<1300 for r in rows)}')
+           out+=[str(r) for r in rows[:15]]
+          for slug in ['too-tsuruga','usedmix-cant','tamachi-thrift-takamatsu','skrova-koenji','03yard-nakayama','koichi-saga','saga-mujin-furugiya-koichi']:
+           f=f'shop/{slug}.html'
+           if not os.path.exists(f):continue
+           t=rd(f);txt=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S))))
+           out.append(f'=== {f} len={len(t)} text={txt[:1500]}')
+           out.append('HREFS '+','.join(re.findall(r'href="([^"]+)"',t)[:40]))
+           out.append('HEADINGS '+str(re.findall(r'<h[123][^>]*>(.*?)</h[123]>',t,re.S)[:20]))
+          open('audit2-shop-20270102.txt','w',encoding='utf-8').write(chr(10).join(out))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add audit2-shop-20270102.txt;git diff --cached --quiet || git commit -m '店舗ページ第2監査 2027-01-02'
+          git pull --rebase origin main || true;git push
