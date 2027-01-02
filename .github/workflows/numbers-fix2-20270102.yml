@@ -1,0 +1,31 @@
+name: numbers-fix2-20270102
+on: {push: {paths: ['.github/workflows/numbers-fix2-20270102.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import glob,re,os
+          rep=[];total=len(glob.glob('column/*.html'))
+          FIX={'column/closed-day-opening-data.html':'古着屋の定休日・開店時刻を実測集計','column/first-shop-anchor.html':'初心者の1軒目はアンカー店で決める','column/total-cost-budget.html':'古着の予算は値札で終わらない','column/shop-page-reading-data.html':'店舗ページの読み方を実測で考える'}
+          for f,short in FIX.items():
+           t=open(f,encoding='utf-8').read();o=t;t=t.replace('ブランド中古相場・価格推移の見方',short)
+           open(f,'w',encoding='utf-8').write(t);rep.append(f'BREAD {f} {o!=t}')
+          changed=[]
+          for f in glob.glob('**/*.html',recursive=True)+glob.glob('**/*.js',recursive=True):
+           if '.github' in f: continue
+           t=open(f,encoding='utf-8',errors='ignore').read();o=t
+           t=t.replace('全356本',f'全{total}本').replace('全355本',f'全{total}本').replace('355本中',f'{total}本中').replace('356本中',f'{total}本中')
+           t=t.replace('ブランド古着248店','ブランド古着250店').replace('ヴィンテージ古着719店','ヴィンテージ古着721店')
+           t=re.sub(r'1,719(?=店舗|店)','1,728',t)
+           if t!=o: open(f,'w',encoding='utf-8').write(t);changed.append(f)
+          rep.append(f'NUMFIX total={total} files={len(changed)} {changed[:30]}')
+          open('numbers-fix2-report.txt','w',encoding='utf-8').write('\n'.join(rep));print('\n'.join(rep))
+          PY
+      - run: |
+          git config user.name actions-user;git config user.email actions@github.com
+          git add -A;git diff --cached --quiet || git commit -m '残数字とパンくず修正 2027-01-02'
+          git pull --rebase origin main || true;git push
