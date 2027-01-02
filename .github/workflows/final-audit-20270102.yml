@@ -1,0 +1,76 @@
+name: final audit 2027-01-02
+on:
+  push:
+    paths: ['.github/workflows/final-audit-20270102.yml']
+permissions: {contents: write}
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html,statistics,collections,subprocess
+          def text(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          docs=[]
+          for f in sorted(glob.glob('column/*.html')):
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              body=re.sub(r'<script.*?</script>|<style.*?</style>|<nav.*?</nav>|<header.*?</header>|<footer.*?</footer>','',s,flags=re.S|re.I)
+              m=re.search(r'<article.*?</article>',body,re.S|re.I) or re.search(r'<main.*?</main>',body,re.S|re.I)
+              if m: body=m.group(0)
+              blocks=[]
+              for tag,inner in re.findall(r'<(h2|h3|p|li|td|th)[^>]*>(.*?)</\1>',body,re.S|re.I):
+                  t=text(inner)
+                  if len(t)<4 or t in blocks: continue
+                  if t.startswith(('目次','読了','著者：','関連コラム','取扱い店','まだ取扱い','紐づけには','古着の街から','このテーマの店','← コラム','スニーカー部門に戻る')): continue
+                  blocks.append(t)
+              full=' '.join(blocks)
+              docs.append(dict(f=f,chars=len(full.replace(' ','')),sents=[x.strip() for x in re.split(r'(?<=。)',full) if len(x.strip())>=20]))
+          freq=collections.Counter()
+          for d in docs:
+              for x in set(d['sents']): freq[x]+=1
+          for d in docs: d['boiler']=round(100*sum(len(x) for x in d['sents'] if freq[x]>=4)/max(1,d['chars']),1)
+          def cnt(fn): return sum(1 for d in docs if fn(d))
+          lines=[f"column files={len(docs)} median={statistics.median([d['chars'] for d in docs])} min={min(d['chars'] for d in docs)}"]
+          for th in (1000,1500,2000): lines.append(f'chars<{th}: {cnt(lambda d,th=th:d["chars"]<th)}')
+          for th in (10,15,20,30,40): lines.append(f'boiler>={th}%: {cnt(lambda d,th=th:d["boiler"]>=th)}')
+          lines.append(f"target chars<1500 or boiler>=30: {cnt(lambda d:d['chars']<1500 or d['boiler']>=30)}")
+          lines.append('thinnest: '+', '.join(f"{d['f']} c={d['chars']} b={d['boiler']}" for d in sorted(docs,key=lambda d:d['chars'])[:10]))
+          def cell(s,label):
+              m=re.search(r'<th[^>]*>\s*'+label+r'\s*</th>\s*<td[^>]*>(.*?)</td>',s,re.S)
+              return text(m.group(1)) if m else None
+          shops=sorted(glob.glob('shop/*.html')); missing=[]
+          for f in shops:
+              s=open(f,encoding='utf-8',errors='ignore').read(); h=cell(s,'営業時間')
+              if not (h and re.search(r'\d{1,2}[:：]\d{2}',h)): missing.append(f)
+          lines.append(f'shop files={len(shops)} hours missing={len(missing)}')
+          lines.append('hours missing sample: '+', '.join(missing[:20]))
+          out=subprocess.check_output(['git','log','--since=2027-01-02 00:00:00 +0900','--name-only','--pretty=format:'],text=True)
+          changed=set(x.strip() for x in out.splitlines() if x.strip().endswith('.html'))
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          entries=re.findall(r'<loc>(https://furugiya-db\.com/([^<]*))</loc>\s*<lastmod>([^<]+)</lastmod>',sm)
+          lines.append(f'sitemap entries={len(entries)} changed html today={len(changed)}')
+          fixed=0; reverted=0; today_in=0
+          def path_of(p):
+              if p=='': return 'index.html'
+              if p.endswith('/'): return p+'index.html'
+              return p
+          for url,p,lm in entries:
+              fp=path_of(p)
+              if fp in changed:
+                  today_in+=1
+                  if lm!='2027-01-02':
+                      sm=re.sub(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',r'\g<1>2027-01-02\g<2>',sm,count=1); fixed+=1
+              elif lm=='2027-01-02':
+                  d=subprocess.check_output(['git','log','-1','--format=%ad','--date=short','--',fp],text=True).strip()
+                  if d and d!='2027-01-02':
+                      sm=re.sub(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',r'\g<1>'+d+r'\g<2>',sm,count=1); reverted+=1
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          lines.append(f"sitemap today_in_changed={today_in} fixed_to_today={fixed} reverted={reverted} lastmod_today_total={sm.count('<lastmod>2027-01-02</lastmod>')}")
+          open('final-audit-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add sitemap.xml final-audit-report.txt; git commit -m 'final audit and sitemap 2027-01-02' || echo nochange; git push
