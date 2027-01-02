@@ -1,0 +1,171 @@
+column total->356 files=0
+column.html category/region numbers: [' \n \n \n \n \n 古着コラム全356本', 'Page","name":"古着コラム全356本',
+'い方、買取のコツ、エリア別の巡り方まで全356本', '  コラム  \n 全356本', '古着屋134店     コラムを探す（全356本']
+GENRE genre/amekaji.html h1=459 articles=460 title=アメカジ古着の古着屋（459店）
+ genre h1 fix 459->460
+ top genre link genre/amekaji.html ->460
+GENRE genre/brand.html h1=248 articles=248 title=ブランド古着の古着屋（248店）
+GENRE genre/denim.html h1=120 articles=121 title=デニム古着・ジーンズショップ（120店）
+ genre h1 fix 120->121
+ top genre link genre/denim.html ->121
+GENRE genre/euro.html h1=215 articles=216 title=ヨーロッパ古着（ユーロ古着）の古着屋（215店）
+ genre h1 fix 215->216
+ top genre link genre/euro.html ->216
+GENRE genre/ladies.html h1=270 articles=273 title=レディース古着の古着屋（270店）
+ genre h1 fix 270->273
+ top genre link genre/ladies.html ->273
+GENRE genre/military.html h1=197 articles=197 title=ミリタリー・ワーク古着の古着屋（197店）
+GENRE genre/sneaker.html h1=134 articles=134 title=👟 スニーカー部門  スニーカーを扱う古着屋 （134店）
+GENRE genre/street.html h1=144 articles=144 title=ストリート古着の古着屋（144店）
+GENRE genre/vintage.html h1=719 articles=721 title=ヴィンテージ古着の古着屋（719店）
+ genre h1 fix 719->721
+ top genre link genre/vintage.html ->721
+H1_MISMATCH chiba.html h1=27 articles=30 千葉県の古着屋（27店）
+H1_MISMATCH ibaraki.html h1=21 articles=22 茨城県の古着屋（21店）
+H1_MISMATCH kanagawa.html h1=162 articles=156 神奈川県の古着屋（162店）
+H1_MISMATCH osaka.html h1=83 articles=84 大阪府の古着屋（83店）
+H1_MISMATCH yamagata.html h1=20 articles=21 山形県の古着屋（20店）
+H1_MISMATCH area/akita-akita.html h1=9 articles=10 秋田の古着屋（9店）
+H1_MISMATCH area/aomori-aomori.html h1=9 articles=10 青森の古着屋（9店）
+H1_MISMATCH area/chiba-kisarazu.html h1=1 articles=3 木更津の古着屋（1店）
+H1_MISMATCH area/chiba-matsudo.html h1=1 articles=3 松戸の古着屋（1店）
+H1_MISMATCH area/ehime-imabari.html h1=2 articles=4 今治の古着屋（2店）
+H1_MISMATCH area/hiroshima-onomichi.html h1=2 articles=3 尾道の古着屋（2店）
+H1_MISMATCH area/hokkaido-susukino.html h1=1 articles=3 すすきのの古着屋（1店）
+H1_MISMATCH area/ibaraki-mito.html h1=11 articles=12 水戸の古着屋（11店）
+H1_MISMATCH area/iwate-morioka.html h1=9 articles=10 盛岡の古着屋（9店）
+H1_MISMATCH area/iwate-oshu.html h1=3 articles=5 奥州の古着屋（3店）
+H1_MISMATCH area/kagawa-takamatsu.html h1=20 articles=21 高松の古着屋（20店）
+H1_MISMATCH area/kochi-kochi.html h1=16 articles=17 高知の古着屋（16店）
+H1_MISMATCH area/kyoto-teramachi.html h1=3 articles=4 寺町の古着屋（3店）
+H1_MISMATCH area/mie-suzuka.html h1=2 articles=3 鈴鹿の古着屋（2店）
+H1_MISMATCH area/mie-tsu.html h1=3 articles=5 津の古着屋（3店）
+H1_MISMATCH area/miyagi-furukawa.html h1=1 articles=3 古川の古着屋（1店）
+H1_MISMATCH area/miyagi-honcho.html h1=5 articles=6 本町の古着屋（5店）
+H1_MISMATCH area/nagasaki-nagasaki.html h1=5 articles=6 長崎市の古着屋（5店）
+H1_MISMATCH area/niigata-furumachi.html h1=13 articles=14 古町の古着屋（13店）
+H1_MISMATCH area/saga-saga.html h1=6 articles=7 佐賀市の古着屋（6店）
+H1_MISMATCH area/saitama-kawagoe.html h1=3 articles=4 川越の古着屋（3店）
+H1_MISMATCH area/shiga-omihachiman.html h1=4 articles=5 近江八幡の古着屋（4店）
+H1_MISMATCH area/shiga-ritto.html h1=2 articles=3 栗東の古着屋（2店）
+H1_MISMATCH area/shimane-izumo.html h1=6 articles=8 出雲市の古着屋（6店）
+H1_MISMATCH area/shizuoka-hamamatsu.html h1=5 articles=6 浜松の古着屋（5店）
+H1_MISMATCH area/tochigi-oyama.html h1=2 articles=4 小山の古着屋（2店）
+H1_MISMATCH area/tochigi-utsunomiya.html h1=11 articles=12 宇都宮の古着屋（11店）
+H1_MISMATCH area/tokushima-tokushima.html h1=15 articles=18 徳島の古着屋（15店）
+H1_MISMATCH area/tokyo-kitasenju.html h1=1 articles=3 北千住の古着屋（1店）
+H1_MISMATCH area/tokyo-machida.html h1=16 articles=17 町田の古着屋（16店）
+H1_MISMATCH area/tokyo-sangenjaya.html h1=2 articles=3 三軒茶屋の古着屋（2店）
+H1_MISMATCH area/tottori-yonago-shi.html h1=6 articles=7 米子市の古着屋（6店）
+H1_MISMATCH area/wakayama-wakayama.html h1=12 articles=13 和歌山市の古着屋（12店）
+H1_MISMATCH area/yamagata-sakata.html h1=1 articles=4 酒田の古着屋（1店）
+H1_MISMATCH area/yamagata-yamagata.html h1=7 articles=8 山形の古着屋（7店）
+sitemap before=2346 after=2347 removed=[] added=['https://furugiya-db.com/google4353883e4511f2ab.html']
+BROKEN total=30
+ broken 1x ('aichi.html', '../column/nagoya-sakae-recommend.html')
+ broken 1x ('chiba.html', '../column/chiba-recommend.html')
+ broken 1x ('en/shops.html', "../'+esc(r[5])+'")
+ broken 1x ('hyogo.html', '../column/himeji-recommend.html')
+ broken 2x ('index.html', "'+esc(c[0])+'")
+ broken 1x ('index.html', "'+esc(guide)+'")
+ broken 1x ('index.html', "'+sp+'")
+ broken 1x ('index.html', "'+map+'")
+ broken 1x ('kanagawa.html', '../column/yokohama-recommend.html')
+ broken 1x ('meguri.html', "'+esc(s[5])+'")
+ broken 1x ('meguri.html', "'+mapUrl(s)+'")
+ broken 1x ('osaka.html', '../column/umeda-recommend.html')
+ broken 1x ('osaka.html', '../column/osaka-shinsaibashi-recommend.html')
+ broken 1x ('osaka.html', '../column/osaka-horie-recommend.html')
+ broken 1x ('route-map.html', "'+dir+'")
+ broken 1x ('route-map.html', "'+a[4]+'")
+ broken 1x ('route-map.html', "'+a[5]+'")
+ broken 1x ('shops.html', "'+PREF_SLUG[d[1]]+'.html")
+ broken 3x ('shops.html', "'+esc(sp)+'")
+ broken 1x ('shops.html', "'+map+'")
+ broken 1x ('tochigi.html', '../column/tochigi-recommend.html')
+ broken 2x ('wear.html', "'+itemLink(it)+'")
+ broken 1x ('wear.html', "'+p.src+'")
+ broken 2x ('wear.html', "'+esc(l.page)+'")
+ broken 1x ('wear.html', "'+shopMapURL(l)+'")
+DUP pages=6
+ dup area/tokyo-koenji.html [('shop/safari-koenji.html', 2), ('shop/ferantracing-koenji.html', 2),
+('shop/lovin-spoonful-koenji.html', 2), ('shop/skrova-koenji.html', 2), ('shop/whistler-koenji.html', 2),
+('shop/slat-koenji.html', 2), ('shop/curb-koenji.html', 2), ('shop/vintage-kaitori-oregon-koenji.html', 2),
+('shop/riyan-koenji.html', 2), ('shop/himself-koenji.html', 2), ('shop/apricot-vintage-koenji.html', 2),
+('shop/whatz-up-koenji.html', 2), ('shop/dirt-vintage-clothing-koenji.html', 2), ('shop/belphegol-
+koenji.html', 2), ('shop/re-all-koenji.html', 2), ('shop/d-clothing-koenji.html', 2), ('shop/bozo-
+koenji.html', 2), ('shop/big-time-koenji.html', 2), ('shop/otora-koenji.html', 2), ('shop/suntrap-
+koenji.html', 2), ('shop/step-ahead-koenji.html', 2), ('shop/step-ahead-koenji-2.html', 2), ('shop/step-ahead-
+koenji-3.html', 2), ('shop/small-change-koenji.html', 2), ('shop/ruruli-koenji.html', 2), ('shop/sober-
+koenji.html', 2), ('shop/the-words-koenji.html', 2), ('shop/otsu-koenji.html', 2), ('shop/albatross-
+koenji.html', 2), ('shop/albatross-2nd-koenji.html', 2), ('shop/kuro-benz-koenji.html', 2), ('shop/comyu-
+koenji.html', 2), ('shop/jacobs-ladder-koenji.html', 2), ('shop/fizz-koenji.html', 2), ('shop/fizz-look-
+koenji.html', 2), ('shop/cuba-koenji.html', 2), ('shop/leeloo-koenji.html', 2), ('shop/mad-section-
+koenji.html', 2), ('shop/the-gate-koenji.html', 2), ('shop/boobytrap-koenji.html', 2), ('shop/aileen-by-
+groggrog-koenji.html', 2), ('shop/little-trip-to-heaven-koenji.html', 2), ('shop/i-nou-koenji.html', 2),
+('shop/anthony-koenji.html', 2), ('shop/anemone-koenji.html', 2), ('shop/gaijin-koenji.html', 2), ('shop/kawa-
+koenji.html', 2), ('shop/chart-koenji.html', 2), ('shop/salers-koenji.html', 2), ('shop/frescade-koenji.html',
+2), ('shop/goodbuy-koenji.html', 2), ('shop/higan-koenji.html', 2), ('shop/militaria-koenji.html', 2),
+('shop/kissmet-koenji.html', 2), ('shop/antler-koenji.html', 2), ('shop/zuccaro-koenji.html', 2),
+('shop/matakisou-koenji.html', 2), ('shop/matakisou-pal-koenji.html', 2), ('shop/saturate-koenji.html', 2),
+('shop/kabaneri-koenji.html', 2), ('shop/renga-minamiguchi-koenji.html', 2), ('shop/renga-kitaguchi-
+koenji.html', 2), ('shop/para-koenji.html', 2), ('shop/sleeping-yet-koenji.html', 2), ('shop/room-
+number-10-koenji.html', 2), ('shop/bodies-koenji.html', 2), ('shop/trip-koenji.html', 2), ('shop/san-fernando-
+koenji.html', 2), ('shop/enam-koenji.html', 2), ('shop/onkokishin-koenji.html', 2), ('shop/mesen-koenji.html',
+2), ('shop/ito-koenji.html', 2), ('shop/room108-koenji.html', 2), ('shop/707-koenji.html', 2)]
+ dup area/tokyo-shimokitazawa.html [('shop/curb-roots-shimokitazawa.html', 2), ('shop/toyo-hyakkaten-
+bekkan.html', 2), ('shop/smog-shimokitazawa.html', 2), ('shop/harajuku-chicago-shimokitazawa.html', 2),
+('shop/mumu-shimokitazawa.html', 2), ('shop/ayne-tokyo-shimokitazawa.html', 2), ('shop/caka-
+act3-shimokitazawa.html', 2), ('shop/huskies-shimokitazawa.html', 2), ('shop/cisco-mini-shimokitazawa.html',
+2), ('shop/auld-lang-sun.html', 2), ('shop/spice-shimokitazawa.html', 2), ('shop/re-re-shimokitazawa.html',
+2), ('shop/thrift-tokyo-shimokitazawa-minamiguchi.html', 2), ('shop/thrift-tokyo-shimokitazawa-
+kitaguchi.html', 2), ('shop/nishikaigan-anchor-shimokitazawa.html', 2), ('shop/furugiya-jam-
+shimokitazawa.html', 2), ('shop/furugiya-jam-shimokitazawa-minamiguchi.html', 2), ('shop/loweco-by-jam-
+shimokitazawa.html', 2), ('shop/elulu-by-jam-shimokitazawa.html', 2), ('shop/big-time-shimokitazawa.html', 2),
+('shop/flamingo-shimokitazawa-2nd.html', 2), ('shop/flamingo-shimokitazawa-3rd.html', 2), ('shop/stick-out-
+shimokitazawa.html', 2), ('shop/kinji-shimokitazawa.html', 2), ('shop/new-york-joe-exchange-
+shimokitazawa.html', 2), ('shop/notime-shimokitazawa.html', 2), ('shop/circulable-supply-shimokitazawa.html',
+2), ('shop/smith-and-you-shimokitazawa.html', 2), ('shop/hickory-shimokitazawa.html', 2), ('shop/top-of-the-
+hill-shimokitazawa.html', 2), ('shop/atsutaya-shimokitazawa.html', 2), ('shop/gleeful-shimokitazawa-1st.html',
+2), ('shop/uta-shimokitazawa.html', 2), ('shop/memento-shimokitazawa.html', 2), ('shop/mania-by-
+furugi83-shimokitazawa.html', 2), ('shop/mwc-shimokitazawa.html', 2), ('shop/kroneko-shimokitazawa.html', 2),
+('shop/petit-cochon-shimokitazawa.html', 2), ('shop/ruby-tuesday-shimokitazawa.html', 2), ('shop/flamingo-
+shimokitazawa.html', 2), ('shop/little-trip-to-heaven-shimokitazawa.html', 2), ('shop/monk-
+shimokitazawa.html', 2), ('shop/damagedone-shimokitazawa.html', 2), ('shop/step-ahead-shimokitazawa.html', 2),
+('shop/elpaso-shimokitazawa.html', 2), ('shop/dostyle-shimokitazawa-4.html', 2), ('shop/savers-
+shimokitazawa.html', 2), ('shop/desertsnow-shimokitazawa-1.html', 2), ('shop/desertsnow-shimokitazawa-5.html',
+2), ('shop/desertsnow-garden-shimokitazawa.html', 2), ('shop/rivulet-shimokitazawa.html', 2), ('shop/ner-
+shimokitazawa.html', 2), ('shop/make-my-day-shimokitazawa.html', 2), ('shop/forestiere-shimokitazawa.html',
+2), ('shop/gleeful-shimokitazawa-2nd.html', 2), ('shop/lost-boy-tokyo-shimokitazawa.html', 2), ('shop/aroom-
+shimokitazawa-1.html', 2), ('shop/iot-reverse-shimokitazawa.html', 2), ('shop/caka-black-shimokitazawa.html',
+2), ('shop/mixhive-shimokitazawa.html', 2), ('shop/meadow-by-flamingo-shimokitazawa.html', 2), ('shop/spike-
+shimokitazawa.html', 2), ('shop/syuna-by-spike-shimokitazawa.html', 2), ('shop/anima-shimokitazawa.html', 2),
+('shop/jesus-judas-shimokitazawa.html', 2)]
+ dup coordinate-kids.html [('shop/loafers-asagaya.html', 2), ('shop/bus-stop-kawaguchi.html', 2),
+('shop/fairy-fukui.html', 2)]
+ dup kanagawa.html [('shop/sota-ny-isezaki-cho.html', 2)]
+ dup shops.html [('shop/spice-shimokitazawa.html', 2), ('shop/707-koenji.html', 2), ('shop/sunny-collection-
+yamagata.html', 2), ('shop/sunnydayz-imabari.html', 2), ('shop/sota-ny-isezaki-cho.html', 2), ('shop/toyo-
+hyakkaten-bekkan.html', 2), ('shop/curb-roots-shimokitazawa.html', 2), ('shop/straysheep-sendagaya.html', 2),
+('shop/smog-shimokitazawa.html', 2), ('shop/harajuku-chicago-shimokitazawa.html', 2), ('shop/mumu-
+shimokitazawa.html', 2), ('shop/ayne-tokyo-shimokitazawa.html', 2), ('shop/caka-act3-shimokitazawa.html', 2),
+('shop/huskies-shimokitazawa.html', 2), ('shop/cisco-mini-shimokitazawa.html', 2), ('shop/auld-lang-sun.html',
+2), ('shop/re-re-shimokitazawa.html', 2), ('shop/thrift-tokyo-shimokitazawa-minamiguchi.html', 2),
+('shop/thrift-tokyo-shimokitazawa-kitaguchi.html', 2), ('shop/nishikaigan-anchor-shimokitazawa.html', 2),
+('shop/furugiya-jam-shimokitazawa.html', 2), ('shop/furugiya-jam-shimokitazawa-minamiguchi.html', 2),
+('shop/loweco-by-jam-shimokitazawa.html', 2), ('shop/elulu-by-jam-shimokitazawa.html', 2), ('shop/big-time-
+shimokitazawa.html', 2), ('shop/flamingo-shimokitazawa-2nd.html', 2), ('shop/flamingo-shimokitazawa-3rd.html',
+2), ('shop/stick-out-shimokitazawa.html', 2), ('shop/kinji-shimokitazawa.html', 2), ('shop/new-york-joe-
+exchange-shimokitazawa.html', 2), ('shop/notime-shimokitazawa.html', 2), ('shop/circulable-supply-
+shimokitazawa.html', 2), ('shop/smith-and-you-shimokitazawa.html', 2), ('shop/hickory-shimokitazawa.html', 2),
+('shop/safari-koenji.html', 2), ('shop/ferantracing-koenji.html', 2), ('shop/vcm-market-booth-shibuya.html',
+2), ('shop/fukuuro-meidaimae.html', 2), ('shop/mellow-urayasu.html', 2), ('shop/pigsty-amerikamura.html', 2),
+('shop/rushout-amerikamura.html', 2), ('shop/jam-amerikamura.html', 2), ('shop/santonibunnoichi-
+amerikamura.html', 2), ('shop/trefacstyle-amerikamura.html', 2), ('shop/grizzly-amerikamura.html', 2),
+('shop/calico-osaka-horie.html', 2), ('shop/frasco-horie.html', 2), ('shop/komehyo-engram-osu.html', 2),
+('shop/fullfill-osu.html', 2), ('shop/gymnopedie-honten-osu.html', 2), ('shop/store-in-history-osu.html', 2),
+('shop/berberjin-harajuku.html', 2), ('shop/flamingo-harajuku.html', 2), ('shop/shounen-junk-harajuku.html',
+2), ('shop/marte-daikanyama.html', 2), ('shop/santonibunnoichi-harajuku.html', 2), ('shop/chicago-
+harajuku.html', 2), ('shop/grass-kyoto.html', 2), ('shop/jam-kyoto-sanjo.html', 2), ('shop/loweco-by-jam-
+kyoto-kawaramachi.html', 2)]
+ dup tokyo.html [('shop/707-koenji.html', 2)]
