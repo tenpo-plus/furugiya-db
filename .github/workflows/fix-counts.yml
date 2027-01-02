@@ -12,8 +12,28 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,glob,os,json,collections
+          import re,glob,os,json,collections,html
           def rd(p):return open(p,encoding='utf-8',errors='ignore').read()
+          def strip(s):return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)).strip()
+          R=[]
+          for f in sorted(glob.glob('genre/*.html')):
+           t=rd(f);links=set(re.findall(r'href="(?:\.\./)?(shop/[^"#]+\.html)"',t));title=re.search(r'<title>(.*?)</title>',t,re.S)
+           R.append(f"GENRE {f} unique={len(links)} title={title.group(1)[:90] if title else ''}")
+          mism=[]
+          for f in sorted(glob.glob('area/*.html')):
+           t=rd(f);links=set(re.findall(r'href="(?:\.\./)?(shop/[^"#]+\.html)"',t));title=re.search(r'<title>(.*?)</title>',t,re.S);tt=title.group(1) if title else ''
+           m=re.search(r'([0-9]+)店',tt)
+           if m and int(m.group(1))!=len(links):mism.append((f,int(m.group(1)),len(links),tt[:60]))
+          R.append(f"AREA files={len(glob.glob('area/*.html'))} title_mismatch={mism}")
+          # column categories: data attributes in column.html
+          t=rd('column.html')
+          for attr in ['data-cat','data-category','data-region','data-area']:
+           vals=re.findall(attr+r'="([^"]+)"',t)
+           if vals:R.append(f"COLUMN {attr} {dict(collections.Counter(vals))}")
+          # numbers near category labels in column.html text
+          txt=strip(re.sub(r'<script.*?</script>',' ',t,flags=re.S))
+          R.append('COLUMN_TEXT_NUMS '+str(re.findall(r'[^ ]{0,12}[0-9]+本',txt)[:60]))
+          # shop pages vs DATA names
           prefs=set('北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 全国'.split())
           def entries(f):
            t=rd(f);dec=json.JSONDecoder();out=[];i=0
@@ -25,45 +45,22 @@ jobs:
             if isinstance(v,list) and len(v)>=4 and v[1] in prefs:out.append(v);i+=j
             else:i+=2
            return out
-          R=[]
-          for f in ['index.html','shops.html']:
-           e=entries(f);R.append(f"DATA {f}={len(e)} pref_sum={sum(collections.Counter(x[1] for x in e).values())} areas={len(set(x[2] for x in e))} dup={ [k for k,c in collections.Counter((x[0],x[1],x[2]) for x in e).items() if c>1] }")
-           R.append('PREF '+str(dict(collections.Counter(x[1] for x in e))))
-          for d in ['shop','column','area','genre','en']:
-           R.append(f"FILES {d}={len(glob.glob(d+'/*.html'))}")
-          R.append('ROOT '+str(sorted(glob.glob('*.html'))))
-          # displayed totals
-          pat=re.compile(r'([0-9],[0-9]{3}|[0-9]{3,4})\s*(店舗|店|SHOPS|本|エリア|ガイド)')
-          cnt=collections.Counter()
-          for f in glob.glob('**/*.html',recursive=True):
-           for m in pat.finditer(rd(f)):cnt[m.group(0).replace(' ','')]+=1
-          R.append('DISPLAY '+str(cnt.most_common(40)))
-          # column cards
-          if os.path.exists('column.html'):
-           links=re.findall(r'href="(?:\./)?(column/[^"#]+\.html)"',rd('column.html'))
-           R.append(f"COLUMN_CARDS total={len(links)} unique={len(set(links))} files={len(glob.glob('column/*.html'))} missing_cards={sorted(set(os.path.basename(x) for x in glob.glob('column/*.html'))-set(os.path.basename(x) for x in links))[:20]}")
-          # duplicate shop cards per file (article card hrefs)
-          dups=[]
-          for f in glob.glob('**/*.html',recursive=True):
-           if f.endswith('tag.html'):continue
-           cards=re.findall(r'<article[^>]*class="[^"]*card[^"]*"[^>]*>.*?<a[^>]+href="([^"]*shop/[^"#]+\.html)"',rd(f),re.S)
-           dd=[k for k,c in collections.Counter(cards).items() if c>1]
-           if dd:dups.append((f,dd[:5],len(cards)))
-          R.append('DUP_CARDS '+str(dups[:30]))
-          # sitemap
-          if os.path.exists('sitemap.xml'):
-           urls=re.findall(r'<loc>([^<]+)</loc>',rd('sitemap.xml'));R.append(f"SITEMAP total={len(urls)} unique={len(set(urls))}")
-          # genre-ish root files card counts
-          for f in sorted(glob.glob('*.html')):
-           t=rd(f);cards=re.findall(r'href="(?:\.\./|\./)?(shop/[^"#]+\.html)"',t)
-           title=re.search(r'<title>(.*?)</title>',t,re.S)
-           if len(set(cards))>=20:R.append(f"PAGE {f} shop_links_unique={len(set(cards))} title={title.group(1)[:80] if title else ''}")
-          open('counts-audit.txt','w',encoding='utf-8').write('\n'.join(R))
+          e=entries('index.html');names=set(x[0].lower() for x in e)
+          shopnames={}
+          for f in glob.glob('shop/*.html'):
+           h=re.search(r'<h1>(.*?)</h1>',rd(f),re.S)
+           if h:shopnames.setdefault(html.unescape(strip(h.group(1))).lower(),[]).append(os.path.basename(f))
+          R.append(f"SHOPFILES={len(glob.glob('shop/*.html'))} DATA={len(e)} data_without_page={len([x for x in e if x[0].lower() not in shopnames])} page_names_not_in_data={len([k for k in shopnames if k not in names])} dup_page_names={[k for k,v in shopnames.items() if len(v)>1][:20]}")
+          R.append('EXTRA_PAGES '+str([k for k in shopnames if k not in names][:30]))
+          # main areas in index
+          R.append('MAINAREA '+str(re.findall(r'([0-9]+) SHOPS',rd('index.html'))))
+          R.append('GUIDE_NUMS '+str(collections.Counter(re.findall(r'([0-9]+)(?:ガイド|エリア)',rd('index.html')))))
+          open('counts-audit2.txt','w',encoding='utf-8').write('\n'.join(R))
           print('\n'.join(R))
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '数字再監査レポート'
+          git diff --cached --quiet || git commit -m '数字詳細監査レポート'
           git push
