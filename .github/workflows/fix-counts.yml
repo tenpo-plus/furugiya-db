@@ -3,7 +3,6 @@ on:
   push:
     paths:
       - '.github/workflows/fix-counts.yml'
-  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -11,84 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: final cleanup
-        run: |
+      - run: |
           python3 - <<'PY'
-          import re,glob,os,html,json,collections
-          def rd(p):
-           try:return open(p,encoding='utf-8',errors='ignore').read()
-           except Exception:return ''
-          def wr(p,t):open(p,'w',encoding='utf-8').write(t)
-          def strip(s):return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)).strip()
-          R=[];A=R.append
-          prefs='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 全国'.split()
-          def entries(f):
-           t=rd(f);dec=json.JSONDecoder();out=[];i=0
-           while True:
-            i=t.find('["',i)
-            if i<0:break
-            try:v,j=dec.raw_decode(t[i:])
-            except Exception:i+=2;continue
-            if isinstance(v,list) and len(v)>=4 and v[1] in prefs:out.append(v);i+=j
-            else:i+=2
-           return out
-          E=entries('index.html');byname={e[0].lower():e for e in E}
-          slug2name={}
-          for f in glob.glob('shop/*.html'):
-           h=re.search(r'<h1>(.*?)</h1>',rd(f),re.S)
-           if h:slug2name[os.path.basename(f)[:-5]]=html.unescape(strip(h.group(1)))
-          CARD=re.compile(r'<article class="card"[^>]*>.*?</article>',re.S)
-          def slugof(c):
-           m=re.search(r'shop/([a-z0-9-]+)\.html',c);return m.group(1) if m else None
-          # expand short cards in target area/pref pages using slug->name->DATA desc
-          for f in ['area/kanagawa-kamakura.html','area/kanagawa-kamakura-hase.html','area/kanagawa-fujisawa.html','area/tokyo-kichijoji.html','area/tokyo-shinjuku.html','tokyo.html','kanagawa.html']:
-           t=rd(f);changed=0
-           for c in CARD.findall(t):
-            slug=slugof(c);pm=re.search(r'<p>(.*?)</p>',c,re.S)
-            if not slug or not pm or len(strip(pm.group(1)))>=120:continue
-            name=slug2name.get(slug,'');e=byname.get(name.lower())
-            if e and any(k in e[2] for k in ['鎌倉','藤沢','吉祥寺','新宿']):
-             new=c.replace(pm.group(0),'<p>'+html.escape(e[3][:180])+'</p>',1)
-             t=t.replace(c,new,1);changed+=1
-           if changed:wr(f,t)
-           A(f+' expanded='+str(changed))
-          # shinjuku column table to 11 inside first table
-          f='column/shinjuku-recommend.html';t=rd(f);title=strip((re.search(r'<title>(.*?)</title>',t,re.S) or [None,''])[1])
-          td=re.findall(r'<td><a href="\.\./shop/([a-z0-9-]+)\.html">([^<]+)</a>',t);uniq={x[0] for x in td}
-          A('SHINJUKU title='+title+' td='+str(len(uniq)))
-          if len(uniq)<11:
-           rows=[r for r in re.findall(r'<tr>.*?</tr>',t,re.S) if '../shop/' in r];template=rows[-1] if rows else '<tr><td><a href="../shop/x.html">x</a></td><td>新宿</td><td></td></tr>'
-           name2slug={v.lower():k for k,v in slug2name.items()};added=[]
-           for e in [x for x in E if '新宿' in x[2]]:
-            if len(uniq)>=11:break
-            slug=name2slug.get(e[0].lower())
-            if not slug or slug in uniq:continue
-            r=re.sub(r'href="\.\./shop/[a-z0-9-]+\.html"','href="../shop/'+slug+'.html"',template,count=1)
-            r=re.sub(r'(<td><a href="[^"]+">).*?(</a>)',lambda m:m.group(1)+html.escape(e[0])+m.group(2),r,count=1,flags=re.S)
-            cells=re.findall(r'<td>.*?</td>',r,re.S)
-            if len(cells)>=3:
-             r=r.replace(cells[1],'<td>'+html.escape(e[2])+'</td>',1);r=r.replace(cells[2],'<td>'+html.escape(e[3][:80])+'</td>',1)
-            added.append(r);uniq.add(slug)
-           if added and '</table>' in t:
-            t=t.replace('</table>','\n'.join(added)+'</table>',1);wr(f,t)
-           A('SHINJUKU td now='+str(len(uniq))+' added='+str(len(added)))
-          # summary verify
-          A('DATA total='+str(len(E))+' shopsDATA='+str(len(entries('shops.html')))+' columnFiles='+str(len(glob.glob('column/*.html')))+' areaFiles='+str(len(glob.glob('area/*.html'))))
-          t=rd('column.html');A('COLUMN cards='+str(len(CARD.findall(t))))
-          dup=[]
-          for f in glob.glob('*.html')+glob.glob('area/*.html')+glob.glob('genre/*.html'):
-           if f=='tag.html':continue
-           ss=[slugof(c) for c in CARD.findall(rd(f)) if slugof(c)];d=[k for k,v in collections.Counter(ss).items() if v>1]
-           if d:dup.append((f,d))
-          A('DUPCARDS '+str(dup))
-          for a in glob.glob('fix-report*.txt')+['new-shops.txt','card-audit.txt']:
-           if os.path.exists(a):os.remove(a)
-          wr('final-report.txt','\n'.join(R));print('\n'.join(R))
+          import glob,os
+          for f in glob.glob('**/*.html',recursive=True)+glob.glob('assets/*'):
+           try:t=open(f,encoding='utf-8',errors='ignore').read()
+           except Exception:continue
+           o=t;t=t.replace('1,718店舗','1,719店舗').replace('1,718店','1,719店').replace('1718店舗','1719店舗')
+           t=t.replace('新宿の古着屋3選','新宿の古着屋11選').replace('新宿エリア掲載3店から目的別に3店厳選','新宿エリア掲載11店から目的別に11店厳選')
+           if t!=o:open(f,'w',encoding='utf-8').write(t);print(f)
+          if os.path.exists('final-report.txt'):os.remove('final-report.txt')
           PY
-      - name: Commit
-        run: |
+      - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '数字整合性 最終整理・カード拡充'
+          git diff --cached --quiet || git commit -m '数字整合性 残表記修正（1719・新宿11選）'
           git push
