@@ -1,0 +1,55 @@
+chrome=/usr/bin/google-chrome
+shop/21garage-wakayama.html | 21garage | domlen=447727 textlen=588
+  営業時間=0
+  曜日=0
+  閉業=0
+  午前=0
+  午後=0
+  定休日=0
+  営業中=0
+  営業時間外=0
+shop/38clothing.html | 38CLOTHING | domlen=453324 textlen=726
+  営業時間=0
+  曜日=0
+  閉業=0
+  午前=0
+  午後=0
+  定休日=0
+  営業中=0
+  営業時間外=0
+shop/3peace-chigasaki.html | 古着屋 3peace 本店 | domlen=349900 textlen=1079
+  営業時間=0
+  曜日=0
+  閉業=0
+  午前=0
+  午後=0
+  定休日=0
+  営業中=0
+  営業時間外=0
+shop/after-phase-kanazawa.html | AFTER PHASE | domlen=448934 textlen=731
+  営業時間=0
+  曜日=0
+  閉業=0
+  午前=0
+  午後=0
+  定休日=0
+  営業中=0
+  営業時間外=0
+shop/amerique-sapporo.html | Amérique | domlen=548692 textlen=1174
+  営業時間=0
+  曜日=0
+  閉業=0
+  午前=0
+  午後=0
+  定休日=0
+  営業中=0
+  営業時間外=0
+shop/awpal-omiya.html | awPAL | domlen=452542 textlen=743
+  営業時間=0
+  曜日=0
+  閉業=0
+  午前=0
+  午後=0
+  定休日=0
+  営業中=0
+  営業時間外=0
