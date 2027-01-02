@@ -1,0 +1,46 @@
+name: col target 2027-01-02
+on:
+  push:
+    paths: ['.github/workflows/col-target-20270102.yml']
+permissions: {contents: write}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob
+          entries=[]
+          for fn in sorted(glob.glob('col-audit-[0-9].txt')):
+              s=open(fn,encoding='utf-8').read()
+              for m in re.finditer(r'^(\d+)\. (column/\S+) chars=(\d+) boiler=([0-9.]+)% h2=(\d+) mismatch=(\w+) missing=(.*)$\n  H1: (.*)$\n  TITLE: (.*)$\n  HEADS: (.*)$',s,re.M):
+                  entries.append(dict(rank=int(m.group(1)),f=m.group(2),chars=int(m.group(3)),boiler=float(m.group(4)),h2=int(m.group(5)),mis=m.group(6),missing=m.group(7),h1=m.group(8),heads=m.group(10)))
+          print('entries',len(entries))
+          target=[e for e in entries if e['chars']<1500 or e['boiler']>=30]
+          print('target chars<1500 or boiler>=30',len(target))
+          print('boiler>=30 only',sum(1 for e in target if e['chars']>=1500))
+          for i in range(5):
+              chunk=target[i*40:(i+1)*40]
+              out=[f"target {i*40+1}-{i*40+len(chunk)} of {len(target)}"]
+              for e in chunk: out.append(f"{e['f']} c={e['chars']} b={e['boiler']} | {e['h1']} || {e['heads']}")
+              open(f'col-target-{i}.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          # mismatch candidates all, with heads
+          mis=[e for e in entries if e['mis']=='True']
+          out=[f"mismatch candidates {len(mis)}"]+[f"{e['f']} c={e['chars']} b={e['boiler']} missing={e['missing']} | {e['h1']} || {e['heads']}" for e in mis]
+          open('col-mismatch.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          # structure samples
+          import collections
+          pats=collections.Counter(); dates=collections.Counter()
+          for e in entries:
+              s=open(e['f'],encoding='utf-8',errors='ignore').read()
+              for pat in ['よくある質問','関連コラム','取扱い店','</article>','最終更新日','dateModified','目次']:
+                  if pat in s: pats[pat]+=1
+              dm=re.search(r'最終更新日：?([^<]{0,20})',s); dates[dm.group(1).strip() if dm else 'NONE']+=1
+          print(pats); print(dates.most_common(10))
+          s=open('column/repair.html',encoding='utf-8').read()
+          print('REPAIR TAIL',s[-2500:])
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add col-target-*.txt col-mismatch.txt; git commit -m 'col target list' || echo nochange; git push
