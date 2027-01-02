@@ -12,60 +12,27 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,glob,os,json
+          import re,glob,os
           R=[]
-          # delete shop page
-          p='shop/daisybell-fukushima.html'
-          if os.path.exists(p):os.remove(p);R.append('deleted '+p)
           CARD=re.compile(r'<article class="card"[^>]*>.*?</article>',re.S)
-          prefs='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 全国'.split()
-          def entries(t):
-           dec=json.JSONDecoder();out=[];i=0
-           while True:
-            i=t.find('["',i)
-            if i<0:break
-            try:v,j=dec.raw_decode(t[i:])
-            except Exception:i+=2;continue
-            if isinstance(v,list) and len(v)>=4 and v[1] in prefs:out.append((i,i+j,v));i+=j
-            else:i+=2
-           return out
-          for f in glob.glob('**/*.html',recursive=True)+glob.glob('assets/*')+['sitemap.xml','README.md']:
-           if not os.path.exists(f):continue
-           t=open(f,encoding='utf-8',errors='ignore').read();o=t
-           # remove DATA entries named DAISYBELL (with trailing comma)
-           for s,e,v in reversed(entries(t)):
-            if v[0].upper()=='DAISYBELL':
-             end=e+1 if t[e:e+1]==',' else e
-             t=t[:s]+t[end:];R.append(f+' DATA removed '+str(v[:3]))
-           # remove cards linking to daisybell
-           def rep(m):
-            return '' if 'daisybell' in m.group(0).lower() else m.group(0)
-           t2=CARD.sub(rep,t)
-           if t2!=t:R.append(f+' card removed')
-           t=t2
-           # remove table rows / list links / sitemap urls mentioning daisybell
-           t=re.sub(r'<tr>.*?</tr>',lambda m:'' if 'daisybell' in m.group(0).lower() else m.group(0),t,flags=re.S)
-           t=re.sub(r'<url>.*?</url>',lambda m:'' if 'daisybell' in m.group(0).lower() else m.group(0),t,flags=re.S)
-           t=re.sub(r'<a [^>]*daisybell[^>]*>.*?</a>','',t,flags=re.S|re.I)
-           # counts: total 1719->1718, Fukushima 21->20
-           t=t.replace('1,719','1,718').replace('1719店舗','1718店舗').replace('1719店','1718店')
-           t=t.replace('福島県21店','福島県20店').replace('福島21店','福島20店').replace('福島県の古着屋21','福島県の古着屋20')
-           if f=='fukushima.html':
-            t=re.sub(r'(<title>[^<]*?)21店',r'\g<1>20店',t,count=1)
-            t=re.sub(r'(<h1>[^<]*?)21店',r'\g<1>20店',t,count=1)
-           if t!=o:open(f,'w',encoding='utf-8').write(t)
-          # verify
-          for f in ['index.html','shops.html']:
-           t=open(f,encoding='utf-8').read();E=entries(t)
-           R.append(f+' DATA='+str(len(E))+' Fukushima='+str(sum(1 for s,e,v in E if v[1]=='福島県'))+' DAISYBELL='+str('DAISYBELL' in t))
-          t=open('fukushima.html',encoding='utf-8').read()
-          R.append('fukushima cards='+str(len([c for c in CARD.findall(t) if 'shop/' in c])))
-          open('daisybell-report.txt','w',encoding='utf-8').write('\n'.join(R))
+          # genre titles to actual shop-card counts
+          for f in glob.glob('genre/*.html'):
+           t=open(f,encoding='utf-8').read();n=len([c for c in CARD.findall(t) if 'shop/' in c])
+           t2=re.sub(r'(<title>[^<]*?)\d+店',lambda m:m.group(1)+str(n)+'店',t,count=1)
+           t2=re.sub(r'(<h1>[^<]*?)\d+店',lambda m:m.group(1)+str(n)+'店',t2,count=1)
+           if t2!=t:open(f,'w',encoding='utf-8').write(t2);R.append(f+' cards='+str(n))
+          # remaining DAISYBELL mentions with context (report only, remove if in list/link contexts)
+          for f in glob.glob('**/*.html',recursive=True)+glob.glob('assets/*'):
+           t=open(f,encoding='utf-8',errors='ignore').read()
+           for m in re.finditer(r'DAISYBELL',t):
+            R.append(f+' ...'+re.sub(r'\s+',' ',t[max(0,m.start()-120):m.start()+120])+'...')
+          if os.path.exists('daisybell-report.txt'):os.remove('daisybell-report.txt')
+          open('daisybell2.txt','w',encoding='utf-8').write('\n'.join(R))
           print('\n'.join(R))
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m '閉店DAISYBELL削除・全国1718店/福島20店へ再整合'
+          git diff --cached --quiet || git commit -m 'DAISYBELL削除 ジャンル件数再整合'
           git push
