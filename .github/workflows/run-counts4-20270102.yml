@@ -1,0 +1,91 @@
+name: run-counts4-20270102
+on:
+  push:
+    paths: ['.github/workflows/run-counts4-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix nationwide 1727 and column counts
+        run: |
+          python3 - <<'PY'
+          import re,glob,os
+          R=[]
+          def rd(p): return open(p,encoding='utf-8',errors='ignore').read()
+          def wr(p,s): open(p,'w',encoding='utf-8').write(s)
+          def strip(s): return re.sub(r'<[^>]+>','',s)
+          for f in glob.glob('**/*.html',recursive=True):
+              s=rd(f); o=s
+              for a in ['1,728店舗','1,699店舗','1728店舗','1699店舗']: s=s.replace(a,'1,727店舗')
+              s=s.replace('全国1,728','全国1,727').replace('全1,728','全1,727')
+              if s!=o: wr(f,s)
+          fixed={'column/nagasaki-recommend.html':6,'column/saga-recommend.html':7,'column/hiroshima-recommend.html':10,'column/shinjuku-recommend.html':11}
+          for f,feat in fixed.items():
+              s=rd(f); h1=strip(re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S).group(1)); old=int(re.search(r'(\d+)選',h1).group(1))
+              R.append(f'{f} {old}->{feat}')
+              if old!=feat:
+                  s=s.replace(f'古着屋{old}選',f'古着屋{feat}選')
+              s=re.sub(r'目的別早見表（\d+店）',f'目的別早見表（{feat}店）',s)
+              s=re.sub(r'掲載\d+店から\d+店を厳選',f'掲載{feat}店すべてを紹介',s)
+              s=re.sub(r'\d+店(?:を)?厳選',f'{feat}店を厳選',s)
+              s=re.sub(r'この記事の\d+店',f'この記事の{feat}店',s)
+              s=re.sub(r'\d+店すべてを1日',f'{feat}店すべてを1日',s)
+              s=s.replace('おすすめ古着屋3選','おすすめ古着屋11選') if 'shinjuku' in f else s
+              wr(f,s)
+          # Shinjuku table names rows4-11
+          f='column/shinjuku-recommend.html'; s=rd(f)
+          names=['BRING 新宿店','flower ルミネエスト新宿店','DESERT SNOW ルミネエスト新宿店','Léon Shinjuku','KOMEHYO SHINJUKU','セカンドストリート 新宿店','カインドオル 新宿店','RAGTAG 新宿店']
+          # replace area-name cells in order within first table only (first 8 occurrences after row3)
+          parts=s.split('</table>',1); tbl=parts[0]
+          for nm in names: tbl=re.sub(r'<td>新宿</td>',f'<td>{nm}</td>',tbl,count=1)
+          s=tbl+'</table>'+parts[1]; wr(f,s)
+          # Generic hayami table cleanup + svg counts
+          for f in sorted(glob.glob('column/*.html')):
+              s=rd(f); m=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S); h1=strip(m.group(1)) if m else ''
+              nm=re.search(r'(\d+)選',h1)
+              if not nm: continue
+              n=int(nm.group(1))
+              hm=re.search(r'目的別早見表（\d+店）',s)
+              if hm:
+                  tm=re.search(r'<table.*?</table>',s[hm.end():],re.S)
+                  if tm:
+                      tbl=tm.group(0); trs=re.findall(r'<tr.*?</tr>',tbl,re.S)
+                      head=[t for t in trs if '<th' in t]; data=[t for t in trs if '<th' not in t]
+                      if 'shinjuku' in f: keep=data[:11]
+                      else:
+                          keep=[]; seen=set()
+                          for t in data:
+                              c=re.search(r'<td[^>]*>\s*(\d+)\s*</td>',t)
+                              if c and int(c.group(1)) not in seen and int(c.group(1))<=n: keep.append(t); seen.add(int(c.group(1)))
+                          if len(keep)<min(n,len(data)): keep=data[:n]
+                      # renumber keep
+                      keep2=[]
+                      for i,t in enumerate(keep,1): keep2.append(re.sub(r'(<td[^>]*>)\s*\d+\s*(</td>)',rf'\g<1>{i}\g<2>',t,count=1))
+                      newtbl=re.sub(r'(<table[^>]*>).*?(</table>)',lambda mm:mm.group(1)+''.join(head+keep2)+mm.group(2),tbl,flags=re.S)
+                      if newtbl!=tbl: R.append(f'table {f} {len(data)}->{len(keep2)}'); s=s[:hm.end()+tm.start()]+newtbl+s[hm.end()+tm.end():]; wr(f,s)
+              for src in re.findall(r'<img[^>]+src="([^"]+\.svg)"',s):
+                  p=os.path.normpath(os.path.join('column',src))
+                  if os.path.exists(p):
+                      t=rd(p); o=t; t=re.sub(r'目的別\d+店',f'目的別{n}店',t); t=re.sub(r'\d+店を厳選',f'{n}店を厳選',t); t=re.sub(r'古着屋\d+選',f'古着屋{n}選',t)
+                      if t!=o: wr(p,t); R.append(f'svg {p} ->{n}')
+          # column.html cards for fixed
+          cf='column.html'; s=rd(cf)
+          def card(m):
+              blk=m.group(0)
+              for f,feat in fixed.items():
+                  if f in blk:
+                      blk=re.sub(r'古着屋\d+選',f'古着屋{feat}選',blk); blk=re.sub(r'\d+店(?:を)?厳選',f'{feat}店を厳選',blk)
+              return blk
+          s=re.sub(r'<article.*?</article>',card,s,flags=re.S); wr(cf,s)
+          wr('counts4-report.txt','\n'.join(R)); print('\n'.join(R))
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Fix nationwide to 1727 and column featured counts"
+          git push
