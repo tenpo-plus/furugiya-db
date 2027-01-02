@@ -1,0 +1,404 @@
+HEADS [('店舗情報', 1721), ('あわせて読みたい', 1582), ('来店前にチェックしておきたいポイント', 819), ('店ごとの見どころ', 223), ('店舗紹介', 107), ('近くの古着屋', 65), ('お店の紹介', 46), ('あわせて巡る', 46), ('高円寺の近くの古着屋', 35), ('見どころ・巡り方メモ', 20), ('関連リンク', 20), ('おすすめポイント', 9)]
+SHOPS 1745 lead+about+rec median=429 min=125 p10=182 p25=357 max=1412
+ body<250: 306
+ body<350: 392
+ body<450: 964
+ body<550: 1136
+ body<700: 1336
+ tmpl>=20%: 288
+ tmpl>=40%: 13
+ tmpl>=60%: 0
+DUP SENT [(402, '営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください'), (25, '※営業時間・定休日などは変更される場合があります'), (25, '来店前に公式サイト・公式SNSで最新情報をご確認ください'), (22, '定休日は公式情報でご確認ください'), (21, '価格帯は公式情報でご確認ください'), (19, '来店前には営業時間と定休日を公式情報で確認しておくと安心です'), (18, '新入荷情報は公式Instagramで発信されており、来店前に商品の雰囲気を確認できます'), (16, 'Googleマップで開く営業時間や定休日は変更されることがあります'), (16, '来店前に公式案内でご確認ください（2027年1月2日確認）'), (16, '確認できない項目は公式情報で要確認としています'), (16, '価格帯・定休日・最寄り駅などの詳細は、店舗情報表と公式案内をあわせてご確認ください'), (13, '営業時間は公式情報でご確認ください'), (13, '在庫は日々入れ替わるため、探しているアイテムがある場合は来店前に公式店舗一覧や公式SNSで最新情報を確認するのがおすすめです'), (13, 'メンズ・レディースの古着を中心に、ヴィンテージや雑貨まで幅広く見比べられるのがKINJIの特徴で、初めての古着屋巡りでも入りやすい一軒です'), (12, '営業時間の変更などもあわせてチェックするのがおすすめです'), (12, '営業情報は変わることがあるため、公式発信を確認してから訪れるのが安心だ'), (12, '大須の他店とあわせて回る際の目安にしてください'), (11, '営業時間・定休日は公式情報でご確認ください'), (10, '定休日は公式情報で要確認のため、来店前に公式Instagramで営業案内を確認すると安心です'), (10, '営業時間と定休日は公式情報でご確認ください')]
+== THIN 90 ==
+125 0% yok=0 p=2 shop/decouverte-aoyama.html DECOUVERTE 青山本店 ext=['https://baycrews.jp/store/detail/0859']
+125 0% yok=0 p=2 shop/eva-fashion-art-daikanyama.html EVA fashion art ext=['https://evafashionart.com/pages/location']
+131 0% yok=1 p=3 shop/log-otsu-izumo.html 古着屋LOG 大津店 ext=[]
+133 0% yok=0 p=3 shop/kaje-shingu.html カジェ ext=[]
+147 0% yok=0 p=3 shop/futur-kagawa.html FUTUR ext=[]
+150 0% yok=0 p=3 shop/marukin-store-kanonji.html マルキンストア ext=[]
+151 0% yok=1 p=2 shop/paradise-vintage-jingumae.html PARADISE VINTAGE ext=['https://paradisevintagetokyo.com/pages/locations']
+155 0% yok=1 p=3 shop/w-kainan.html 古着屋w/ ext=[]
+160 0% yok=1 p=3 shop/mix-amagasaki.html 古着屋mix ext=[]
+161 33% yok=0 p=2 shop/rep-hirosaki.html Rep ext=['https://www.instagram.com/rep_hirosaki/']
+161 0% yok=4 p=2 shop/itsujitsu-kitasenju.html 壱日 ext=['https://www.instagram.com/itu_jitu/']
+162 33% yok=5 p=2 shop/frasco-horie.html frasco ext=[]
+162 0% yok=0 p=3 shop/rc-one-sakaide.html R.C.ONE ext=[]
+163 35% yok=2 p=2 shop/kakaci-uji.html KaKaCi ext=['https://0120seekbird.thebase.in/']
+163 35% yok=4 p=2 shop/uoop-imaike.html UOOP ext=['https://uoop.theshop.jp/']
+163 33% yok=4 p=2 shop/cof-yokote.html cof ext=['https://www.instagram.com/cof_furugi1202']
+164 35% yok=0 p=2 shop/calm-kanayama.html CALM ext=['https://calmstore.base.ec/']
+164 35% yok=0 p=2 shop/sivel-koka.html 古着屋siveL ext=['http://sivel.jp/']
+164 33% yok=5 p=2 shop/chant-tsukuba.html chant ext=['https://www.instagram.com/usedclothing_chant/']
+164 32% yok=0 p=2 shop/logue-niigata.html LOGUE ext=['https://logue-vintage.com/']
+165 35% yok=2 p=2 shop/tramp-miyakojima.html TRAMP ext=['https://www.instagram.com/tramp_miyakojima/']
+165 32% yok=4 p=2 shop/the1989-hanamaki.html THE1989 ext=['https://beans1989-1.jugem.jp/?pid=1']
+166 35% yok=5 p=2 shop/cacco-takamatsu.html cacco（格好） ext=['https://www.instagram.com/cacco__rt']
+166 35% yok=1 p=2 shop/mat-anjo.html .MAT ext=['https://mat1022.base.shop/4']
+166 32% yok=4 p=2 shop/ambition-takadanobaba.html Ambition ext=['https://www.instagram.com/ambition1976/']
+166 32% yok=4 p=2 shop/bup-daisen.html 古着屋 BUP ext=['https://www.instagram.com/bup_japan/']
+166 32% yok=0 p=2 shop/reselect-odate.html Re:select ext=['https://www.threads.com/@reselect8']
+166 32% yok=0 p=2 shop/surplus-niihama.html サープラス ext=['https://www.instagram.com/hashimoto8885/']
+166 32% yok=1 p=2 shop/wall-kokura.html WALL ext=['https://www.instagram.com/wall.wall.wall.wall.wall.wall/']
+166 32% yok=5 p=2 shop/yoimachi-kobe.html 古着屋 宵待 ext=['https://www.instagram.com/furugi_yoimachi/']
+166 0% yok=0 p=2 shop/caikot-kokubunji.html caikot ext=['https://www.caikot.com']
+167 37% yok=2 p=2 shop/gypsy-noda.html GYPSY ext=['https://gypsy16.base.shop']
+167 32% yok=0 p=2 shop/fukuyasan-itami.html 服屋さん ext=['https://fukuyasan-hyogo.com/']
+167 32% yok=0 p=2 shop/nope-motoyawata.html nope ext=['https://www.instagram.com/nope_motoyawata']
+167 0% yok=0 p=2 shop/allu-omotesando.html ALLU OMOTESANDO ext=['https://allu-official.com/jp/ja/guide_store_omotesando/']
+168 35% yok=2 p=2 shop/atme-nago.html 古着屋 @me ext=['https://www.instagram.com/totalfashion.me2023/']
+168 32% yok=0 p=2 shop/bunny-hop-ooi.html Bunny Hop ext=['https://see-sea.co.jp/floorguide/']
+169 32% yok=1 p=2 shop/laune-matsumoto.html Laune ext=['https://launevintage.base.shop/']
+169 32% yok=1 p=2 shop/refuge-shiki.html REFUGE ext=['http://refuge-life.com/']
+169 32% yok=0 p=2 shop/ulu-kamiichi.html ULU ext=['https://www.instagram.com/ulu_usedclothing/']
+169 0% yok=0 p=2 shop/amore-vintage-aoyama.html AMORE Vintage 青山店 ext=['http://www.amorevintagejapan.com/']
+169 0% yok=4 p=2 shop/new-policy-ekoda.html NEW POLICY ext=['https://www.instagram.com/newpolicy_/']
+169 0% yok=0 p=2 shop/solakzade-harajuku.html SOLAKZADE ext=['https://www.solakzade.com/location']
+170 33% yok=4 p=2 shop/acidhouse-kitakami.html ACIDHOUSE ext=['https://www.acidhouse.jp/']
+170 32% yok=4 p=2 shop/bronco-himeji.html Bronco ext=['https://www.instagram.com/bronco_h_h/']
+170 32% yok=1 p=2 shop/frank-kisarazu.html FRANK ext=['https://carolshop.thebase.in/']
+170 32% yok=0 p=2 shop/kaizokusouko.html カイゾクソウコ ext=['https://kaizokusouko.com/']
+170 31% yok=0 p=2 shop/dada-ueda.html 古着屋DADA ext=['https://dada.lol/']
+170 31% yok=0 p=2 shop/katawara-soja.html カタワラ古着店 ext=['https://www.threads.com/@hana_rc_/']
+170 31% yok=0 p=2 shop/owl-kurosaki.html アウル ext=['https://jp.mercari.com/shops/profile/YRP5UUijm5PFzizqnRY9Bd']
+170 0% yok=4 p=2 shop/rumhole-beruf-ebisu.html RUMHOLE beruf ext=['https://www.instagram.com/rumholeberuf/']
+171 31% yok=4 p=2 shop/furugiya107-akashi.html 古着屋107 ext=['https://www.instagram.com/107_furugi/']
+171 31% yok=0 p=2 shop/harajuku-chicago-kyoto.html 原宿シカゴ 京都店 ext=['https://www.chicago.co.jp/company.html']
+171 31% yok=1 p=2 shop/kachikachi-oji.html 古着屋カチカチ ext=['https://kachikachi.thebase.in/']
+171 31% yok=0 p=2 shop/matin-uozu.html MATIN ext=['http://matin.jp/']
+171 31% yok=5 p=2 shop/thunder-matsuyama.html THUNDER ext=['https://www.instagram.com/thunder_ehime/']
+171 31% yok=0 p=2 shop/transcell-seto.html TRANSCELL ext=['https://wwvdealing.thebase.in/']
+172 31% yok=1 p=2 shop/gbm-jujo.html 十条古着 GBM ext=['https://instagram.com/gbm_gbm_gbm']
+172 31% yok=0 p=2 shop/maar-imabari.html 古着屋MAAR ext=['https://www.instagram.com/maar_used_clothing/']
+172 31% yok=1 p=2 shop/mouille-kanazawa.html Mouille ext=['http://instagram.com/mouille_kanazawa']
+172 31% yok=1 p=2 shop/tem-narimasu.html Tem ext=['https://tem.stores.jp/']
+172 0% yok=0 p=2 shop/casanova-vintage-omotesando.html CASANOVA VINTAGE 表参道 ext=['https://www.casanova-vintage.com/']
+172 0% yok=0 p=2 shop/vintage-qoo-tokyo-omotesando.html VINTAGE QOO TOKYO 表参道本店 ext=['https://www.qoo-online.com/']
+173 34% yok=4 p=2 shop/panorama-nishinomiya.html 古着屋 PANORAMA ext=['https://panorama-usedshop.hp.peraichi.com/']
+173 34% yok=0 p=2 shop/seidenki-atami.html 静電気 ext=['https://www.instagram.com/seidenki_shop/']
+173 31% yok=5 p=2 shop/decor-okayama.html Décor ext=['https://www.instagram.com/decor_okayama/']
+173 31% yok=1 p=2 shop/detour-oyama.html DETOUR ext=['https://detour2022.stores.jp/']
+173 31% yok=0 p=2 shop/eternity-okayama.html ETERNITY ext=['https://www.etnytrico.com/']
+173 31% yok=0 p=2 shop/furugiya-w-kainan.html 古着屋w/ ext=['https://furugiyaw.base.shop/']
+173 31% yok=1 p=2 shop/rocket-tennodai.html ROCKET ext=['https://rocketstore.official.ec/']
+174 34% yok=1 p=2 shop/parer-kitakoshigaya.html PARER ext=['https://parervin.base.shop/']
+174 31% yok=0 p=2 shop/capri-kyoto.html CAPRi ext=['https://capri-kyoto.ocnk.net/']
+174 31% yok=0 p=2 shop/fueiho-boogie-kakuozan.html FUEIHO BOOGIE ext=['https://fueihoboogie.wordpress.com/']
+174 31% yok=0 p=2 shop/furugi-no-2f-ichinomiya.html 古着の2F ふるぎのにーえふ ext=['https://polkadot.hp.peraichi.com/']
+174 31% yok=0 p=2 shop/journey-kyodo.html JOURNEY ext=['https://www.instagram.com/journey_kyodo/']
+174 31% yok=1 p=2 shop/not-a-mots.html NOT A MOT'S ext=['https://www.instagram.com/notamots']
+174 31% yok=5 p=2 shop/octet-akashi.html octet. ext=['https://www.instagram.com/octet.akc/']
+174 31% yok=1 p=2 shop/one-way-out-iwade.html ONE WAY OUT ext=['https://www.instagram.com/one_way_out_66/']
+174 31% yok=0 p=2 shop/spacemoth-kobe.html spacemoth ext=['https://www.instagram.com/_spacemoth_/']
+174 31% yok=1 p=2 shop/upperupper-ebisu.html upperupper ext=['https://www.upperupper.jp/']
+174 0% yok=1 p=2 shop/etcetera-tokyo-joetsu.html etcetera.tokyo ext=['https://www.instagram.com/etcetera.tokyo_hone']
+175 34% yok=0 p=2 shop/ner-joetsu.html NER 上越店 ext=['https://ner.thebase.in/']
+175 33% yok=0 p=2 shop/cinco-puntos-okayama.html シンコ・プントス ext=['https://www.instagram.com/cincopuntos__okayama_/']
+175 33% yok=0 p=2 shop/timeless-vault-kasukabe.html TiMeless VAULT ext=['https://shop.timeless-vault.jp/']
+175 32% yok=1 p=2 shop/fun-kokura.html FUN ext=['https://www.instagram.com/fun_kokura']
+175 32% yok=4 p=2 shop/seedon-juso.html SEEDON ext=[]
+175 31% yok=1 p=2 shop/chop-noda.html 古着屋Chop ext=[]
+175 31% yok=0 p=2 shop/ofton-nishiogikubo.html オフトン ext=[]
+175 31% yok=1 p=2 shop/usagi-yamagata.html USAGI ext=['https://www.instagram.com/usagi_used_yamagata/']
+175 30% yok=0 p=2 shop/calle-shingu.html 古着屋カジェ ext=['https://www.instagram.com/cafeflordemariacalle/']
+== HIGH TMPL 50 ==
+239 56% shop/kinji-kyoto.html KINJI 京都店
+246 54% shop/kinji-umeda-hepfive.html KINJI 梅田HEPFIVE店
+265 50% shop/kinji-sayama.html KINJI 狭山店
+266 50% shop/kinji-kishiwada.html KINJI 岸和田店
+269 50% shop/kinji-kawasaki.html KINJI 川崎店
+272 49% shop/kinji-honatsugi.html KINJI 本厚木店
+272 49% shop/kinji-suminoe.html KINJI 住之江店
+275 49% shop/kinji-uriwari.html KINJI 瓜破店
+285 47% shop/kinji-higashikurume.html KINJI 東久留米店
+296 45% shop/kinji-bigstep.html KINJI BIGSTEP店
+297 45% shop/kinji-harajuku-takeshita.html KINJI 原宿竹下通り店
+299 45% shop/kinji-factory.html KINJI FACTORY
+305 44% shop/kinji-harajuku.html KINJI 原宿店
+508 39% shop/furugi-no-silver-hiroshima.html ふるぎのシルバー
+519 38% shop/pennet-hiroshima.html Pennet.
+520 38% shop/charmant-hiroshima.html Charmant
+521 38% shop/no-bad-hiroshima.html no bad
+167 37% shop/gypsy-noda.html GYPSY
+192 37% shop/kago8-furukawa.html kago8
+199 36% shop/beats-yamaguchi.html 古着屋BEATS
+542 36% shop/merci-hiroshima.html select shop Merci.
+543 36% shop/inity-hiroshima.html 古着屋 Inity
+545 36% shop/honey-trap-hiroshima.html HONEY TRAP
+548 36% shop/nizzak-hiroshima.html nizzak
+163 35% shop/kakaci-uji.html KaKaCi
+163 35% shop/uoop-imaike.html UOOP
+164 35% shop/calm-kanayama.html CALM
+164 35% shop/sivel-koka.html 古着屋siveL
+165 35% shop/tramp-miyakojima.html TRAMP
+166 35% shop/cacco-takamatsu.html cacco（格好）
+166 35% shop/mat-anjo.html .MAT
+168 35% shop/atme-nago.html 古着屋 @me
+176 35% shop/shushubell-sendai.html ShuShuBell
+560 35% shop/prein-hiroshima.html PREIN
+173 34% shop/panorama-nishinomiya.html 古着屋 PANORAMA
+173 34% shop/seidenki-atami.html 静電気
+174 34% shop/parer-kitakoshigaya.html PARER
+175 34% shop/ner-joetsu.html NER 上越店
+182 34% shop/nowayhome-katsutadai.html NOWAYHOME
+566 34% shop/lead-hiroshima.html LEAD -street front store-
+161 33% shop/rep-hirosaki.html Rep
+162 33% shop/frasco-horie.html frasco
+163 33% shop/cof-yokote.html cof
+164 33% shop/chant-tsukuba.html chant
+170 33% shop/acidhouse-kitakami.html ACIDHOUSE
+175 33% shop/cinco-puntos-okayama.html シンコ・プントス
+175 33% shop/timeless-vault-kasukabe.html TiMeless VAULT
+176 33% shop/famo-johnsontown.html FAMO
+176 33% shop/hipbone-slim-okayama.html HiPBONE SLiM
+183 33% shop/vintage-eucalyptus.html ヴィンテージユーカリ
+== DETAIL THIN 40 ==
+--- shop/decouverte-aoyama.html DECOUVERTE 青山本店 n=125 tmpl=0% ext=['https://baycrews.jp/store/detail/0859']
+TBL 店名 DECOUVERTE 青山本店 住所 東京都港区南青山5-6-9-101 営業時間 11:00〜20:00 定休日 不定休 最寄り駅 東京メトロ 表参道駅から徒歩圏内 価格帯 公式情報でご確認ください 公式SNS・サイト 公式サイト 地図 Googleマップで見る
+PS 南青山のヴィンテージショップ。 / 南青山にあるヴィンテージショップの本店です。ヨーロッパで買い付けたヴィンテージウェアやアクセサリー、ジュエリーを中心に、大人の女性向けの一点ものが並びます。表参道から青山にかけての古着巡りの途中に立ち寄りやすい立地です。
+GUIDE 関連コラムを読む / 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/eva-fashion-art-daikanyama.html EVA fashion art n=125 tmpl=0% ext=['https://evafashionart.com/pages/location']
+TBL 店名 EVA fashion art 住所 東京都渋谷区猿楽町2-1 Avenue side Daikanyama III 1B 営業時間 12:00〜19:00 定休日 水曜定休 最寄り駅 東急東横線 代官山駅から徒歩圏内 価格帯 公式情報でご確認ください 公式SNS・サイト 公式サイト 地図 Googleマップで見る
+PS 代官山・猿楽町のヴィンテージブティック。 / 代官山・猿楽町にあるヴィンテージブティックです。オーナーが選んだ個性的な一点物のドレスやアウターを中心に、リメイクのオリジナル品も扱います。トレンドに流されないヴィンテージの選び方を楽しみたい人に向いた店です。
+GUIDE 関連コラムを読む / 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/log-otsu-izumo.html 古着屋LOG 大津店 n=131 tmpl=0% ext=[]
+TBL 店名 古着屋LOG 大津店 住所 島根県出雲市大津町（来店前に公式SNSでご確認ください） エリア 出雲 営業時間 12:00〜19:00
+PS トップ > 島根県 > 出雲 / 古着屋LOG 大津店は島根県出雲市大津町にある古着屋で、アメリカ古着を中心に扱います。 / 出雲市内でアメリカ古着を探す候補になる店です。営業時間は12:00〜19:00です。詳細住所は要確認のため、来店前に最新の営業状況をご確認ください。
+GUIDE 
+--- shop/kaje-shingu.html カジェ n=133 tmpl=0% ext=[]
+TBL 店名 カジェ 住所 和歌山県新宮市仲之町3-4-17 エリア 新宮 営業時間 10:00〜19:00
+PS トップ > 和歌山県 > 新宮 / カジェは和歌山県新宮市仲之町にある古着屋で、アメリカ古着を中心に扱います。 / 紀南で古着を探すなら候補になる店です。熊野詣の旅と合わせて立ち寄れる立地も魅力です。営業時間は10:00〜19:00です。来店前に最新の営業状況をご確認ください。
+GUIDE 
+--- shop/futur-kagawa.html FUTUR n=147 tmpl=0% ext=[]
+TBL 店名 FUTUR 住所 香川県丸亀市川西町南字寺家1117-4 エリア 丸亀 営業時間 11:00〜19:00
+PS トップ > 香川県 > 丸亀 / FUTURは香川県丸亀市川西町南にある古着屋で、アメリカ古着とヨーロッパ古着を扱います。 / 丸亀で古着を探すなら候補になる店です。アメリカのカジュアルとヨーロッパの雰囲気を比べながら選べます。営業時間は11:00〜19:00です。来店前に最新の営業状況をご確認ください。
+GUIDE 
+--- shop/marukin-store-kanonji.html マルキンストア n=150 tmpl=0% ext=[]
+TBL 店名 マルキンストア 住所 香川県観音寺市坂本町5-15-10 エリア 観音寺 営業時間 10:00〜19:00
+PS トップ > 香川県 > 観音寺 / マルキンストアは香川県観音寺市坂本町にある古着屋で、アメリカ古着とヨーロッパ古着を扱います。 / 香川西部で古着を探すなら候補になる店です。アメリカのカジュアルとヨーロッパのきれいめを比べられます。営業時間は10:00〜19:00です。来店前に最新の営業状況をご確認ください。
+GUIDE 
+--- shop/paradise-vintage-jingumae.html PARADISE VINTAGE n=151 tmpl=0% ext=['https://paradisevintagetokyo.com/pages/locations']
+TBL 店名 PARADISE VINTAGE 住所 東京都渋谷区神宮前6-7-15 YOビルA室 営業時間 12:00〜20:00 定休日 年中無休（要確認） 最寄り駅 東京メトロ 明治神宮前駅から徒歩約5分 価格帯 公式情報でご確認ください 公式SNS・サイト 公式サイト 地図 Googleマップで見る
+PS 神宮前のラグジュアリーヴィンテージ専門店。 / 神宮前にあるラグジュアリーヴィンテージの専門店です。エルメスやシャネルをはじめとするブランドバッグを中心に、廃盤モデルや希少な一点ものが並びます。近隣に姉妹店もあるため、探しているモデルがある場合は公式サイトの店舗案内で扱いを確認してから回るのがおすすめです。
+GUIDE 関連コラムを読む / 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/w-kainan.html 古着屋w/ n=155 tmpl=0% ext=[]
+TBL 店名 古着屋w/ 住所 和歌山県海南市船尾（来店前に公式SNSでご確認ください） エリア 海南 営業時間 12:00〜20:00
+PS トップ > 和歌山県 > 海南 / 古着屋w/は和歌山県海南市船尾にある古着屋で、ヨーロッパ古着を中心に扱います。 / 同じ海南のBirdYardがアメリカ古着寄りなのに対し、こちらはヨーロッパの雰囲気を楽しめる店です。営業時間は12:00〜20:00です。詳細住所は要確認のため、来店前に最新の営業状況をご確認ください。
+GUIDE 
+--- shop/mix-amagasaki.html 古着屋mix n=160 tmpl=0% ext=[]
+TBL 店名 古着屋mix 住所 兵庫県尼崎市（来店前に公式SNSでご確認ください） エリア 尼崎 営業時間 営業時間は公式SNS等で来店前にご確認ください
+PS トップ > 兵庫県 > 尼崎 / 古着屋mixは兵庫県尼崎市にある古着屋で、アメリカ古着を中心に扱います。 / 尼崎は阪神・JR・阪急と駅ごとに店が分かれる街で、この店は地元で日常着を探す候補になります。柄シャツなど季節の入荷をチェックする楽しみがあります。詳細住所と営業時間は要確認のため、来店前に最新の営業状況をご確認ください。
+GUIDE 
+--- shop/rep-hirosaki.html Rep n=161 tmpl=33% ext=['https://www.instagram.com/rep_hirosaki/']
+TBL 店名 Rep エリア 青森県 弘前 住所 青森県弘前市大町3丁目10-8 営業時間 13:00〜19:00・木曜定休 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS Repは青森県・弘前エリアの古着屋です。弘前市大町3丁目にあるストリート・ワーク・ブランド古着の店。13:00〜19:00、木曜定休と公式Instagramで案内されています。入荷や営業日は公式情報でご確認ください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/itsujitsu-kitasenju.html 壱日 n=161 tmpl=0% ext=['https://www.instagram.com/itu_jitu/']
+TBL 店名 壱日 エリア 東京都 北千住 住所 足立区千住1-32-4 江森ビル1F 営業時間 公式情報でご確認ください 公式SNS・サイト Instagram @itu_jitu 地図 Googleマップで見る
+PS 壱日は東京都・北千住エリアの古着屋です。北千住のヴィンテージ＆ユーズド店。住所：足立区千住1-32-4 江森ビル1F、営業時間・定休日は要確認、公式SNS：Instagram @itu_jituで最新情報を確認したい / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/frasco-horie.html frasco n=162 tmpl=33% ext=[]
+TBL 店名 frasco エリア 大阪府 堀江 住所 公式情報でご確認ください 営業時間 公式情報でご確認ください 公式SNS・サイト 公式情報でご確認ください 地図 Googleマップで見る
+PS frascoは大阪府・堀江エリアの古着屋です。1950〜90年代のアメリカンヴィンテージを扱うレディース古着店とされる堀江の店。住所・営業時間・定休日・公式SNSはいずれも要確認で、来店前に最新情報の確認が欠かせない。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/rc-one-sakaide.html R.C.ONE n=162 tmpl=0% ext=[]
+TBL 店名 R.C.ONE 住所 香川県坂出市寿町1-3-18 エリア 坂出 営業時間 11:00〜19:00
+PS トップ > 香川県 > 坂出 / R.C.ONEは香川県坂出市寿町にある古着屋で、アメリカ古着とヨーロッパ古着の両方を扱います。 / 高松中心部とは違い、坂出で落ち着いて見られる店です。アメリカのワーク系とヨーロッパのきれいめを比べながら探せるのが魅力です。営業時間は11:00〜19:00です。来店前に最新の営業状況をご確認ください。
+GUIDE 
+--- shop/kakaci-uji.html KaKaCi n=163 tmpl=35% ext=['https://0120seekbird.thebase.in/']
+TBL 店名 KaKaCi エリア 京都府 宇治 住所 公式情報で要確認（宇治市） 営業時間 公式情報でご確認ください 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS KaKaCiは京都府・宇治エリアの古着屋です。宇治エリアの古着屋。公式オンラインではセレクトしたアニメTシャツなどを販売し、公式Instagramからも案内されている。来店方法や営業時間は公式情報で確認してから訪れたい。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/uoop-imaike.html UOOP n=163 tmpl=35% ext=['https://uoop.theshop.jp/']
+TBL 店名 UOOP エリア 愛知県 今池 住所 名古屋市千種区内山1-14-19 高島ビル別館2F 営業時間 公式情報でご確認ください 公式SNS・サイト 公式オンラインショップ 地図 Googleマップで見る
+PS UOOPは愛知県・今池エリアの古着屋です。名古屋・今池、内山の高島ビル別館2階にあるセレクト＆ユーズドショップ。ユーロのミリタリー・デッドストックやUSA製ヴィンテージ、ヨーロッパ古着などを扱う。営業時間は公式で要確認。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/cof-yokote.html cof n=163 tmpl=33% ext=['https://www.instagram.com/cof_furugi1202']
+TBL 店名 cof エリア 秋田県 横手 住所 横手市平鹿町浅舞浅舞197 営業時間 平日10:00〜15:00、土曜10:00〜12:00／水・日曜休 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS cofは秋田県・横手エリアの古着屋です。欧米ヴィンテージを手頃な価格で揃える横手・浅舞の古着屋。横手市平鹿町浅舞浅舞197、平日10:00〜15:00・土曜10:00〜12:00、水・日曜休が基本で臨時休業もあり要確認。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/calm-kanayama.html CALM n=164 tmpl=35% ext=['https://calmstore.base.ec/']
+TBL 店名 CALM エリア 愛知県 金山 住所 名古屋市中区平和1-15-8 山本ビル1F・2F 営業時間 13:00〜20:00（定休日なしと公式表記） 公式SNS・サイト 公式オンラインショップ 地図 Googleマップで見る
+PS CALMは愛知県・金山エリアの古着屋です。東別院駅・金山駅近く、平和の山本ビル1・2階の2フロアで営業する古着屋。ヴィンテージ古着と、岡山県産デニム生地のセルビッジデニムなど日本製オリジナルが並ぶ。13:00〜20:00。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/sivel-koka.html 古着屋siveL n=164 tmpl=35% ext=['http://sivel.jp/']
+TBL 店名 古着屋siveL エリア 滋賀県 甲賀 住所 滋賀県甲賀市信楽町西459 狸家分福2F 営業時間 11:00〜16:00（木曜定休） 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS 古着屋siveLは滋賀県・甲賀エリアの古着屋です。ヴィンテージ古着・アンティーク雑貨を扱い、カフェ併設で移転オープンした店です。甲賀市信楽町西459狸家分福2F、11:00〜16:00、木曜休みです。公式サイトがあります。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/chant-tsukuba.html chant n=164 tmpl=33% ext=['https://www.instagram.com/usedclothing_chant/']
+TBL 店名 chant エリア 茨城県 つくば 住所 茨城県つくば市赤塚4-1 成島テナント102 営業時間 11:00〜18:30・定休日は公式情報で要確認 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS chantは茨城県・つくばエリアの古着屋です。つくば市赤塚、洞峰公園周辺のユーロ系・コンテンポラリー寄りセレクト古着店。レディースも扱い、服と音楽、コーヒーがコンセプト。11:00〜18:30、定休日は公式SNSで要確認。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/logue-niigata.html LOGUE n=164 tmpl=32% ext=['https://logue-vintage.com/']
+TBL 店名 LOGUE エリア 新潟県 沼垂 住所 新潟市中央区沼垂西1丁目4-18 カスターノビル2F 201 営業時間 完全予約制、受付9:00〜18:00、不定休 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS LOGUEは新潟県・沼垂エリアの古着屋です。新潟市・沼垂の完全予約制ヴィンテージ店。公式サイトでは1940〜80年代のフランスを中心とするヨーロッパの古いワークウェアやフレンチヴィンテージ、古い雑貨を扱うと案内されている。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/tramp-miyakojima.html TRAMP n=165 tmpl=35% ext=['https://www.instagram.com/tramp_miyakojima/']
+TBL 店名 TRAMP エリア 沖縄県 宮古島・平良 住所 公式情報で要確認（宮古島市平良） 営業時間 公式情報でご確認ください 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS TRAMPは沖縄県・宮古島・平良エリアの古着屋です。宮古島・平良の古着屋。公式Instagramアカウントがあり、島内で古着を探す際の候補になる。住所や営業時間は公式情報で確認できなかったため、来店前に最新情報を確認したい。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/the1989-hanamaki.html THE1989 n=165 tmpl=32% ext=['https://beans1989-1.jugem.jp/?pid=1']
+TBL 店名 THE1989 エリア 岩手県 花巻 住所 花巻市西大通2-13-1 3F 営業時間 週3日営業、12:00〜19:00が基本（営業日は公式情報でご確認ください） 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS THE1989は岩手県・花巻エリアの古着屋です。セレクトショップ1989最上階（3F）の隠れた名店で、代表の嗜好が詰まった品揃え。花巻市西大通2-13-1、週3日営業で12:00〜19:00が基本、営業日は公式案内で要確認。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/cacco-takamatsu.html cacco（格好） n=166 tmpl=35% ext=['https://www.instagram.com/cacco__rt']
+TBL 店名 cacco（格好） エリア 香川県 高松 住所 香川県高松市瓦町2丁目12-6 久利ビル2F 営業時間 13:00〜20:00・定休日は公式情報で要確認 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS cacco（格好）は香川県・高松エリアの古着屋です。高松市瓦町のリメイク中心の一点物とモード系USED・セレクトを扱う店。13:00〜20:00、定休日は情報源で表記が割れるため公式SNSで要確認です。来店前にご確認ください。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/mat-anjo.html .MAT n=166 tmpl=35% ext=['https://mat1022.base.shop/4']
+TBL 店名 .MAT エリア 愛知県 安城市御幸本町 住所 安城市御幸本町16-3 営業時間 10:00〜19:00（定休日は公式情報で要確認） 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS .MATは愛知県・安城市御幸本町エリアの古着屋です。安城市御幸本町の古着屋。2024年12月21日にオープンし、アメカジを中心にレギュラーからヴィンテージまで扱う。90年代ストリート系も紹介され、公式通販でも商品を確認できる。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/ambition-takadanobaba.html Ambition n=166 tmpl=32% ext=['https://www.instagram.com/ambition1976/']
+TBL 店名 Ambition エリア 東京都 高田馬場 住所 新宿区西早稲田2-9-12 営業時間 12:30–19:00 公式SNS・サイト Instagram @ambition1976 地図 Googleマップで見る
+PS Ambitionは東京都・高田馬場エリアの古着屋です。アメカジ中心、メンズ主体で長く続く高田馬場の老舗古着店。新宿区西早稲田2-9-12、12:30–19:00、定休日は要確認、Instagramは@ambition1976。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/bup-daisen.html 古着屋 BUP n=166 tmpl=32% ext=['https://www.instagram.com/bup_japan/']
+TBL 店名 古着屋 BUP エリア 秋田県 大仙 住所 大仙市大曲中通町7-14 営業時間 月・火・木・金13:00〜19:00、水・土・日11:00〜19:00 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS 古着屋 BUPは秋田県・大仙エリアの古着屋です。大曲中通町のセレクト古着店で、入荷はInstagramで発信する。大仙市大曲中通町7-14、月火木金13:00〜19:00・水土日11:00〜19:00、定休日は不定休で要確認。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/reselect-odate.html Re:select n=166 tmpl=32% ext=['https://www.threads.com/@reselect8']
+TBL 店名 Re:select エリア 秋田県 大館 住所 大館市御成町1-12-6 杉沢ビル 営業時間 月・水〜金11:00〜17:00、土日13:00〜18:00頃／火曜・祝日休 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS Re:selectは秋田県・大館エリアの古着屋です。一枚ごとに手をかけた大人向け古着が並ぶ大館のセレクト店。大館市御成町1-12-6杉沢ビル、月・水〜金11:00〜17:00、土日13:00開店、火曜・祝日休が基本で変動あり。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/surplus-niihama.html サープラス n=166 tmpl=32% ext=['https://www.instagram.com/hashimoto8885/']
+TBL 店名 サープラス エリア 愛媛県 新居浜 住所 愛媛県新居浜市泉池町11-31 営業時間 11:00〜20:00（水曜・木曜定休） 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS サープラスは愛媛県・新居浜エリアの古着屋です。新居浜市泉池町、昭和通りにあるアメリカ中古衣料と雑貨の店です。ミリタリーやアロハシャツなども扱います。2026年1月から営業時間は11時から20時、水曜・木曜定休に変更されました。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/wall-kokura.html WALL n=166 tmpl=32% ext=['https://www.instagram.com/wall.wall.wall.wall.wall.wall/']
+TBL 店名 WALL エリア 福岡県 小倉 住所 北九州市小倉北区竪町1-5-1 ACEビル1F 営業時間 平日13:00〜23:00／土日12:00〜23:00（定休日は公式情報で要確認） 公式SNS・サイト Instagram 地図 Googleマップで見る
+PS WALLは福岡県・小倉エリアの古着屋です。小倉北区竪町にある、コーヒー・スイーツ・ピザと古着を楽しめるカフェ。店内には1950〜90年代のヴィンテージ衣料や小物が並びます。夜23時まで営業し、食事と古着探しを一緒に楽しめます。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/yoimachi-kobe.html 古着屋 宵待 n=166 tmpl=32% ext=['https://www.instagram.com/furugi_yoimachi/']
+TBL 店名 古着屋 宵待 エリア 兵庫県 トアロード 住所 神戸市中央区北長狭通2-31-41 2F 営業時間 日により変動（公式Instagramで要確認） 公式SNS・サイト Instagram @furugi_yoimachi 地図 Googleマップで見る
+PS 古着屋 宵待は兵庫県・トアロードエリアの古着屋です。神戸・北長狭通のビル2階にある古着屋。古着のほか帽子やサングラス、ネックレスなどの小物も並び、セール告知も多い。営業時間は日によって変わるため公式Instagramで要確認。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/caikot-kokubunji.html caikot n=166 tmpl=0% ext=['https://www.caikot.com']
+TBL 店名 caikot エリア 東京都 国分寺 住所 国分寺市日吉町3-28-4 営業時間 金・土・日13:00〜18:00、月〜木定休 公式SNS・サイト 公式サイト 地図 Googleマップで見る
+PS caikotは東京都・国分寺エリアの古着屋です。欧州ヴィンテージやレース、アクセサリーが揃う小さな隠れ家で看板猫も。住所：国分寺市日吉町3-28-4、金土日13:00〜18:00、月〜木定休、Instagram @caikot / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/gypsy-noda.html GYPSY n=167 tmpl=37% ext=['https://gypsy16.base.shop']
+TBL 店名 GYPSY エリア 千葉県 野田 住所 公式情報で要確認（野田市） 営業時間 公式情報でご確認ください 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS GYPSYは千葉県・野田エリアの古着屋です。野田市のヴィンテージ古着店。公式オンラインでは80〜90年代adidasトラックジャケットが多数掲載され、公式noteでも90年代ロンTなどの入荷を紹介している。スポーツ系が充実する。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/fukuyasan-itami.html 服屋さん n=167 tmpl=32% ext=['https://fukuyasan-hyogo.com/']
+TBL 店名 服屋さん エリア 兵庫県 伊丹・山田 住所 伊丹市山田4-5 営業時間 15:00〜翌5:00（年中無休） 公式SNS・サイト 公式サイト 地図 Googleマップで見る
+PS 服屋さんは兵庫県・伊丹・山田エリアの古着屋です。伊丹・山田にある古着屋で、昆陽里南停留所から徒歩約1分、駐車場3台。メンズ・レディース古着やリメイク、オリジナルの一点物を扱う。15:00〜翌5:00、年中無休と公式に案内される。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/nope-motoyawata.html nope n=167 tmpl=32% ext=['https://www.instagram.com/nope_motoyawata']
+TBL 店名 nope エリア 千葉県 本八幡 住所 市川市平田1-14-6 Ryu'sFlat 1F 営業時間 公式情報でご確認ください 公式SNS・サイト Instagram @nope_motoyawata 地図 Googleマップで見る
+PS nopeは千葉県・本八幡エリアの古着屋です。2026年6月6日に本八幡駅近くで開店した、店舗面積約4坪の小さな古着店だ。店主が全国から選び仕入れた古着は3,000円から並ぶ。アクセサリーや帽子などハンドメイドのニット小物も扱う。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/allu-omotesando.html ALLU OMOTESANDO n=167 tmpl=0% ext=['https://allu-official.com/jp/ja/guide_store_omotesando/']
+TBL 店名 ALLU OMOTESANDO 住所 東京都渋谷区神宮前5-46-14 Jinguumae546 営業時間 11:00〜20:00 定休日 公式情報でご確認ください 最寄り駅 東京メトロ 表参道駅から徒歩約5分 価格帯 公式情報でご確認ください 公式SNS・サイト 公式サイト 地図 Googleマップで見る
+PS 表参道・神宮前のハイブランドヴィンテージ専門店。 / 表参道・神宮前にある、ハイブランドヴィンテージを扱う大型専門店です。エルメスのバーキンやケリー、シャネルのバッグなど、希少性の高いアイテムがフロアごとに並びます。価格帯の高い一点ものが多いため、探しているモデルや年代がある場合は公式サイトの在庫案内を確認してから訪れるのがおすすめです。
+GUIDE 関連コラムを読む / 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/atme-nago.html 古着屋 @me n=168 tmpl=35% ext=['https://www.instagram.com/totalfashion.me2023/']
+TBL 店名 古着屋 @me エリア 沖縄県 名護・大北 住所 公式情報で要確認（名護市大北） 営業時間 24時間（無人営業） 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS 古着屋 @meは沖縄県・名護・大北エリアの古着屋です。名護市大北の24時間無人古着屋。2025年4月のリニューアルで無人営業となり、公式SNSではグラフィックTシャツやデニムなどの商品を発信している。時間を気にせず寄れるのが特徴。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/bunny-hop-ooi.html Bunny Hop n=168 tmpl=32% ext=['https://see-sea.co.jp/floorguide/']
+TBL 店名 Bunny Hop エリア 福井県 おおい 住所 福井県大飯郡おおい町成海1-8-5 SEE SEA PARK WEST棟 営業時間 11:00〜20:00／水曜定休 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS Bunny Hopは福井県・おおいエリアの古着屋です。おおい町成海のSEE SEA PARK内にある古着と雑貨の店で、輸入古着やアメリカ雑貨の販売に加え、オリジナルアパレル制作も行っています。営業は11時から20時で水曜定休です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/laune-matsumoto.html Laune n=169 tmpl=32% ext=['https://launevintage.base.shop/']
+TBL 店名 Laune エリア 長野県 松本 住所 長野県松本市中央1-20-21 営業時間 11:00〜19:00・不定休（営業日は公式情報で要確認） 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS Launeは長野県・松本エリアの古着屋です。松本市中央、松本駅前のヨーロッパヴィンテージ専門店。各国で買い付けた古着が並びます。11:00〜19:00、不定休のため営業日は公式情報でご確認ください。駅から近く立ち寄りやすい立地です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/refuge-shiki.html REFUGE n=169 tmpl=32% ext=['http://refuge-life.com/']
+TBL 店名 REFUGE エリア 埼玉県 志木 住所 志木市本町5-12-30 営業時間 13:00〜20:00、不定休（公式情報で要確認） 公式SNS・サイト 公式サイト 地図 Googleマップで見る
+PS REFUGEは埼玉県・志木エリアの古着屋です。志木市本町5丁目のセレクト・ユーズド店で、公式通販も運営しています。アメリカ古着やヴィンテージインテリアなど、西海岸を感じるアイテムが紹介されています。13時から20時まで、不定休です。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- shop/ulu-kamiichi.html ULU n=169 tmpl=32% ext=['https://www.instagram.com/ulu_usedclothing/']
+TBL 店名 ULU エリア 富山県 上市町 住所 富山県中新川郡上市町旭町56 営業時間 土・日・月曜・祝日11:00〜18:30 公式SNS・サイト 公式サイト・SNS 地図 Googleマップで見る
+PS ULUは富山県・上市町エリアの古着屋です。富山県中新川郡上市町旭町56にある古着屋「うるう」。富山市総曲輪から移転し、古着や雑貨、子供服などを扱う。営業は土・日・月曜と祝日の11:00〜18:30で、年末年始は公式案内を確認したい。 / 営業時間・定休日などは変更される場合があるため、来店前に公式サイト・公式SNSで最新情報をご確認ください。
+GUIDE 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+COLUMNS 356 median=1748.0 min=494 p10=927
+ col<800: 20
+ col<1200: 88
+ col<2000: 221
+== COL THIN 60 ==
+494 p=6 h2=7 column/brand-used-price-guide.html ブランド中古相場・価格推移の見方｜比べ方を間違えないための手順
+506 p=7 h2=6 column/brand-history-guide.html ハイブランドの歴史の読み方｜創業の背景がモデル選びに効く理由
+602 p=5 h2=4 column/sagamihara-recommend.html 相模原の古着屋13選｜橋本・淵野辺・相模大野を目的別に巡る
+621 p=7 h2=7 column/brand-authenticity-check.html ブランドバッグ本物・偽物の見分け方｜断定しないための確認手順
+666 p=11 h2=7 column/furugiya-chikaku.html 近くの古着屋の探し方｜現在地・駅・ジャンルで絞る方法
+670 p=7 h2=4 column/kichijoji-recommend.html 吉祥寺の古着屋18選｜初心者の1軒目と目的別に巡る
+710 p=8 h2=7 column/vintage-brand-dating.html ヴィンテージブランドの年代判別｜刻印・シリアルの基礎と仕様の違い
+713 p=8 h2=7 column/vintage-brand-value.html ヴィンテージブランドの価値｜なぜ古いモデルに人気があるのか
+713 p=11 h2=7 column/spring-summer.html 春夏古着の選び方｜Tシャツ・シャツ・ショーツのチェックポイント
+713 p=11 h2=7 column/student-budget.html 学生向け古着の買い方｜予算1万円で揃えるコツと店の選び方
+724 p=10 h2=8 column/americamura-vs-horie.html アメリカ村と堀江の古着屋はどっち？店数・雰囲気・回り方を比較
+725 p=10 h2=8 column/harajuku-vs-shimokitazawa.html 原宿と下北沢の古着屋はどっち？裏原・店数・価格帯を比較
+728 p=11 h2=7 column/furugi-travel.html 旅行先で古着屋巡り｜街の選び方・荷物・持ち帰りのコツ
+762 p=9 h2=7 column/ladies-brand-bag.html レディースブランドバッグ一覧｜古着・中古で探す定番モデル
+771 p=9 h2=7 column/repair.html 古着のリペア入門｜自分で直す・プロに頼むの境界線
+774 p=12 h2=7 column/route-nakazakicho.html 中崎町の古着屋巡りモデルコース｜梅田から歩ける路地裏19店
+785 p=11 h2=7 column/mens-furugi.html メンズ古着の選び方｜サイズ感・定番アイテム・店の探し方
+785 p=12 h2=8 column/route-daimyo.html 福岡・大名の古着屋巡りモデルコース｜今泉・天神まで回る
+787 p=8 h2=6 column/amekaji.html アメカジとは？代表的な系統と定番アイテム入門
+792 p=9 h2=7 column/brands.html 古着で覚えたい定番ブランド入門｜まず押さえる名前
+817 p=13 h2=9 column/route-kyoto.html 京都の古着屋巡りモデルコース｜寺町・御幸町・河原町を歩く
+825 p=13 h2=9 column/osaka-osusume.html 大阪の古着屋おすすめ巡り方｜アメリカ村・中崎町・堀江
+828 p=10 h2=8 column/shimokitazawa-vs-koenji.html 下北沢と高円寺の古着屋はどっち？店数・価格帯・回り方を比較
+852 p=15 h2=11 column/osu-osusume.html 大須の古着屋おすすめ巡り方｜名古屋・大須商店街の24店を回る
+858 p=9 h2=7 column/deadstock.html デッドストックとは？新古品との違いと魅力
+864 p=9 h2=7 column/sizing.html 古着のサイズ感ガイド｜USサイズと年代で変わるフィットの読み方
+882 p=14 h2=10 column/koenji-beginner.html 高円寺の古着屋初心者ガイド｜初めてでも失敗しない回り方
+885 p=14 h2=10 column/shimokitazawa-beginner.html 下北沢の古着屋初心者ガイド｜初めてでも失敗しない回り方
+890 p=15 h2=11 column/osu-beginner.html 大須の古着屋初心者ガイド｜初めてでも失敗しない回り方
+891 p=13 h2=9 column/route-yokohama.html 横浜の古着屋巡りモデルコース｜元町・石川町から白楽へ
+893 p=14 h2=10 column/koenji-mens.html 高円寺の古着屋メンズガイド｜76店からアメカジ・ミリタリーを掘る
+903 p=14 h2=10 column/koenji-ladies.html 高円寺の古着屋レディースガイド｜76店からユーロ・個性派を探す
+907 p=12 h2=7 column/furugi-yasui.html 古着が安い店の探し方｜セール・量り売り・均一価格で失敗しないコツ
+920 p=15 h2=11 column/harajuku-mens.html 原宿の古着屋メンズガイド｜45店からストリート・ブランド古着を掘る
+923 p=12 h2=8 column/takamatsu-osusume.html 高松の古着屋おすすめ巡り方｜16店を瓦町・丸亀町周辺で回る
+927 p=9 h2=7 column/euro.html ユーロヴィンテージ入門｜ミリタリーとワークウェアの魅力
+931 p=9 h2=7 column/price.html 古着の価格はどう決まる？相場の仕組みを解説
+937 p=15 h2=11 column/amerikamura-osusume.html アメリカ村の古着屋おすすめ巡り方｜19店を三角公園から堀江まで回る
+942 p=14 h2=10 column/shimokitazawa-mens.html 下北沢の古着屋メンズガイド｜65店からアメカジ・ミリタリーを探す
+943 p=15 h2=10 column/yokohama-osusume.html 横浜の古着屋おすすめ巡り方｜元町・石川町・白楽
+944 p=15 h2=11 column/amerikamura-beginner.html アメリカ村の古着屋初心者ガイド｜初めてでも失敗しない回り方
+945 p=14 h2=9 column/route-amerikamura.html 大阪・アメリカ村の古着屋巡りモデルコース｜堀江・中崎町まで回る
+957 p=11 h2=7 column/denim-jacket.html デニムジャケット（Gジャン）の型と年代判別
+957 p=14 h2=10 column/koenji-vintage.html 高円寺のヴィンテージ古着屋の回り方｜年代物・一点物を掘るコツ
+958 p=15 h2=11 column/harajuku-ladies.html 原宿の古着屋レディースガイド｜45店からワンピース・個性派を探す
+959 p=15 h2=11 column/amerikamura-ladies.html アメリカ村の古着屋レディースガイド｜19店からワンピース・個性派を探す
+970 p=12 h2=8 column/furugiya-osusume.html 古着屋おすすめの選び方｜東京・大阪・横浜など街別ガイド
+977 p=14 h2=10 column/shimokitazawa-vintage.html 下北沢のヴィンテージ古着屋の回り方｜年代物・一点物を探すコツ
+978 p=9 h2=7 column/size-notation.html 古着のサイズ表記（US・EU・インチ）の読み方と実寸チェック
+979 p=15 h2=11 column/harajuku-beginner.html 原宿の古着屋初心者ガイド｜初めてでも失敗しない回り方
+983 p=14 h2=10 column/koenji-yasui.html 高円寺の古着屋で安い店の探し方｜76店から掘り出し物を探すコツ
+983 p=14 h2=10 column/shimokitazawa-ladies.html 下北沢の古着屋レディースガイド｜65店からヨーロッパ・ワンピースを探す
+987 p=10 h2=8 column/sweat.html ヴィンテージスウェットの見分け方｜年代判別のポイント
+996 p=12 h2=9 column/sell-tips.html 古着を高く売るコツ｜買取前にやるべき5つのこと
+998 p=12 h2=8 column/kochi-osusume.html 高知の古着屋おすすめ巡り方｜17店を帯屋町周辺で回る
+1001 p=15 h2=11 column/harajuku-osusume.html 原宿の古着屋おすすめ巡り方｜45店を竹下通りから裏原まで回る
+1002 p=15 h2=11 column/koenji-osusume.html 高円寺の古着屋おすすめ巡り方｜76店を掘るコツと時間配分
+1012 p=12 h2=8 column/tokushima-osusume.html 徳島の古着屋おすすめ巡り方｜18店を徳島市内で回る
+1013 p=13 h2=9 column/loewe-serial.html ロエベのシリアル番号の見方｜内側タグと刻印
+1026 p=12 h2=8 column/machida-osusume.html 町田の古着屋おすすめ巡り方｜15店を駅周辺で回る
+== COL DETAIL 12 ==
+--- column/brand-used-price-guide.html ブランド中古相場・価格推移の見方｜比べ方を間違えないための手順 n=494
+著者： 古着屋データベース運営者 ｜最終更新日：2026年12月31日 / 「このバッグ、中古相場はいくら？」――答えは条件次第で大きく変わります。ここでは金額そのものではなく、相場の「見方」を手順としてまとめます。金額は時期と個体で動くため、本コラムでは断定しません。 / 査定は状態と付属品で大きく変わります。売却前に角や内側を正直に確認し、カードや保存袋があれば揃えておきましょう。複数の店で見積もりを取る場合は、同じ条件説明で比べることが大切です。「高く売れる」という保証をうたう話には注意してください。 / ハイブランド部門トップ シャネル マトラッセ徹底解説 ヴィンテージブランドの年代判別 ヴィンテージブランドの価値 ハイブランドの歴史の読み方 ブランド中古相場・価格推移の見方 ブランドバッグ本物・偽物の見分け方 コラム一覧を見る ／ 店舗データベースで古着屋を探す / コラム一覧に戻る ｜ エリアガイドで街ごとの回り方を見る ｜ 東京都の古着屋369店 ｜ 神奈川県の古着屋162店 ｜ 全国1,728店舗を検索する / ブランド古着248店を地域別に探す ｜ ストリート古着144店を地域別に探す
+--- column/brand-history-guide.html ハイブランドの歴史の読み方｜創業の背景がモデル選びに効く理由 n=506
+著者： 古着屋データベース運営者 ｜最終更新日：2026年12月31日 / ブランドの歴史は、年表を暗記するためのものではありません。「何を作ってきた会社か」を知ると、どのモデルが得意で、中古でどこを見ればいいかが分かります。 / 創業年は各ブランドの公表や一般的な紹介に基づく目安です。 / 由緒あるブランドでも、個体の状態が悪ければ価値は下がります。歴史は「理解の入口」であって、購入判断は状態・仕様・価格の比較で決めるのが安全です。定番モデルの具体例は マトラッセ徹底解説 、価値の仕組みは ヴィンテージブランドの価値 をご覧ください。 / ハイブランド部門トップ シャネル マトラッセ徹底解説 ヴィンテージブランドの年代判別 ヴィンテージブランドの価値 ハイブランドの歴史の読み方 ブランド中古相場・価格推移の見方 ブランドバッグ本物・偽物の見分け方 コラム一覧を見る ／ 店舗データベースで古着屋を探す / コラム一覧に戻る ｜ エリアガイドで街ごとの回り方を見る ｜ 東京都の古着屋369店 ｜ 神奈川県の古着屋162店 ｜ 全国1,728店舗を検索する / ブランド古着248店を地域別に探す ｜ ストリート古着144店を地域別に探す
+--- column/sagamihara-recommend.html 相模原の古着屋13選｜橋本・淵野辺・相模大野を目的別に巡る n=602
+相模原市は一つの駅前に店が集まるタイプではなく、橋本・淵野辺・相模大野・小田急相模原とエリアごとに回るのがコツです。初心者の1軒目は、駅近で試着しやすく価格帯もつかみやすいトレファクスタイル橋本店か相模大野店がおすすめ。そこから専門店や無人店へ広げると失敗が少なくなります。 / ヴィンテージの一点物は古着屋LIBERTYと古着屋meme、ブランド古着はトレファクスタイル橋本店・相模大野店、量で掘るならセカンドストリート相模原橋本店・光が丘店・淵野辺店。夜に寄れるのは24時間営業の古着83相模原店、駅近で気軽な無人店はBLUE PEANUTS、アメリカ直輸入のセレクト感ならLaughFieldです。 / 橋本エリアはトレファクスタイル橋本店→古着屋LIBERTY→古着屋meme。淵野辺エリアは古着屋drifters→セカンドストリート相模原淵野辺店。相模大野エリアはトレファクスタイル相模大野店→BLUE PEANUTS→LaughField。車ならセカンドストリート光が丘店と橋本店を加えると効率よく回れます。 / Q. 初心者はどこから？ A. 駅近で試着しやすいトレファクスタイル橋本店か相模大野店からが安心です。Q. 夜でも行ける店は？ A. 24時間営業の古着83相模原店があります。Q. 車は必要？ A. 橋本・淵野辺・相模大野は電車でも回れますが、光が丘など郊外型は車が便利です。 / 相模原の古着屋一覧へ
+--- column/brand-authenticity-check.html ブランドバッグ本物・偽物の見分け方｜断定しないための確認手順 n=621
+著者： 古着屋データベース運営者 ｜最終更新日：2026年12月31日 / 最初に大切な前提です。シリアル番号や刻印の有無だけで、本物・偽物は断定できません。番号はコピーできますし、本物でも番号が無いモデルや年代があります。ここでは「断定」ではなく、リスクを下げる確認手順をまとめます。 / 番号や刻印は「年代やモデルの目安」であって、真贋の証明ではありません。ブランド別の場所と読み方の目安は ブランドバッグのシリアル番号・刻印の見方 と ハイブランド部門 の各コラムにまとめています。番号が正しく見えても、作り全体に違和感があれば慎重に判断してください。 / 自己判断で結論を出さず、ブランド品の鑑定を行う専門店や買取店の査定を利用するのが確実です。なお、ブランド公式店では原則として真贋鑑定のサービスは行われていないため、持ち込み先を間違えないよう注意してください。 / ハイブランド部門トップ シャネル マトラッセ徹底解説 ヴィンテージブランドの年代判別 ヴィンテージブランドの価値 ハイブランドの歴史の読み方 ブランド中古相場・価格推移の見方 ブランドバッグ本物・偽物の見分け方 コラム一覧を見る ／ 店舗データベースで古着屋を探す / コラム一覧に戻る ｜ エリアガイドで街ごとの回り方を見る ｜ 東京都の古着屋369店 ｜ 神奈川県の古着屋162店 ｜ 全国1,728店舗を検索する / ブランド古着248店を地域別に探す ｜ ストリート古着144店を地域別に探す
+--- column/furugiya-chikaku.html 近くの古着屋の探し方｜現在地・駅・ジャンルで絞る方法 n=666
+著者： 古着屋データベース運営者 ｜最終更新日：2026年12月28日 / 「近くの古着屋」と探すときは、距離だけで決めると専門店を見落とします。エリアとジャンルで絞るのが近道です。 / 当サイトは全国1,728店舗を都道府県・エリア別に掲載しています。地元の都道府県ページから、駅や街ごとに店を確認するのが最初のステップです。店数の多い街は比べながら買えます。 / アメカジ、ヨーロッパ、レディース、ミリタリー、デニムなど、探すジャンルが決まっている方はジャンル別ページが便利です。都道府県・エリアでも絞り込めます。 / 気になる店は店舗カードのGoogleマップボタンで場所を確認し、営業時間・定休日は当日に公式情報でご確認ください。お気に入りに保存すると、まとめて経路で開けます。 / 知らない街では、店数の多いエリアを1つ決めて半日回るのがおすすめです。回り方は 旅行先で古着屋巡り と 古着屋マップの使い方 へ。順番は 巡りプランナー で作れます。 / 都道府県・エリアで絞り、ジャンルでも確認するのがおすすめです。気になる店はGoogleマップで場所と営業を確認してください。 / 店数の多い近隣の街まで足を延ばし、半日で5店程度回るのがおすすめです。巡りプランナーで順番を作ると迷いません。 / 全国47都道府県・1,728店舗を掲載しています。エリア・ジャンル・都道府県で絞り込んで探せます。 / 古着屋マップの使い方 ｜ 古着屋おすすめの選び方 ｜ 旅行先で古着屋巡り ｜ コラム一覧に戻る / 全国1,728店舗から探す ｜ はじめてガイド ｜ 巡りプランナーで順番を作る
+--- column/kichijoji-recommend.html 吉祥寺の古着屋18選｜初心者の1軒目と目的別に巡る n=670
+吉祥寺は南口の七井橋通り周辺と、北口のダイヤ街・中道通りに古着屋が分かれます。このコラムでは当サイト掲載の18店を実数でまとめ、初心者の1軒目と目的別の入り口を示します。営業時間は変わるため、来店前に各店の公式情報を確認してください。 / まず物量と入りやすさなら 古着屋JAM吉祥寺店 、駅ビルで早く始めるなら STEP AHEAD吉祥寺PARCO店 、ブランド古着なら RAGTAG吉祥寺店 が入り口になります。南口で続けて回るならdracaena本店、AMBER LION、iti、NEW YORK JOE EXCHANGEを同じ並びで比較できます。 / アメカジ・ヴィンテージはSAFARI中道通り店、dracaena NORTH、FLAMINGO、フロリダ世界支店。ヨーロッパ古着はZootieとOrfeo。レディースや柄物はiti、garnish、FLAMINGO。和装や雑貨まで見るなら原宿シカゴ、アメリカ雑貨の宝探しならオニグンソー、夜まで見るならBoogieとFLAMINGOが候補です。 / 午前は10時開店のSTEP AHEADか11時開店のJAM・RAGTAG・原宿シカゴから始め、昼に南口の密集地帯、午後は北口の中道通りへ移る流れが無理がありません。Zootieとgarnishは19時閉店のため、北口では早めに組み込みましょう。 / 吉祥寺の古着屋一覧（18店） ／ 東京都の古着屋一覧 ／ 新宿の古着屋11選 / 古着屋データベース｜全国の古着屋をエリア・ジャンルで検索 / トップ コラム このサイトについて プライバシーポリシー お問い合わせ
+--- column/vintage-brand-dating.html ヴィンテージブランドの年代判別｜刻印・シリアルの基礎と仕様の違い n=710
+著者： 古着屋データベース運営者 ｜最終更新日：2026年12月31日 / 「何年製ですか？」は中古ブランドで一番多い質問のひとつです。答えはブランドごとに仕組みが違い、しかも公式の読み方が公表されていないものが大半です。ここでは刻印・シリアルの基礎と、年代による仕様の違いを横並びで整理します。 / 各ブランドの詳しい場所と注意点は、 ハイブランド部門 のブランド別コラムにまとめています。 / 年代判別で本当に役立つのは、番号の暗記よりも「仕様の変遷」を知ることです。例えば金具の色味や刻印の字体、裏地の素材、ポケットの数、チェーンやストラップの付け方、付属品（カード・保存袋）の形式は、時代ごとに少しずつ変わります。番号の目安と仕様が一致していれば信頼度は上がり、食い違えば「修理歴があるのか、組み合わせなのか」を疑う材料になります。 / 「○年製」と書かれている場合は、その根拠を聞いてみてください。刻印の読みなのか、購入時期の申告なのか、仕様からの推定なのかで、情報の確かさは変わります。根拠を説明できる店は、状態説明も丁寧なことが多いものです。 / ハイブランド部門トップ シャネル マトラッセ徹底解説 ヴィンテージブランドの年代判別 ヴィンテージブランドの価値 ハイブランドの歴史の読み方 ブランド中古相場・価格推移の見方 ブランドバッグ本物・偽物の見分け方 コラム一覧を見る ／ 店舗データベースで古着屋を探す / コラム一覧に戻る ｜ エリアガイドで街ごとの回り方を見る ｜ 東京都の古着屋369店 ｜ 神奈川県の古着屋162店 ｜ 全国1,728店舗を検索する / ブランド古着248店を地域別に探す ｜ ストリート古着144店を地域別に探す
+--- column/vintage-brand-value.html ヴィンテージブランドの価値｜なぜ古いモデルに人気があるのか n=713
+著者： 古着屋データベース運営者 ｜最終更新日：2026年12月31日 / 「古いのに高い」――ヴィンテージブランドの価格に驚いたことはありませんか。古さそのものに値段が付くのではなく、素材・デザイン・供給量の変化が重なって価値が生まれます。 / 長く続く定番モデルでも、革の仕上げ、裏地、金具の色、チェーンの太さなどは少しずつ変わってきました。例えば シャネル マトラッセ ではラムスキンの柔らかな光沢を好む人がいる一方、キャビアスキンの丈夫さを選ぶ人もいます。どちらが上という話ではなく、時代と素材の組み合わせに「好みの正解」が複数あるのがヴィンテージの面白さです。 / 旅行バッグ系では、軽量化や内装の変更で使い勝手が良くなる一方、昔の厚い革や真鍮金具の重厚感を評価する声もあります。変遷を知ると、同じモデル名でも「どの年代の、どの仕様か」で選べるようになります。 / 価格の比較は、モデル・素材・サイズ・年代・状態・付属品を揃えて初めて意味を持ちます。見方の手順は 中古相場・価格推移の見方 に、年代の目安の付け方は 年代判別・製造刻印 にまとめました。 / ハイブランド部門トップ シャネル マトラッセ徹底解説 ヴィンテージブランドの年代判別 ヴィンテージブランドの価値 ハイブランドの歴史の読み方 ブランド中古相場・価格推移の見方 ブランドバッグ本物・偽物の見分け方 コラム一覧を見る ／ 店舗データベースで古着屋を探す / コラム一覧に戻る ｜ エリアガイドで街ごとの回り方を見る ｜ 東京都の古着屋369店 ｜ 神奈川県の古着屋162店 ｜ 全国1,728店舗を検索する / ブランド古着248店を地域別に探す ｜ ストリート古着144店を地域別に探す
+--- column/spring-summer.html 春夏古着の選び方｜Tシャツ・シャツ・ショーツのチェックポイント n=713
+著者： 古着屋データベース運営者 ｜最終更新日：2026年12月28日 / 春夏の古着は薄手のものが中心で、状態の差がそのまま着心地に出るんですよね。冬物とは違うチェックポイントをまとめました。 / プリントTシャツはプリントと首元 プリントのひび割れは味にもなりますが、剥がれが進んでいるものは洗濯で悪化します。首元の伸びと脇の黄ばみも確認しましょう。シングルステッチなど年代の見分け方は別コラムで解説しています。 / レーヨンは落ち感があって夏らしい反面、縮みやすい素材です。実寸を測って、洗濯方法も想像してから買うのがコツです。柄の好みは一点物なので、出会えたら決断は早めに。 / 夏物パンツはウエストの実寸が命です。ベルトで調整できるかも含めて試着で確認しましょう。カーゴショーツやチノショーツは着回しが効きます。 / 夏に着る古着は洗濯頻度が上がります。買ってきたその日の洗い方と匂い対策を知っておくと、安心して着られます。季節の変わり目には冬物のセールも狙い目です。 / プリントTシャツとアロハシャツがおすすめです。どちらも一点物の柄に出会える楽しさがあり、サイズも比較的選びやすいアイテムです。 / 店頭で匂いを確認し、購入後は素材に合った洗い方をすれば大抵は気にならなくなります。取れにくい匂いは店頭で見分けるのが大事です。 / 季節の変わり目のセール時期が狙い目です。夏の終わりには夏物が、年末年始には冬物が安くなりやすい傾向があります。 / 古着のアロハシャツの選び方 ｜ シングルステッチとは？ ｜ 古着の洗い方と匂い対策 ｜ コラム一覧に戻る / ストリート古着144店を地域別に探す ｜ レディース古着270店を地域別に探す ｜ 全国1,728店舗を検索する
+--- column/student-budget.html 学生向け古着の買い方｜予算1万円で揃えるコツと店の選び方 n=713
+著者： 古着屋データベース運営者 ｜最終更新日：2026年12月28日 / 予算が限られている学生さんこそ、古着は強い味方なんですよね。1万円をどう配分するかで、満足度がかなり変わります。 / 予算配分は「主役1着＋合わせる2着」 たとえばジャケットやデニムなど主役に5,000円前後、Tシャツやシャツなど合わせるものに2,000〜3,000円ずつ、という配分がおすすめです。全部を均等に安く買うより、主役に少し寄せたほうがコーデが決まります。 / 下北沢65店・高円寺76店・アメリカ村19店のように店が集まる街は、同じ予算でも選択肢が多く、価格の比較もしやすいです。エリアページで店数を確認してから出かけましょう。 / 大型店の均一価格コーナーやセール期間は学生の味方です。ただし安さだけで買わず、匂い・汚れ・実寸の確認は忘れずに。着ない服は一番の無駄遣いです。 / 流行り物より、スウェット・デニム・ネルシャツ・ミリタリーなど定番を選ぶと、卒業後も着られます。状態の良い一点物は、結果的にコスパが一番良い買い物になります。 / 主役1着と合わせる2着程度なら十分揃います。店数の多い街で比べ、セールや均一コーナーを活用するのがコツです。 / スウェット、プリントTシャツ、デニム、ネルシャツなど着回しの効く定番がおすすめです。丈夫なミリタリー系も長く着られます。 / エリアページで店数の多い街を選び、大型店の均一・量り売りコーナーやセール時期を狙うのが近道です。 / 古着初心者が最初に買うべきアイテム5選 ｜ 古着が安い店の探し方 ｜ 古着屋巡りの持ち物と服装 ｜ コラム一覧に戻る / 下北沢の古着屋65店 ｜ 高円寺の古着屋76店 ｜ ストリート古着144店を地域別に探す
+--- column/americamura-vs-horie.html アメリカ村と堀江の古着屋はどっち？店数・雰囲気・回り方を比較 n=724
+著者： 古着屋データベース運営者 ｜最終更新日：2027年1月1日 / 大阪の古着といえばアメリカ村ですが、歩いてすぐの堀江にも個性的な店があります。にぎやかさのアメ村、落ち着いて掘る堀江。掲載店数と雰囲気で比べてみます。 / 店数はアメリカ村19店、堀江4店 当サイトの掲載ではアメリカ村19店、堀江4店です。アメ村は三角公園を中心に店が密集し、堀江は北堀江周辺にヴィンテージ寄りの店が点在しています。店数ではアメ村が圧倒的ですが、堀江は1店ずつじっくり見るタイプの街です。 / アメ村から堀江は徒歩10分ほど。午前中にアメ村で数を掘り、午後に堀江でゆっくり見る順序がおすすめです。心斎橋・南船場や中崎町まで足を延ばす場合はモデルコースも参考にしてください。 / 当サイトの掲載はアメリカ村19店・堀江4店です。最近の掲載追加や、回り方の候補に入れておきたい主要店を挙げます。営業時間・定休日は変更される場合があるため、来店前に店舗ページと公式情報をご確認ください。 / 回れます。アメリカ村から堀江までは徒歩10分ほどで、心斎橋駅からも近いエリアです。半日あれば両方の主要な店を見て回れます。 / 北堀江周辺にヴィンテージやユーロ古着寄りの店が中心です。店数は4店と少なめですが、1店ずつじっくり掘る楽しみがあります。 / 中崎町は19店が路地に集まるエリアで、アメ村とは違う雰囲気が楽しめます。当サイトのモデルコースではアメ村から中崎町まで回る順序を紹介しています。 / 大阪・アメリカ村の古着屋巡りモデルコース ｜ 旅行先で古着屋巡り ｜ 古着初心者が最初に買うべきアイテム5選 ｜ コラム一覧に戻る / アメリカ村の古着屋19店 ｜ 堀江の古着屋4店 ｜ ストリート古着144店を地域別に探す
+--- column/harajuku-vs-shimokitazawa.html 原宿と下北沢の古着屋はどっち？裏原・店数・価格帯を比較 n=725
+著者： 古着屋データベース運営者 ｜最終更新日：2027年1月1日 / 原宿と下北沢はどちらも東京の古着の顔ですが、性格はかなり違います。ブランドやストリート寄りなら原宿、量と幅なら下北沢。掲載店数と回り方で比べてみます。 / 店数は下北沢65店、原宿45店 当サイトの掲載では下北沢65店、原宿45店です。原宿は竹下通り周辺より、裏原宿やキャットストリート側に専門店が集まっています。店数だけ見ると下北沢が倍以上ですが、原宿は1店あたりの個性が強い店が多い街です。 / 原宿と下北沢は電車で15分ほど。午前中に原宿・裏原宿を回って、午後に下北沢で数を掘る組み合わせが定番です。週末の竹下通りは混むので、裏原宿側から入るのがおすすめです。 / 当サイトの掲載は原宿45店・下北沢65店です。最近の掲載追加や、回り方の候補に入れておきたい主要店を挙げます。営業時間・定休日は変更される場合があるため、来店前に店舗ページと公式情報をご確認ください。 / 裏原宿のブランド古着専門店は価格帯が高めの店が多いです。一方で下北沢は入門向けの価格帯の店も多く、予算を抑えたい場合は下北沢の方が選びやすいです。 / 竹下通りより裏原宿とキャットストリート周辺に専門店が集まっています。当サイトの原宿エリアページとモデルコースで店の位置を確認してから回ると効率的です。 / 数を掘りたいなら下北沢、ブランドや一点物狙いなら原宿です。どちらも駅から歩ける範囲に店が集まっているので、半日でも十分楽しめます。 / 原宿・裏原宿の古着屋巡りモデルコース ｜ 下北沢の古着屋巡りモデルコース ｜ ブランド古着の選び方 ｜ コラム一覧に戻る / 原宿の古着屋45店 ｜ 下北沢の古着屋65店 ｜ ブランド古着248店を地域別に探す
