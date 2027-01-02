@@ -1,0 +1,35 @@
+name: enhance fix position2 2027-01-02g
+on:
+  push:
+    paths: ['.github/workflows/enhance-fixpos2-20270102g.yml']
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          files=[x.strip() for x in open('enhance-col-20270102c.txt',encoding='utf-8').read().splitlines()[1:] if x.strip()]
+          moved=[]; debug=[]
+          for f in files:
+           s=open(f,encoding='utf-8').read()
+           rel=re.search(r'<h2[^>]*>\s*(関連コラム|次に読む)',s)
+           if not rel: debug.append(f+' norel'); continue
+           before=s[:rel.start()]
+           heads=list(re.finditer(r'<h2>',before))
+           if not heads: debug.append(f+' nohead'); continue
+           start=heads[-1].start(); add=s[start:rel.start()]
+           if add.count('</p>')!=2 or len(add)>2500: debug.append(f+f' badadd {len(add)} {add[:80]}'); continue
+           nav=before.rfind('<nav',0,start)
+           if nav<0: debug.append(f+' nonav'); continue
+           if '</nav>' in s[nav:start]: debug.append(f+' already-outside'); continue
+           s=s[:nav]+add+'\n'+s[nav:start]+s[rel.start():]
+           open(f,'w',encoding='utf-8').write(s); moved.append(f)
+          open('enhance-fixpos2-20270102g.txt','w',encoding='utf-8').write('moved='+str(len(moved))+'\n'+'\n'.join(moved+debug)+'\n')
+          print(moved,debug)
+          PY
+      - run: |
+          git config user.name actions-user; git config user.email actions@github.com
+          git add column enhance-fixpos2-20270102g.txt; git commit -m 'move column additions out of nav 2027-01-02' || echo nochange; git push
