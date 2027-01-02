@@ -12,25 +12,42 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,glob,os,json
-          for f in glob.glob('**/*.html',recursive=True)+glob.glob('assets/*'):
-           t=open(f,encoding='utf-8',errors='ignore').read();o=t
-           t=t.replace('、姉妹店DAISYBELLと合わせて回れます','')
-           # remove en DATA entry ["DAISYBELL", ...] array
-           dec=json.JSONDecoder();i=0
+          import re,glob,os,json,html,collections
+          def rd(p):return open(p,encoding='utf-8',errors='ignore').read()
+          def strip(s):return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)).strip()
+          R=[]
+          t=rd('index.html')
+          for kw in ['店舗詳細','詳しく見る','shop/']:
+           for m in list(re.finditer(re.escape(kw),t))[:3]:
+            R.append(kw+' CTX '+re.sub(r'\s+',' ',t[max(0,m.start()-350):m.start()+350]))
+          prefs='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 全国'.split()
+          def entries(f):
+           t=rd(f);dec=json.JSONDecoder();out=[];i=0
            while True:
-            i=t.find('["DAISYBELL"',i)
+            i=t.find('["',i)
             if i<0:break
             try:v,j=dec.raw_decode(t[i:])
             except Exception:i+=2;continue
-            end=i+j+1 if t[i+j:i+j+1]==',' else i+j
-            t=t[:i]+t[end:]
-           if t!=o:open(f,'w',encoding='utf-8').write(t);print(f)
-          if os.path.exists('daisybell2.txt'):os.remove('daisybell2.txt')
+            if isinstance(v,list) and len(v)>=4 and v[1] in prefs:out.append(v);i+=j
+            else:i+=2
+           return out
+          E=entries('index.html')
+          R.append('lens '+str(collections.Counter(len(e) for e in E)))
+          for name in ['MAISON DE VII','BRING 新宿店','flower ルミネエスト新宿店','DESERT SNOW ルミネエスト新宿店']:
+           R.append(name+' '+str([e for e in E if e[0]==name]))
+          shopnames={}
+          for f in glob.glob('shop/*.html'):
+           h=re.search(r'<h1>(.*?)</h1>',rd(f),re.S)
+           if h:shopnames[html.unescape(strip(h.group(1))).lower()]=os.path.basename(f)[:-5]
+          for kw in ['鎌倉','藤沢','吉祥寺','新宿']:
+           es=[e for e in E if kw in e[2]]
+           R.append(kw+' DATA='+str(len(es))+' lens='+str(collections.Counter(len(e) for e in es))+' noslugfield='+str([e[0] for e in es if not any(isinstance(x,str) and 'shop/' in x for x in e)])+' shoppage='+str(sum(1 for e in es if e[0].lower() in shopnames)))
+          open('link-audit.txt','w',encoding='utf-8').write('\n'.join(R))
+          print('\n'.join(R))
           PY
       - run: |
           git config user.name actions-user
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m 'DAISYBELL残存言及・英語版DATA削除'
+          git diff --cached --quiet || git commit -m 'カードリンク監査'
           git push
