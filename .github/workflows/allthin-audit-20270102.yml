@@ -1,0 +1,74 @@
+name: allthin-audit-20270102
+on:
+  push:
+    paths: ['.github/workflows/allthin-audit-20270102.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: audit all thin shops with official links
+        run: |
+          python3 - <<'PY'
+          import re,glob,html,collections,statistics,urllib.request,concurrent.futures
+          MARK=['thin20-20270102','priority3-20270102','next30-20270102','next25-20270102','next25b-20270102','next25c-20270102']
+          def strip(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def paras(s):
+              cut=len(s)
+              for pat in [r'<h2[^>]*>[^<]*店舗情報',r'<table']:
+                  m=re.search(pat,s)
+                  if m: cut=min(cut,m.start())
+              return [strip(p) for p in re.findall(r'<p[^>]*>(.*?)</p>',s[:cut],flags=re.S) if strip(p)]
+          def fields(s):
+              return {strip(a):strip(b) for a,b in re.findall(r'<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>',s,flags=re.S)}
+          shops=[]
+          for f in sorted(glob.glob('shop/*.html')):
+              s=open(f,encoding='utf-8',errors='ignore').read(); ps=paras(s)
+              h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,flags=re.S)
+              ext=[u for u in sorted(set(re.findall(r'href=[\"\'](https?://[^\"\']+)',s))) if 'furugiya-db.com' not in u and 'google.com/maps' not in u and 'google.co.jp/maps' not in u]
+              shops.append(dict(file=f,html=s,paras=ps,chars=len(''.join(ps)),name=strip(h1.group(1)) if h1 else f,fields=fields(s),marker=any(x in s for x in MARK),ext=ext))
+          cnt=collections.Counter()
+          for sh in shops:
+              for sent in set(x.strip() for p in sh['paras'] for x in p.split('。') if len(x.strip())>8): cnt[sent]+=1
+          for sh in shops:
+              dup=sum(len(x.strip())+1 for p in sh['paras'] for x in p.split('。') if cnt[x.strip()]>=10)
+              sh['rate']=dup/sh['chars'] if sh['chars'] else 0
+          cand=sorted([x for x in shops if not x['marker'] and x['chars']<250],key=lambda x:(x['chars'],-x['rate'],x['file']))
+          urls=sorted(set(u for sh in cand for u in sh['ext'][:3]))
+          def fetch(u):
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=6) as r:
+                      data=r.read(250000).decode('utf-8','ignore'); status=r.status; final=r.geturl()
+                  t=re.search(r'<title[^>]*>(.*?)</title>',data,flags=re.S|re.I)
+                  d=re.search(r'<meta[^>]+(?:name|property)=[\"\'](?:description|og:description)[\"\'][^>]+content=[\"\']([^\"\']+)',data,flags=re.I) or re.search(r'<meta[^>]+content=[\"\']([^\"\']+)[\"\'][^>]+(?:name|property)=[\"\'](?:description|og:description)[\"\']',data,flags=re.I)
+                  return u,f"{status} {final} TITLE={strip(t.group(1))[:160] if t else ''} DESC={strip(d.group(1))[:260] if d else ''}"
+              except Exception as e:
+                  return u,f"ERR {type(e).__name__} {str(e)[:120]}"
+          with concurrent.futures.ThreadPoolExecutor(max_workers=24) as ex:
+              fetched=dict(ex.map(fetch,urls))
+          head=f"SHOPS total={len(shops)} lt250={sum(x['chars']<250 for x in shops)} rate20={sum(x['rate']>=.2 for x in shops)} rate40={sum(x['rate']>=.4 for x in shops)} median={int(statistics.median([x['chars'] for x in shops]))} cand={len(cand)} official_urls={len(urls)} fetched_ok={sum(not v.startswith('ERR') for v in fetched.values())}"
+          print(head)
+          for ci in range(4):
+              chunk=cand[ci*44:(ci+1)*44]
+              lines=[head+f" chunk={ci} range={ci*44+1}-{ci*44+len(chunk)}"]
+              for i,sh in enumerate(chunk,ci*44+1):
+                  lines.append(f"\n== {i} {sh['file']} {sh['name']} chars={sh['chars']} rate={sh['rate']:.2f}")
+                  lines.append('FIELDS '+' | '.join(f"{k}={v}" for k,v in sh['fields'].items()))
+                  lines.append('PARAS '+' / '.join(sh['paras']))
+                  for u in sh['ext'][:3]: lines.append(f"EXT {u} :: {fetched.get(u,'')}")
+              open(f'allthin-audit-{ci}.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          PY
+      - name: commit reports
+        run: |
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add allthin-audit-0.txt allthin-audit-1.txt allthin-audit-2.txt allthin-audit-3.txt
+          git diff --cached --quiet || git commit -m '薄い店舗残り全件と公式リンク監査 2027-01-02'
+          git push
