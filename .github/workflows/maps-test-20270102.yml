@@ -10,33 +10,29 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import re,urllib.request,html
+          import re,urllib.request,html,urllib.parse,collections
           rows=[]
-          for fn in ['hours-missing-0.txt']:
-              for line in open(fn,encoding='utf-8'):
-                  m=re.search(r'(shop/\S+\.html) \| (.*?) \| (.*?) \| hours=.* \| (https?://\S+)',line)
-                  if m: rows.append(m.groups())
+          for line in open('hours-missing-0.txt',encoding='utf-8'):
+              m=re.search(r'(shop/\S+\.html) \| (.*?) \| (.*?) \| hours=.* \| (https?://\S+)',line)
+              if m: rows.append(m.groups())
           out=[]
-          for f,name,addr,url in rows[:8]:
-              url=html.unescape(url)
+          for f,name,addr,url in [rows[0],rows[3],rows[4],rows[10],rows[20]]:
+              url=urllib.parse.quote(html.unescape(url),safe=':/?&=+%')
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36','Accept-Language':'ja-JP,ja;q=0.9'})
               try:
-                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36','Accept-Language':'ja-JP,ja;q=0.9'})
-                  with urllib.request.urlopen(req,timeout=20) as r:
-                      data=r.read().decode('utf-8','ignore'); final=r.geturl(); status=r.status
+                  with urllib.request.urlopen(req,timeout=20) as r: data=r.read().decode('utf-8','ignore')
               except Exception as e:
                   out.append(f'{f} {name} ERROR {e}'); continue
-              txt=data.replace('\\u003d','=').replace('\\u0026','&')
-              snippets=[]
-              for kw in ['営業時間','定休日','午前','午後','月曜日','火曜日','Closed','Open']:
-                  for m in re.finditer(kw,txt):
-                      snippets.append(re.sub(r'\s+',' ',txt[max(0,m.start()-80):m.start()+180])[:260])
-                      if len(snippets)>=6: break
-                  if len(snippets)>=6: break
-              out.append(f'{f} | {name} | status={status} len={len(data)} final={final[:180]}')
-              out += ['  '+s for s in snippets]
+              txt=re.sub(r'\\u([0-9a-fA-F]{4})',lambda m:chr(int(m.group(1),16)),data)
+              times=collections.Counter(re.findall(r'\d{1,2}:\d{2}',txt))
+              out.append(f'{f} | {name} | len={len(data)} times={times.most_common(12)}')
+              for kw in ['営業','定休','閉業','午前','午後','曜日','Open','Closed','Hours','opening']:
+                  ms=list(re.finditer(kw,txt))
+                  out.append(f'  kw {kw} count={len(ms)}')
+                  for m in ms[:3]: out.append('    '+re.sub(r'\s+',' ',txt[max(0,m.start()-100):m.start()+220])[:320])
           open('maps-test-report.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
           print('\n'.join(out))
           PY
       - run: |
           git config user.name actions-user; git config user.email actions@github.com
-          git add maps-test-report.txt; git commit -m 'maps test report' || echo nochange; git push
+          git add maps-test-report.txt; git commit -m 'maps test report 2' || echo nochange; git push
